@@ -32,7 +32,7 @@ Two halves share one repo:
 | Later data | Awin product feed adapter, Amazon links |
 | Matching | Hand-curated `data/models.json`, keyed on EAN then model number |
 | Specs | Hand-curated `data/specs.json` |
-| Analytics | Google Tag Manager (`GTM-PCBPGJDL`) with Consent Mode v2 and a cookie banner; GA4 is a tag inside the container |
+| Analytics | GA4 (`G-H8EMCDWJCJ`) via gtag.js and Google Tag Manager (`GTM-PCBPGJDL`), both behind Consent Mode v2 and a cookie banner |
 | Content | Markdown guides via gray-matter and marked |
 
 The root has no dependencies: the pipeline is plain Node 20 ESM. `web/` has
@@ -195,13 +195,13 @@ Rules carried over from Filmproof:
   `next/font/local`. Loading from Google Fonts during the build failed a
   Filmproof deploy.
 - **Analytics:** `web/components/analytics.js` sets Consent Mode v2 defaults
-  (every storage type denied) before any Google script, then loads the GTM
-  container `GTM_ID` from `web/lib/config.js`. `cookie-consent.js` shows the
-  banner and grants `analytics_storage` on Accept. GA4 and any other tags are
-  set up inside the container, and must respect consent; a third-party tag
-  added there that ignores it would set cookies before consent. `GA_ID` loads
-  GA4 directly with gtag.js instead; leave it empty while GA4 lives in GTM, or
-  page views count twice. With both IDs empty, no script and no banner.
+  (every storage type denied) before any Google script, then loads GA4
+  (`GA_ID`, via gtag.js) and the GTM container (`GTM_ID`), both from
+  `web/lib/config.js`. `cookie-consent.js` shows the banner and grants
+  `analytics_storage` on Accept. GA4 runs on the site, not in GTM: a GA4 tag
+  added to the container would double-count every page view. Any tag added to
+  the container must respect consent, or it sets cookies before the visitor
+  accepts. With both IDs empty, no script and no banner.
 - **Unit rate:** the calculator's default electricity price lives in one
   config value, updated by hand when the Ofgem cap changes.
 

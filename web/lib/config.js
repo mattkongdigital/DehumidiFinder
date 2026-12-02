@@ -1,12 +1,12 @@
-// Google Tag Manager container ID, e.g. 'GTM-ABC1234'. GA4 and any other tags
-// are configured inside the container, not here.
+// Google Tag Manager container ID, e.g. 'GTM-ABC1234', for tags other than
+// GA4 (GA4 is GA_ID below).
 // Find it in Tag Manager → your container → the ID at the top of the workspace.
 export const GTM_ID = (process.env.NEXT_PUBLIC_GTM_ID || 'GTM-PCBPGJDL').trim();
 
-// A GA4 measurement ID, e.g. 'G-ABC123XYZ', for loading GA4 directly with
-// gtag.js instead. Leave empty while GA4 is a tag inside the GTM container,
-// or every page view is counted twice.
-export const GA_ID = (process.env.NEXT_PUBLIC_GA_ID || '').trim();
+// GA4 measurement ID, loaded directly with gtag.js behind the same consent
+// defaults. GA4 lives here, not in the GTM container: never also add a GA4
+// tag in GTM, or every page view is counted twice.
+export const GA_ID = (process.env.NEXT_PUBLIC_GA_ID || 'G-H8EMCDWJCJ').trim();
 
 // Analytics (and with it the cookie banner) is on when either ID is set. With
 // both empty, no script loads, no cookies are set and no banner shows.
