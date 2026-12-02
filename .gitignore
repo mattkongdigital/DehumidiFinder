@@ -1,0 +1,27 @@
+# dependencies
+node_modules/
+web/node_modules/
+
+# next.js build output
+web/.next/
+web/out/
+
+# generated data (rebuilt by the pipeline / GitHub Action)
+data/products/
+data/review.json
+web/data/site.json
+web/data/search-index.json
+web/data/meta.json
+# checkout of the catalogue-state branch, made by the refresh workflow
+state/
+
+# os / editor cruft
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/
+
+# local env files (keep secrets out of the repo)
+.env
+.env.local

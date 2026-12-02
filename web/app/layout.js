@@ -1,0 +1,58 @@
+import './globals.css';
+import localFont from 'next/font/local';
+import { SiteNav } from '../components/site-nav';
+import { SiteFooter } from '../components/site-footer';
+import { Analytics } from '../components/analytics';
+import { CookieConsent } from '../components/cookie-consent';
+import { SITE_URL } from '../lib/data';
+
+// Fonts are committed under ./fonts (Latin subset, from Fontsource, SIL OFL)
+// rather than loaded with next/font/google, which downloads them from Google
+// Fonts during every build: a bad response there failed a Filmproof deploy
+// outright. next/font needs every option written out literally.
+const display = localFont({
+  src: [
+    { path: './fonts/inter-tight-latin-700-normal.woff2', weight: '700', style: 'normal' },
+    { path: './fonts/inter-tight-latin-800-normal.woff2', weight: '800', style: 'normal' },
+  ],
+  variable: '--font-display',
+  display: 'swap',
+});
+const body = localFont({
+  src: [
+    { path: './fonts/inter-latin-400-normal.woff2', weight: '400', style: 'normal' },
+    { path: './fonts/inter-latin-500-normal.woff2', weight: '500', style: 'normal' },
+    { path: './fonts/inter-latin-600-normal.woff2', weight: '600', style: 'normal' },
+  ],
+  variable: '--font-sans',
+  display: 'swap',
+});
+
+export const metadata = {
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: 'DehumidiFinder | Compare UK dehumidifier prices',
+    template: '%s | DehumidiFinder',
+  },
+  description: 'Compare dehumidifier prices from UK retailers, and find the right one for your home.',
+  openGraph: {
+    type: 'website',
+    siteName: 'DehumidiFinder',
+    locale: 'en_GB',
+  },
+  twitter: { card: 'summary_large_image' },
+};
+
+export default function RootLayout({ children }) {
+  return (
+    <html lang="en-GB" className={`${display.variable} ${body.variable}`}>
+      <body>
+        <Analytics />
+        <SiteNav />
+        <main className="main">{children}</main>
+        <SiteFooter />
+        <CookieConsent />
+      </body>
+    </html>
+  );
+}

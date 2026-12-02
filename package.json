@@ -1,0 +1,11 @@
+{
+  "name": "dehumidifinder",
+  "version": "0.1.0",
+  "private": true,
+  "description": "DehumidiFinder data pipeline: pulls UK retailer prices for dehumidifiers and writes web/data/site.json for the static site in web/.",
+  "type": "module",
+  "scripts": {
+    "data": "node build-site-data.js"
+  },
+  "dependencies": {}
+}
