@@ -1,7 +1,7 @@
 // Google Tag Manager container ID, e.g. 'GTM-ABC1234'. GA4 and any other tags
 // are configured inside the container, not here.
 // Find it in Tag Manager → your container → the ID at the top of the workspace.
-export const GTM_ID = (process.env.NEXT_PUBLIC_GTM_ID || 'GTM-WZBX4PZS').trim();
+export const GTM_ID = (process.env.NEXT_PUBLIC_GTM_ID || 'GTM-PCBPGJDL').trim();
 
 // A GA4 measurement ID, e.g. 'G-ABC123XYZ', for loading GA4 directly with
 // gtag.js instead. Leave empty while GA4 is a tag inside the GTM container,

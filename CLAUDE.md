@@ -32,7 +32,7 @@ Two halves share one repo:
 | Later data | Awin product feed adapter, Amazon links |
 | Matching | Hand-curated `data/models.json`, keyed on EAN then model number |
 | Specs | Hand-curated `data/specs.json` |
-| Analytics | Google Tag Manager (`GTM-WZBX4PZS`) with Consent Mode v2 and a cookie banner; GA4 is a tag inside the container |
+| Analytics | Google Tag Manager (`GTM-PCBPGJDL`) with Consent Mode v2 and a cookie banner; GA4 is a tag inside the container |
 | Content | Markdown guides via gray-matter and marked |
 
 The root has no dependencies: the pipeline is plain Node 20 ESM. `web/` has
