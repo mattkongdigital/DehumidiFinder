@@ -32,7 +32,7 @@ Two halves share one repo:
 | Later data | Awin product feed adapter, Amazon links |
 | Matching | Hand-curated `data/models.json`, keyed on EAN then model number |
 | Specs | Hand-curated `data/specs.json` |
-| Analytics | GA4 with Consent Mode v2 and a cookie banner, off until `GA_ID` is set |
+| Analytics | Google Tag Manager (`GTM-WZBX4PZS`) with Consent Mode v2 and a cookie banner; GA4 is a tag inside the container |
 | Content | Markdown guides via gray-matter and marked |
 
 The root has no dependencies: the pipeline is plain Node 20 ESM. `web/` has
@@ -58,6 +58,7 @@ Environment variables the pipeline reads:
 | `DF_MIN_MODELS` | Floor on models with offers below which the build fails (default 0 until there is a model list; raise it as the catalogue grows) |
 | `DF_ALLOW_EMPTY_SHOPS` | Comma-separated retailer names allowed to contribute nothing, for a shop on its way out of `SOURCES` |
 | `DF_STATE_DIR` | Where the state branch is checked out (default `./state`) |
+| `NEXT_PUBLIC_GTM_ID` | Overrides `GTM_ID` in `web/lib/config.js` at build time (empty turns GTM off) |
 | `NEXT_PUBLIC_GA_ID` | Overrides `GA_ID` in `web/lib/config.js` at build time |
 | `NEXT_PUBLIC_SITE_URL` | Overrides the canonical origin (default `https://dehumidifinder.co.uk`) |
 
@@ -193,10 +194,14 @@ Rules carried over from Filmproof:
   400/500/600, Latin subset from Fontsource, SIL OFL) and loaded with
   `next/font/local`. Loading from Google Fonts during the build failed a
   Filmproof deploy.
-- **Analytics:** `web/components/analytics.js` and `cookie-consent.js` load GA4
-  with Consent Mode v2, analytics storage denied until the visitor accepts.
-  `GA_ID` in `web/lib/config.js` is empty, which turns off both the script and
-  the banner. Set it to the GA4 measurement ID to turn them on.
+- **Analytics:** `web/components/analytics.js` sets Consent Mode v2 defaults
+  (every storage type denied) before any Google script, then loads the GTM
+  container `GTM_ID` from `web/lib/config.js`. `cookie-consent.js` shows the
+  banner and grants `analytics_storage` on Accept. GA4 and any other tags are
+  set up inside the container, and must respect consent; a third-party tag
+  added there that ignores it would set cookies before consent. `GA_ID` loads
+  GA4 directly with gtag.js instead; leave it empty while GA4 lives in GTM, or
+  page views count twice. With both IDs empty, no script and no banner.
 - **Unit rate:** the calculator's default electricity price lives in one
   config value, updated by hand when the Ofgem cap changes.
 
@@ -213,7 +218,7 @@ Files in `web/`:
   `breadcrumbs.js` (with BreadcrumbList JSON-LD), `analytics.js`,
   `cookie-consent.js`.
 - `lib/data.js`: the only reader of `site.json`; `SITE_URL`, `gbp()`.
-- `lib/config.js`: `GA_ID`.
+- `lib/config.js`: `GTM_ID`, `GA_ID`, `ANALYTICS_ON`.
 - `public/brand/`: the Route A logo files (see its README).
 
 ## Brand

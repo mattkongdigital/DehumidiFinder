@@ -1,6 +1,6 @@
 'use client';
 import { useState, useEffect } from 'react';
-import { GA_ID } from '../lib/config';
+import { ANALYTICS_ON } from '../lib/config';
 
 const KEY = 'dehumidifinder-consent';
 
@@ -9,7 +9,7 @@ export function CookieConsent() {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    if (!GA_ID) return;
+    if (!ANALYTICS_ON) return;
     try { if (!localStorage.getItem(KEY)) setVisible(true); } catch (e) {}
     const open = () => setVisible(true);
     window.addEventListener('dehumidifinder:cookie-settings', open);
@@ -24,7 +24,7 @@ export function CookieConsent() {
     setVisible(false);
   };
 
-  if (!GA_ID || !visible) return null;
+  if (!ANALYTICS_ON || !visible) return null;
 
   return (
     <div className="cookie-banner" role="dialog" aria-label="Cookie consent">
@@ -43,7 +43,7 @@ export function CookieConsent() {
 
 // Footer link that re-opens the banner so a visitor can change their mind.
 export function CookieSettingsLink() {
-  if (!GA_ID) return null;
+  if (!ANALYTICS_ON) return null;
   return (
     <button
       type="button"
