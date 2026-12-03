@@ -916,24 +916,36 @@
       "notes": "Igenix's page states no dehumidifier type, noise, power or test conditions, so those stay null. Has an ioniser, not an air purifier."
     },
     "igenix-ig9821": {
-      "type": null,
-      "litresPerDay": [],
-      "tankLitres": null,
-      "noiseDb": null,
-      "powerWatts": null,
+      "type": "compressor",
+      "litresPerDay": [
+        {
+          "value": 20,
+          "tempC": 30,
+          "rhPercent": 80
+        },
+        {
+          "value": 10,
+          "tempC": 27,
+          "rhPercent": 60
+        }
+      ],
+      "tankLitres": 5.5,
+      "noiseDb": 48,
+      "powerWatts": 365,
       "roomSize": {
         "maxM2": null,
         "bedrooms": null
       },
-      "weightKg": null,
+      "weightKg": 14.5,
       "features": {
-        "laundryMode": null,
-        "humidistat": null,
+        "laundryMode": true,
+        "humidistat": true,
         "continuousDrain": null,
         "wifi": null,
-        "airPurifier": null
+        "airPurifier": false
       },
-      "source": null
+      "source": "https://manualshive.com/en/manual/igenix/ig9821/3926546?page=5",
+      "notes": "From the Igenix IG9821 user manual (spec table on page 5), read on manualshive.com; igenix.co.uk has no page for it. Power is the rated input at 27°C/60%. Noise is stated as up to 48 dB(A). The manual labels a drainage point but gives no hose instructions. Has an ioniser, not an air purifier."
     },
     "igenix-ig9830": {
       "type": null,
@@ -1357,7 +1369,7 @@
       "source": null
     },
     "olimpia-splendid-aquaria-s1-10-p": {
-      "type": null,
+      "type": "compressor",
       "litresPerDay": [],
       "tankLitres": null,
       "noiseDb": null,
@@ -1368,16 +1380,17 @@
       },
       "weightKg": null,
       "features": {
-        "laundryMode": null,
-        "humidistat": null,
-        "continuousDrain": null,
+        "laundryMode": true,
+        "humidistat": true,
+        "continuousDrain": true,
         "wifi": null,
         "airPurifier": null
       },
-      "source": null
+      "source": "https://manualshive.com/en/manual/olimpia-splendid/aquaria-s1-10-p/3764959",
+      "notes": "From Olimpia Splendid's Aquaria S1 10/12/14/16 P manual, read on manualshive.com. The manual gives no figures (its technical data section refers to the rating plate), so capacity, tank, noise, power and weight stay null. Drain hose supplied; active carbon filter."
     },
     "olimpia-splendid-aquaria-s1-14-p": {
-      "type": null,
+      "type": "compressor",
       "litresPerDay": [],
       "tankLitres": null,
       "noiseDb": null,
@@ -1388,13 +1401,14 @@
       },
       "weightKg": null,
       "features": {
-        "laundryMode": null,
-        "humidistat": null,
-        "continuousDrain": null,
+        "laundryMode": true,
+        "humidistat": true,
+        "continuousDrain": true,
         "wifi": null,
         "airPurifier": null
       },
-      "source": null
+      "source": "https://manualshive.com/en/manual/olimpia-splendid/aquaria-s1-10-p/3764959",
+      "notes": "From Olimpia Splendid's Aquaria S1 10/12/14/16 P manual, read on manualshive.com. The manual gives no figures (its technical data section refers to the rating plate), so capacity, tank, noise, power and weight stay null. Drain hose supplied; active carbon filter."
     },
     "prem-i-air-eh1930": {
       "type": null,
