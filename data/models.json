@@ -383,7 +383,9 @@
     "slug": "igenix-ig9813",
     "brand": "Igenix",
     "model": "IG9813",
-    "eans": [],
+    "eans": [
+      "5016368065426"
+    ],
     "codes": [
       "ig9813"
     ]
@@ -401,7 +403,9 @@
     "slug": "igenix-ig9830",
     "brand": "Igenix",
     "model": "IG9830",
-    "eans": [],
+    "eans": [
+      "5016368088708"
+    ],
     "codes": [
       "ig9830"
     ]
@@ -421,7 +425,9 @@
     "slug": "igenix-igdh020w",
     "brand": "Igenix",
     "model": "IGDH020W",
-    "eans": [],
+    "eans": [
+      "5016368000526"
+    ],
     "codes": [
       "igdh020w"
     ]

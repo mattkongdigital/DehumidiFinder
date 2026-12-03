@@ -855,23 +855,30 @@
     },
     "igenix-ig9813": {
       "type": null,
-      "litresPerDay": [],
-      "tankLitres": null,
+      "litresPerDay": [
+        {
+          "value": 12,
+          "tempC": null,
+          "rhPercent": null
+        }
+      ],
+      "tankLitres": 2.2,
       "noiseDb": null,
       "powerWatts": null,
       "roomSize": {
-        "maxM2": null,
+        "maxM2": 15,
         "bedrooms": null
       },
-      "weightKg": null,
+      "weightKg": 8.8,
       "features": {
         "laundryMode": null,
         "humidistat": null,
-        "continuousDrain": null,
+        "continuousDrain": true,
         "wifi": null,
-        "airPurifier": null
+        "airPurifier": false
       },
-      "source": null
+      "source": "https://www.igenix.co.uk/products/portable-dehumidifier-extracts-12-litres-per-day",
+      "notes": "Igenix's page states no dehumidifier type, noise, power or test conditions, so those stay null. Has an ioniser, not an air purifier."
     },
     "igenix-ig9821": {
       "type": null,
@@ -895,63 +902,84 @@
     },
     "igenix-ig9830": {
       "type": null,
-      "litresPerDay": [],
-      "tankLitres": null,
+      "litresPerDay": [
+        {
+          "value": 30,
+          "tempC": null,
+          "rhPercent": null
+        }
+      ],
+      "tankLitres": 3,
       "noiseDb": null,
       "powerWatts": null,
       "roomSize": {
-        "maxM2": null,
+        "maxM2": 73,
         "bedrooms": null
       },
-      "weightKg": null,
+      "weightKg": 17.0,
       "features": {
         "laundryMode": null,
         "humidistat": null,
-        "continuousDrain": null,
+        "continuousDrain": true,
         "wifi": null,
         "airPurifier": null
       },
-      "source": null
+      "source": "https://www.igenix.co.uk/products/portable-dehumidifier-extracts-30-litres-per-day",
+      "notes": "Igenix's page states no dehumidifier type, noise, power or test conditions, so those stay null."
     },
     "igenix-ig9851": {
       "type": null,
-      "litresPerDay": [],
-      "tankLitres": null,
+      "litresPerDay": [
+        {
+          "value": 50,
+          "tempC": null,
+          "rhPercent": null
+        }
+      ],
+      "tankLitres": 6,
       "noiseDb": null,
       "powerWatts": null,
       "roomSize": {
-        "maxM2": null,
+        "maxM2": 115,
         "bedrooms": null
       },
-      "weightKg": null,
+      "weightKg": 19.5,
       "features": {
         "laundryMode": null,
         "humidistat": null,
-        "continuousDrain": null,
+        "continuousDrain": true,
         "wifi": null,
         "airPurifier": null
       },
-      "source": null
+      "source": "https://www.igenix.co.uk/products/portable-dehumidifier-extracts-50-litres-per-day",
+      "notes": "Igenix's page states no dehumidifier type, noise, power or test conditions, so those stay null."
     },
     "igenix-igdh020w": {
       "type": null,
-      "litresPerDay": [],
-      "tankLitres": null,
+      "litresPerDay": [
+        {
+          "value": 20,
+          "tempC": null,
+          "rhPercent": null
+        }
+      ],
+      "tankLitres": 5.5,
       "noiseDb": null,
       "powerWatts": null,
       "roomSize": {
-        "maxM2": null,
+        "maxM2": 30,
         "bedrooms": null
       },
-      "weightKg": null,
+      "weightKg": 12.0,
       "features": {
-        "laundryMode": null,
+        "laundryMode": true,
         "humidistat": null,
-        "continuousDrain": null,
+        "continuousDrain": true,
         "wifi": null,
         "airPurifier": null
       },
-      "source": null
+      "source": "https://www.igenix.co.uk/products/portable-dehumidifier-extracts-20-litres-per-day",
+      "notes": "Igenix's page states no dehumidifier type, noise, power or test conditions, so those stay null. Igenix names a \"clean air function\" without saying what it is."
     },
     "meaco-abc-10l": {
       "type": null,
@@ -1414,24 +1442,31 @@
       "source": null
     },
     "woods-mrd20gw": {
-      "type": null,
-      "litresPerDay": [],
-      "tankLitres": null,
-      "noiseDb": null,
-      "powerWatts": null,
+      "type": "compressor",
+      "litresPerDay": [
+        {
+          "value": 20,
+          "tempC": 30,
+          "rhPercent": 80
+        }
+      ],
+      "tankLitres": 3.8,
+      "noiseDb": 48,
+      "powerWatts": 300,
       "roomSize": {
-        "maxM2": null,
+        "maxM2": 100,
         "bedrooms": null
       },
-      "weightKg": null,
+      "weightKg": 15.5,
       "features": {
-        "laundryMode": null,
-        "humidistat": null,
-        "continuousDrain": null,
-        "wifi": null,
-        "airPurifier": null
+        "laundryMode": true,
+        "humidistat": true,
+        "continuousDrain": true,
+        "wifi": true,
+        "airPurifier": false
       },
-      "source": null
+      "source": "https://woods.se/en/products/dehumidifiers/woods-mrd20gw/",
+      "notes": "From Wood's own (Swedish) site, English page. Power is at 30°C/80%. Washable dust filter only. Wood's gives a maximum work area of 100 m²."
     }
   }
 }

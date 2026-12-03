@@ -144,8 +144,11 @@ hand-written specs, and written to `site.json` at build time.
    Summit S and Vesto). Noise is the quietest stated figure, power the highest
    setting.
 
-   Filled so far (17 of 65): EcoAir (ecoair.org; ecoair.co.uk does not
-   answer) and Ebac (ebac.com/sku/<part code>). Still null, and why:
+   Filled so far (22 of 65): EcoAir (ecoair.org; ecoair.co.uk does not
+   answer), Ebac (ebac.com/sku/<part code>), Wood's MRD20GW (woods.se, the
+   Swedish maker's English page) and four Igenix models (igenix.co.uk, a
+   Shopify store; its pages give capacity, tank, weight and room size but no
+   type, noise or power, so `type` stays null for them). Still null, and why:
    - Meaco (all 15), Duux and DLUX: each runs an Awin affiliate programme
      (DLUX through its owner, Air Con Centre). The owner wants no use of an
      Awin advertiser's site before approaching them for a partnership, so
@@ -154,9 +157,15 @@ hand-written specs, and written to `site.json` at build time.
    - EcoAir DC14 MK2 and DD WH10: no current product page on the maker's
      site. EcoAir DC18 MK2 has only a refurbished
      listing on ecoair.org.
-   - Black+Decker, Clarke, Igenix, Olimpia Splendid, Prem-I-Air, Woods: no
-     Awin programme found; their makers' hosts are being added to the cloud
-     environment's allowlist. Brolin has no maker site that could be found.
+   - Igenix IG9821: igenix.co.uk has no page for it.
+   - Clarke: clarkeinternational.com answers 403 to automated requests.
+   - Olimpia Splendid: olimpiasplendid.com redirects to its US site; no UK
+     page found.
+   - Prem-I-Air: prem-i-air.co.uk redirects to electrovision.co.uk (its
+     owner), which is not on the allowlist.
+   - Black+Decker: blackanddecker.co.uk covers tools only; the dehumidifiers
+     come from a licensee whose site is not known yet.
+   - Brolin: no maker site found.
 8. **Build**: `build-site-data.js` writes `web/data/site.json`, an array of
    models with offers: `slug`, `path` (`/product/<slug>/`), `brand`,
    `brandSlug`, `model`, `display`, `eans`, `image`, `specs`, `offers` (one
@@ -395,8 +404,8 @@ One step per Claude Code session.
    filters, barcode lookups, `data/models.json` (65 models), `src/match.js`
    with its review file, and an empty `data/specs.json`.~~ Done.
 3. **Specs:** fill `data/specs.json` for those models from the makers' spec
-   sheets, starting with the models stocked at two or more shops. EcoAir
-   and Ebac done; Meaco, Duux and DLUX wait on Awin approaches, and the
+   sheets, starting with the models stocked at two or more shops. EcoAir,
+   Ebac, Wood's and most of Igenix done; Meaco, Duux and DLUX wait on Awin approaches, and the
    smaller brands are left (see "Specs" above).
 4. **Pages:** product, type hub, use-case hub, brand hub and stores pages,
    the `/go/` redirects, plus the brand styling. URLs per `web/lib/urls.js`.
