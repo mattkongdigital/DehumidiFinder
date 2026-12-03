@@ -256,84 +256,112 @@
       "source": null
     },
     "ebac-15": {
-      "type": null,
-      "litresPerDay": [],
-      "tankLitres": null,
-      "noiseDb": null,
-      "powerWatts": null,
+      "type": "compressor",
+      "litresPerDay": [
+        {
+          "value": 15,
+          "tempC": null,
+          "rhPercent": null
+        }
+      ],
+      "tankLitres": 3.5,
+      "noiseDb": 44,
+      "powerWatts": 190,
       "roomSize": {
-        "maxM2": null,
-        "bedrooms": null
+        "maxM2": 165,
+        "bedrooms": 3
       },
-      "weightKg": null,
+      "weightKg": 13,
       "features": {
-        "laundryMode": null,
-        "humidistat": null,
-        "continuousDrain": null,
-        "wifi": null,
-        "airPurifier": null
+        "laundryMode": true,
+        "humidistat": true,
+        "continuousDrain": true,
+        "wifi": false,
+        "airPurifier": false
       },
-      "source": null
+      "source": "https://ebac.com/sku/DE65RWH-GB",
+      "notes": "Infinity humidistat: set any humidity on a dial (the page spec table says Smart Control, but the product text and title say humidistat). Litres per day is the size Ebac lists it under; Ebac gives no test conditions. Drain hose sold separately."
     },
     "ebac-2250e": {
-      "type": null,
-      "litresPerDay": [],
-      "tankLitres": null,
-      "noiseDb": null,
-      "powerWatts": null,
+      "type": "compressor",
+      "litresPerDay": [
+        {
+          "value": 15,
+          "tempC": null,
+          "rhPercent": null
+        }
+      ],
+      "tankLitres": 3.5,
+      "noiseDb": 44,
+      "powerWatts": 150,
       "roomSize": {
-        "maxM2": null,
-        "bedrooms": null
+        "maxM2": 165,
+        "bedrooms": 3
       },
-      "weightKg": null,
+      "weightKg": 13,
       "features": {
-        "laundryMode": null,
-        "humidistat": null,
-        "continuousDrain": null,
-        "wifi": null,
-        "airPurifier": null
+        "laundryMode": true,
+        "humidistat": false,
+        "continuousDrain": true,
+        "wifi": false,
+        "airPurifier": false
       },
-      "source": null
+      "source": "https://ebac.com/sku/DD295RWH-GB",
+      "notes": "Ebac Smart Control, not a humidistat: it sets the humidity itself. Litres per day is the size Ebac lists it under; Ebac gives no test conditions. Drain hose sold separately."
     },
     "ebac-2650e": {
-      "type": null,
-      "litresPerDay": [],
-      "tankLitres": null,
-      "noiseDb": null,
-      "powerWatts": null,
+      "type": "compressor",
+      "litresPerDay": [
+        {
+          "value": 18,
+          "tempC": null,
+          "rhPercent": null
+        }
+      ],
+      "tankLitres": 3.5,
+      "noiseDb": 44,
+      "powerWatts": 190,
       "roomSize": {
-        "maxM2": null,
-        "bedrooms": null
+        "maxM2": 180,
+        "bedrooms": 4
       },
-      "weightKg": null,
+      "weightKg": 13,
       "features": {
-        "laundryMode": null,
-        "humidistat": null,
-        "continuousDrain": null,
-        "wifi": null,
-        "airPurifier": null
+        "laundryMode": true,
+        "humidistat": false,
+        "continuousDrain": true,
+        "wifi": false,
+        "airPurifier": false
       },
-      "source": null
+      "source": "https://ebac.com/sku/DD695RWH-GB",
+      "notes": "Ebac Smart Control, not a humidistat: it sets the humidity itself. Litres per day is the size Ebac lists it under; Ebac gives no test conditions. Drain hose sold separately."
     },
     "ebac-3850e": {
-      "type": null,
-      "litresPerDay": [],
-      "tankLitres": null,
-      "noiseDb": null,
-      "powerWatts": null,
+      "type": "compressor",
+      "litresPerDay": [
+        {
+          "value": 21,
+          "tempC": null,
+          "rhPercent": null
+        }
+      ],
+      "tankLitres": 2.5,
+      "noiseDb": 44,
+      "powerWatts": 190,
       "roomSize": {
-        "maxM2": null,
-        "bedrooms": null
+        "maxM2": 225,
+        "bedrooms": 5
       },
-      "weightKg": null,
+      "weightKg": 13,
       "features": {
-        "laundryMode": null,
-        "humidistat": null,
-        "continuousDrain": null,
-        "wifi": null,
-        "airPurifier": null
+        "laundryMode": true,
+        "humidistat": false,
+        "continuousDrain": true,
+        "wifi": false,
+        "airPurifier": false
       },
-      "source": null
+      "source": "https://ebac.com/sku/DI821RWG-GB",
+      "notes": "Ebac Smart Control, not a humidistat: it sets the humidity itself. Litres per day is the size Ebac lists it under; Ebac gives no test conditions. Drain hose sold separately."
     },
     "ebac-4250": {
       "type": "compressor",
@@ -753,24 +781,31 @@
       "notes": "Drain not stated."
     },
     "ecoair-ddwh10": {
-      "type": null,
-      "litresPerDay": [],
-      "tankLitres": null,
-      "noiseDb": null,
-      "powerWatts": null,
+      "type": "desiccant",
+      "litresPerDay": [
+        {
+          "value": 6,
+          "tempC": 20,
+          "rhPercent": 60
+        }
+      ],
+      "tankLitres": 2,
+      "noiseDb": 37,
+      "powerWatts": 1200,
       "roomSize": {
-        "maxM2": null,
+        "maxM2": 50,
         "bedrooms": null
       },
-      "weightKg": null,
+      "weightKg": 7.2,
       "features": {
-        "laundryMode": null,
-        "humidistat": null,
-        "continuousDrain": null,
+        "laundryMode": true,
+        "humidistat": true,
+        "continuousDrain": true,
         "wifi": null,
         "airPurifier": null
       },
-      "source": null
+      "source": "https://ecoair.org/products/ecoair-ddwh10",
+      "notes": "Wall mount or freestanding, IP24 for bathrooms, and doubles as a heater (up to 1500 W, not at the same time as dehumidifying). Power is the laundry mode; low mode is 250 W. EcoAir says Thermo-Clean purifies the air, but lists no air purifier."
     },
     "ecoair-piccola": {
       "type": "desiccant",
@@ -881,24 +916,36 @@
       "notes": "Igenix's page states no dehumidifier type, noise, power or test conditions, so those stay null. Has an ioniser, not an air purifier."
     },
     "igenix-ig9821": {
-      "type": null,
-      "litresPerDay": [],
-      "tankLitres": null,
-      "noiseDb": null,
-      "powerWatts": null,
+      "type": "compressor",
+      "litresPerDay": [
+        {
+          "value": 20,
+          "tempC": 30,
+          "rhPercent": 80
+        },
+        {
+          "value": 10,
+          "tempC": 27,
+          "rhPercent": 60
+        }
+      ],
+      "tankLitres": 5.5,
+      "noiseDb": 48,
+      "powerWatts": 365,
       "roomSize": {
         "maxM2": null,
         "bedrooms": null
       },
-      "weightKg": null,
+      "weightKg": 14.5,
       "features": {
-        "laundryMode": null,
-        "humidistat": null,
+        "laundryMode": true,
+        "humidistat": true,
         "continuousDrain": null,
         "wifi": null,
-        "airPurifier": null
+        "airPurifier": false
       },
-      "source": null
+      "source": "https://manualshive.com/en/manual/igenix/ig9821/3926546?page=5",
+      "notes": "From the Igenix IG9821 user manual (spec table on page 5), read on manualshive.com; igenix.co.uk has no page for it. Power is the rated input at 27°C/60%. Noise is stated as up to 48 dB(A). The manual labels a drainage point but gives no hose instructions. Has an ioniser, not an air purifier."
     },
     "igenix-ig9830": {
       "type": null,
@@ -916,7 +963,7 @@
         "maxM2": 73,
         "bedrooms": null
       },
-      "weightKg": 17.0,
+      "weightKg": 17,
       "features": {
         "laundryMode": null,
         "humidistat": null,
@@ -970,7 +1017,7 @@
         "maxM2": 30,
         "bedrooms": null
       },
-      "weightKg": 12.0,
+      "weightKg": 12,
       "features": {
         "laundryMode": true,
         "humidistat": null,
@@ -1322,7 +1369,7 @@
       "source": null
     },
     "olimpia-splendid-aquaria-s1-10-p": {
-      "type": null,
+      "type": "compressor",
       "litresPerDay": [],
       "tankLitres": null,
       "noiseDb": null,
@@ -1333,16 +1380,17 @@
       },
       "weightKg": null,
       "features": {
-        "laundryMode": null,
-        "humidistat": null,
-        "continuousDrain": null,
+        "laundryMode": true,
+        "humidistat": true,
+        "continuousDrain": true,
         "wifi": null,
         "airPurifier": null
       },
-      "source": null
+      "source": "https://manualshive.com/en/manual/olimpia-splendid/aquaria-s1-10-p/3764959",
+      "notes": "From Olimpia Splendid's Aquaria S1 10/12/14/16 P manual, read on manualshive.com. The manual gives no figures (its technical data section refers to the rating plate), so capacity, tank, noise, power and weight stay null. Drain hose supplied; active carbon filter."
     },
     "olimpia-splendid-aquaria-s1-14-p": {
-      "type": null,
+      "type": "compressor",
       "litresPerDay": [],
       "tankLitres": null,
       "noiseDb": null,
@@ -1353,13 +1401,14 @@
       },
       "weightKg": null,
       "features": {
-        "laundryMode": null,
-        "humidistat": null,
-        "continuousDrain": null,
+        "laundryMode": true,
+        "humidistat": true,
+        "continuousDrain": true,
         "wifi": null,
         "airPurifier": null
       },
-      "source": null
+      "source": "https://manualshive.com/en/manual/olimpia-splendid/aquaria-s1-10-p/3764959",
+      "notes": "From Olimpia Splendid's Aquaria S1 10/12/14/16 P manual, read on manualshive.com. The manual gives no figures (its technical data section refers to the rating plate), so capacity, tank, noise, power and weight stay null. Drain hose supplied; active carbon filter."
     },
     "prem-i-air-eh1930": {
       "type": null,
