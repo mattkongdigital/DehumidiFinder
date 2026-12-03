@@ -954,342 +954,244 @@
       "source": null
     },
     "meaco-abc-10l": {
-      "type": "compressor",
-      "litresPerDay": [
-        {
-          "value": 6,
-          "tempC": 27,
-          "rhPercent": 60
-        },
-        {
-          "value": 10.28,
-          "tempC": 30,
-          "rhPercent": 80
-        }
-      ],
-      "tankLitres": 2.6,
-      "noiseDb": 36,
-      "powerWatts": 165,
+      "type": null,
+      "litresPerDay": [],
+      "tankLitres": null,
+      "noiseDb": null,
+      "powerWatts": null,
       "roomSize": {
         "maxM2": null,
-        "bedrooms": 2
-      },
-      "weightKg": 10,
-      "features": {
-        "laundryMode": true,
-        "humidistat": true,
-        "continuousDrain": true,
-        "wifi": false,
-        "airPurifier": false
-      },
-      "source": "https://www.meaco.com/products/meaco-meacodry-dehumidifier-abc-range-10l"
-    },
-    "meaco-abc-12l": {
-      "type": "compressor",
-      "litresPerDay": [
-        {
-          "value": 7.5,
-          "tempC": 27,
-          "rhPercent": 60
-        },
-        {
-          "value": 12.1,
-          "tempC": 30,
-          "rhPercent": 80
-        }
-      ],
-      "tankLitres": 2.6,
-      "noiseDb": 36,
-      "powerWatts": 165,
-      "roomSize": {
-        "maxM2": null,
-        "bedrooms": 3
-      },
-      "weightKg": 10.2,
-      "features": {
-        "laundryMode": true,
-        "humidistat": true,
-        "continuousDrain": true,
-        "wifi": false,
-        "airPurifier": false
-      },
-      "source": "https://www.meaco.com/products/meacodry-abc-range-12l-dehumidifier"
-    },
-    "meaco-arete-one-10l": {
-      "type": "compressor",
-      "litresPerDay": [
-        {
-          "value": 6,
-          "tempC": 27,
-          "rhPercent": 60
-        },
-        {
-          "value": 10.42,
-          "tempC": 30,
-          "rhPercent": 80
-        }
-      ],
-      "tankLitres": 2.5,
-      "noiseDb": 35,
-      "powerWatts": 151,
-      "roomSize": {
-        "maxM2": null,
-        "bedrooms": 2
-      },
-      "weightKg": 11.3,
-      "features": {
-        "laundryMode": true,
-        "humidistat": true,
-        "continuousDrain": true,
-        "wifi": false,
-        "airPurifier": true
-      },
-      "source": "https://www.meaco.com/products/meacodryarete1-10l"
-    },
-    "meaco-arete-one-12l": {
-      "type": "compressor",
-      "litresPerDay": [
-        {
-          "value": 7.5,
-          "tempC": 27,
-          "rhPercent": 60
-        },
-        {
-          "value": 12.18,
-          "tempC": 30,
-          "rhPercent": 80
-        }
-      ],
-      "tankLitres": 2.5,
-      "noiseDb": 35,
-      "powerWatts": 151,
-      "roomSize": {
-        "maxM2": null,
-        "bedrooms": 3
-      },
-      "weightKg": 11.5,
-      "features": {
-        "laundryMode": true,
-        "humidistat": true,
-        "continuousDrain": true,
-        "wifi": false,
-        "airPurifier": true
-      },
-      "source": "https://www.meaco.com/products/meacodryarete1-12l"
-    },
-    "meaco-arete-one-20l": {
-      "type": "compressor",
-      "litresPerDay": [
-        {
-          "value": 12,
-          "tempC": 27,
-          "rhPercent": 60
-        }
-      ],
-      "tankLitres": 4.8,
-      "noiseDb": 38,
-      "powerWatts": 216,
-      "roomSize": {
-        "maxM2": null,
-        "bedrooms": 4
-      },
-      "weightKg": 15.2,
-      "features": {
-        "laundryMode": true,
-        "humidistat": true,
-        "continuousDrain": true,
-        "wifi": false,
-        "airPurifier": true
-      },
-      "source": "https://www.meaco.com/products/meacodry-arete-one-20l-dehumidifier-and-air-purifier"
-    },
-    "meaco-arete-one-25l": {
-      "type": "compressor",
-      "litresPerDay": [
-        {
-          "value": 15,
-          "tempC": 27,
-          "rhPercent": 60
-        }
-      ],
-      "tankLitres": 4.8,
-      "noiseDb": 40,
-      "powerWatts": 267,
-      "roomSize": {
-        "maxM2": null,
-        "bedrooms": 5
-      },
-      "weightKg": 16.2,
-      "features": {
-        "laundryMode": true,
-        "humidistat": true,
-        "continuousDrain": true,
-        "wifi": false,
-        "airPurifier": true
-      },
-      "source": "https://www.meaco.com/products/meacodry-arete-one-25l-dehumidifier-and-air-purifier"
-    },
-    "meaco-arete-one-6l": {
-      "type": "compressor",
-      "litresPerDay": [
-        {
-          "value": 3.5,
-          "tempC": 27,
-          "rhPercent": 60
-        },
-        {
-          "value": 6.52,
-          "tempC": 30,
-          "rhPercent": 80
-        }
-      ],
-      "tankLitres": 1.8,
-      "noiseDb": 32,
-      "powerWatts": 101,
-      "roomSize": {
-        "maxM2": null,
-        "bedrooms": 1
-      },
-      "weightKg": 8,
-      "features": {
-        "laundryMode": true,
-        "humidistat": true,
-        "continuousDrain": true,
-        "wifi": false,
-        "airPurifier": true
-      },
-      "source": "https://www.meaco.com/products/meacodry-arete-one-6l"
-    },
-    "meaco-arete-two-10l": {
-      "type": "compressor",
-      "litresPerDay": [
-        {
-          "value": 6,
-          "tempC": 27,
-          "rhPercent": 60
-        }
-      ],
-      "tankLitres": 2.5,
-      "noiseDb": 35,
-      "powerWatts": 152,
-      "roomSize": {
-        "maxM2": null,
-        "bedrooms": 2
-      },
-      "weightKg": 11,
-      "features": {
-        "laundryMode": true,
-        "humidistat": true,
-        "continuousDrain": true,
-        "wifi": true,
-        "airPurifier": true
-      },
-      "source": "https://www.meaco.com/products/meacodry-arete-two-10l-dual-dehumidifier-hepa-air-purifier"
-    },
-    "meaco-arete-two-12l": {
-      "type": "compressor",
-      "litresPerDay": [
-        {
-          "value": 7.5,
-          "tempC": 27,
-          "rhPercent": 60
-        }
-      ],
-      "tankLitres": 2.5,
-      "noiseDb": 35,
-      "powerWatts": 155,
-      "roomSize": {
-        "maxM2": null,
-        "bedrooms": 3
-      },
-      "weightKg": 11.3,
-      "features": {
-        "laundryMode": true,
-        "humidistat": true,
-        "continuousDrain": true,
-        "wifi": true,
-        "airPurifier": true
-      },
-      "source": "https://www.meaco.com/products/meacodry-arete-two-12l-dual-dehumidifier-hepa-air-purifier"
-    },
-    "meaco-arete-two-20l": {
-      "type": "compressor",
-      "litresPerDay": [
-        {
-          "value": 12,
-          "tempC": 27,
-          "rhPercent": 60
-        }
-      ],
-      "tankLitres": 4.8,
-      "noiseDb": 38,
-      "powerWatts": 230,
-      "roomSize": {
-        "maxM2": null,
-        "bedrooms": 4
-      },
-      "weightKg": 15.4,
-      "features": {
-        "laundryMode": true,
-        "humidistat": true,
-        "continuousDrain": true,
-        "wifi": true,
-        "airPurifier": true
-      },
-      "source": "https://www.meaco.com/products/meacodry-arete-two-20l-dual-dehumidifier-hepa-air-purifier"
-    },
-    "meaco-arete-two-25l": {
-      "type": "compressor",
-      "litresPerDay": [
-        {
-          "value": 15,
-          "tempC": 27,
-          "rhPercent": 60
-        }
-      ],
-      "tankLitres": 4.8,
-      "noiseDb": 40,
-      "powerWatts": 290,
-      "roomSize": {
-        "maxM2": null,
-        "bedrooms": 5
-      },
-      "weightKg": 16.1,
-      "features": {
-        "laundryMode": true,
-        "humidistat": true,
-        "continuousDrain": true,
-        "wifi": true,
-        "airPurifier": true
-      },
-      "source": "https://www.meaco.com/products/meacodry-arete-two-25l-dual-dehumidifier-hepa-air-purifier"
-    },
-    "meaco-dd8l": {
-      "type": "desiccant",
-      "litresPerDay": [
-        {
-          "value": 7.5,
-          "tempC": 20,
-          "rhPercent": 60
-        }
-      ],
-      "tankLitres": 2,
-      "noiseDb": 39,
-      "powerWatts": 330,
-      "roomSize": {
-        "maxM2": 40,
         "bedrooms": null
       },
-      "weightKg": 6.4,
+      "weightKg": null,
       "features": {
-        "laundryMode": true,
-        "humidistat": true,
-        "continuousDrain": true,
-        "wifi": false,
-        "airPurifier": false
+        "laundryMode": null,
+        "humidistat": null,
+        "continuousDrain": null,
+        "wifi": null,
+        "airPurifier": null
       },
-      "source": "https://www.meaco.com/products/meaco-dd8l-dehumidifier",
-      "notes": "Extraction at fan speed 2."
+      "source": null
+    },
+    "meaco-abc-12l": {
+      "type": null,
+      "litresPerDay": [],
+      "tankLitres": null,
+      "noiseDb": null,
+      "powerWatts": null,
+      "roomSize": {
+        "maxM2": null,
+        "bedrooms": null
+      },
+      "weightKg": null,
+      "features": {
+        "laundryMode": null,
+        "humidistat": null,
+        "continuousDrain": null,
+        "wifi": null,
+        "airPurifier": null
+      },
+      "source": null
+    },
+    "meaco-arete-one-10l": {
+      "type": null,
+      "litresPerDay": [],
+      "tankLitres": null,
+      "noiseDb": null,
+      "powerWatts": null,
+      "roomSize": {
+        "maxM2": null,
+        "bedrooms": null
+      },
+      "weightKg": null,
+      "features": {
+        "laundryMode": null,
+        "humidistat": null,
+        "continuousDrain": null,
+        "wifi": null,
+        "airPurifier": null
+      },
+      "source": null
+    },
+    "meaco-arete-one-12l": {
+      "type": null,
+      "litresPerDay": [],
+      "tankLitres": null,
+      "noiseDb": null,
+      "powerWatts": null,
+      "roomSize": {
+        "maxM2": null,
+        "bedrooms": null
+      },
+      "weightKg": null,
+      "features": {
+        "laundryMode": null,
+        "humidistat": null,
+        "continuousDrain": null,
+        "wifi": null,
+        "airPurifier": null
+      },
+      "source": null
+    },
+    "meaco-arete-one-20l": {
+      "type": null,
+      "litresPerDay": [],
+      "tankLitres": null,
+      "noiseDb": null,
+      "powerWatts": null,
+      "roomSize": {
+        "maxM2": null,
+        "bedrooms": null
+      },
+      "weightKg": null,
+      "features": {
+        "laundryMode": null,
+        "humidistat": null,
+        "continuousDrain": null,
+        "wifi": null,
+        "airPurifier": null
+      },
+      "source": null
+    },
+    "meaco-arete-one-25l": {
+      "type": null,
+      "litresPerDay": [],
+      "tankLitres": null,
+      "noiseDb": null,
+      "powerWatts": null,
+      "roomSize": {
+        "maxM2": null,
+        "bedrooms": null
+      },
+      "weightKg": null,
+      "features": {
+        "laundryMode": null,
+        "humidistat": null,
+        "continuousDrain": null,
+        "wifi": null,
+        "airPurifier": null
+      },
+      "source": null
+    },
+    "meaco-arete-one-6l": {
+      "type": null,
+      "litresPerDay": [],
+      "tankLitres": null,
+      "noiseDb": null,
+      "powerWatts": null,
+      "roomSize": {
+        "maxM2": null,
+        "bedrooms": null
+      },
+      "weightKg": null,
+      "features": {
+        "laundryMode": null,
+        "humidistat": null,
+        "continuousDrain": null,
+        "wifi": null,
+        "airPurifier": null
+      },
+      "source": null
+    },
+    "meaco-arete-two-10l": {
+      "type": null,
+      "litresPerDay": [],
+      "tankLitres": null,
+      "noiseDb": null,
+      "powerWatts": null,
+      "roomSize": {
+        "maxM2": null,
+        "bedrooms": null
+      },
+      "weightKg": null,
+      "features": {
+        "laundryMode": null,
+        "humidistat": null,
+        "continuousDrain": null,
+        "wifi": null,
+        "airPurifier": null
+      },
+      "source": null
+    },
+    "meaco-arete-two-12l": {
+      "type": null,
+      "litresPerDay": [],
+      "tankLitres": null,
+      "noiseDb": null,
+      "powerWatts": null,
+      "roomSize": {
+        "maxM2": null,
+        "bedrooms": null
+      },
+      "weightKg": null,
+      "features": {
+        "laundryMode": null,
+        "humidistat": null,
+        "continuousDrain": null,
+        "wifi": null,
+        "airPurifier": null
+      },
+      "source": null
+    },
+    "meaco-arete-two-20l": {
+      "type": null,
+      "litresPerDay": [],
+      "tankLitres": null,
+      "noiseDb": null,
+      "powerWatts": null,
+      "roomSize": {
+        "maxM2": null,
+        "bedrooms": null
+      },
+      "weightKg": null,
+      "features": {
+        "laundryMode": null,
+        "humidistat": null,
+        "continuousDrain": null,
+        "wifi": null,
+        "airPurifier": null
+      },
+      "source": null
+    },
+    "meaco-arete-two-25l": {
+      "type": null,
+      "litresPerDay": [],
+      "tankLitres": null,
+      "noiseDb": null,
+      "powerWatts": null,
+      "roomSize": {
+        "maxM2": null,
+        "bedrooms": null
+      },
+      "weightKg": null,
+      "features": {
+        "laundryMode": null,
+        "humidistat": null,
+        "continuousDrain": null,
+        "wifi": null,
+        "airPurifier": null
+      },
+      "source": null
+    },
+    "meaco-dd8l": {
+      "type": null,
+      "litresPerDay": [],
+      "tankLitres": null,
+      "noiseDb": null,
+      "powerWatts": null,
+      "roomSize": {
+        "maxM2": null,
+        "bedrooms": null
+      },
+      "weightKg": null,
+      "features": {
+        "laundryMode": null,
+        "humidistat": null,
+        "continuousDrain": null,
+        "wifi": null,
+        "airPurifier": null
+      },
+      "source": null
     },
     "meaco-dd8l-junior": {
       "type": null,
@@ -1312,31 +1214,24 @@
       "source": null
     },
     "meaco-dd8l-pro": {
-      "type": "desiccant",
-      "litresPerDay": [
-        {
-          "value": 7.97,
-          "tempC": 20,
-          "rhPercent": 60
-        }
-      ],
-      "tankLitres": 2,
-      "noiseDb": 40,
-      "powerWatts": 231,
+      "type": null,
+      "litresPerDay": [],
+      "tankLitres": null,
+      "noiseDb": null,
+      "powerWatts": null,
       "roomSize": {
         "maxM2": null,
-        "bedrooms": 5
+        "bedrooms": null
       },
-      "weightKg": 8.7,
+      "weightKg": null,
       "features": {
-        "laundryMode": true,
-        "humidistat": true,
-        "continuousDrain": true,
-        "wifi": true,
-        "airPurifier": false
+        "laundryMode": null,
+        "humidistat": null,
+        "continuousDrain": null,
+        "wifi": null,
+        "airPurifier": null
       },
-      "source": "https://www.meaco.com/products/meaco-dd8l-pro",
-      "notes": "Has an ioniser, not an air purifier."
+      "source": null
     },
     "meaco-dd8l-zambezi": {
       "type": null,
@@ -1359,63 +1254,44 @@
       "source": null
     },
     "meaco-platinum-12l": {
-      "type": "compressor",
-      "litresPerDay": [
-        {
-          "value": 4.77,
-          "tempC": 20,
-          "rhPercent": 60
-        },
-        {
-          "value": 12,
-          "tempC": 30,
-          "rhPercent": 80
-        }
-      ],
-      "tankLitres": 2.5,
-      "noiseDb": 41,
-      "powerWatts": 157,
+      "type": null,
+      "litresPerDay": [],
+      "tankLitres": null,
+      "noiseDb": null,
+      "powerWatts": null,
       "roomSize": {
         "maxM2": null,
-        "bedrooms": 3
+        "bedrooms": null
       },
-      "weightKg": 9.9,
+      "weightKg": null,
       "features": {
-        "laundryMode": true,
-        "humidistat": true,
-        "continuousDrain": true,
-        "wifi": false,
-        "airPurifier": true
+        "laundryMode": null,
+        "humidistat": null,
+        "continuousDrain": null,
+        "wifi": null,
+        "airPurifier": null
       },
-      "source": "https://www.meaco.com/products/meaco-12l-low-energy-dehumidifier-and-air-purifier",
-      "notes": "Meaco sells it as the 12L Low Energy (Platinum Range), SKU MEACO12LLE. The page headline gives 4.77 L at 20°C/60%; its own table says 4.92. Air purification mode, HEPA filter optional."
+      "source": null
     },
     "meaco-platinum-20l": {
-      "type": "compressor",
-      "litresPerDay": [
-        {
-          "value": 8.48,
-          "tempC": 20,
-          "rhPercent": 60
-        }
-      ],
-      "tankLitres": 6,
-      "noiseDb": 46,
-      "powerWatts": 219,
+      "type": null,
+      "litresPerDay": [],
+      "tankLitres": null,
+      "noiseDb": null,
+      "powerWatts": null,
       "roomSize": {
         "maxM2": null,
-        "bedrooms": 4
+        "bedrooms": null
       },
-      "weightKg": 13.5,
+      "weightKg": null,
       "features": {
-        "laundryMode": true,
-        "humidistat": true,
-        "continuousDrain": true,
-        "wifi": false,
-        "airPurifier": true
+        "laundryMode": null,
+        "humidistat": null,
+        "continuousDrain": null,
+        "wifi": null,
+        "airPurifier": null
       },
-      "source": "https://www.meaco.com/products/meaco-20l-low-energy-dehumidifier-and-air-purifier",
-      "notes": "Meaco sells it as the 20L Low Energy (Platinum Range), SKU MEACO20LLE."
+      "source": null
     },
     "olimpia-splendid-aquaria-s1-10-p": {
       "type": null,
