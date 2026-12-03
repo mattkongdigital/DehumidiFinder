@@ -49,7 +49,11 @@ jobs:
       # Pull fresh prices from every live source and regenerate
       # web/data/site.json + search-index.json from scratch.
       # (Root has no dependencies, so nothing to install for this step.)
+      # DF_APPROVED_ONLY=1 leaves out every shop in sources.config.js still at
+      # approved: false, so only shops that have given permission go live.
       - name: Refresh price data
+        env:
+          DF_APPROVED_ONLY: '1'
         run: node build-site-data.js
 
       # Handed to save-state, which commits it only once the deploy succeeds.

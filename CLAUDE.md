@@ -4,8 +4,10 @@ An independent UK price comparison and buyer's guide for dehumidifiers, at
 dehumidifinder.co.uk. It reuses Filmproof's stack: a static Next.js site on
 GitHub Pages, rebuilt daily from retailer data, with no server or database.
 The brief and plan are the "DehumidiFinder — Tech Stack & Build Brief" and
-"DehumidiFinder — Project Plan" docs; the brand is the DehumidiFinder design
-system (Route A).
+"DehumidiFinder — Project Plan" docs; the URL structure and page types come
+from the "DehumidiFinder — Site Taxonomy & Structure" doc, which wins wherever
+it and the brief disagree; the brand is the DehumidiFinder design system
+(Route A).
 
 Two halves share one repo:
 
@@ -28,9 +30,9 @@ Two halves share one repo:
 | Build and refresh | `.github/workflows/refresh.yml`, started daily by a Claude scheduled task; pushes to `main` also rebuild |
 | Site | Next.js 14, static export, React 18 |
 | Data store | JSON files in the repo; state and price history on the `catalogue-state` branch |
-| Launch data | Shopify `/products.json` adapter, one or two small UK stores |
+| Launch data | Shopify `/products.json` adapter: Aircare Appliances, Atlantic Electrics, Stuart Westmoreland |
 | Later data | Awin product feed adapter, Amazon links |
-| Matching | Hand-curated `data/models.json`, keyed on EAN then model number |
+| Matching | Hand-curated `data/models.json`, keyed on EAN then the model code in the title; never SKU |
 | Specs | Hand-curated `data/specs.json` |
 | Analytics | GA4 (`G-H8EMCDWJCJ`) via gtag.js and Google Tag Manager (`GTM-PCBPGJDL`), both behind Consent Mode v2 and a cookie banner |
 | Content | Markdown guides via gray-matter and marked |
@@ -41,10 +43,15 @@ its own `package.json`.
 ## Commands
 
 ```bash
-node build-site-data.js            # pull live prices, write web/data/*.json
+node build-site-data.js            # pull live prices from every shop, approved or not
+DF_APPROVED_ONLY=1 node build-site-data.js   # approved shops only, as CI runs it
 DF_OFFLINE=1 node build-site-data.js   # no network: sample sources only
 cd web && npm install && npm run build # static site in web/out
 ```
+
+Behind an HTTPS proxy (a Claude Code cloud session), Node's built-in fetch
+ignores `HTTPS_PROXY` unless the run sets `NODE_USE_ENV_PROXY=1` (Node 22.21+).
+The cloud environment's network allowlist must include each shop's host.
 
 Locally, `npx serve web/out` (or any static server) shows the export as Pages
 will. The workflow writes `CNAME` and `.nojekyll` into `web/out` after the
@@ -55,7 +62,8 @@ Environment variables the pipeline reads:
 | Variable | Effect |
 | --- | --- |
 | `DF_OFFLINE=1` | No network; sample-backed sources only, state left alone |
-| `DF_MIN_MODELS` | Floor on models with offers below which the build fails (default 0 until there is a model list; raise it as the catalogue grows) |
+| `DF_APPROVED_ONLY` | `1` drops every source with `approved: false`. The workflow sets it, and any GitHub Actions run defaults to it; locally the default is every source |
+| `DF_MIN_MODELS` | Floor on models with offers below which the build fails (default 0, which it must stay while no shop is approved; raise it as shops approve) |
 | `DF_ALLOW_EMPTY_SHOPS` | Comma-separated retailer names allowed to contribute nothing, for a shop on its way out of `SOURCES` |
 | `DF_STATE_DIR` | Where the state branch is checked out (default `./state`) |
 | `NEXT_PUBLIC_GTM_ID` | Overrides `GTM_ID` in `web/lib/config.js` at build time (empty turns GTM off) |
@@ -74,7 +82,7 @@ refreshing.
 The workflow's jobs, in order:
 
 1. **build**: extract the `catalogue-state` branch into `./state`, run
-   `node build-site-data.js`, upload `./state` as an artifact, `npm install`
+   `node build-site-data.js` with `DF_APPROVED_ONLY=1`, upload `./state` as an artifact, `npm install`
    and `npm run build` in `web/`, write `web/out/CNAME`
    (`dehumidifinder.co.uk`) and `web/out/.nojekyll`, upload the Pages artifact.
 2. **deploy**: `actions/deploy-pages`.
@@ -90,41 +98,116 @@ Amazon credentials go in GitHub Actions secrets, never in the repo.
 
 ## Data pipeline
 
-Every source is reshaped into one offer format, matched to the curated model
-list, joined to hand-written specs, and written to `site.json` at build time.
+Every source is filtered to dehumidifiers, enriched with barcodes, reshaped
+into one offer format, matched to the curated model list, joined to
+hand-written specs, and written to `site.json` at build time.
 
-1. **Sources** (`sources.config.js`): one entry per store with its `kind` and
-   `baseUrl`, plus an optional `sample` fixture for offline builds.
-   - Launch: one or two small UK Shopify stores, via `src/adapters/shopify.js`.
-     Ask each store's permission first, and skip any whose terms ban it (Pro
-     Breeze requires its Awin feed).
+1. **Sources** (`sources.config.js`): one entry per store with its `kind`,
+   `baseUrl`, `approved` flag and `keep(product)` filter, plus an optional
+   `sample` fixture for offline builds. See "Stores" below.
    - `src/adapters/woocommerce.js` reshapes a WooCommerce Store API pull into
      Shopify's product shape, so a WooCommerce shop needs only a config entry
      (with its dehumidifier `category`).
    - Later: `src/adapters/awin.js` reads an Awin Create-a-Feed CSV and outputs
      the same offer shape; Amazon links via Associates.
-2. **Offer shape** (`productsToOffers()` in `src/adapters/shopify.js`):
+2. **Bulk pull** (`fetchAllProducts()` in `src/adapters/shopify.js`): every
+   page of `/products.json`, cached for three hours in `data/products/`
+   (`src/product-cache.js`, gitignored) so a local rebuild reuses one pull.
+3. **Filter** (`src/filter.js`): the shop's own `keep` rule, then the rules
+   every shop shares. Accessories, spares, replacement filters, graded,
+   returned, refurbished or ex-display units, and anything with a
+   "Discontinued" tag are dropped. It runs on raw products, while tags and
+   product type are still there.
+4. **Barcodes** (`src/barcodes.js`): the bulk pull has no barcodes, but
+   `/products/<handle>.json` does. Each kept product's detail is fetched and
+   its variant barcodes copied onto the bulk pull. They are cached per shop in
+   `data/products/<shop>-barcodes.json` for 14 days, keyed by variant id. The
+   detail has no stock flag, so price and stock always come from the bulk pull.
+5. **Offer shape** (`productsToOffers()` in `src/adapters/shopify.js`):
    `retailer`, `retailerSku`, `title`, `listing`, `vendor`, `barcode`, `price`,
    `inStock`, `url`, `productType`, `tags`, `image`. Every adapter outputs
    exactly this, so nothing downstream knows where an offer came from.
-3. **Filter** (`dehumidifierish()` in `build-site-data.js`): keep only
-   dehumidifiers, using the product type, tags or title, and drop accessories
-   (hoses, filters). Tighten it per shop as stores are added.
-4. **Match** (`src/match.js`, `data/models.json`): one row per model with
-   brand, model number, EAN and slug. An offer matches on EAN first (the
-   Shopify variant `barcode`, trusted only when it is 13 digits), then a
-   normalised model number. Unmatched offers go to `data/review.json`
-   (gitignored) and never reach a page.
-5. **Specs** (`data/specs.json`): per model, hand-entered from the maker's
-   spec sheet: type (compressor or desiccant), litres per day at 30°C/80% RH
-   and at 27°C/60%, tank litres, watts, dB, weight, room size, laundry mode,
-   continuous drain, humidistat. Never filled from a shop's own attributes.
-6. **Build**: `build-site-data.js` writes `web/data/site.json` (models, offers
-   ranked by price, best in-stock price), `web/data/search-index.json` and
-   `web/data/meta.json` (when prices were pulled).
-7. **Price history**: each run appends the day's lowest price per model to
+6. **Match** (`src/match.js`, `data/models.json`): see "Matching" below.
+   Unmatched offers go to `data/review.json` (gitignored) and never reach a
+   page.
+7. **Specs** (`data/specs.json`): per model slug, hand-entered from the maker's
+   spec sheet, never from a shop's listing. Fields (documented in the file's
+   `fields` key): `type` (compressor, desiccant, mini, whole-house: the type
+   hub keys), `litresPerDay` (a list of `{ value, tempC, rhPercent }`, one per
+   published rating such as 30°C/80% and 27°C/60%), `tankLitres`, `noiseDb`,
+   `powerWatts`, `roomSize` (`{ maxM2, bedrooms }`), `weightKg`, `features`
+   (`laundryMode`, `humidistat`, `continuousDrain`, `wifi`, `airPurifier`) and
+   `source` (the spec sheet URL). `null` means not yet checked. Created empty
+   in step 2; step 3 fills it.
+8. **Build**: `build-site-data.js` writes `web/data/site.json`, an array of
+   models with offers: `slug`, `path` (`/product/<slug>/`), `brand`,
+   `brandSlug`, `model`, `display`, `eans`, `image`, `specs`, `offers` (one
+   per shop, in-stock first, each half cheapest first), `best` (cheapest
+   in-stock offer, or null) and `priceRange`. Also `web/data/search-index.json`
+   and `web/data/meta.json` (when prices were pulled). The log ends with a
+   per-shop count, the models stocked at two or more shops, and any EAN
+   conflicts.
+9. **Price history**: each run appends the day's lowest price per model to
    `history.json` on the `catalogue-state` branch, used for price charts and a
    "good price" flag.
+
+### Stores
+
+| Store | Base URL | Filter (`keep`) | Approved |
+| --- | --- | --- | --- |
+| Aircare Appliances | https://aircareappliances.co.uk | `product_type` contains "Dehumidifier" but not "Accessory", and is not "Commercial Dehumidifier" | no |
+| Atlantic Electrics | https://www.atlanticelectrics.co.uk | `product_type` is empty, so the "Dehumidifiers" tag. Air conditioners with a dehumidify mode carry other tags and stay out | no |
+| Stuart Westmoreland | https://stuartwestmoreland.co.uk | `product_type` "Dehumidifiers" (which includes replacement filters; the shared filter drops them) | no |
+
+All three are Shopify. Each has `approved: false` until it replies to the
+permission email; flip the flag in `sources.config.js` as each says yes.
+An unapproved shop is pulled in local builds only: the workflow runs with
+`DF_APPROVED_ONLY=1`, which leaves it out of the deployed site entirely. With
+no shop approved, the deployed `site.json` is empty and the site stays on the
+holding page.
+
+At the first full build (December 2026): Aircare 93 dehumidifiers, Atlantic 3,
+Stuart Westmoreland 23. Aircare's other "Dehumidifier" types include trade
+kit (LGR, swimming pool, industrial desiccant) that passes the filter but is
+deliberately not in `models.json`, so it sits in `review.json`, along with
+Homcom's listings, which carry no model codes.
+
+### Matching
+
+`data/models.json` is one row per model: `slug`, `brand`, `model`, `eans` (a
+list) and `codes` (the model code as titles spell it, e.g. `dd1 classic mk6`,
+`arete one 20l`). An offer matches:
+
+1. **On EAN** first: the variant barcode from the detail endpoint, trusted
+   only when it is 13 digits. A model lists every EAN it sells under (makers
+   re-issue them; Atlantic and Stuart Westmoreland sell the DC12 MK3 as
+   …013430, Aircare as …013447).
+2. **On the model code in the title** otherwise. Titles are normalised
+   (`normalise()`: lowercase, punctuation to spaces, "MK 6" to "mk6", "12
+   Litres" or "12L/Day" to "12l") and a code must appear as whole words, with
+   the brand agreeing (`BRAND_ALIASES` maps "Black and Decker", "MeacoDry" and
+   so on to one key). The longest matching code wins, so "DD8L Pro" beats
+   "DD8L"; two models tied on length is ambiguous and goes to review.
+3. **A title overrules an EAN** when it names a different model on its own.
+   Aircare copies barcodes between listings (its Summit S carries the DC12
+   MK3's EAN, its DD3 Simple the DD3 Slimline's, and three unrelated EcoAir
+   products share …001321), so the offer goes to the model the title names,
+   and the clash is listed under `conflicts` in `review.json`.
+
+Rules for keeping `models.json` honest:
+
+- **Never SKUs.** Shops put their own codes, an EAN, or the wrong model's code
+  there (Aircare lists a DC12 MK3 under SKU "DC12 MK2").
+- **Only clean EANs go in.** An EAN that one shop puts on two different
+  products belongs to neither until another shop confirms which.
+- **One offer per shop per model.** A shop listing a model twice (Aircare
+  does), or once per colour, keeps its cheapest in-stock listing.
+- **Slugs are `{brand}-{model}`**, lowercase and hyphenated
+  (`ecoair-dd1-classic-mk6`, `meaco-arete-one-20l`). Where the model already
+  starts with the brand, drop the repeat (`dlux-12`, not `dlux-dlux-12`). A
+  slug is a URL: never change one once it is live.
+- Domestic models only for now: no LGR, swimming pool or industrial desiccant
+  units.
 
 ### Guards
 
@@ -155,13 +238,16 @@ to `main` clutters history and collides with PRs. Locally there is usually no
 
 ### Adding a shop
 
-1. Check its terms allow it and ask its permission.
+1. Check its terms allow it and ask its permission. Add it with
+   `approved: false` until it says yes.
 2. Check which platform answers: `/products.json` (Shopify) or
    `/wp-json/wc/store/v1/products` (WooCommerce). Anything else needs its own
-   adapter; there is no scraping of shop pages.
-3. Add it to `SOURCES`, build, and read its line in the log and
-   `data/review.json`. Add models or spellings to `data/models.json` until its
-   real dehumidifiers match.
+   adapter; there is no scraping of shop pages. In a cloud session, add its
+   host to the environment's network allowlist first.
+3. Write its `keep` rule from what it labels reliably (product type or tags),
+   build, and read its line in the log and `data/review.json`. Add models,
+   EANs or code spellings to `data/models.json` until its real dehumidifiers
+   match, and an empty entry for each new model in `data/specs.json`.
 4. Add its entry to the stores page data (build step 4).
 
 ## Front end
@@ -169,17 +255,43 @@ to `main` clutters history and collides with PRs. Locally there is usually no
 Filmproof's Next.js shell with new page types. Everything is pre-rendered;
 the calculator and filters run in the browser.
 
+URLs follow the site taxonomy. Paths are built in `web/lib/urls.js` only.
+
 | Page | URL | Content |
 | --- | --- | --- |
-| Home | `/` | Holding page now; later best prices, top picks, guide links |
-| Model | `/dehumidifier/<slug>/` | Offers ranked by price, specs, price history, running cost, Product schema |
-| Type | `/compressor-dehumidifiers/`, `/desiccant-dehumidifiers/` | Filterable list plus explainer copy |
-| Use | `/dehumidifiers-for-<use>/` | Filtered by specs, with copy |
-| Brand | `/brand/<brand>/` | That maker's models |
-| Guide | `/guides/<slug>/` | Markdown buyer's guides |
+| Home | `/` | Holding page now; later problem and type tiles, top picks, price drops |
+| Type hub | `/dehumidifiers/{type}/`: `compressor`, `desiccant`, `mini`, `whole-house` | Filterable product grid, quick picks, buying advice, FAQs, guide links |
+| Use-case hub | `/dehumidifiers/{use-case}/`: launch with `drying-clothes`, `mould-and-condensation`, `bedroom`, `caravan-boat` | As a type hub |
+| Capacity, feature or price landing | `/dehumidifiers/{n}l/`, `/dehumidifiers/quiet/`, `/dehumidifiers/under-100/` | Later, only with proven search demand |
+| Product | `/product/{brand}-{model}/` (e.g. `/product/ecoair-dd1-classic-mk6/`) | Price table across shops (cheapest in-stock offer first), specs block, Product schema, breadcrumbs |
+| Brand hub | `/brands/{brand}/` | That maker's models; only once the brand has 3 or more |
+| Comparison | `/compare/{a}-vs-{b}/` | Later; slugs in alphabetical order |
+| Guide | `/guides/{slug}/` | Markdown buyer's guides |
+| Deals | `/deals/` | Later |
+| Outbound | `/go/{retailer}/{product}/` | Redirect to the shop; blocked in robots.txt |
 | Calculator | `/running-cost-calculator/` | Watts × hours × unit rate, pre-filled per model |
 | Stores | `/stores/` | Retailers and how prices are sourced |
 | Legal | `/disclosure/`, `/privacy/`, `/terms/` | From Filmproof, edited |
+
+Taxonomy rules:
+
+- **Trailing slash everywhere**, lowercase hyphenated slugs, no dates or IDs.
+- **All hubs live in `/dehumidifiers/`**, so a new use case never moves an
+  existing URL.
+- **Never a category in a product URL.** A product sits in many hubs at one
+  address.
+- **Breadcrumbs** (BreadcrumbList schema): Home › Dehumidifiers › {primary
+  hub} › {product}. The primary hub is the product's use case, falling back
+  to its type.
+- **Thin hubs:** a hub (type, use case or brand) with fewer than 3 products
+  (`MIN_HUB_PRODUCTS`) is noindex or not published yet.
+- **Filters** run as URL parameters on hubs, applied in the browser, and
+  canonicalise to the clean hub URL. They are never crawlable links.
+- **Outbound links** go through `/go/` with `rel="sponsored nofollow"`
+  (`goPath()`, `GO_REL`); `/go/` is disallowed in `web/app/robots.js`.
+- **Product schema:** Product with brand, gtin and an AggregateOffer
+  (lowPrice, highPrice, offerCount, GBP) that matches the visible price
+  table.
 
 Rules carried over from Filmproof:
 
@@ -188,7 +300,8 @@ Rules carried over from Filmproof:
   `output: 'export'` also fails a dynamic route that produces no paths, so a
   route is added with the data that fills it.
 - **Link only to pages that exist.** The nav and footer grow with the pages;
-  `web/app/sitemap.js` lists every route, and model pages from `site.json`.
+  `web/app/sitemap.js` lists every route, and product pages from `site.json`
+  once their route exists (build step 4).
 - **The search box hides itself** while `search-index.json` is empty.
 - **Fonts are committed** under `web/app/fonts` (Inter Tight 700/800, Inter
   400/500/600, Latin subset from Fontsource, SIL OFL) and loaded with
@@ -212,12 +325,14 @@ Files in `web/`:
 - `app/page.js`: the holding page.
 - `app/globals.css`: brand tokens as CSS variables (light and dark), then the
   shell's styles.
-- `app/not-found.js`, `app/robots.js`, `app/sitemap.js`, `app/icon.svg`,
+- `app/not-found.js`, `app/robots.js` (disallows `/go/`), `app/sitemap.js`, `app/icon.svg`,
   `app/apple-icon.png`.
 - `components/`: `site-nav.js`, `site-footer.js`, `search-box.js`,
   `breadcrumbs.js` (with BreadcrumbList JSON-LD), `analytics.js`,
   `cookie-consent.js`.
 - `lib/data.js`: the only reader of `site.json`; `SITE_URL`, `gbp()`.
+- `lib/urls.js`: the taxonomy's paths (`hubPath`, `productPath`, `brandPath`,
+  `guidePath`, `goPath`), hub lists and `MIN_HUB_PRODUCTS`.
 - `lib/config.js`: `GTM_ID`, `GA_ID`, `ANALYTICS_ON`.
 - `public/brand/`: the Route A logo files (see its README).
 
@@ -258,12 +373,13 @@ One step per Claude Code session.
 
 1. ~~**Scaffold:** copy the kept files, strip the film logic, and get a blank
    site deploying to dehumidifinder.co.uk.~~ Done.
-2. **Data:** Shopify source for store one, the dehumidifier filter,
-   `data/models.json` with 10 to 20 models, and `src/match.js` with its review
-   file.
+2. ~~**Data:** the three Shopify stores (unapproved until they reply), the
+   filters, barcode lookups, `data/models.json` (65 models), `src/match.js`
+   with its review file, and an empty `data/specs.json`.~~ Done.
 3. **Specs:** fill `data/specs.json` for those models from the makers' spec
-   sheets.
-4. **Pages:** model, type, brand and stores pages, plus the brand styling.
+   sheets, starting with the models stocked at two or more shops.
+4. **Pages:** product, type hub, use-case hub, brand hub and stores pages,
+   the `/go/` redirects, plus the brand styling. URLs per `web/lib/urls.js`.
 5. **Tools:** the filter browser, running-cost calculator and price-history
    append.
 6. **Content:** the first three guides, the disclosure and privacy pages, and
@@ -273,9 +389,11 @@ One step per Claude Code session.
 8. **Apply:** take the live site to Awin programmes, then add the Awin adapter
    as each approves.
 
-Open decisions: which one or two Shopify stores to launch with; how many
-models (10 to 20 suggested); whether model pages price only in-stock offers or
-list out-of-stock ones too; which Awin programmes to apply to first.
+Open decisions: whether product pages list out-of-stock offers (the data
+keeps them, after the in-stock ones) or price only in-stock ones; how a
+product's use cases are assigned (from specs, or hand-tagged); whether
+Homcom's unnamed models are worth adding by EAN; which Awin programmes to apply
+to first.
 
 ## What was left behind from Filmproof
 
