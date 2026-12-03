@@ -256,84 +256,112 @@
       "source": null
     },
     "ebac-15": {
-      "type": null,
-      "litresPerDay": [],
-      "tankLitres": null,
-      "noiseDb": null,
-      "powerWatts": null,
+      "type": "compressor",
+      "litresPerDay": [
+        {
+          "value": 15,
+          "tempC": null,
+          "rhPercent": null
+        }
+      ],
+      "tankLitres": 3.5,
+      "noiseDb": 44,
+      "powerWatts": 190,
       "roomSize": {
-        "maxM2": null,
-        "bedrooms": null
+        "maxM2": 165,
+        "bedrooms": 3
       },
-      "weightKg": null,
+      "weightKg": 13,
       "features": {
-        "laundryMode": null,
-        "humidistat": null,
-        "continuousDrain": null,
-        "wifi": null,
-        "airPurifier": null
+        "laundryMode": true,
+        "humidistat": true,
+        "continuousDrain": true,
+        "wifi": false,
+        "airPurifier": false
       },
-      "source": null
+      "source": "https://ebac.com/sku/DE65RWH-GB",
+      "notes": "Infinity humidistat: set any humidity on a dial (the page spec table says Smart Control, but the product text and title say humidistat). Litres per day is the size Ebac lists it under; Ebac gives no test conditions. Drain hose sold separately."
     },
     "ebac-2250e": {
-      "type": null,
-      "litresPerDay": [],
-      "tankLitres": null,
-      "noiseDb": null,
-      "powerWatts": null,
+      "type": "compressor",
+      "litresPerDay": [
+        {
+          "value": 15,
+          "tempC": null,
+          "rhPercent": null
+        }
+      ],
+      "tankLitres": 3.5,
+      "noiseDb": 44,
+      "powerWatts": 150,
       "roomSize": {
-        "maxM2": null,
-        "bedrooms": null
+        "maxM2": 165,
+        "bedrooms": 3
       },
-      "weightKg": null,
+      "weightKg": 13,
       "features": {
-        "laundryMode": null,
-        "humidistat": null,
-        "continuousDrain": null,
-        "wifi": null,
-        "airPurifier": null
+        "laundryMode": true,
+        "humidistat": false,
+        "continuousDrain": true,
+        "wifi": false,
+        "airPurifier": false
       },
-      "source": null
+      "source": "https://ebac.com/sku/DD295RWH-GB",
+      "notes": "Ebac Smart Control, not a humidistat: it sets the humidity itself. Litres per day is the size Ebac lists it under; Ebac gives no test conditions. Drain hose sold separately."
     },
     "ebac-2650e": {
-      "type": null,
-      "litresPerDay": [],
-      "tankLitres": null,
-      "noiseDb": null,
-      "powerWatts": null,
+      "type": "compressor",
+      "litresPerDay": [
+        {
+          "value": 18,
+          "tempC": null,
+          "rhPercent": null
+        }
+      ],
+      "tankLitres": 3.5,
+      "noiseDb": 44,
+      "powerWatts": 190,
       "roomSize": {
-        "maxM2": null,
-        "bedrooms": null
+        "maxM2": 180,
+        "bedrooms": 4
       },
-      "weightKg": null,
+      "weightKg": 13,
       "features": {
-        "laundryMode": null,
-        "humidistat": null,
-        "continuousDrain": null,
-        "wifi": null,
-        "airPurifier": null
+        "laundryMode": true,
+        "humidistat": false,
+        "continuousDrain": true,
+        "wifi": false,
+        "airPurifier": false
       },
-      "source": null
+      "source": "https://ebac.com/sku/DD695RWH-GB",
+      "notes": "Ebac Smart Control, not a humidistat: it sets the humidity itself. Litres per day is the size Ebac lists it under; Ebac gives no test conditions. Drain hose sold separately."
     },
     "ebac-3850e": {
-      "type": null,
-      "litresPerDay": [],
-      "tankLitres": null,
-      "noiseDb": null,
-      "powerWatts": null,
+      "type": "compressor",
+      "litresPerDay": [
+        {
+          "value": 21,
+          "tempC": null,
+          "rhPercent": null
+        }
+      ],
+      "tankLitres": 2.5,
+      "noiseDb": 44,
+      "powerWatts": 190,
       "roomSize": {
-        "maxM2": null,
-        "bedrooms": null
+        "maxM2": 225,
+        "bedrooms": 5
       },
-      "weightKg": null,
+      "weightKg": 13,
       "features": {
-        "laundryMode": null,
-        "humidistat": null,
-        "continuousDrain": null,
-        "wifi": null,
-        "airPurifier": null
+        "laundryMode": true,
+        "humidistat": false,
+        "continuousDrain": true,
+        "wifi": false,
+        "airPurifier": false
       },
-      "source": null
+      "source": "https://ebac.com/sku/DI821RWG-GB",
+      "notes": "Ebac Smart Control, not a humidistat: it sets the humidity itself. Litres per day is the size Ebac lists it under; Ebac gives no test conditions. Drain hose sold separately."
     },
     "ebac-4250": {
       "type": "compressor",
@@ -753,24 +781,31 @@
       "notes": "Drain not stated."
     },
     "ecoair-ddwh10": {
-      "type": null,
-      "litresPerDay": [],
-      "tankLitres": null,
-      "noiseDb": null,
-      "powerWatts": null,
+      "type": "desiccant",
+      "litresPerDay": [
+        {
+          "value": 6,
+          "tempC": 20,
+          "rhPercent": 60
+        }
+      ],
+      "tankLitres": 2,
+      "noiseDb": 37,
+      "powerWatts": 1200,
       "roomSize": {
-        "maxM2": null,
+        "maxM2": 50,
         "bedrooms": null
       },
-      "weightKg": null,
+      "weightKg": 7.2,
       "features": {
-        "laundryMode": null,
-        "humidistat": null,
-        "continuousDrain": null,
+        "laundryMode": true,
+        "humidistat": true,
+        "continuousDrain": true,
         "wifi": null,
         "airPurifier": null
       },
-      "source": null
+      "source": "https://ecoair.org/products/ecoair-ddwh10",
+      "notes": "Wall mount or freestanding, IP24 for bathrooms, and doubles as a heater (up to 1500 W, not at the same time as dehumidifying). Power is the laundry mode; low mode is 250 W. EcoAir says Thermo-Clean purifies the air, but lists no air purifier."
     },
     "ecoair-piccola": {
       "type": "desiccant",
@@ -916,7 +951,7 @@
         "maxM2": 73,
         "bedrooms": null
       },
-      "weightKg": 17.0,
+      "weightKg": 17,
       "features": {
         "laundryMode": null,
         "humidistat": null,
@@ -970,7 +1005,7 @@
         "maxM2": 30,
         "bedrooms": null
       },
-      "weightKg": 12.0,
+      "weightKg": 12,
       "features": {
         "laundryMode": true,
         "humidistat": null,

@@ -140,23 +140,22 @@ hand-written specs, and written to `site.json` at build time.
    `source` (the spec sheet URL), plus an optional `notes` caveat. `null`
    means not yet checked; `false` means the maker says no, or its spec list
    covers that feature and does not have it. A rating with no published test
-   conditions keeps `tempC` and `rhPercent` null (Ebac's 4000 series, EcoAir
-   Summit S and Vesto). Noise is the quietest stated figure, power the highest
-   setting.
+   conditions keeps `tempC` and `rhPercent` null (every Ebac, whose litres
+   per day is the size its menu lists it under, EcoAir Summit S and Vesto).
+   Noise is the quietest stated figure, power the highest setting.
 
-   Filled so far (22 of 65): EcoAir (ecoair.org; ecoair.co.uk does not
-   answer), Ebac (ebac.com/sku/<part code>), Wood's MRD20GW (woods.se, the
-   Swedish maker's English page) and four Igenix models (igenix.co.uk, a
+   Filled so far (27 of 65): EcoAir (ecoair.org; ecoair.co.uk does not
+   answer), Ebac (ebac.com/sku/<part code>, which redirects to the product
+   page; `xmlsitemap.php?type=products` lists the part codes), Wood's
+   MRD20GW (woods.se, the Swedish maker's English page) and four Igenix models (igenix.co.uk, a
    Shopify store; its pages give capacity, tank, weight and room size but no
    type, noise or power, so `type` stays null for them). Still null, and why:
    - Meaco (all 15), Duux and DLUX: each runs an Awin affiliate programme
      (DLUX through its owner, Air Con Centre). The owner wants no use of an
      Awin advertiser's site before approaching them for a partnership, so
      their specs wait until then.
-   - Ebac 15, 2250e, 2650e, 3850e: ebac.com returns 404 for their part codes.
-   - EcoAir DC14 MK2 and DD WH10: no current product page on the maker's
-     site. EcoAir DC18 MK2 has only a refurbished
-     listing on ecoair.org.
+   - EcoAir DC14 MK2: no current product page on the maker's site. EcoAir
+     DC18 MK2 has only a refurbished listing on ecoair.org.
    - Igenix IG9821: igenix.co.uk has no page for it.
    - Clarke: clarkeinternational.com answers 403 to automated requests.
    - Olimpia Splendid: olimpiasplendid.com redirects to its US site; no UK

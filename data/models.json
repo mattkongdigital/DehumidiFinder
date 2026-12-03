@@ -140,7 +140,8 @@
     "brand": "Ebac",
     "model": "2250e",
     "eans": [
-      "5015608307036"
+      "5015608307036",
+      "5015608308149"
     ],
     "codes": [
       "2250e"
@@ -345,7 +346,9 @@
     "slug": "ecoair-ddwh10",
     "brand": "EcoAir",
     "model": "DDWH10",
-    "eans": [],
+    "eans": [
+      "5051462013157"
+    ],
     "codes": [
       "ddwh10"
     ]
