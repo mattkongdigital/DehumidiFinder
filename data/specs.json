@@ -10,7 +10,9 @@
     "roomSize": "{ maxM2, bedrooms } as the maker states it; either may be null",
     "weightKg": "kg",
     "features": "laundryMode, humidistat, continuousDrain, wifi, airPurifier: true | false | null",
-    "source": "URL of the spec sheet the figures came from"
+    "source": "URL of the spec sheet the figures came from",
+    "notes": "optional: where a figure needs a caveat (conditions missing, naming, a page disagreeing with itself)",
+    "_falseRule": "false = the maker says no, or its spec list covers that feature and does not have it"
   },
   "models": {
     "black-decker-bxeh60008gb": {
@@ -334,104 +336,139 @@
       "source": null
     },
     "ebac-4250": {
-      "type": null,
-      "litresPerDay": [],
-      "tankLitres": null,
-      "noiseDb": null,
+      "type": "compressor",
+      "litresPerDay": [
+        {
+          "value": 15,
+          "tempC": null,
+          "rhPercent": null
+        }
+      ],
+      "tankLitres": 3.5,
+      "noiseDb": 44,
       "powerWatts": null,
       "roomSize": {
-        "maxM2": null,
-        "bedrooms": null
+        "maxM2": 165,
+        "bedrooms": 3
       },
-      "weightKg": null,
+      "weightKg": 13,
       "features": {
-        "laundryMode": null,
-        "humidistat": null,
-        "continuousDrain": null,
-        "wifi": null,
-        "airPurifier": null
+        "laundryMode": true,
+        "humidistat": false,
+        "continuousDrain": true,
+        "wifi": true,
+        "airPurifier": false
       },
-      "source": null
+      "source": "https://ebac.com/sku/DJ415WH-GB",
+      "notes": "Ebac Smart Control, not a humidistat: it sets the humidity itself. Litres per day is the range size (15, 18, 21 L); Ebac gives no test conditions. Drain hose sold separately."
     },
     "ebac-4650": {
-      "type": null,
-      "litresPerDay": [],
-      "tankLitres": null,
-      "noiseDb": null,
+      "type": "compressor",
+      "litresPerDay": [
+        {
+          "value": 18,
+          "tempC": null,
+          "rhPercent": null
+        }
+      ],
+      "tankLitres": 3.5,
+      "noiseDb": 44,
       "powerWatts": null,
       "roomSize": {
-        "maxM2": null,
-        "bedrooms": null
+        "maxM2": 180,
+        "bedrooms": 4
       },
-      "weightKg": null,
+      "weightKg": 13,
       "features": {
-        "laundryMode": null,
-        "humidistat": null,
-        "continuousDrain": null,
-        "wifi": null,
-        "airPurifier": null
+        "laundryMode": true,
+        "humidistat": false,
+        "continuousDrain": true,
+        "wifi": true,
+        "airPurifier": false
       },
-      "source": null
+      "source": "https://ebac.com/sku/DJ418WH-GB",
+      "notes": "Ebac Smart Control, not a humidistat: it sets the humidity itself. Litres per day is the range size (15, 18, 21 L); Ebac gives no test conditions. Drain hose sold separately."
     },
     "ebac-4850": {
-      "type": null,
-      "litresPerDay": [],
-      "tankLitres": null,
-      "noiseDb": null,
+      "type": "compressor",
+      "litresPerDay": [
+        {
+          "value": 21,
+          "tempC": null,
+          "rhPercent": null
+        }
+      ],
+      "tankLitres": 3.5,
+      "noiseDb": 44,
       "powerWatts": null,
       "roomSize": {
-        "maxM2": null,
-        "bedrooms": null
+        "maxM2": 225,
+        "bedrooms": 5
       },
-      "weightKg": null,
+      "weightKg": 13,
       "features": {
-        "laundryMode": null,
-        "humidistat": null,
-        "continuousDrain": null,
-        "wifi": null,
-        "airPurifier": null
+        "laundryMode": true,
+        "humidistat": false,
+        "continuousDrain": true,
+        "wifi": true,
+        "airPurifier": false
       },
-      "source": null
+      "source": "https://ebac.com/sku/DJ421WH-GB",
+      "notes": "Ebac Smart Control, not a humidistat: it sets the humidity itself. Litres per day is the range size (15, 18, 21 L); Ebac gives no test conditions. Drain hose sold separately."
     },
     "ebac-powerdri-18": {
-      "type": null,
-      "litresPerDay": [],
-      "tankLitres": null,
-      "noiseDb": null,
-      "powerWatts": null,
+      "type": "compressor",
+      "litresPerDay": [
+        {
+          "value": 18,
+          "tempC": null,
+          "rhPercent": null
+        }
+      ],
+      "tankLitres": 3.5,
+      "noiseDb": 44,
+      "powerWatts": 205,
       "roomSize": {
-        "maxM2": null,
-        "bedrooms": null
+        "maxM2": 165,
+        "bedrooms": 4
       },
-      "weightKg": null,
+      "weightKg": 13,
       "features": {
-        "laundryMode": null,
-        "humidistat": null,
-        "continuousDrain": null,
-        "wifi": null,
-        "airPurifier": null
+        "laundryMode": true,
+        "humidistat": true,
+        "continuousDrain": true,
+        "wifi": false,
+        "airPurifier": false
       },
-      "source": null
+      "source": "https://ebac.com/sku/DE84ZYE-GB",
+      "notes": "Trade unit with drain kit and castors included. Litres per day from the model name; Ebac gives no test conditions."
     },
     "ecoair-dc12-mk3": {
-      "type": null,
-      "litresPerDay": [],
-      "tankLitres": null,
-      "noiseDb": null,
-      "powerWatts": null,
+      "type": "compressor",
+      "litresPerDay": [
+        {
+          "value": 12,
+          "tempC": 30,
+          "rhPercent": 80
+        }
+      ],
+      "tankLitres": 2,
+      "noiseDb": 39,
+      "powerWatts": 240,
       "roomSize": {
-        "maxM2": null,
+        "maxM2": 30,
         "bedrooms": null
       },
-      "weightKg": null,
+      "weightKg": 9.5,
       "features": {
-        "laundryMode": null,
-        "humidistat": null,
-        "continuousDrain": null,
-        "wifi": null,
-        "airPurifier": null
+        "laundryMode": true,
+        "humidistat": true,
+        "continuousDrain": true,
+        "wifi": false,
+        "airPurifier": false
       },
-      "source": null
+      "source": "https://ecoair.org/products/dc12-mk3",
+      "notes": "Humidity set from 30 to 80%. 210 W on low."
     },
     "ecoair-dc14-mk2": {
       "type": null,
@@ -474,184 +511,246 @@
       "source": null
     },
     "ecoair-dc26": {
-      "type": null,
-      "litresPerDay": [],
-      "tankLitres": null,
-      "noiseDb": null,
-      "powerWatts": null,
+      "type": "compressor",
+      "litresPerDay": [
+        {
+          "value": 26,
+          "tempC": 30,
+          "rhPercent": 80
+        }
+      ],
+      "tankLitres": 6.5,
+      "noiseDb": 45,
+      "powerWatts": 335,
       "roomSize": {
         "maxM2": null,
         "bedrooms": null
       },
-      "weightKg": null,
+      "weightKg": 15,
       "features": {
-        "laundryMode": null,
-        "humidistat": null,
-        "continuousDrain": null,
-        "wifi": null,
-        "airPurifier": null
+        "laundryMode": true,
+        "humidistat": true,
+        "continuousDrain": true,
+        "wifi": false,
+        "airPurifier": false
       },
-      "source": null
+      "source": "https://ecoair.org/products/dc26",
+      "notes": "Humidity set from 30 to 80%."
     },
     "ecoair-dd1-classic-mk6": {
-      "type": null,
-      "litresPerDay": [],
-      "tankLitres": null,
-      "noiseDb": null,
-      "powerWatts": null,
+      "type": "desiccant",
+      "litresPerDay": [
+        {
+          "value": 7.5,
+          "tempC": 20,
+          "rhPercent": 60
+        }
+      ],
+      "tankLitres": 2,
+      "noiseDb": 34,
+      "powerWatts": 580,
       "roomSize": {
-        "maxM2": null,
-        "bedrooms": null
+        "maxM2": 60,
+        "bedrooms": 3
       },
-      "weightKg": null,
+      "weightKg": 6,
       "features": {
-        "laundryMode": null,
-        "humidistat": null,
-        "continuousDrain": null,
-        "wifi": null,
-        "airPurifier": null
+        "laundryMode": true,
+        "humidistat": true,
+        "continuousDrain": true,
+        "wifi": false,
+        "airPurifier": false
       },
-      "source": null
+      "source": "https://ecoair.org/products/dd1-classic",
+      "notes": "Has an ioniser, not an air purifier. EcoAir says 2 or 3 bedrooms."
     },
     "ecoair-dd1-mini": {
-      "type": null,
-      "litresPerDay": [],
-      "tankLitres": null,
-      "noiseDb": null,
-      "powerWatts": null,
+      "type": "desiccant",
+      "litresPerDay": [
+        {
+          "value": 6,
+          "tempC": 20,
+          "rhPercent": 60
+        }
+      ],
+      "tankLitres": 1.8,
+      "noiseDb": 32,
+      "powerWatts": 442,
       "roomSize": {
-        "maxM2": null,
+        "maxM2": 50,
         "bedrooms": null
       },
-      "weightKg": null,
+      "weightKg": 5.1,
       "features": {
-        "laundryMode": null,
-        "humidistat": null,
-        "continuousDrain": null,
-        "wifi": null,
-        "airPurifier": null
+        "laundryMode": true,
+        "humidistat": true,
+        "continuousDrain": false,
+        "wifi": false,
+        "airPurifier": false
       },
-      "source": null
+      "source": "https://ecoair.org/products/dd1-mini",
+      "notes": "No continuous drain option."
     },
     "ecoair-dd1-simple-mk3": {
-      "type": null,
-      "litresPerDay": [],
-      "tankLitres": null,
-      "noiseDb": null,
-      "powerWatts": null,
+      "type": "desiccant",
+      "litresPerDay": [
+        {
+          "value": 7.5,
+          "tempC": 20,
+          "rhPercent": 60
+        }
+      ],
+      "tankLitres": 2,
+      "noiseDb": 34,
+      "powerWatts": 580,
       "roomSize": {
-        "maxM2": null,
+        "maxM2": 60,
         "bedrooms": null
       },
-      "weightKg": null,
+      "weightKg": 6,
       "features": {
-        "laundryMode": null,
-        "humidistat": null,
-        "continuousDrain": null,
-        "wifi": null,
-        "airPurifier": null
+        "laundryMode": true,
+        "humidistat": true,
+        "continuousDrain": true,
+        "wifi": false,
+        "airPurifier": false
       },
-      "source": null
+      "source": "https://ecoair.org/products/dd1-simple"
     },
     "ecoair-dd128": {
-      "type": null,
-      "litresPerDay": [],
-      "tankLitres": null,
-      "noiseDb": null,
-      "powerWatts": null,
+      "type": "desiccant",
+      "litresPerDay": [
+        {
+          "value": 8,
+          "tempC": 20,
+          "rhPercent": 60
+        }
+      ],
+      "tankLitres": 2.2,
+      "noiseDb": 39,
+      "powerWatts": 623,
       "roomSize": {
-        "maxM2": null,
-        "bedrooms": null
+        "maxM2": 66,
+        "bedrooms": 4
       },
-      "weightKg": null,
+      "weightKg": 6.1,
       "features": {
-        "laundryMode": null,
-        "humidistat": null,
+        "laundryMode": true,
+        "humidistat": true,
         "continuousDrain": null,
-        "wifi": null,
-        "airPurifier": null
+        "wifi": false,
+        "airPurifier": false
       },
-      "source": null
+      "source": "https://ecoair.org/products/dd128",
+      "notes": "Has an ioniser, not an air purifier. Drain not stated."
     },
     "ecoair-dd2-simple": {
-      "type": null,
-      "litresPerDay": [],
-      "tankLitres": null,
-      "noiseDb": null,
-      "powerWatts": null,
+      "type": "desiccant",
+      "litresPerDay": [
+        {
+          "value": 9,
+          "tempC": 20,
+          "rhPercent": 60
+        }
+      ],
+      "tankLitres": 3,
+      "noiseDb": 37,
+      "powerWatts": 570,
       "roomSize": {
-        "maxM2": null,
+        "maxM2": 70,
         "bedrooms": null
       },
-      "weightKg": null,
+      "weightKg": 6.7,
       "features": {
-        "laundryMode": null,
-        "humidistat": null,
+        "laundryMode": true,
+        "humidistat": true,
         "continuousDrain": null,
-        "wifi": null,
-        "airPurifier": null
+        "wifi": false,
+        "airPurifier": false
       },
-      "source": null
+      "source": "https://ecoair.org/products/dd2-simple",
+      "notes": "Drain not stated."
     },
     "ecoair-dd3-classic-mk3": {
-      "type": null,
-      "litresPerDay": [],
-      "tankLitres": null,
-      "noiseDb": null,
-      "powerWatts": null,
+      "type": "desiccant",
+      "litresPerDay": [
+        {
+          "value": 11,
+          "tempC": 20,
+          "rhPercent": 60
+        }
+      ],
+      "tankLitres": 4.2,
+      "noiseDb": 36,
+      "powerWatts": 735,
       "roomSize": {
-        "maxM2": null,
-        "bedrooms": null
+        "maxM2": 90,
+        "bedrooms": 6
       },
-      "weightKg": null,
+      "weightKg": 7.5,
       "features": {
-        "laundryMode": null,
-        "humidistat": null,
-        "continuousDrain": null,
-        "wifi": null,
-        "airPurifier": null
+        "laundryMode": true,
+        "humidistat": true,
+        "continuousDrain": true,
+        "wifi": false,
+        "airPurifier": false
       },
-      "source": null
+      "source": "https://ecoair.org/products/ecoair-dd3-classic-mk3",
+      "notes": "EcoAir says 3 to 6 bedrooms."
     },
     "ecoair-dd3-classic-slimline": {
-      "type": null,
-      "litresPerDay": [],
-      "tankLitres": null,
-      "noiseDb": null,
-      "powerWatts": null,
+      "type": "desiccant",
+      "litresPerDay": [
+        {
+          "value": 10,
+          "tempC": 20,
+          "rhPercent": 60
+        }
+      ],
+      "tankLitres": 3,
+      "noiseDb": 36,
+      "powerWatts": 670,
       "roomSize": {
         "maxM2": null,
         "bedrooms": null
       },
-      "weightKg": null,
+      "weightKg": 6.8,
       "features": {
-        "laundryMode": null,
-        "humidistat": null,
-        "continuousDrain": null,
-        "wifi": null,
-        "airPurifier": null
+        "laundryMode": true,
+        "humidistat": true,
+        "continuousDrain": true,
+        "wifi": false,
+        "airPurifier": false
       },
-      "source": null
+      "source": "https://ecoair.org/products/ecoair-dd3-slimline",
+      "notes": "Drain hose optional."
     },
     "ecoair-dd3-simple": {
-      "type": null,
-      "litresPerDay": [],
-      "tankLitres": null,
-      "noiseDb": null,
-      "powerWatts": null,
+      "type": "desiccant",
+      "litresPerDay": [
+        {
+          "value": 10,
+          "tempC": 20,
+          "rhPercent": 60
+        }
+      ],
+      "tankLitres": 3.5,
+      "noiseDb": 45,
+      "powerWatts": 670,
       "roomSize": {
-        "maxM2": null,
+        "maxM2": 85,
         "bedrooms": null
       },
-      "weightKg": null,
+      "weightKg": 8.5,
       "features": {
-        "laundryMode": null,
-        "humidistat": null,
+        "laundryMode": true,
+        "humidistat": true,
         "continuousDrain": null,
-        "wifi": null,
-        "airPurifier": null
+        "wifi": false,
+        "airPurifier": false
       },
-      "source": null
+      "source": "https://ecoair.org/products/dd3-simple",
+      "notes": "Drain not stated."
     },
     "ecoair-ddwh10": {
       "type": null,
@@ -674,64 +773,85 @@
       "source": null
     },
     "ecoair-piccola": {
-      "type": null,
-      "litresPerDay": [],
-      "tankLitres": null,
-      "noiseDb": null,
-      "powerWatts": null,
+      "type": "desiccant",
+      "litresPerDay": [
+        {
+          "value": 5,
+          "tempC": 20,
+          "rhPercent": 60
+        }
+      ],
+      "tankLitres": 1.5,
+      "noiseDb": 33,
+      "powerWatts": 320,
       "roomSize": {
-        "maxM2": null,
+        "maxM2": 45,
         "bedrooms": null
       },
-      "weightKg": null,
+      "weightKg": 4,
       "features": {
-        "laundryMode": null,
-        "humidistat": null,
-        "continuousDrain": null,
-        "wifi": null,
-        "airPurifier": null
+        "laundryMode": false,
+        "humidistat": true,
+        "continuousDrain": true,
+        "wifi": false,
+        "airPurifier": false
       },
-      "source": null
+      "source": "https://ecoair.org/products/piccola",
+      "notes": "Humidity settings 40, 50 and 60%. IP24, wall bracket."
     },
     "ecoair-summit-s": {
-      "type": null,
-      "litresPerDay": [],
-      "tankLitres": null,
-      "noiseDb": null,
-      "powerWatts": null,
+      "type": "compressor",
+      "litresPerDay": [
+        {
+          "value": 12,
+          "tempC": null,
+          "rhPercent": null
+        }
+      ],
+      "tankLitres": 2,
+      "noiseDb": 36,
+      "powerWatts": 180,
       "roomSize": {
-        "maxM2": null,
+        "maxM2": 30,
         "bedrooms": null
       },
-      "weightKg": null,
+      "weightKg": 12,
       "features": {
-        "laundryMode": null,
-        "humidistat": null,
-        "continuousDrain": null,
-        "wifi": null,
-        "airPurifier": null
+        "laundryMode": true,
+        "humidistat": true,
+        "continuousDrain": true,
+        "wifi": false,
+        "airPurifier": false
       },
-      "source": null
+      "source": "https://ecoair.org/products/summit-s",
+      "notes": "No test conditions given for the 12 L. 156 W on low."
     },
     "ecoair-vesto": {
-      "type": null,
-      "litresPerDay": [],
-      "tankLitres": null,
-      "noiseDb": null,
-      "powerWatts": null,
+      "type": "mini",
+      "litresPerDay": [
+        {
+          "value": 0.4,
+          "tempC": null,
+          "rhPercent": null
+        }
+      ],
+      "tankLitres": 0.8,
+      "noiseDb": 28,
+      "powerWatts": 60,
       "roomSize": {
-        "maxM2": null,
+        "maxM2": 9.1,
         "bedrooms": null
       },
-      "weightKg": null,
+      "weightKg": 1.7,
       "features": {
-        "laundryMode": null,
-        "humidistat": null,
-        "continuousDrain": null,
-        "wifi": null,
-        "airPurifier": null
+        "laundryMode": false,
+        "humidistat": false,
+        "continuousDrain": false,
+        "wifi": false,
+        "airPurifier": true
       },
-      "source": null
+      "source": "https://ecoair.org/products/vesto",
+      "notes": "Peltier unit with a photocatalyst purifier filter. No test conditions given."
     },
     "igenix-ig9813": {
       "type": null,
@@ -834,244 +954,342 @@
       "source": null
     },
     "meaco-abc-10l": {
-      "type": null,
-      "litresPerDay": [],
-      "tankLitres": null,
-      "noiseDb": null,
-      "powerWatts": null,
+      "type": "compressor",
+      "litresPerDay": [
+        {
+          "value": 6,
+          "tempC": 27,
+          "rhPercent": 60
+        },
+        {
+          "value": 10.28,
+          "tempC": 30,
+          "rhPercent": 80
+        }
+      ],
+      "tankLitres": 2.6,
+      "noiseDb": 36,
+      "powerWatts": 165,
       "roomSize": {
         "maxM2": null,
-        "bedrooms": null
+        "bedrooms": 2
       },
-      "weightKg": null,
+      "weightKg": 10,
       "features": {
-        "laundryMode": null,
-        "humidistat": null,
-        "continuousDrain": null,
-        "wifi": null,
-        "airPurifier": null
+        "laundryMode": true,
+        "humidistat": true,
+        "continuousDrain": true,
+        "wifi": false,
+        "airPurifier": false
       },
-      "source": null
+      "source": "https://www.meaco.com/products/meaco-meacodry-dehumidifier-abc-range-10l"
     },
     "meaco-abc-12l": {
-      "type": null,
-      "litresPerDay": [],
-      "tankLitres": null,
-      "noiseDb": null,
-      "powerWatts": null,
+      "type": "compressor",
+      "litresPerDay": [
+        {
+          "value": 7.5,
+          "tempC": 27,
+          "rhPercent": 60
+        },
+        {
+          "value": 12.1,
+          "tempC": 30,
+          "rhPercent": 80
+        }
+      ],
+      "tankLitres": 2.6,
+      "noiseDb": 36,
+      "powerWatts": 165,
       "roomSize": {
         "maxM2": null,
-        "bedrooms": null
+        "bedrooms": 3
       },
-      "weightKg": null,
+      "weightKg": 10.2,
       "features": {
-        "laundryMode": null,
-        "humidistat": null,
-        "continuousDrain": null,
-        "wifi": null,
-        "airPurifier": null
+        "laundryMode": true,
+        "humidistat": true,
+        "continuousDrain": true,
+        "wifi": false,
+        "airPurifier": false
       },
-      "source": null
+      "source": "https://www.meaco.com/products/meacodry-abc-range-12l-dehumidifier"
     },
     "meaco-arete-one-10l": {
-      "type": null,
-      "litresPerDay": [],
-      "tankLitres": null,
-      "noiseDb": null,
-      "powerWatts": null,
+      "type": "compressor",
+      "litresPerDay": [
+        {
+          "value": 6,
+          "tempC": 27,
+          "rhPercent": 60
+        },
+        {
+          "value": 10.42,
+          "tempC": 30,
+          "rhPercent": 80
+        }
+      ],
+      "tankLitres": 2.5,
+      "noiseDb": 35,
+      "powerWatts": 151,
       "roomSize": {
         "maxM2": null,
-        "bedrooms": null
+        "bedrooms": 2
       },
-      "weightKg": null,
+      "weightKg": 11.3,
       "features": {
-        "laundryMode": null,
-        "humidistat": null,
-        "continuousDrain": null,
-        "wifi": null,
-        "airPurifier": null
+        "laundryMode": true,
+        "humidistat": true,
+        "continuousDrain": true,
+        "wifi": false,
+        "airPurifier": true
       },
-      "source": null
+      "source": "https://www.meaco.com/products/meacodryarete1-10l"
     },
     "meaco-arete-one-12l": {
-      "type": null,
-      "litresPerDay": [],
-      "tankLitres": null,
-      "noiseDb": null,
-      "powerWatts": null,
+      "type": "compressor",
+      "litresPerDay": [
+        {
+          "value": 7.5,
+          "tempC": 27,
+          "rhPercent": 60
+        },
+        {
+          "value": 12.18,
+          "tempC": 30,
+          "rhPercent": 80
+        }
+      ],
+      "tankLitres": 2.5,
+      "noiseDb": 35,
+      "powerWatts": 151,
       "roomSize": {
         "maxM2": null,
-        "bedrooms": null
+        "bedrooms": 3
       },
-      "weightKg": null,
+      "weightKg": 11.5,
       "features": {
-        "laundryMode": null,
-        "humidistat": null,
-        "continuousDrain": null,
-        "wifi": null,
-        "airPurifier": null
+        "laundryMode": true,
+        "humidistat": true,
+        "continuousDrain": true,
+        "wifi": false,
+        "airPurifier": true
       },
-      "source": null
+      "source": "https://www.meaco.com/products/meacodryarete1-12l"
     },
     "meaco-arete-one-20l": {
-      "type": null,
-      "litresPerDay": [],
-      "tankLitres": null,
-      "noiseDb": null,
-      "powerWatts": null,
+      "type": "compressor",
+      "litresPerDay": [
+        {
+          "value": 12,
+          "tempC": 27,
+          "rhPercent": 60
+        }
+      ],
+      "tankLitres": 4.8,
+      "noiseDb": 38,
+      "powerWatts": 216,
       "roomSize": {
         "maxM2": null,
-        "bedrooms": null
+        "bedrooms": 4
       },
-      "weightKg": null,
+      "weightKg": 15.2,
       "features": {
-        "laundryMode": null,
-        "humidistat": null,
-        "continuousDrain": null,
-        "wifi": null,
-        "airPurifier": null
+        "laundryMode": true,
+        "humidistat": true,
+        "continuousDrain": true,
+        "wifi": false,
+        "airPurifier": true
       },
-      "source": null
+      "source": "https://www.meaco.com/products/meacodry-arete-one-20l-dehumidifier-and-air-purifier"
     },
     "meaco-arete-one-25l": {
-      "type": null,
-      "litresPerDay": [],
-      "tankLitres": null,
-      "noiseDb": null,
-      "powerWatts": null,
+      "type": "compressor",
+      "litresPerDay": [
+        {
+          "value": 15,
+          "tempC": 27,
+          "rhPercent": 60
+        }
+      ],
+      "tankLitres": 4.8,
+      "noiseDb": 40,
+      "powerWatts": 267,
       "roomSize": {
         "maxM2": null,
-        "bedrooms": null
+        "bedrooms": 5
       },
-      "weightKg": null,
+      "weightKg": 16.2,
       "features": {
-        "laundryMode": null,
-        "humidistat": null,
-        "continuousDrain": null,
-        "wifi": null,
-        "airPurifier": null
+        "laundryMode": true,
+        "humidistat": true,
+        "continuousDrain": true,
+        "wifi": false,
+        "airPurifier": true
       },
-      "source": null
+      "source": "https://www.meaco.com/products/meacodry-arete-one-25l-dehumidifier-and-air-purifier"
     },
     "meaco-arete-one-6l": {
-      "type": null,
-      "litresPerDay": [],
-      "tankLitres": null,
-      "noiseDb": null,
-      "powerWatts": null,
+      "type": "compressor",
+      "litresPerDay": [
+        {
+          "value": 3.5,
+          "tempC": 27,
+          "rhPercent": 60
+        },
+        {
+          "value": 6.52,
+          "tempC": 30,
+          "rhPercent": 80
+        }
+      ],
+      "tankLitres": 1.8,
+      "noiseDb": 32,
+      "powerWatts": 101,
       "roomSize": {
         "maxM2": null,
-        "bedrooms": null
+        "bedrooms": 1
       },
-      "weightKg": null,
+      "weightKg": 8,
       "features": {
-        "laundryMode": null,
-        "humidistat": null,
-        "continuousDrain": null,
-        "wifi": null,
-        "airPurifier": null
+        "laundryMode": true,
+        "humidistat": true,
+        "continuousDrain": true,
+        "wifi": false,
+        "airPurifier": true
       },
-      "source": null
+      "source": "https://www.meaco.com/products/meacodry-arete-one-6l"
     },
     "meaco-arete-two-10l": {
-      "type": null,
-      "litresPerDay": [],
-      "tankLitres": null,
-      "noiseDb": null,
-      "powerWatts": null,
+      "type": "compressor",
+      "litresPerDay": [
+        {
+          "value": 6,
+          "tempC": 27,
+          "rhPercent": 60
+        }
+      ],
+      "tankLitres": 2.5,
+      "noiseDb": 35,
+      "powerWatts": 152,
       "roomSize": {
         "maxM2": null,
-        "bedrooms": null
+        "bedrooms": 2
       },
-      "weightKg": null,
+      "weightKg": 11,
       "features": {
-        "laundryMode": null,
-        "humidistat": null,
-        "continuousDrain": null,
-        "wifi": null,
-        "airPurifier": null
+        "laundryMode": true,
+        "humidistat": true,
+        "continuousDrain": true,
+        "wifi": true,
+        "airPurifier": true
       },
-      "source": null
+      "source": "https://www.meaco.com/products/meacodry-arete-two-10l-dual-dehumidifier-hepa-air-purifier"
     },
     "meaco-arete-two-12l": {
-      "type": null,
-      "litresPerDay": [],
-      "tankLitres": null,
-      "noiseDb": null,
-      "powerWatts": null,
+      "type": "compressor",
+      "litresPerDay": [
+        {
+          "value": 7.5,
+          "tempC": 27,
+          "rhPercent": 60
+        }
+      ],
+      "tankLitres": 2.5,
+      "noiseDb": 35,
+      "powerWatts": 155,
       "roomSize": {
         "maxM2": null,
-        "bedrooms": null
+        "bedrooms": 3
       },
-      "weightKg": null,
+      "weightKg": 11.3,
       "features": {
-        "laundryMode": null,
-        "humidistat": null,
-        "continuousDrain": null,
-        "wifi": null,
-        "airPurifier": null
+        "laundryMode": true,
+        "humidistat": true,
+        "continuousDrain": true,
+        "wifi": true,
+        "airPurifier": true
       },
-      "source": null
+      "source": "https://www.meaco.com/products/meacodry-arete-two-12l-dual-dehumidifier-hepa-air-purifier"
     },
     "meaco-arete-two-20l": {
-      "type": null,
-      "litresPerDay": [],
-      "tankLitres": null,
-      "noiseDb": null,
-      "powerWatts": null,
+      "type": "compressor",
+      "litresPerDay": [
+        {
+          "value": 12,
+          "tempC": 27,
+          "rhPercent": 60
+        }
+      ],
+      "tankLitres": 4.8,
+      "noiseDb": 38,
+      "powerWatts": 230,
       "roomSize": {
         "maxM2": null,
-        "bedrooms": null
+        "bedrooms": 4
       },
-      "weightKg": null,
+      "weightKg": 15.4,
       "features": {
-        "laundryMode": null,
-        "humidistat": null,
-        "continuousDrain": null,
-        "wifi": null,
-        "airPurifier": null
+        "laundryMode": true,
+        "humidistat": true,
+        "continuousDrain": true,
+        "wifi": true,
+        "airPurifier": true
       },
-      "source": null
+      "source": "https://www.meaco.com/products/meacodry-arete-two-20l-dual-dehumidifier-hepa-air-purifier"
     },
     "meaco-arete-two-25l": {
-      "type": null,
-      "litresPerDay": [],
-      "tankLitres": null,
-      "noiseDb": null,
-      "powerWatts": null,
+      "type": "compressor",
+      "litresPerDay": [
+        {
+          "value": 15,
+          "tempC": 27,
+          "rhPercent": 60
+        }
+      ],
+      "tankLitres": 4.8,
+      "noiseDb": 40,
+      "powerWatts": 290,
       "roomSize": {
         "maxM2": null,
-        "bedrooms": null
+        "bedrooms": 5
       },
-      "weightKg": null,
+      "weightKg": 16.1,
       "features": {
-        "laundryMode": null,
-        "humidistat": null,
-        "continuousDrain": null,
-        "wifi": null,
-        "airPurifier": null
+        "laundryMode": true,
+        "humidistat": true,
+        "continuousDrain": true,
+        "wifi": true,
+        "airPurifier": true
       },
-      "source": null
+      "source": "https://www.meaco.com/products/meacodry-arete-two-25l-dual-dehumidifier-hepa-air-purifier"
     },
     "meaco-dd8l": {
-      "type": null,
-      "litresPerDay": [],
-      "tankLitres": null,
-      "noiseDb": null,
-      "powerWatts": null,
+      "type": "desiccant",
+      "litresPerDay": [
+        {
+          "value": 7.5,
+          "tempC": 20,
+          "rhPercent": 60
+        }
+      ],
+      "tankLitres": 2,
+      "noiseDb": 39,
+      "powerWatts": 330,
       "roomSize": {
-        "maxM2": null,
+        "maxM2": 40,
         "bedrooms": null
       },
-      "weightKg": null,
+      "weightKg": 6.4,
       "features": {
-        "laundryMode": null,
-        "humidistat": null,
-        "continuousDrain": null,
-        "wifi": null,
-        "airPurifier": null
+        "laundryMode": true,
+        "humidistat": true,
+        "continuousDrain": true,
+        "wifi": false,
+        "airPurifier": false
       },
-      "source": null
+      "source": "https://www.meaco.com/products/meaco-dd8l-dehumidifier",
+      "notes": "Extraction at fan speed 2."
     },
     "meaco-dd8l-junior": {
       "type": null,
@@ -1094,24 +1312,31 @@
       "source": null
     },
     "meaco-dd8l-pro": {
-      "type": null,
-      "litresPerDay": [],
-      "tankLitres": null,
-      "noiseDb": null,
-      "powerWatts": null,
+      "type": "desiccant",
+      "litresPerDay": [
+        {
+          "value": 7.97,
+          "tempC": 20,
+          "rhPercent": 60
+        }
+      ],
+      "tankLitres": 2,
+      "noiseDb": 40,
+      "powerWatts": 231,
       "roomSize": {
         "maxM2": null,
-        "bedrooms": null
+        "bedrooms": 5
       },
-      "weightKg": null,
+      "weightKg": 8.7,
       "features": {
-        "laundryMode": null,
-        "humidistat": null,
-        "continuousDrain": null,
-        "wifi": null,
-        "airPurifier": null
+        "laundryMode": true,
+        "humidistat": true,
+        "continuousDrain": true,
+        "wifi": true,
+        "airPurifier": false
       },
-      "source": null
+      "source": "https://www.meaco.com/products/meaco-dd8l-pro",
+      "notes": "Has an ioniser, not an air purifier."
     },
     "meaco-dd8l-zambezi": {
       "type": null,
@@ -1134,44 +1359,63 @@
       "source": null
     },
     "meaco-platinum-12l": {
-      "type": null,
-      "litresPerDay": [],
-      "tankLitres": null,
-      "noiseDb": null,
-      "powerWatts": null,
+      "type": "compressor",
+      "litresPerDay": [
+        {
+          "value": 4.77,
+          "tempC": 20,
+          "rhPercent": 60
+        },
+        {
+          "value": 12,
+          "tempC": 30,
+          "rhPercent": 80
+        }
+      ],
+      "tankLitres": 2.5,
+      "noiseDb": 41,
+      "powerWatts": 157,
       "roomSize": {
         "maxM2": null,
-        "bedrooms": null
+        "bedrooms": 3
       },
-      "weightKg": null,
+      "weightKg": 9.9,
       "features": {
-        "laundryMode": null,
-        "humidistat": null,
-        "continuousDrain": null,
-        "wifi": null,
-        "airPurifier": null
+        "laundryMode": true,
+        "humidistat": true,
+        "continuousDrain": true,
+        "wifi": false,
+        "airPurifier": true
       },
-      "source": null
+      "source": "https://www.meaco.com/products/meaco-12l-low-energy-dehumidifier-and-air-purifier",
+      "notes": "Meaco sells it as the 12L Low Energy (Platinum Range), SKU MEACO12LLE. The page headline gives 4.77 L at 20°C/60%; its own table says 4.92. Air purification mode, HEPA filter optional."
     },
     "meaco-platinum-20l": {
-      "type": null,
-      "litresPerDay": [],
-      "tankLitres": null,
-      "noiseDb": null,
-      "powerWatts": null,
+      "type": "compressor",
+      "litresPerDay": [
+        {
+          "value": 8.48,
+          "tempC": 20,
+          "rhPercent": 60
+        }
+      ],
+      "tankLitres": 6,
+      "noiseDb": 46,
+      "powerWatts": 219,
       "roomSize": {
         "maxM2": null,
-        "bedrooms": null
+        "bedrooms": 4
       },
-      "weightKg": null,
+      "weightKg": 13.5,
       "features": {
-        "laundryMode": null,
-        "humidistat": null,
-        "continuousDrain": null,
-        "wifi": null,
-        "airPurifier": null
+        "laundryMode": true,
+        "humidistat": true,
+        "continuousDrain": true,
+        "wifi": false,
+        "airPurifier": true
       },
-      "source": null
+      "source": "https://www.meaco.com/products/meaco-20l-low-energy-dehumidifier-and-air-purifier",
+      "notes": "Meaco sells it as the 20L Low Energy (Platinum Range), SKU MEACO20LLE."
     },
     "olimpia-splendid-aquaria-s1-10-p": {
       "type": null,

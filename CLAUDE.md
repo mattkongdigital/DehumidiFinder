@@ -137,8 +137,25 @@ hand-written specs, and written to `site.json` at build time.
    published rating such as 30°C/80% and 27°C/60%), `tankLitres`, `noiseDb`,
    `powerWatts`, `roomSize` (`{ maxM2, bedrooms }`), `weightKg`, `features`
    (`laundryMode`, `humidistat`, `continuousDrain`, `wifi`, `airPurifier`) and
-   `source` (the spec sheet URL). `null` means not yet checked. Created empty
-   in step 2; step 3 fills it.
+   `source` (the spec sheet URL), plus an optional `notes` caveat. `null`
+   means not yet checked; `false` means the maker says no, or its spec list
+   covers that feature and does not have it. A rating with no published test
+   conditions keeps `tempC` and `rhPercent` null (Ebac's 4000 series, EcoAir
+   Summit S and Vesto). Noise is the quietest stated figure, power the highest
+   setting.
+
+   Filled so far (32 of 65, including all 10 models at two or more shops):
+   Meaco (meaco.com), EcoAir (ecoair.org; ecoair.co.uk does not answer) and
+   Ebac (ebac.com/sku/<part code>). Still null, and why:
+   - Ebac 15, 2250e, 2650e, 3850e: ebac.com returns 404 for their part codes.
+   - EcoAir DC14 MK2, DD WH10, and Meaco DD8L Junior, Zambezi: no current
+     product page on the maker's site. EcoAir DC18 MK2 has only a refurbished
+     listing on ecoair.org.
+   - Black+Decker, Brolin, Clarke, DLUX, Duux, Igenix, Olimpia Splendid,
+     Prem-I-Air, Woods: their makers' hosts are not on the cloud
+     environment's network allowlist yet.
+   Meaco's "Platinum" models are sold on meaco.com as the 12L and 20L Low
+   Energy (Platinum Range), SKUs MEACO12LLE and MEACO20LLE.
 8. **Build**: `build-site-data.js` writes `web/data/site.json`, an array of
    models with offers: `slug`, `path` (`/product/<slug>/`), `brand`,
    `brandSlug`, `model`, `display`, `eans`, `image`, `specs`, `offers` (one
@@ -377,7 +394,8 @@ One step per Claude Code session.
    filters, barcode lookups, `data/models.json` (65 models), `src/match.js`
    with its review file, and an empty `data/specs.json`.~~ Done.
 3. **Specs:** fill `data/specs.json` for those models from the makers' spec
-   sheets, starting with the models stocked at two or more shops.
+   sheets, starting with the models stocked at two or more shops. Meaco,
+   EcoAir and Ebac done; the smaller brands are left (see "Specs" above).
 4. **Pages:** product, type hub, use-case hub, brand hub and stores pages,
    the `/go/` redirects, plus the brand styling. URLs per `web/lib/urls.js`.
 5. **Tools:** the filter browser, running-cost calculator and price-history
