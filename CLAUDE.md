@@ -162,7 +162,8 @@ hand-written specs, and written to `site.json` at build time.
    - Olimpia Splendid: olimpiasplendid.com redirects to its US site; no UK
      page found.
    - Prem-I-Air: prem-i-air.co.uk redirects to electrovision.co.uk (its
-     owner), which is not on the allowlist.
+     owner, no Awin programme found), which answers every automated
+     request with a Cloudflare challenge (403).
    - Black+Decker: blackanddecker.co.uk covers tools only; the dehumidifiers
      come from a licensee whose site is not known yet.
    - Brolin: no maker site found.
