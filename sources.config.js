@@ -1,13 +1,57 @@
 // sources.config.js
 // The shops the site pulls prices from. One entry per shop:
 //
-//   { retailer: 'Shop Name', kind: 'shopify', baseUrl: 'https://shop.co.uk' }
+//   {
+//     retailer: 'Shop Name',
+//     kind: 'shopify',             // or 'woocommerce' (give it a `category`)
+//     baseUrl: 'https://shop.co.uk',
+//     approved: false,             // true once the shop has said yes by email
+//     keep: (product) => boolean,  // which raw products are dehumidifiers
+//   }
 //
-// kind is 'shopify' (a public /products.json) or 'woocommerce' (the public
-// Store API at /wp-json/wc/store/v1/products; give it a `category`, the shop's
-// dehumidifier category slug). An Awin feed (`kind: 'awin'`) comes later.
+// `keep` sees the raw Shopify product (product_type, tags, title, vendor), so
+// each shop is filtered on whatever it labels reliably. The rules every shop
+// shares (no accessories, spares, graded or returned units, or anything tagged
+// Discontinued) live in src/filter.js and run after it.
 //
-// Empty until build step 2. Ask each shop's permission before adding it, and
-// skip any whose terms ban it (Pro Breeze requires its Awin feed).
+// `approved` gates the deployed site. A shop with approved: false is pulled in
+// local builds only: the refresh workflow sets DF_APPROVED_ONLY=1 and leaves
+// it out entirely, so its prices never go live. Flip it to true when the shop
+// replies with permission.
 
-export const SOURCES = [];
+const hasTag = (p, re) => (p.tags || []).some((t) => re.test(t));
+
+export const SOURCES = [
+  {
+    retailer: 'Aircare Appliances',
+    kind: 'shopify',
+    baseUrl: 'https://aircareappliances.co.uk',
+    approved: false,
+    // Product types are "Compressor Dehumidifier", "Desiccant Dehumidifier",
+    // "Peltier Dehumidifier" and so on. "Dehumidifier Accessory" and the
+    // "Commercial Dehumidifier" range (trade units at £1,000+) are left out.
+    keep: (p) => {
+      const t = p.product_type || '';
+      return /dehumidifier/i.test(t) && !/accessory/i.test(t) && !/^commercial dehumidifier$/i.test(t.trim());
+    },
+  },
+  {
+    retailer: 'Atlantic Electrics',
+    kind: 'shopify',
+    baseUrl: 'https://www.atlanticelectrics.co.uk',
+    approved: false,
+    // product_type is empty here. The "Dehumidifiers" tag marks real
+    // dehumidifiers; portable air conditioners with a dehumidify mode carry
+    // "Air Conditioners" instead and are left out.
+    keep: (p) => hasTag(p, /^dehumidifiers$/i),
+  },
+  {
+    retailer: 'Stuart Westmoreland',
+    kind: 'shopify',
+    baseUrl: 'https://stuartwestmoreland.co.uk',
+    approved: false,
+    // Everything in the range is product_type "Dehumidifiers", replacement
+    // filters included; src/filter.js drops those by title.
+    keep: (p) => /^dehumidifiers?$/i.test((p.product_type || '').trim()),
+  },
+];

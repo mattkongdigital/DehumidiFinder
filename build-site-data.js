@@ -1,30 +1,40 @@
 // build-site-data.js
-// Resolve every source in sources.config.js, keep the dehumidifiers, and write
-// web/data/site.json, the single file the front end reads. This is the one
-// command the refresh workflow runs before `next build`.
+// Resolve every source in sources.config.js, keep the dehumidifiers, match
+// them to data/models.json, join data/specs.json, and write web/data/site.json,
+// the single file the front end reads. This is the one command the refresh
+// workflow runs before `next build`.
 //
-//   node build-site-data.js            # live fetch for every source
-//   DF_OFFLINE=1 node build-site-data.js   # no network (sample or empty build)
+//   node build-site-data.js                  # every source, approved or not
+//   DF_APPROVED_ONLY=1 node build-site-data.js   # approved sources only (CI)
+//   DF_OFFLINE=1 node build-site-data.js     # no network (sample or empty build)
 //
-// Build step 1 (scaffold) stops at the offers: there is no model list yet, so
-// site.json is an empty model list and the site is the holding page. Step 2
-// adds data/models.json and src/match.js, step 3 data/specs.json, and step 5
-// the price-history append. The plan is in CLAUDE.md under "Data pipeline".
+// Offers that match no model go to data/review.json (gitignored) and never
+// reach a page. The plan is in CLAUDE.md under "Data pipeline".
 
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { SOURCES } from './sources.config.js';
 import { fetchAllProducts, productsToOffers } from './src/adapters/shopify.js';
 import { fetchAllProducts as fetchWooProducts } from './src/adapters/woocommerce.js';
-import { loadProducts } from './src/product-cache.js';
+import { loadProducts, saveProducts } from './src/product-cache.js';
+import { addBarcodes } from './src/barcodes.js';
+import { keepProduct } from './src/filter.js';
+import { buildMatcher } from './src/match.js';
 
 const OFFLINE = process.env.DF_OFFLINE === '1';
 
+// Shops that have not yet given permission are pulled in local builds only.
+// The refresh workflow sets DF_APPROVED_ONLY=1, and any GitHub Actions run
+// defaults to it, so an unapproved shop's prices never deploy.
+const APPROVED_ONLY = process.env.DF_APPROVED_ONLY
+  ? process.env.DF_APPROVED_ONLY === '1'
+  : process.env.GITHUB_ACTIONS === 'true';
+
 // What a healthy live build looks like. A run under the floor is treated as a
-// fetch failure, not as the shops having sold out. 0 until there is a model
-// list to match against; raise it once the catalogue is real (Filmproof's
-// partial outage at its largest shop halved the site while every page still
-// rendered, which is worse than a failed build).
+// fetch failure, not as the shops having sold out. Raise it as the catalogue
+// grows (Filmproof's partial outage at its largest shop halved the site while
+// every page still rendered, which is worse than a failed build). It stays 0
+// while no shop is approved, since the deployed build then has no sources.
 const MIN_MODELS = Number(process.env.DF_MIN_MODELS || 0);
 
 // Shops allowed to contribute nothing, by retailer name, comma-separated: the
@@ -39,15 +49,8 @@ const MAY_BE_EMPTY = new Set(
 // after a successful deploy. See "State branch" in CLAUDE.md.
 const STATE_DIR = process.env.DF_STATE_DIR || './state';
 
-// Keep dehumidifiers, drop accessories (hoses, filters, spare tanks). Shops
-// label their catalogues differently, so the product type, tags and title
-// all count. Tightened per shop in build step 2.
-const ACCESSORY = /\b(hose|filter|spare|replacement|tank only|bracket|remote|cover)\b/i;
-const dehumidifierish = (o) =>
-  (/dehumidifier/i.test(o.productType || '') ||
-    (o.tags || []).some((t) => /dehumidifier/i.test(t)) ||
-    /dehumidifier/i.test(o.title || '')) &&
-  !ACCESSORY.test(o.title || '');
+const slugify = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const readJson = (f, fallback) => (existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')) : fallback);
 
 const fetchProducts = (src) => (src.kind === 'woocommerce'
   ? fetchWooProducts(src.baseUrl, { category: src.category })
@@ -61,26 +64,36 @@ async function resolveOffers(src) {
       if (!OFFLINE && src.baseUrl) {
         try {
           const cached = loadProducts(src.retailer);
-          const products = cached || await fetchProducts(src);
-          const offers = productsToOffers(products, { retailer: src.retailer, baseUrl: src.baseUrl }).filter(dehumidifierish);
-          console.log(`  ${src.retailer}: live${cached ? ' (cached pull)' : ''}, ${offers.length} dehumidifier offers`);
-          return { offers, live: true };
+          const all = cached || await fetchProducts(src);
+          if (!cached) saveProducts(src.retailer, all);
+          const kept = all.filter((p) => keepProduct(src, p));
+          // Only Shopify has the single-product endpoint with barcodes.
+          const bc = src.kind === 'shopify'
+            ? await addBarcodes(kept, { retailer: src.retailer, baseUrl: src.baseUrl })
+            : { fetched: 0, failed: 0 };
+          const offers = productsToOffers(kept, { retailer: src.retailer, baseUrl: src.baseUrl });
+          console.log(
+            `  ${src.retailer}: live${cached ? ' (cached pull)' : ''}, ${all.length} products, ` +
+            `${kept.length} dehumidifiers, ${offers.length} offers` +
+            (bc.fetched || bc.failed ? ` (${bc.fetched} barcode lookups${bc.failed ? `, ${bc.failed} failed` : ''})` : '')
+          );
+          return { offers, live: true, products: kept.length };
         } catch (e) {
           console.warn(`  ${src.retailer}: live fetch failed (${e.message})`);
         }
       }
       if (src.sample) {
-        const products = JSON.parse(readFileSync(src.sample, 'utf8')).products;
-        const offers = productsToOffers(products, { retailer: src.retailer, baseUrl: src.baseUrl || 'https://example.com' }).filter(dehumidifierish);
-        return { offers, live: false };
+        const products = JSON.parse(readFileSync(src.sample, 'utf8')).products.filter((p) => keepProduct(src, p));
+        const offers = productsToOffers(products, { retailer: src.retailer, baseUrl: src.baseUrl || 'https://example.com' });
+        return { offers, live: false, products: products.length };
       }
-      return { offers: [], live: false };
+      return { offers: [], live: false, products: 0 };
     }
     console.warn(`  ${src.retailer}: no adapter for kind "${src.kind}"; skipping`);
-    return { offers: [], live: false };
+    return { offers: [], live: false, products: 0 };
   } catch (e) {
     console.warn(`  ${src.retailer}: source error (${e.message}); skipping`);
-    return { offers: [], live: false };
+    return { offers: [], live: false, products: 0 };
   }
 }
 
@@ -95,13 +108,33 @@ function seedState() {
   }
 }
 
+// In stock first, each half cheapest first. The best price is the first
+// in-stock offer; a model with nothing in stock has no best price.
+const rankOffers = (a, b) => (b.inStock - a.inStock) || (a.price - b.price);
+
+// One offer per shop per model. A shop that lists a model twice (Aircare does)
+// or once per colour keeps its cheapest in-stock listing.
+function onePerShop(offers) {
+  const byShop = new Map();
+  for (const o of [...offers].sort(rankOffers)) if (!byShop.has(o.retailer)) byShop.set(o.retailer, o);
+  return [...byShop.values()].sort(rankOffers);
+}
+
 async function run() {
-  console.log(`Resolving ${SOURCES.length} sources${OFFLINE ? ' (offline mode)' : ''}...`);
+  const sources = SOURCES.filter((s) => !APPROVED_ONLY || s.approved);
+  const held = SOURCES.length - sources.length;
+  console.log(
+    `Resolving ${sources.length} sources${OFFLINE ? ' (offline mode)' : ''}` +
+    (held ? ` (${held} not yet approved, left out: DF_APPROVED_ONLY)` : '') + '...'
+  );
+
   const offers = [];
   const empty = [];
-  for (const src of SOURCES) {
-    const { offers: srcOffers } = await resolveOffers(src);
+  const perShop = [];
+  for (const src of sources) {
+    const { offers: srcOffers, products } = await resolveOffers(src);
     offers.push(...srcOffers);
+    perShop.push({ retailer: src.retailer, approved: !!src.approved, products, offers: srcOffers.length });
     if (srcOffers.length === 0 && !MAY_BE_EMPTY.has(src.retailer)) empty.push(src.retailer);
   }
 
@@ -117,9 +150,59 @@ async function run() {
     process.exit(1);
   }
 
-  // No model list until build step 2, so nothing is matched yet and every
-  // offer would go to the review file. The site renders the holding page.
+  // --- match ----------------------------------------------------------------
+  const catalogue = readJson('./data/models.json', []);
+  const specs = readJson('./data/specs.json', { models: {} }).models || {};
+  const match = buildMatcher(catalogue);
+
+  const matched = new Map();   // slug -> offers
+  const review = [];
+  const conflicts = [];
+  for (const o of offers) {
+    const r = match(o);
+    if (r.model) {
+      if (!matched.has(r.model.slug)) matched.set(r.model.slug, []);
+      matched.get(r.model.slug).push({ ...o, matchedVia: r.via });
+      if (r.conflict) conflicts.push({ retailer: o.retailer, title: o.title, url: o.url, matchedTo: r.model.slug, conflict: r.conflict });
+    } else {
+      review.push({
+        retailer: o.retailer, title: o.title, vendor: o.vendor, barcode: o.barcode,
+        price: o.price, inStock: o.inStock, productType: o.productType, url: o.url, reason: r.reason,
+      });
+    }
+  }
+
   const models = [];
+  for (const m of catalogue) {
+    const mo = matched.get(m.slug);
+    if (!mo) continue;
+    const ranked = onePerShop(mo).map((o) => ({
+      retailer: o.retailer,
+      retailerSlug: slugify(o.retailer),
+      title: o.title,
+      price: o.price,
+      inStock: o.inStock,
+      url: o.url,
+      barcode: o.barcode,
+      image: o.image,
+      matchedVia: o.matchedVia,
+    }));
+    const inStock = ranked.filter((o) => o.inStock);
+    models.push({
+      slug: m.slug,
+      path: `/product/${m.slug}/`,
+      brand: m.brand,
+      brandSlug: slugify(m.brand),
+      model: m.model,
+      display: `${m.brand} ${m.model}`,
+      eans: m.eans || [],
+      image: ranked.find((o) => o.image)?.image || null,
+      specs: specs[m.slug] || null,
+      offers: ranked,
+      best: inStock[0] ? { price: inStock[0].price, retailer: inStock[0].retailer } : null,
+      priceRange: inStock.length ? { low: inStock[0].price, high: inStock[inStock.length - 1].price } : null,
+    });
+  }
 
   if (!OFFLINE && models.length < MIN_MODELS) {
     console.error(
@@ -136,12 +219,34 @@ async function run() {
   // rather than at `next build` so it dates the data, not the deploy.
   writeFileSync('./web/data/meta.json', JSON.stringify({ updatedAt: new Date().toISOString() }) + '\n');
   // Lean index for client-side search (no offers, keeps it small).
-  const searchIndex = models.map((m) => ({ slug: m.slug, display: m.display, brand: m.brand, best: m.best }));
+  const searchIndex = models.map((m) => ({ slug: m.slug, path: m.path, display: m.display, brand: m.brand, best: m.best }));
   writeFileSync('./web/data/search-index.json', JSON.stringify(searchIndex) + '\n');
+
+  mkdirSync('./data', { recursive: true });
+  review.sort((a, b) => a.retailer.localeCompare(b.retailer) || a.title.localeCompare(b.title));
+  // `unmatched` never reaches a page; `conflicts` did match, on the title, but
+  // carry an EAN that belongs to another model, which is worth a look.
+  writeFileSync('./data/review.json', JSON.stringify({ unmatched: review, conflicts }, null, 2) + '\n');
 
   if (!OFFLINE) seedState();
 
-  console.log(`Wrote web/data/site.json: ${models.length} models, ${offers.length} offers fetched.`);
+  // --- report ---------------------------------------------------------------
+  console.log('\nPer shop:');
+  for (const s of perShop) {
+    const n = models.filter((m) => m.offers.some((o) => o.retailer === s.retailer)).length;
+    const unmatched = review.filter((r) => r.retailer === s.retailer).length;
+    console.log(`  ${s.retailer}${s.approved ? '' : ' (not approved)'}: ${s.products} dehumidifiers, ` +
+      `${s.offers} offers, ${n} models matched, ${unmatched} offers to review`);
+  }
+  const multi = models.filter((m) => m.offers.length >= 2);
+  console.log(`\nModels at two or more shops: ${multi.length}`);
+  for (const m of multi) console.log(`  ${m.display}: ${m.offers.map((o) => `${o.retailer} £${o.price.toFixed(2)}${o.inStock ? '' : ' (out)'}`).join(', ')}`);
+  if (conflicts.length) {
+    console.log(`\nEAN conflicts, matched on the title instead: ${conflicts.length}`);
+    for (const c of conflicts) console.log(`  ${c.retailer}: ${c.title} (${c.conflict})`);
+  }
+  console.log(`\nWrote web/data/site.json: ${models.length} models, ${offers.length} offers fetched, ` +
+    `${review.length} unmatched and ${conflicts.length} EAN conflicts in data/review.json.`);
 }
 
 run().catch((e) => { console.error(e); process.exit(1); });

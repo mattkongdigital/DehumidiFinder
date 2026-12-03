@@ -1,12 +1,13 @@
-import { SITE_URL, getModels } from '../lib/data';
+import { SITE_URL } from '../lib/data';
 
 export const dynamic = 'force-static';
 
-// Every route that exists goes here as it is built. Model pages are listed
-// from site.json, so a model that leaves the catalogue leaves the sitemap.
+// Every route that exists goes here as it is built. Product pages
+// (/product/<slug>/, from site.json) join it in build step 4 along with the
+// route that renders them: listing a URL before its page exists would send
+// crawlers to a 404.
 export default function sitemap() {
   const now = new Date();
   const urls = [''];
-  for (const m of getModels()) urls.push(`/dehumidifier/${m.slug}`);
   return urls.map((u) => ({ url: `${SITE_URL}${u}/`, lastModified: now, changeFrequency: 'daily' }));
 }

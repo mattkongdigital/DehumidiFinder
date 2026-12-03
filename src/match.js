@@ -1,0 +1,121 @@
+// match.js
+// Matches each offer to one model in data/models.json, or to none.
+//
+// Order of trust:
+//   1. EAN. The variant barcode, from the single-product endpoint (see
+//      src/barcodes.js), trusted only when it is 13 digits. A model lists every
+//      EAN it is sold under: makers re-issue them (Aircare sells the EcoAir
+//      DC12 MK3 under a different EAN from the other shops).
+//   2. Model code in the title, normalised ("DD1 Classic MK6", "DC12 MK3",
+//      "Arete One 20L"), and only when the brand agrees.
+//
+// SKUs are never used. Shops put their own codes there, an EAN, or the wrong
+// model's code (Aircare lists a DC12 MK3 under SKU "DC12 MK2").
+//
+// Anything that matches nothing, or two models equally well, is returned
+// unmatched with a reason, and build-site-data.js writes it to
+// data/review.json. It never reaches a page.
+
+// Brand spellings, normalised, mapped to one key. A model's `brand` in
+// models.json goes through the same function, so add a spelling here when a
+// shop writes a brand some new way.
+const BRAND_ALIASES = {
+  'ecoair': 'ecoair', 'eco air': 'ecoair',
+  'meaco': 'meaco', 'meacodry': 'meaco',
+  'black decker': 'black-decker', 'black and decker': 'black-decker', 'blackdecker': 'black-decker',
+  'ebac': 'ebac',
+  'duux': 'duux',
+  'woods': 'woods',
+  'igenix': 'igenix',
+  'brolin': 'brolin',
+  'prem i air': 'prem-i-air', 'premiair': 'prem-i-air',
+  'dlux': 'dlux', 'dlux dehumidifiers': 'dlux',
+  'olimpia splendid': 'olimpia-splendid',
+  'clarke': 'clarke',
+  'homcom': 'homcom',
+  'pro breeze': 'pro-breeze', 'probreeze': 'pro-breeze',
+};
+
+// Lowercase words and numbers only. Joins the spellings shops vary on:
+// "MK 6" / "Mk6" / "MK-6", "12 Litres" / "12L" / "12L/Day", "+" / "&" / "and".
+export function normalise(s) {
+  return ` ${String(s || '')} `
+    .toLowerCase()
+    .replace(/[+&]/g, ' ')
+    .replace(/[^a-z0-9.]+/g, ' ')
+    .replace(/(?<!\d)\.|\.(?!\d)/g, ' ')
+    .replace(/\bmk\s+(\d)/g, 'mk$1')
+    .replace(/\b(\d+(?:\.\d+)?)\s*(?:l|ltr|litre|litres|liter|liters)\b/g, '$1l')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+export function brandKey(s) {
+  const n = normalise(s);
+  if (BRAND_ALIASES[n]) return BRAND_ALIASES[n];
+  // Longest alias found at the start of the string ("Black and Decker 12
+  // Litre ..." -> black-decker).
+  let best = null;
+  for (const alias of Object.keys(BRAND_ALIASES)) {
+    if ((n === alias || n.startsWith(alias + ' ')) && (!best || alias.length > best.length)) best = alias;
+  }
+  return best ? BRAND_ALIASES[best] : null;
+}
+
+const isEan = (b) => typeof b === 'string' && /^\d{13}$/.test(b);
+
+// Does `needle` occur in `hay` as whole words?
+const hasWords = (hay, needle) => ` ${hay} `.includes(` ${needle} `);
+
+export function buildMatcher(models) {
+  const byEan = new Map();
+  for (const m of models) {
+    for (const e of m.eans || []) {
+      if (byEan.has(e) && byEan.get(e) !== m) throw new Error(`EAN ${e} is on two models: ${byEan.get(e).slug} and ${m.slug}`);
+      byEan.set(e, m);
+    }
+  }
+  const coded = models.map((m) => ({ m, brand: brandKey(m.brand), codes: (m.codes || []).map(normalise) }));
+
+  // Returns { model, via: 'ean' | 'code', conflict? } or { model: null, reason }.
+  //
+  // An EAN match is overruled when the title names a different model on its
+  // own. Shops copy barcodes between listings: Aircare gives its EcoAir Summit
+  // S the DC12 MK3's EAN, and its DD3 Simple the DD3 Slimline's. The offer
+  // then goes to the model its title names, and `conflict` records the clash
+  // for data/review.json.
+  return function match(offer) {
+    const byCode = matchCode(offer);
+    if (isEan(offer.barcode) && byEan.has(offer.barcode)) {
+      const m = byEan.get(offer.barcode);
+      if (byCode.model && byCode.model !== m) {
+        return { ...byCode, conflict: `EAN ${offer.barcode} is ${m.slug}, title says ${byCode.model.slug}` };
+      }
+      return { model: m, via: 'ean' };
+    }
+    return byCode;
+  };
+
+  function matchCode(offer) {
+    const title = normalise(offer.title);
+    const brand = brandKey(offer.vendor) || brandKey(offer.title);
+    let best = [];
+    let bestLen = 0;
+    for (const { m, brand: mb, codes } of coded) {
+      if (brand && mb && brand !== mb) continue;
+      if (!brand && !hasWords(title, normalise(m.brand))) continue;
+      for (const c of codes) {
+        if (!hasWords(title, c)) continue;
+        const len = c.split(' ').length;
+        if (len > bestLen) { best = [m]; bestLen = len; }
+        else if (len === bestLen && !best.includes(m)) best.push(m);
+      }
+    }
+    if (best.length === 1) return { model: best[0], via: 'code' };
+    if (best.length > 1) return { model: null, reason: `ambiguous: ${best.map((m) => m.slug).join(', ')}` };
+    return {
+      model: null,
+      reason: isEan(offer.barcode) ? `no model with EAN ${offer.barcode} or a matching code` : 'no EAN and no matching code',
+    };
+  }
+}

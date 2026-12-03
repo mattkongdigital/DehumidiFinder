@@ -1,0 +1,1317 @@
+{
+  "version": 1,
+  "fields": {
+    "_note": "Hand-entered from the maker spec sheet, never from a shop listing. null = not yet checked. Keyed by model slug from data/models.json.",
+    "type": "compressor | desiccant | mini | whole-house (the type hubs; mini = Peltier/thermo-electric)",
+    "litresPerDay": "[{ value, tempC, rhPercent }] one entry per rating the maker publishes, e.g. 30°C/80% RH and 27°C/60% RH",
+    "tankLitres": "water tank capacity, litres",
+    "noiseDb": "quietest stated noise level, dB(A)",
+    "powerWatts": "rated power draw, W (desiccants: the highest setting)",
+    "roomSize": "{ maxM2, bedrooms } as the maker states it; either may be null",
+    "weightKg": "kg",
+    "features": "laundryMode, humidistat, continuousDrain, wifi, airPurifier: true | false | null",
+    "source": "URL of the spec sheet the figures came from"
+  },
+  "models": {
+    "black-decker-bxeh60008gb": {
+      "type": null,
+      "litresPerDay": [],
+      "tankLitres": null,
+      "noiseDb": null,
+      "powerWatts": null,
+      "roomSize": {
+        "maxM2": null,
+        "bedrooms": null
+      },
+      "weightKg": null,
+      "features": {
+        "laundryMode": null,
+        "humidistat": null,
+        "continuousDrain": null,
+        "wifi": null,
+        "airPurifier": null
+      },
+      "source": null
+    },
+    "black-decker-bxeh60016gb": {
+      "type": null,
+      "litresPerDay": [],
+      "tankLitres": null,
+      "noiseDb": null,
+      "powerWatts": null,
+      "roomSize": {
+        "maxM2": null,
+        "bedrooms": null
+      },
+      "weightKg": null,
+      "features": {
+        "laundryMode": null,
+        "humidistat": null,
+        "continuousDrain": null,
+        "wifi": null,
+        "airPurifier": null
+      },
+      "source": null
+    },
+    "brolin-br10c-mk3": {
+      "type": null,
+      "litresPerDay": [],
+      "tankLitres": null,
+      "noiseDb": null,
+      "powerWatts": null,
+      "roomSize": {
+        "maxM2": null,
+        "bedrooms": null
+      },
+      "weightKg": null,
+      "features": {
+        "laundryMode": null,
+        "humidistat": null,
+        "continuousDrain": null,
+        "wifi": null,
+        "airPurifier": null
+      },
+      "source": null
+    },
+    "brolin-br20c-mk2": {
+      "type": null,
+      "litresPerDay": [],
+      "tankLitres": null,
+      "noiseDb": null,
+      "powerWatts": null,
+      "roomSize": {
+        "maxM2": null,
+        "bedrooms": null
+      },
+      "weightKg": null,
+      "features": {
+        "laundryMode": null,
+        "humidistat": null,
+        "continuousDrain": null,
+        "wifi": null,
+        "airPurifier": null
+      },
+      "source": null
+    },
+    "brolin-br7dd": {
+      "type": null,
+      "litresPerDay": [],
+      "tankLitres": null,
+      "noiseDb": null,
+      "powerWatts": null,
+      "roomSize": {
+        "maxM2": null,
+        "bedrooms": null
+      },
+      "weightKg": null,
+      "features": {
+        "laundryMode": null,
+        "humidistat": null,
+        "continuousDrain": null,
+        "wifi": null,
+        "airPurifier": null
+      },
+      "source": null
+    },
+    "clarke-dh10l": {
+      "type": null,
+      "litresPerDay": [],
+      "tankLitres": null,
+      "noiseDb": null,
+      "powerWatts": null,
+      "roomSize": {
+        "maxM2": null,
+        "bedrooms": null
+      },
+      "weightKg": null,
+      "features": {
+        "laundryMode": null,
+        "humidistat": null,
+        "continuousDrain": null,
+        "wifi": null,
+        "airPurifier": null
+      },
+      "source": null
+    },
+    "clarke-dh20l": {
+      "type": null,
+      "litresPerDay": [],
+      "tankLitres": null,
+      "noiseDb": null,
+      "powerWatts": null,
+      "roomSize": {
+        "maxM2": null,
+        "bedrooms": null
+      },
+      "weightKg": null,
+      "features": {
+        "laundryMode": null,
+        "humidistat": null,
+        "continuousDrain": null,
+        "wifi": null,
+        "airPurifier": null
+      },
+      "source": null
+    },
+    "clarke-dh30l": {
+      "type": null,
+      "litresPerDay": [],
+      "tankLitres": null,
+      "noiseDb": null,
+      "powerWatts": null,
+      "roomSize": {
+        "maxM2": null,
+        "bedrooms": null
+      },
+      "weightKg": null,
+      "features": {
+        "laundryMode": null,
+        "humidistat": null,
+        "continuousDrain": null,
+        "wifi": null,
+        "airPurifier": null
+      },
+      "source": null
+    },
+    "dlux-12": {
+      "type": null,
+      "litresPerDay": [],
+      "tankLitres": null,
+      "noiseDb": null,
+      "powerWatts": null,
+      "roomSize": {
+        "maxM2": null,
+        "bedrooms": null
+      },
+      "weightKg": null,
+      "features": {
+        "laundryMode": null,
+        "humidistat": null,
+        "continuousDrain": null,
+        "wifi": null,
+        "airPurifier": null
+      },
+      "source": null
+    },
+    "dlux-20": {
+      "type": null,
+      "litresPerDay": [],
+      "tankLitres": null,
+      "noiseDb": null,
+      "powerWatts": null,
+      "roomSize": {
+        "maxM2": null,
+        "bedrooms": null
+      },
+      "weightKg": null,
+      "features": {
+        "laundryMode": null,
+        "humidistat": null,
+        "continuousDrain": null,
+        "wifi": null,
+        "airPurifier": null
+      },
+      "source": null
+    },
+    "duux-bora-smart-20l": {
+      "type": null,
+      "litresPerDay": [],
+      "tankLitres": null,
+      "noiseDb": null,
+      "powerWatts": null,
+      "roomSize": {
+        "maxM2": null,
+        "bedrooms": null
+      },
+      "weightKg": null,
+      "features": {
+        "laundryMode": null,
+        "humidistat": null,
+        "continuousDrain": null,
+        "wifi": null,
+        "airPurifier": null
+      },
+      "source": null
+    },
+    "duux-bora-smart-30l": {
+      "type": null,
+      "litresPerDay": [],
+      "tankLitres": null,
+      "noiseDb": null,
+      "powerWatts": null,
+      "roomSize": {
+        "maxM2": null,
+        "bedrooms": null
+      },
+      "weightKg": null,
+      "features": {
+        "laundryMode": null,
+        "humidistat": null,
+        "continuousDrain": null,
+        "wifi": null,
+        "airPurifier": null
+      },
+      "source": null
+    },
+    "ebac-15": {
+      "type": null,
+      "litresPerDay": [],
+      "tankLitres": null,
+      "noiseDb": null,
+      "powerWatts": null,
+      "roomSize": {
+        "maxM2": null,
+        "bedrooms": null
+      },
+      "weightKg": null,
+      "features": {
+        "laundryMode": null,
+        "humidistat": null,
+        "continuousDrain": null,
+        "wifi": null,
+        "airPurifier": null
+      },
+      "source": null
+    },
+    "ebac-2250e": {
+      "type": null,
+      "litresPerDay": [],
+      "tankLitres": null,
+      "noiseDb": null,
+      "powerWatts": null,
+      "roomSize": {
+        "maxM2": null,
+        "bedrooms": null
+      },
+      "weightKg": null,
+      "features": {
+        "laundryMode": null,
+        "humidistat": null,
+        "continuousDrain": null,
+        "wifi": null,
+        "airPurifier": null
+      },
+      "source": null
+    },
+    "ebac-2650e": {
+      "type": null,
+      "litresPerDay": [],
+      "tankLitres": null,
+      "noiseDb": null,
+      "powerWatts": null,
+      "roomSize": {
+        "maxM2": null,
+        "bedrooms": null
+      },
+      "weightKg": null,
+      "features": {
+        "laundryMode": null,
+        "humidistat": null,
+        "continuousDrain": null,
+        "wifi": null,
+        "airPurifier": null
+      },
+      "source": null
+    },
+    "ebac-3850e": {
+      "type": null,
+      "litresPerDay": [],
+      "tankLitres": null,
+      "noiseDb": null,
+      "powerWatts": null,
+      "roomSize": {
+        "maxM2": null,
+        "bedrooms": null
+      },
+      "weightKg": null,
+      "features": {
+        "laundryMode": null,
+        "humidistat": null,
+        "continuousDrain": null,
+        "wifi": null,
+        "airPurifier": null
+      },
+      "source": null
+    },
+    "ebac-4250": {
+      "type": null,
+      "litresPerDay": [],
+      "tankLitres": null,
+      "noiseDb": null,
+      "powerWatts": null,
+      "roomSize": {
+        "maxM2": null,
+        "bedrooms": null
+      },
+      "weightKg": null,
+      "features": {
+        "laundryMode": null,
+        "humidistat": null,
+        "continuousDrain": null,
+        "wifi": null,
+        "airPurifier": null
+      },
+      "source": null
+    },
+    "ebac-4650": {
+      "type": null,
+      "litresPerDay": [],
+      "tankLitres": null,
+      "noiseDb": null,
+      "powerWatts": null,
+      "roomSize": {
+        "maxM2": null,
+        "bedrooms": null
+      },
+      "weightKg": null,
+      "features": {
+        "laundryMode": null,
+        "humidistat": null,
+        "continuousDrain": null,
+        "wifi": null,
+        "airPurifier": null
+      },
+      "source": null
+    },
+    "ebac-4850": {
+      "type": null,
+      "litresPerDay": [],
+      "tankLitres": null,
+      "noiseDb": null,
+      "powerWatts": null,
+      "roomSize": {
+        "maxM2": null,
+        "bedrooms": null
+      },
+      "weightKg": null,
+      "features": {
+        "laundryMode": null,
+        "humidistat": null,
+        "continuousDrain": null,
+        "wifi": null,
+        "airPurifier": null
+      },
+      "source": null
+    },
+    "ebac-powerdri-18": {
+      "type": null,
+      "litresPerDay": [],
+      "tankLitres": null,
+      "noiseDb": null,
+      "powerWatts": null,
+      "roomSize": {
+        "maxM2": null,
+        "bedrooms": null
+      },
+      "weightKg": null,
+      "features": {
+        "laundryMode": null,
+        "humidistat": null,
+        "continuousDrain": null,
+        "wifi": null,
+        "airPurifier": null
+      },
+      "source": null
+    },
+    "ecoair-dc12-mk3": {
+      "type": null,
+      "litresPerDay": [],
+      "tankLitres": null,
+      "noiseDb": null,
+      "powerWatts": null,
+      "roomSize": {
+        "maxM2": null,
+        "bedrooms": null
+      },
+      "weightKg": null,
+      "features": {
+        "laundryMode": null,
+        "humidistat": null,
+        "continuousDrain": null,
+        "wifi": null,
+        "airPurifier": null
+      },
+      "source": null
+    },
+    "ecoair-dc14-mk2": {
+      "type": null,
+      "litresPerDay": [],
+      "tankLitres": null,
+      "noiseDb": null,
+      "powerWatts": null,
+      "roomSize": {
+        "maxM2": null,
+        "bedrooms": null
+      },
+      "weightKg": null,
+      "features": {
+        "laundryMode": null,
+        "humidistat": null,
+        "continuousDrain": null,
+        "wifi": null,
+        "airPurifier": null
+      },
+      "source": null
+    },
+    "ecoair-dc18-mk2": {
+      "type": null,
+      "litresPerDay": [],
+      "tankLitres": null,
+      "noiseDb": null,
+      "powerWatts": null,
+      "roomSize": {
+        "maxM2": null,
+        "bedrooms": null
+      },
+      "weightKg": null,
+      "features": {
+        "laundryMode": null,
+        "humidistat": null,
+        "continuousDrain": null,
+        "wifi": null,
+        "airPurifier": null
+      },
+      "source": null
+    },
+    "ecoair-dc26": {
+      "type": null,
+      "litresPerDay": [],
+      "tankLitres": null,
+      "noiseDb": null,
+      "powerWatts": null,
+      "roomSize": {
+        "maxM2": null,
+        "bedrooms": null
+      },
+      "weightKg": null,
+      "features": {
+        "laundryMode": null,
+        "humidistat": null,
+        "continuousDrain": null,
+        "wifi": null,
+        "airPurifier": null
+      },
+      "source": null
+    },
+    "ecoair-dd1-classic-mk6": {
+      "type": null,
+      "litresPerDay": [],
+      "tankLitres": null,
+      "noiseDb": null,
+      "powerWatts": null,
+      "roomSize": {
+        "maxM2": null,
+        "bedrooms": null
+      },
+      "weightKg": null,
+      "features": {
+        "laundryMode": null,
+        "humidistat": null,
+        "continuousDrain": null,
+        "wifi": null,
+        "airPurifier": null
+      },
+      "source": null
+    },
+    "ecoair-dd1-mini": {
+      "type": null,
+      "litresPerDay": [],
+      "tankLitres": null,
+      "noiseDb": null,
+      "powerWatts": null,
+      "roomSize": {
+        "maxM2": null,
+        "bedrooms": null
+      },
+      "weightKg": null,
+      "features": {
+        "laundryMode": null,
+        "humidistat": null,
+        "continuousDrain": null,
+        "wifi": null,
+        "airPurifier": null
+      },
+      "source": null
+    },
+    "ecoair-dd1-simple-mk3": {
+      "type": null,
+      "litresPerDay": [],
+      "tankLitres": null,
+      "noiseDb": null,
+      "powerWatts": null,
+      "roomSize": {
+        "maxM2": null,
+        "bedrooms": null
+      },
+      "weightKg": null,
+      "features": {
+        "laundryMode": null,
+        "humidistat": null,
+        "continuousDrain": null,
+        "wifi": null,
+        "airPurifier": null
+      },
+      "source": null
+    },
+    "ecoair-dd128": {
+      "type": null,
+      "litresPerDay": [],
+      "tankLitres": null,
+      "noiseDb": null,
+      "powerWatts": null,
+      "roomSize": {
+        "maxM2": null,
+        "bedrooms": null
+      },
+      "weightKg": null,
+      "features": {
+        "laundryMode": null,
+        "humidistat": null,
+        "continuousDrain": null,
+        "wifi": null,
+        "airPurifier": null
+      },
+      "source": null
+    },
+    "ecoair-dd2-simple": {
+      "type": null,
+      "litresPerDay": [],
+      "tankLitres": null,
+      "noiseDb": null,
+      "powerWatts": null,
+      "roomSize": {
+        "maxM2": null,
+        "bedrooms": null
+      },
+      "weightKg": null,
+      "features": {
+        "laundryMode": null,
+        "humidistat": null,
+        "continuousDrain": null,
+        "wifi": null,
+        "airPurifier": null
+      },
+      "source": null
+    },
+    "ecoair-dd3-classic-mk3": {
+      "type": null,
+      "litresPerDay": [],
+      "tankLitres": null,
+      "noiseDb": null,
+      "powerWatts": null,
+      "roomSize": {
+        "maxM2": null,
+        "bedrooms": null
+      },
+      "weightKg": null,
+      "features": {
+        "laundryMode": null,
+        "humidistat": null,
+        "continuousDrain": null,
+        "wifi": null,
+        "airPurifier": null
+      },
+      "source": null
+    },
+    "ecoair-dd3-classic-slimline": {
+      "type": null,
+      "litresPerDay": [],
+      "tankLitres": null,
+      "noiseDb": null,
+      "powerWatts": null,
+      "roomSize": {
+        "maxM2": null,
+        "bedrooms": null
+      },
+      "weightKg": null,
+      "features": {
+        "laundryMode": null,
+        "humidistat": null,
+        "continuousDrain": null,
+        "wifi": null,
+        "airPurifier": null
+      },
+      "source": null
+    },
+    "ecoair-dd3-simple": {
+      "type": null,
+      "litresPerDay": [],
+      "tankLitres": null,
+      "noiseDb": null,
+      "powerWatts": null,
+      "roomSize": {
+        "maxM2": null,
+        "bedrooms": null
+      },
+      "weightKg": null,
+      "features": {
+        "laundryMode": null,
+        "humidistat": null,
+        "continuousDrain": null,
+        "wifi": null,
+        "airPurifier": null
+      },
+      "source": null
+    },
+    "ecoair-ddwh10": {
+      "type": null,
+      "litresPerDay": [],
+      "tankLitres": null,
+      "noiseDb": null,
+      "powerWatts": null,
+      "roomSize": {
+        "maxM2": null,
+        "bedrooms": null
+      },
+      "weightKg": null,
+      "features": {
+        "laundryMode": null,
+        "humidistat": null,
+        "continuousDrain": null,
+        "wifi": null,
+        "airPurifier": null
+      },
+      "source": null
+    },
+    "ecoair-piccola": {
+      "type": null,
+      "litresPerDay": [],
+      "tankLitres": null,
+      "noiseDb": null,
+      "powerWatts": null,
+      "roomSize": {
+        "maxM2": null,
+        "bedrooms": null
+      },
+      "weightKg": null,
+      "features": {
+        "laundryMode": null,
+        "humidistat": null,
+        "continuousDrain": null,
+        "wifi": null,
+        "airPurifier": null
+      },
+      "source": null
+    },
+    "ecoair-summit-s": {
+      "type": null,
+      "litresPerDay": [],
+      "tankLitres": null,
+      "noiseDb": null,
+      "powerWatts": null,
+      "roomSize": {
+        "maxM2": null,
+        "bedrooms": null
+      },
+      "weightKg": null,
+      "features": {
+        "laundryMode": null,
+        "humidistat": null,
+        "continuousDrain": null,
+        "wifi": null,
+        "airPurifier": null
+      },
+      "source": null
+    },
+    "ecoair-vesto": {
+      "type": null,
+      "litresPerDay": [],
+      "tankLitres": null,
+      "noiseDb": null,
+      "powerWatts": null,
+      "roomSize": {
+        "maxM2": null,
+        "bedrooms": null
+      },
+      "weightKg": null,
+      "features": {
+        "laundryMode": null,
+        "humidistat": null,
+        "continuousDrain": null,
+        "wifi": null,
+        "airPurifier": null
+      },
+      "source": null
+    },
+    "igenix-ig9813": {
+      "type": null,
+      "litresPerDay": [],
+      "tankLitres": null,
+      "noiseDb": null,
+      "powerWatts": null,
+      "roomSize": {
+        "maxM2": null,
+        "bedrooms": null
+      },
+      "weightKg": null,
+      "features": {
+        "laundryMode": null,
+        "humidistat": null,
+        "continuousDrain": null,
+        "wifi": null,
+        "airPurifier": null
+      },
+      "source": null
+    },
+    "igenix-ig9821": {
+      "type": null,
+      "litresPerDay": [],
+      "tankLitres": null,
+      "noiseDb": null,
+      "powerWatts": null,
+      "roomSize": {
+        "maxM2": null,
+        "bedrooms": null
+      },
+      "weightKg": null,
+      "features": {
+        "laundryMode": null,
+        "humidistat": null,
+        "continuousDrain": null,
+        "wifi": null,
+        "airPurifier": null
+      },
+      "source": null
+    },
+    "igenix-ig9830": {
+      "type": null,
+      "litresPerDay": [],
+      "tankLitres": null,
+      "noiseDb": null,
+      "powerWatts": null,
+      "roomSize": {
+        "maxM2": null,
+        "bedrooms": null
+      },
+      "weightKg": null,
+      "features": {
+        "laundryMode": null,
+        "humidistat": null,
+        "continuousDrain": null,
+        "wifi": null,
+        "airPurifier": null
+      },
+      "source": null
+    },
+    "igenix-ig9851": {
+      "type": null,
+      "litresPerDay": [],
+      "tankLitres": null,
+      "noiseDb": null,
+      "powerWatts": null,
+      "roomSize": {
+        "maxM2": null,
+        "bedrooms": null
+      },
+      "weightKg": null,
+      "features": {
+        "laundryMode": null,
+        "humidistat": null,
+        "continuousDrain": null,
+        "wifi": null,
+        "airPurifier": null
+      },
+      "source": null
+    },
+    "igenix-igdh020w": {
+      "type": null,
+      "litresPerDay": [],
+      "tankLitres": null,
+      "noiseDb": null,
+      "powerWatts": null,
+      "roomSize": {
+        "maxM2": null,
+        "bedrooms": null
+      },
+      "weightKg": null,
+      "features": {
+        "laundryMode": null,
+        "humidistat": null,
+        "continuousDrain": null,
+        "wifi": null,
+        "airPurifier": null
+      },
+      "source": null
+    },
+    "meaco-abc-10l": {
+      "type": null,
+      "litresPerDay": [],
+      "tankLitres": null,
+      "noiseDb": null,
+      "powerWatts": null,
+      "roomSize": {
+        "maxM2": null,
+        "bedrooms": null
+      },
+      "weightKg": null,
+      "features": {
+        "laundryMode": null,
+        "humidistat": null,
+        "continuousDrain": null,
+        "wifi": null,
+        "airPurifier": null
+      },
+      "source": null
+    },
+    "meaco-abc-12l": {
+      "type": null,
+      "litresPerDay": [],
+      "tankLitres": null,
+      "noiseDb": null,
+      "powerWatts": null,
+      "roomSize": {
+        "maxM2": null,
+        "bedrooms": null
+      },
+      "weightKg": null,
+      "features": {
+        "laundryMode": null,
+        "humidistat": null,
+        "continuousDrain": null,
+        "wifi": null,
+        "airPurifier": null
+      },
+      "source": null
+    },
+    "meaco-arete-one-10l": {
+      "type": null,
+      "litresPerDay": [],
+      "tankLitres": null,
+      "noiseDb": null,
+      "powerWatts": null,
+      "roomSize": {
+        "maxM2": null,
+        "bedrooms": null
+      },
+      "weightKg": null,
+      "features": {
+        "laundryMode": null,
+        "humidistat": null,
+        "continuousDrain": null,
+        "wifi": null,
+        "airPurifier": null
+      },
+      "source": null
+    },
+    "meaco-arete-one-12l": {
+      "type": null,
+      "litresPerDay": [],
+      "tankLitres": null,
+      "noiseDb": null,
+      "powerWatts": null,
+      "roomSize": {
+        "maxM2": null,
+        "bedrooms": null
+      },
+      "weightKg": null,
+      "features": {
+        "laundryMode": null,
+        "humidistat": null,
+        "continuousDrain": null,
+        "wifi": null,
+        "airPurifier": null
+      },
+      "source": null
+    },
+    "meaco-arete-one-20l": {
+      "type": null,
+      "litresPerDay": [],
+      "tankLitres": null,
+      "noiseDb": null,
+      "powerWatts": null,
+      "roomSize": {
+        "maxM2": null,
+        "bedrooms": null
+      },
+      "weightKg": null,
+      "features": {
+        "laundryMode": null,
+        "humidistat": null,
+        "continuousDrain": null,
+        "wifi": null,
+        "airPurifier": null
+      },
+      "source": null
+    },
+    "meaco-arete-one-25l": {
+      "type": null,
+      "litresPerDay": [],
+      "tankLitres": null,
+      "noiseDb": null,
+      "powerWatts": null,
+      "roomSize": {
+        "maxM2": null,
+        "bedrooms": null
+      },
+      "weightKg": null,
+      "features": {
+        "laundryMode": null,
+        "humidistat": null,
+        "continuousDrain": null,
+        "wifi": null,
+        "airPurifier": null
+      },
+      "source": null
+    },
+    "meaco-arete-one-6l": {
+      "type": null,
+      "litresPerDay": [],
+      "tankLitres": null,
+      "noiseDb": null,
+      "powerWatts": null,
+      "roomSize": {
+        "maxM2": null,
+        "bedrooms": null
+      },
+      "weightKg": null,
+      "features": {
+        "laundryMode": null,
+        "humidistat": null,
+        "continuousDrain": null,
+        "wifi": null,
+        "airPurifier": null
+      },
+      "source": null
+    },
+    "meaco-arete-two-10l": {
+      "type": null,
+      "litresPerDay": [],
+      "tankLitres": null,
+      "noiseDb": null,
+      "powerWatts": null,
+      "roomSize": {
+        "maxM2": null,
+        "bedrooms": null
+      },
+      "weightKg": null,
+      "features": {
+        "laundryMode": null,
+        "humidistat": null,
+        "continuousDrain": null,
+        "wifi": null,
+        "airPurifier": null
+      },
+      "source": null
+    },
+    "meaco-arete-two-12l": {
+      "type": null,
+      "litresPerDay": [],
+      "tankLitres": null,
+      "noiseDb": null,
+      "powerWatts": null,
+      "roomSize": {
+        "maxM2": null,
+        "bedrooms": null
+      },
+      "weightKg": null,
+      "features": {
+        "laundryMode": null,
+        "humidistat": null,
+        "continuousDrain": null,
+        "wifi": null,
+        "airPurifier": null
+      },
+      "source": null
+    },
+    "meaco-arete-two-20l": {
+      "type": null,
+      "litresPerDay": [],
+      "tankLitres": null,
+      "noiseDb": null,
+      "powerWatts": null,
+      "roomSize": {
+        "maxM2": null,
+        "bedrooms": null
+      },
+      "weightKg": null,
+      "features": {
+        "laundryMode": null,
+        "humidistat": null,
+        "continuousDrain": null,
+        "wifi": null,
+        "airPurifier": null
+      },
+      "source": null
+    },
+    "meaco-arete-two-25l": {
+      "type": null,
+      "litresPerDay": [],
+      "tankLitres": null,
+      "noiseDb": null,
+      "powerWatts": null,
+      "roomSize": {
+        "maxM2": null,
+        "bedrooms": null
+      },
+      "weightKg": null,
+      "features": {
+        "laundryMode": null,
+        "humidistat": null,
+        "continuousDrain": null,
+        "wifi": null,
+        "airPurifier": null
+      },
+      "source": null
+    },
+    "meaco-dd8l": {
+      "type": null,
+      "litresPerDay": [],
+      "tankLitres": null,
+      "noiseDb": null,
+      "powerWatts": null,
+      "roomSize": {
+        "maxM2": null,
+        "bedrooms": null
+      },
+      "weightKg": null,
+      "features": {
+        "laundryMode": null,
+        "humidistat": null,
+        "continuousDrain": null,
+        "wifi": null,
+        "airPurifier": null
+      },
+      "source": null
+    },
+    "meaco-dd8l-junior": {
+      "type": null,
+      "litresPerDay": [],
+      "tankLitres": null,
+      "noiseDb": null,
+      "powerWatts": null,
+      "roomSize": {
+        "maxM2": null,
+        "bedrooms": null
+      },
+      "weightKg": null,
+      "features": {
+        "laundryMode": null,
+        "humidistat": null,
+        "continuousDrain": null,
+        "wifi": null,
+        "airPurifier": null
+      },
+      "source": null
+    },
+    "meaco-dd8l-pro": {
+      "type": null,
+      "litresPerDay": [],
+      "tankLitres": null,
+      "noiseDb": null,
+      "powerWatts": null,
+      "roomSize": {
+        "maxM2": null,
+        "bedrooms": null
+      },
+      "weightKg": null,
+      "features": {
+        "laundryMode": null,
+        "humidistat": null,
+        "continuousDrain": null,
+        "wifi": null,
+        "airPurifier": null
+      },
+      "source": null
+    },
+    "meaco-dd8l-zambezi": {
+      "type": null,
+      "litresPerDay": [],
+      "tankLitres": null,
+      "noiseDb": null,
+      "powerWatts": null,
+      "roomSize": {
+        "maxM2": null,
+        "bedrooms": null
+      },
+      "weightKg": null,
+      "features": {
+        "laundryMode": null,
+        "humidistat": null,
+        "continuousDrain": null,
+        "wifi": null,
+        "airPurifier": null
+      },
+      "source": null
+    },
+    "meaco-platinum-12l": {
+      "type": null,
+      "litresPerDay": [],
+      "tankLitres": null,
+      "noiseDb": null,
+      "powerWatts": null,
+      "roomSize": {
+        "maxM2": null,
+        "bedrooms": null
+      },
+      "weightKg": null,
+      "features": {
+        "laundryMode": null,
+        "humidistat": null,
+        "continuousDrain": null,
+        "wifi": null,
+        "airPurifier": null
+      },
+      "source": null
+    },
+    "meaco-platinum-20l": {
+      "type": null,
+      "litresPerDay": [],
+      "tankLitres": null,
+      "noiseDb": null,
+      "powerWatts": null,
+      "roomSize": {
+        "maxM2": null,
+        "bedrooms": null
+      },
+      "weightKg": null,
+      "features": {
+        "laundryMode": null,
+        "humidistat": null,
+        "continuousDrain": null,
+        "wifi": null,
+        "airPurifier": null
+      },
+      "source": null
+    },
+    "olimpia-splendid-aquaria-s1-10-p": {
+      "type": null,
+      "litresPerDay": [],
+      "tankLitres": null,
+      "noiseDb": null,
+      "powerWatts": null,
+      "roomSize": {
+        "maxM2": null,
+        "bedrooms": null
+      },
+      "weightKg": null,
+      "features": {
+        "laundryMode": null,
+        "humidistat": null,
+        "continuousDrain": null,
+        "wifi": null,
+        "airPurifier": null
+      },
+      "source": null
+    },
+    "olimpia-splendid-aquaria-s1-14-p": {
+      "type": null,
+      "litresPerDay": [],
+      "tankLitres": null,
+      "noiseDb": null,
+      "powerWatts": null,
+      "roomSize": {
+        "maxM2": null,
+        "bedrooms": null
+      },
+      "weightKg": null,
+      "features": {
+        "laundryMode": null,
+        "humidistat": null,
+        "continuousDrain": null,
+        "wifi": null,
+        "airPurifier": null
+      },
+      "source": null
+    },
+    "prem-i-air-eh1930": {
+      "type": null,
+      "litresPerDay": [],
+      "tankLitres": null,
+      "noiseDb": null,
+      "powerWatts": null,
+      "roomSize": {
+        "maxM2": null,
+        "bedrooms": null
+      },
+      "weightKg": null,
+      "features": {
+        "laundryMode": null,
+        "humidistat": null,
+        "continuousDrain": null,
+        "wifi": null,
+        "airPurifier": null
+      },
+      "source": null
+    },
+    "prem-i-air-eh1932": {
+      "type": null,
+      "litresPerDay": [],
+      "tankLitres": null,
+      "noiseDb": null,
+      "powerWatts": null,
+      "roomSize": {
+        "maxM2": null,
+        "bedrooms": null
+      },
+      "weightKg": null,
+      "features": {
+        "laundryMode": null,
+        "humidistat": null,
+        "continuousDrain": null,
+        "wifi": null,
+        "airPurifier": null
+      },
+      "source": null
+    },
+    "prem-i-air-eh1934": {
+      "type": null,
+      "litresPerDay": [],
+      "tankLitres": null,
+      "noiseDb": null,
+      "powerWatts": null,
+      "roomSize": {
+        "maxM2": null,
+        "bedrooms": null
+      },
+      "weightKg": null,
+      "features": {
+        "laundryMode": null,
+        "humidistat": null,
+        "continuousDrain": null,
+        "wifi": null,
+        "airPurifier": null
+      },
+      "source": null
+    },
+    "prem-i-air-eh1936": {
+      "type": null,
+      "litresPerDay": [],
+      "tankLitres": null,
+      "noiseDb": null,
+      "powerWatts": null,
+      "roomSize": {
+        "maxM2": null,
+        "bedrooms": null
+      },
+      "weightKg": null,
+      "features": {
+        "laundryMode": null,
+        "humidistat": null,
+        "continuousDrain": null,
+        "wifi": null,
+        "airPurifier": null
+      },
+      "source": null
+    },
+    "woods-mrd20gw": {
+      "type": null,
+      "litresPerDay": [],
+      "tankLitres": null,
+      "noiseDb": null,
+      "powerWatts": null,
+      "roomSize": {
+        "maxM2": null,
+        "bedrooms": null
+      },
+      "weightKg": null,
+      "features": {
+        "laundryMode": null,
+        "humidistat": null,
+        "continuousDrain": null,
+        "wifi": null,
+        "airPurifier": null
+      },
+      "source": null
+    }
+  }
+}

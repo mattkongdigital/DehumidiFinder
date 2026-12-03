@@ -1,0 +1,660 @@
+[
+  {
+    "slug": "black-decker-bxeh60008gb",
+    "brand": "Black+Decker",
+    "model": "BXEH60008GB 30L",
+    "eans": [
+      "5056462319322"
+    ],
+    "codes": [
+      "bxeh60008gb"
+    ]
+  },
+  {
+    "slug": "black-decker-bxeh60016gb",
+    "brand": "Black+Decker",
+    "model": "BXEH60016GB 12L",
+    "eans": [
+      "5056462362311"
+    ],
+    "codes": [
+      "bxeh60016gb"
+    ]
+  },
+  {
+    "slug": "brolin-br10c-mk3",
+    "brand": "Brolin",
+    "model": "BR10C Mk3",
+    "eans": [],
+    "codes": [
+      "br10c mk3"
+    ]
+  },
+  {
+    "slug": "brolin-br20c-mk2",
+    "brand": "Brolin",
+    "model": "BR20C Mk2",
+    "eans": [],
+    "codes": [
+      "br20c mk2"
+    ]
+  },
+  {
+    "slug": "brolin-br7dd",
+    "brand": "Brolin",
+    "model": "BR7DD",
+    "eans": [],
+    "codes": [
+      "br7dd"
+    ]
+  },
+  {
+    "slug": "clarke-dh10l",
+    "brand": "Clarke",
+    "model": "DH10L",
+    "eans": [
+      "5016086252870"
+    ],
+    "codes": [
+      "dh10l"
+    ]
+  },
+  {
+    "slug": "clarke-dh20l",
+    "brand": "Clarke",
+    "model": "DH20L",
+    "eans": [
+      "5016086252863"
+    ],
+    "codes": [
+      "dh20l"
+    ]
+  },
+  {
+    "slug": "clarke-dh30l",
+    "brand": "Clarke",
+    "model": "DH30L",
+    "eans": [
+      "5016086253723"
+    ],
+    "codes": [
+      "dh30l"
+    ]
+  },
+  {
+    "slug": "dlux-12",
+    "brand": "DLUX",
+    "model": "DLUX-12",
+    "eans": [],
+    "codes": [
+      "dlux 12"
+    ]
+  },
+  {
+    "slug": "dlux-20",
+    "brand": "DLUX",
+    "model": "DLUX-20",
+    "eans": [],
+    "codes": [
+      "dlux 20"
+    ]
+  },
+  {
+    "slug": "duux-bora-smart-20l",
+    "brand": "Duux",
+    "model": "Bora Smart 20L",
+    "eans": [
+      "8716164987492"
+    ],
+    "codes": [
+      "bora smart 20l",
+      "dxdh20uk"
+    ]
+  },
+  {
+    "slug": "duux-bora-smart-30l",
+    "brand": "Duux",
+    "model": "Bora Smart 30L",
+    "eans": [
+      "8716164994575"
+    ],
+    "codes": [
+      "bora smart 30l",
+      "dxdh30uk"
+    ]
+  },
+  {
+    "slug": "ebac-15",
+    "brand": "Ebac",
+    "model": "15",
+    "eans": [
+      "5015608307951"
+    ],
+    "codes": [
+      "de65zwh",
+      "ebac 15 dehumidifier"
+    ]
+  },
+  {
+    "slug": "ebac-2250e",
+    "brand": "Ebac",
+    "model": "2250e",
+    "eans": [
+      "5015608307036"
+    ],
+    "codes": [
+      "2250e"
+    ]
+  },
+  {
+    "slug": "ebac-2650e",
+    "brand": "Ebac",
+    "model": "2650e",
+    "eans": [
+      "5015608308491"
+    ],
+    "codes": [
+      "2650e"
+    ]
+  },
+  {
+    "slug": "ebac-3850e",
+    "brand": "Ebac",
+    "model": "3850e",
+    "eans": [
+      "5015608307739"
+    ],
+    "codes": [
+      "3850e"
+    ]
+  },
+  {
+    "slug": "ebac-4250",
+    "brand": "Ebac",
+    "model": "4250",
+    "eans": [
+      "5060690453789"
+    ],
+    "codes": [
+      "4250"
+    ]
+  },
+  {
+    "slug": "ebac-4650",
+    "brand": "Ebac",
+    "model": "4650",
+    "eans": [
+      "5015608309887"
+    ],
+    "codes": [
+      "4650"
+    ]
+  },
+  {
+    "slug": "ebac-4850",
+    "brand": "Ebac",
+    "model": "4850",
+    "eans": [
+      "5015608309894"
+    ],
+    "codes": [
+      "4850"
+    ]
+  },
+  {
+    "slug": "ebac-powerdri-18",
+    "brand": "Ebac",
+    "model": "PowerDri 18",
+    "eans": [
+      "5015608306275"
+    ],
+    "codes": [
+      "powerdri 18"
+    ]
+  },
+  {
+    "slug": "ecoair-dc12-mk3",
+    "brand": "EcoAir",
+    "model": "DC12 MK3",
+    "eans": [
+      "5051462013430"
+    ],
+    "codes": [
+      "dc12 mk3"
+    ]
+  },
+  {
+    "slug": "ecoair-dc14-mk2",
+    "brand": "EcoAir",
+    "model": "DC14 MK2",
+    "eans": [],
+    "codes": [
+      "dc14 mk2"
+    ]
+  },
+  {
+    "slug": "ecoair-dc18-mk2",
+    "brand": "EcoAir",
+    "model": "DC18 MK2",
+    "eans": [
+      "5051462013423"
+    ],
+    "codes": [
+      "dc18 mk2"
+    ]
+  },
+  {
+    "slug": "ecoair-dc26",
+    "brand": "EcoAir",
+    "model": "DC26",
+    "eans": [
+      "5051462013492"
+    ],
+    "codes": [
+      "dc26"
+    ]
+  },
+  {
+    "slug": "ecoair-dd1-classic-mk6",
+    "brand": "EcoAir",
+    "model": "DD1 Classic MK6",
+    "eans": [
+      "5051462008450",
+      "5051462013393",
+      "5051462008528"
+    ],
+    "codes": [
+      "dd1 classic mk6"
+    ]
+  },
+  {
+    "slug": "ecoair-dd1-mini",
+    "brand": "EcoAir",
+    "model": "DD1 Mini",
+    "eans": [
+      "5051462008597"
+    ],
+    "codes": [
+      "dd1 mini"
+    ]
+  },
+  {
+    "slug": "ecoair-dd1-simple-mk3",
+    "brand": "EcoAir",
+    "model": "DD1 Simple MK3",
+    "eans": [
+      "5051462013386",
+      "5051462008481"
+    ],
+    "codes": [
+      "dd1 simple mk3"
+    ]
+  },
+  {
+    "slug": "ecoair-dd128",
+    "brand": "EcoAir",
+    "model": "DD128",
+    "eans": [
+      "5051462008498"
+    ],
+    "codes": [
+      "dd128"
+    ]
+  },
+  {
+    "slug": "ecoair-dd2-simple",
+    "brand": "EcoAir",
+    "model": "DD2 Simple",
+    "eans": [],
+    "codes": [
+      "dd2 simple"
+    ]
+  },
+  {
+    "slug": "ecoair-dd3-classic-mk3",
+    "brand": "EcoAir",
+    "model": "DD3 Classic MK3",
+    "eans": [],
+    "codes": [
+      "dd3 classic mk3"
+    ]
+  },
+  {
+    "slug": "ecoair-dd3-classic-slimline",
+    "brand": "EcoAir",
+    "model": "DD3 Classic Slimline",
+    "eans": [
+      "5051462013508"
+    ],
+    "codes": [
+      "dd3 slimline",
+      "dd3 classic slimline"
+    ]
+  },
+  {
+    "slug": "ecoair-dd3-simple",
+    "brand": "EcoAir",
+    "model": "DD3 Simple",
+    "eans": [],
+    "codes": [
+      "dd3 simple"
+    ]
+  },
+  {
+    "slug": "ecoair-ddwh10",
+    "brand": "EcoAir",
+    "model": "DDWH10",
+    "eans": [],
+    "codes": [
+      "ddwh10"
+    ]
+  },
+  {
+    "slug": "ecoair-piccola",
+    "brand": "EcoAir",
+    "model": "Piccola",
+    "eans": [],
+    "codes": [
+      "piccola"
+    ]
+  },
+  {
+    "slug": "ecoair-summit-s",
+    "brand": "EcoAir",
+    "model": "Summit S",
+    "eans": [],
+    "codes": [
+      "summit s"
+    ]
+  },
+  {
+    "slug": "ecoair-vesto",
+    "brand": "EcoAir",
+    "model": "Vesto",
+    "eans": [
+      "5051462001789"
+    ],
+    "codes": [
+      "vesto"
+    ]
+  },
+  {
+    "slug": "igenix-ig9813",
+    "brand": "Igenix",
+    "model": "IG9813",
+    "eans": [],
+    "codes": [
+      "ig9813"
+    ]
+  },
+  {
+    "slug": "igenix-ig9821",
+    "brand": "Igenix",
+    "model": "IG9821",
+    "eans": [],
+    "codes": [
+      "ig9821"
+    ]
+  },
+  {
+    "slug": "igenix-ig9830",
+    "brand": "Igenix",
+    "model": "IG9830",
+    "eans": [],
+    "codes": [
+      "ig9830"
+    ]
+  },
+  {
+    "slug": "igenix-ig9851",
+    "brand": "Igenix",
+    "model": "IG9851",
+    "eans": [
+      "5016368065518"
+    ],
+    "codes": [
+      "ig9851"
+    ]
+  },
+  {
+    "slug": "igenix-igdh020w",
+    "brand": "Igenix",
+    "model": "IGDH020W",
+    "eans": [],
+    "codes": [
+      "igdh020w"
+    ]
+  },
+  {
+    "slug": "meaco-abc-10l",
+    "brand": "Meaco",
+    "model": "MeacoDry ABC 10L",
+    "eans": [],
+    "codes": [
+      "abc 10l"
+    ]
+  },
+  {
+    "slug": "meaco-abc-12l",
+    "brand": "Meaco",
+    "model": "MeacoDry ABC 12L",
+    "eans": [],
+    "codes": [
+      "abc 12l"
+    ]
+  },
+  {
+    "slug": "meaco-arete-one-10l",
+    "brand": "Meaco",
+    "model": "MeacoDry Arete One 10L",
+    "eans": [
+      "5060409602927"
+    ],
+    "codes": [
+      "arete one 10l"
+    ]
+  },
+  {
+    "slug": "meaco-arete-one-12l",
+    "brand": "Meaco",
+    "model": "MeacoDry Arete One 12L",
+    "eans": [
+      "5060409602934"
+    ],
+    "codes": [
+      "arete one 12l"
+    ]
+  },
+  {
+    "slug": "meaco-arete-one-20l",
+    "brand": "Meaco",
+    "model": "MeacoDry Arete One 20L",
+    "eans": [
+      "5060409601739"
+    ],
+    "codes": [
+      "arete one 20l"
+    ]
+  },
+  {
+    "slug": "meaco-arete-one-25l",
+    "brand": "Meaco",
+    "model": "MeacoDry Arete One 25L",
+    "eans": [
+      "5060409601760"
+    ],
+    "codes": [
+      "arete one 25l"
+    ]
+  },
+  {
+    "slug": "meaco-arete-one-6l",
+    "brand": "Meaco",
+    "model": "MeacoDry Arete One 6L",
+    "eans": [],
+    "codes": [
+      "arete one 6l"
+    ]
+  },
+  {
+    "slug": "meaco-arete-two-10l",
+    "brand": "Meaco",
+    "model": "MeacoDry Arete Two 10L",
+    "eans": [],
+    "codes": [
+      "arete two 10l"
+    ]
+  },
+  {
+    "slug": "meaco-arete-two-12l",
+    "brand": "Meaco",
+    "model": "MeacoDry Arete Two 12L",
+    "eans": [],
+    "codes": [
+      "arete two 12l"
+    ]
+  },
+  {
+    "slug": "meaco-arete-two-20l",
+    "brand": "Meaco",
+    "model": "MeacoDry Arete Two 20L",
+    "eans": [
+      "5060409604266"
+    ],
+    "codes": [
+      "arete two 20l"
+    ]
+  },
+  {
+    "slug": "meaco-arete-two-25l",
+    "brand": "Meaco",
+    "model": "MeacoDry Arete Two 25L",
+    "eans": [],
+    "codes": [
+      "arete two 25l"
+    ]
+  },
+  {
+    "slug": "meaco-dd8l",
+    "brand": "Meaco",
+    "model": "DD8L",
+    "eans": [],
+    "codes": [
+      "dd8l"
+    ]
+  },
+  {
+    "slug": "meaco-dd8l-junior",
+    "brand": "Meaco",
+    "model": "DD8L Junior",
+    "eans": [],
+    "codes": [
+      "dd8l junior"
+    ]
+  },
+  {
+    "slug": "meaco-dd8l-pro",
+    "brand": "Meaco",
+    "model": "DD8L Pro",
+    "eans": [
+      "5060409605195"
+    ],
+    "codes": [
+      "dd8l pro"
+    ]
+  },
+  {
+    "slug": "meaco-dd8l-zambezi",
+    "brand": "Meaco",
+    "model": "DD8L Zambezi",
+    "eans": [],
+    "codes": [
+      "dd8l zambezi"
+    ]
+  },
+  {
+    "slug": "meaco-platinum-12l",
+    "brand": "Meaco",
+    "model": "Platinum 12L",
+    "eans": [],
+    "codes": [
+      "platinum 12l"
+    ]
+  },
+  {
+    "slug": "meaco-platinum-20l",
+    "brand": "Meaco",
+    "model": "Platinum 20L",
+    "eans": [],
+    "codes": [
+      "platinum 20l"
+    ]
+  },
+  {
+    "slug": "olimpia-splendid-aquaria-s1-10-p",
+    "brand": "Olimpia Splendid",
+    "model": "Aquaria S1 10 P",
+    "eans": [],
+    "codes": [
+      "aquaria s1 10 p"
+    ]
+  },
+  {
+    "slug": "olimpia-splendid-aquaria-s1-14-p",
+    "brand": "Olimpia Splendid",
+    "model": "Aquaria S1 14 P",
+    "eans": [],
+    "codes": [
+      "aquaria s1 14 p"
+    ]
+  },
+  {
+    "slug": "prem-i-air-eh1930",
+    "brand": "Prem-I-Air",
+    "model": "EH1930",
+    "eans": [],
+    "codes": [
+      "eh1930"
+    ]
+  },
+  {
+    "slug": "prem-i-air-eh1932",
+    "brand": "Prem-I-Air",
+    "model": "EH1932",
+    "eans": [],
+    "codes": [
+      "eh1932"
+    ]
+  },
+  {
+    "slug": "prem-i-air-eh1934",
+    "brand": "Prem-I-Air",
+    "model": "EH1934",
+    "eans": [],
+    "codes": [
+      "eh1934"
+    ]
+  },
+  {
+    "slug": "prem-i-air-eh1936",
+    "brand": "Prem-I-Air",
+    "model": "EH1936",
+    "eans": [
+      "5021196846826"
+    ],
+    "codes": [
+      "eh1936"
+    ]
+  },
+  {
+    "slug": "woods-mrd20gw",
+    "brand": "Woods",
+    "model": "MRD20GW",
+    "eans": [
+      "7332857501922"
+    ],
+    "codes": [
+      "mrd20gw"
+    ]
+  }
+]
