@@ -51,7 +51,10 @@ cd web && npm install && npm run build # static site in web/out
 
 Behind an HTTPS proxy (a Claude Code cloud session), Node's built-in fetch
 ignores `HTTPS_PROXY` unless the run sets `NODE_USE_ENV_PROXY=1` (Node 22.21+).
-The cloud environment's network allowlist must include each shop's host.
+The cloud environment ("dehumidifinder") allows every site, so no host needs
+adding. That makes the Awin rule under "Specs" a written rule, not a network
+block: never fetch Meaco, Duux, DLUX or Air Con Centre pages until the owner
+has approached them.
 
 Locally, `npx serve web/out` (or any static server) shows the export as Pages
 will. The workflow writes `CNAME` and `.nojekyll` into `web/out` after the
@@ -283,8 +286,7 @@ to `main` clutters history and collides with PRs. Locally there is usually no
    `approved: false` until it says yes.
 2. Check which platform answers: `/products.json` (Shopify) or
    `/wp-json/wc/store/v1/products` (WooCommerce). Anything else needs its own
-   adapter; there is no scraping of shop pages. In a cloud session, add its
-   host to the environment's network allowlist first.
+   adapter; there is no scraping of shop pages.
 3. Write its `keep` rule from what it labels reliably (product type or tags),
    build, and read its line in the log and `data/review.json`. Add models,
    EANs or code spellings to `data/models.json` until its real dehumidifiers
