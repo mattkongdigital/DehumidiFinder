@@ -4,12 +4,9 @@
 
 import { getModels } from './data';
 import { TYPE_HUBS, USE_CASE_HUBS, MIN_HUB_PRODUCTS, hubPath, productPath, brandPath } from './urls';
+import { maxLitres } from './format';
 
-// The best published capacity, whatever its test conditions, or null.
-export function maxLitres(specs) {
-  const rated = (specs?.litresPerDay || []).map((r) => r.value).filter((v) => v != null);
-  return rated.length ? Math.max(...rated) : null;
-}
+export { maxLitres };
 
 // Use cases come from the specs, so a model with an empty spec entry sits in
 // no use-case hub until its specs are filled. A rule only ever reads a value
@@ -129,3 +126,21 @@ export function alternativesTo(model, n = 3) {
 }
 
 export { productPath };
+
+// What a client component needs to list and filter a model, and no more:
+// the full model (every offer, the price history) would be serialised into
+// each hub page's payload.
+export function leanModel(m) {
+  const { source, notes, ...specs } = m.specs || {};
+  return {
+    slug: m.slug,
+    path: m.path,
+    display: m.display,
+    brand: m.brand,
+    image: m.image,
+    specs: m.specs ? specs : null,
+    best: m.best,
+    shops: m.offers.length,
+    lowestSince: m.history?.lowestSince || null,
+  };
+}

@@ -11,3 +11,13 @@ export const GA_ID = (process.env.NEXT_PUBLIC_GA_ID || 'G-H8EMCDWJCJ').trim();
 // Analytics (and with it the cookie banner) is on when either ID is set. With
 // both empty, no script loads, no cookies are set and no banner shows.
 export const ANALYTICS_ON = Boolean(GTM_ID || GA_ID);
+
+// The calculator's default electricity price, in pence per kWh including VAT:
+// the Ofgem price cap's average unit rate for direct debit. Update it by hand
+// when the cap changes (every January, April, July and October), with the
+// dates it covers. Pages say which period the rate is for.
+export const UNIT_RATE = {
+  pence: 26.32,
+  from: '2026-10-01',
+  to: '2026-12-31',
+};

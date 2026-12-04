@@ -1,6 +1,6 @@
 import { SITE_URL, getModels } from '../lib/data';
 import { getHubs, getPublishedBrands } from '../lib/catalogue';
-import { HUBS_PATH, BRANDS_PATH, STORES_PATH } from '../lib/urls';
+import { HUBS_PATH, BRANDS_PATH, STORES_PATH, CALCULATOR_PATH } from '../lib/urls';
 
 export const dynamic = 'force-static';
 
@@ -11,7 +11,7 @@ export default function sitemap() {
   const models = getModels();
   const paths = ['/'];
   if (models.length) {
-    paths.push(HUBS_PATH, STORES_PATH);
+    paths.push(HUBS_PATH, STORES_PATH, CALCULATOR_PATH);
     paths.push(...getHubs().map((h) => h.path));
     const brands = getPublishedBrands();
     if (brands.length) paths.push(BRANDS_PATH, ...brands.map((b) => b.path));

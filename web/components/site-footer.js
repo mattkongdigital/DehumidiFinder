@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { CookieSettingsLink } from './cookie-consent';
 import { getModels } from '../lib/data';
 import { getHubs } from '../lib/catalogue';
-import { STORES_PATH } from '../lib/urls';
+import { STORES_PATH, CALCULATOR_PATH } from '../lib/urls';
 
 // Columns list only pages that exist: published hubs, then the stores page.
 // Links to the legal pages (/disclosure/, /privacy/, /terms/) are added with
@@ -35,6 +35,7 @@ export function SiteFooter() {
         )}
         <div className="foot-col">
           <strong>About</strong>
+          {hasModels && <Link href={CALCULATOR_PATH}>Running cost calculator</Link>}
           {hasModels && <Link href={STORES_PATH}>Stores and prices</Link>}
           <CookieSettingsLink />
         </div>

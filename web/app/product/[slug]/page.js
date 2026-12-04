@@ -2,8 +2,10 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getModels, getModel, getUpdatedAt, gbp, SITE_URL } from '../../../lib/data';
 import { hubsOf, primaryHub, alternativesTo } from '../../../lib/catalogue';
-import { HUBS_PATH, goPath, GO_REL, productPath } from '../../../lib/urls';
-import { specRows, specSummary, featureList, hasSpecs, plural, longDate } from '../../../lib/format';
+import { HUBS_PATH, CALCULATOR_PATH, goPath, GO_REL, productPath } from '../../../lib/urls';
+import { UNIT_RATE } from '../../../lib/config';
+import { specRows, specSummary, featureList, hasSpecs, plural, longDate, dayDate, penceAnHour, money } from '../../../lib/format';
+import { PriceChart } from '../../../components/price-chart';
 import { Breadcrumbs } from '../../../components/breadcrumbs';
 import { ProductImage } from '../../../components/product-image';
 import { staticParams } from '../../../lib/static-params';
@@ -67,6 +69,10 @@ export default function ProductPage({ params }) {
   const summary = specSummary(m.specs);
   const badges = featureList(m.specs).filter((f) => f === 'Laundry mode' || f === 'Humidistat');
   const updated = getUpdatedAt();
+  const hist = m.history;
+  // The chart needs a week of prices to say anything.
+  const chartable = hist && hist.points.length >= 7;
+  const watts = m.specs?.powerWatts;
   const crumbs = [
     { name: 'Home', href: '/' },
     { name: 'Dehumidifiers', href: HUBS_PATH },
@@ -87,8 +93,9 @@ export default function ProductPage({ params }) {
         </div>
 
         <div className="product-info">
-          {badges.length > 0 && (
+          {(badges.length > 0 || hist?.lowestSince) && (
             <div className="product-badges">
+              {hist?.lowestSince && <span className="badge badge-deal">Lowest price since {dayDate(hist.lowestSince)}</span>}
               {badges.map((b) => <span key={b} className="badge badge-plain">{b}</span>)}
             </div>
           )}
@@ -120,6 +127,12 @@ export default function ProductPage({ params }) {
           <p className="caption" style={{ marginTop: 'var(--space-2)' }}>
             Prices are from each retailer’s own site. The cheapest in-stock price is listed first. Retailers can change prices at any time, so check the final price before you buy.
           </p>
+          {watts != null && (
+            <p className="running">
+              Costs up to <strong className="tabular">{money(penceAnHour(watts, UNIT_RATE.pence))}</strong> an hour to run at {UNIT_RATE.pence}p per kWh.{' '}
+              <Link href={`${CALCULATOR_PATH}?model=${m.slug}`}>Work out your running cost</Link>
+            </p>
+          )}
         </div>
       </section>
 
@@ -157,6 +170,35 @@ export default function ProductPage({ params }) {
           </div>
         )}
       </section>
+
+      {hist && (
+        <section className="wrap section">
+          <h2>Price history</h2>
+          {chartable ? (
+            <>
+              <p className="muted small" style={{ marginBottom: 'var(--space-3)' }}>
+                The lowest in-stock price each day since {dayDate(hist.points[0].d, true)}: between <strong className="tabular">{gbp(hist.low)}</strong> and <strong className="tabular">{gbp(hist.high)}</strong> over the last 90 days.
+              </p>
+              <PriceChart points={hist.points} />
+              <details className="chart-table">
+                <summary>Show prices as a table</summary>
+                <table className="specs">
+                  <thead><tr><th scope="col">Day</th><th scope="col">Lowest price</th></tr></thead>
+                  <tbody>
+                    {[...hist.points].reverse().map((x) => (
+                      <tr key={x.d}><th scope="row">{dayDate(x.d, true)}</th><td className="tabular">{gbp(x.p)}</td></tr>
+                    ))}
+                  </tbody>
+                </table>
+              </details>
+            </>
+          ) : (
+            <p className="muted">
+              We started recording this model’s lowest price on {dayDate(hist.points[0].d, true)}. A chart appears once we have a week of prices.
+            </p>
+          )}
+        </section>
+      )}
 
       {alts.length > 0 && (
         <section className="wrap section">

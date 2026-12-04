@@ -173,13 +173,22 @@ hand-written specs, and written to `site.json` at build time.
    models with offers: `slug`, `path` (`/product/<slug>/`), `brand`,
    `brandSlug`, `model`, `display`, `eans`, `image`, `specs`, `offers` (one
    per shop, in-stock first, each half cheapest first), `best` (cheapest
-   in-stock offer, or null) and `priceRange`. Also `web/data/search-index.json`
+   in-stock offer, or null), `priceRange` and `history` (step 9, or null). Also `web/data/search-index.json`
    and `web/data/meta.json` (when prices were pulled). The log ends with a
    per-shop count, the models stocked at two or more shops, and any EAN
    conflicts.
-9. **Price history**: each run appends the day's lowest price per model to
-   `history.json` on the `catalogue-state` branch, used for price charts and a
-   "good price" flag.
+9. **Price history** (`src/history.js`): each live run records each model's
+   best in-stock price for the UK calendar day in `history.json` on the
+   `catalogue-state` branch, as `{ version: 1, models: { <slug>: {
+   "YYYY-MM-DD": price } } }`. A second run on the same day keeps the lower
+   price, so no day is recorded twice; a day with nothing in stock records
+   nothing; an offline run only reads. Each model's `history` in `site.json`
+   holds its last 365 days of `points` (`{ d, p }`), the 90-day `low` and
+   `high`, and `lowestSince`: the first day of the window when today's price
+   is the lowest recorded in the last 90 days, the window holds 30 or more
+   recorded days, and something in it was dearer (so a flat price never
+   flags). Product pages chart the points once there are 7, and show
+   `lowestSince` as an amber "Lowest price since" badge, also on list rows.
 
 ### Stores
 
@@ -256,8 +265,8 @@ catalogue while every page still rendered:
 ### State branch
 
 `catalogue-state` is an orphan branch holding the only data that survives
-from one build to the next: `history.json` (`{ version: 1, models: {} }` until
-step 5 fills it). Only the refresh workflow writes it, and only after a
+from one build to the next: `history.json` (see "Price history" above; it
+stays `{ version: 1, models: {} }` while no shop is approved). Only the refresh workflow writes it, and only after a
 successful deploy, so a failed deploy never records a day twice. A
 `GITHUB_TOKEN` push starts no workflow, so the commit cannot loop.
 
@@ -291,17 +300,17 @@ URLs follow the site taxonomy. Paths are built in `web/lib/urls.js` only.
 | --- | --- | --- |
 | Home | `/` | Holding page while the catalogue is empty; otherwise problem and type tiles, the models stocked at the most shops, brands. Later price drops |
 | All dehumidifiers | `/dehumidifiers/` | Problem and type tiles, then every model |
-| Type hub | `/dehumidifiers/{type}/`: `compressor`, `desiccant`, `mini`, `whole-house` | Model list (cheapest in stock first) and buying advice now; filters (step 5), FAQs and guide links later |
+| Type hub | `/dehumidifiers/{type}/`: `compressor`, `desiccant`, `mini`, `whole-house` | Filterable model list (cheapest in stock first) and buying advice now; FAQs and guide links later |
 | Use-case hub | `/dehumidifiers/{use-case}/`: launch with `drying-clothes`, `mould-and-condensation`, `bedroom`, `caravan-boat` | As a type hub |
 | Capacity, feature or price landing | `/dehumidifiers/{n}l/`, `/dehumidifiers/quiet/`, `/dehumidifiers/under-100/` | Later, only with proven search demand |
-| Product | `/product/{brand}-{model}/` (e.g. `/product/ecoair-dd1-classic-mk6/`) | Price table across shops (cheapest in-stock offer first), specs block, Product schema, breadcrumbs |
+| Product | `/product/{brand}-{model}/` (e.g. `/product/ecoair-dd1-classic-mk6/`) | Price table across shops (cheapest in-stock offer first), running cost an hour, specs block, price history chart, Product schema, breadcrumbs |
 | Brands | `/brands/` | Brands with a hub, the smaller ones named |
 | Brand hub | `/brands/{brand}/` | That maker's models; only once the brand has 3 or more |
 | Comparison | `/compare/{a}-vs-{b}/` | Later; slugs in alphabetical order |
 | Guide | `/guides/{slug}/` | Markdown buyer's guides |
 | Deals | `/deals/` | Later |
 | Outbound | `/go/{retailer}/{product}/` | Redirect to the shop; blocked in robots.txt |
-| Calculator | `/running-cost-calculator/` | Watts × hours × unit rate, pre-filled per model |
+| Calculator | `/running-cost-calculator/` | Watts × hours × unit rate, pre-filled per model (`?model=<slug>`, linked from each product page with a wattage) |
 | Stores | `/stores/` | Retailers and how prices are sourced |
 | Legal | `/disclosure/`, `/privacy/`, `/terms/` | From Filmproof, edited |
 
@@ -319,6 +328,10 @@ Taxonomy rules:
   (`MIN_HUB_PRODUCTS`) is noindex or not published yet.
 - **Filters** run as URL parameters on hubs, applied in the browser, and
   canonicalise to the clean hub URL. They are never crawlable links.
+  `components/model-browser.js` holds them: type, max price, litres a day,
+  features, 40 dB or quieter, in stock, and a sort. A filter shows only when
+  it splits the list; a spec filter leaves out models whose specs aren't
+  checked yet and says how many. The server renders the full list.
 - **Outbound links** go through `/go/` with `rel="sponsored nofollow"`
   (`goPath()`, `GO_REL`); `/go/` is disallowed in `web/app/robots.js`.
 - **Product schema:** Product with brand, gtin and an AggregateOffer
@@ -347,8 +360,14 @@ Rules carried over from Filmproof:
   added to the container would double-count every page view. Any tag added to
   the container must respect consent, or it sets cookies before the visitor
   accepts. With both IDs empty, no script and no banner.
-- **Unit rate:** the calculator's default electricity price lives in one
-  config value, updated by hand when the Ofgem cap changes.
+- **Unit rate:** the calculator's default electricity price is `UNIT_RATE`
+  in `web/lib/config.js` (pence per kWh and the dates it covers), the Ofgem
+  cap's average direct debit unit rate. Update it by hand when the cap
+  changes on 1 January, April, July and October; pages name its period.
+- **Client components get lean data.** A client component's props are
+  serialised into the page, so lists pass `leanModel()` from
+  `lib/catalogue.js`, and client code imports `lib/format.js` (pure), never
+  `lib/data.js` or `lib/catalogue.js`, which would bundle `site.json`.
 
 Files in `web/`:
 
@@ -356,7 +375,8 @@ Files in `web/`:
   footer, analytics, consent banner.
 - `app/page.js`: the home page, or the holding page while `site.json` is empty.
 - `app/product/[slug]/`, `app/dehumidifiers/` (index and `[hub]/`),
-  `app/brands/` (index and `[brand]/`), `app/stores/`, and
+  `app/brands/` (index and `[brand]/`), `app/stores/`,
+  `app/running-cost-calculator/`, and
   `app/go/[retailer]/[product]/` (a noindex page that forwards by meta refresh
   and `location.replace`, since Pages cannot send a server redirect).
 - `app/globals.css`: brand tokens as CSS variables (light and dark), then the
@@ -365,7 +385,10 @@ Files in `web/`:
   `app/apple-icon.png`.
 - `components/`: `site-nav.js`, `site-footer.js`, `search-box.js`,
   `breadcrumbs.js` (with BreadcrumbList JSON-LD), `analytics.js`,
-  `cookie-consent.js`, `model-row.js` (a model in a list), `product-image.js`.
+  `cookie-consent.js`, `model-row.js` (a model in a list), `product-image.js`,
+  and the client components `model-browser.js` (hub filters),
+  `price-chart.js` (the price history step line, with a crosshair and
+  keyboard reading) and `cost-calculator.js`.
 - `lib/data.js`: the only reader of `site.json`; `SITE_URL`, `gbp()`.
 - `lib/urls.js`: the taxonomy's paths (`hubPath`, `productPath`, `brandPath`,
   `guidePath`, `goPath`), hub lists and `MIN_HUB_PRODUCTS`.
@@ -373,11 +396,12 @@ Files in `web/`:
   (`USE_CASE_RULES`), published hubs, brands, retailers, primary hub and
   similar models.
 - `lib/hub-copy.js`: each hub's tagline, intro, rule and buying tips.
-- `lib/format.js`: spec lines, spec table rows, plurals and dates.
+- `lib/format.js`: `gbp()`, `maxLitres()`, spec lines, spec table rows,
+  running cost, plurals and dates. Reads no data, so client code may use it.
 - `lib/static-params.js`: `staticParams()`, which hands an empty dynamic route
   one placeholder path (`_`) that renders `notFound()`. Without it the CI
   build, whose `site.json` is empty while no shop is approved, fails the export.
-- `lib/config.js`: `GTM_ID`, `GA_ID`, `ANALYTICS_ON`.
+- `lib/config.js`: `GTM_ID`, `GA_ID`, `ANALYTICS_ON`, `UNIT_RATE`.
 - `public/brand/`: the Route A logo files (see its README).
 
 ## Brand
@@ -428,8 +452,8 @@ One step per Claude Code session.
    the `/go/` redirects, plus the brand styling. URLs per `web/lib/urls.js`.~~
    Done, from the design mock-up less its editorial parts (scores, our picks,
    verdicts, compare tray, price alerts), which are left out for now.
-5. **Tools:** the filter browser, running-cost calculator and price-history
-   append.
+5. ~~**Tools:** the filter browser, running-cost calculator and price-history
+   append.~~ Done.
 6. **Content:** the first three guides, the disclosure and privacy pages, and
    Amazon links.
 7. **Refresh:** create the daily Claude scheduled task that starts the
