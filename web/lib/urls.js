@@ -33,6 +33,10 @@ export const HUBS_PATH = '/dehumidifiers/';
 export const BRANDS_PATH = '/brands/';
 export const STORES_PATH = '/stores/';
 export const CALCULATOR_PATH = '/running-cost-calculator/';
+export const GUIDES_PATH = '/guides/';
+export const PRIVACY_PATH = '/privacy/';
+export const DISCLOSURE_PATH = '/disclosure/';
+export const TERMS_PATH = '/terms/';
 
 export const hubPath = (slug) => `/dehumidifiers/${slug}/`;
 export const productPath = (slug) => `/product/${slug}/`;
@@ -43,3 +47,14 @@ export const guidePath = (slug) => `/guides/${slug}/`;
 // them with rel="sponsored nofollow".
 export const goPath = (retailerSlug, productSlug) => `/go/${retailerSlug}/${productSlug}/`;
 export const GO_REL = 'sponsored nofollow';
+
+// Amazon: the model's own page when models.json gives its ASIN, otherwise an
+// Amazon search for it. Both carry the Associates tag. No Amazon prices are
+// shown: without the Creators API they can't be kept current.
+export const AMAZON_RETAILER = 'amazon';
+export function amazonUrl(model, tag) {
+  const q = new URLSearchParams({ tag });
+  return model.asin
+    ? `https://www.amazon.co.uk/dp/${model.asin}?${q}`
+    : `https://www.amazon.co.uk/s?k=${encodeURIComponent(model.display)}&${q}`;
+}

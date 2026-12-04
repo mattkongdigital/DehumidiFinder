@@ -208,6 +208,12 @@ button.btn { font-family:var(--sans); cursor:pointer; }
 
 /* prose blocks */
 .prose { max-width:760px; }
+/* On a .wrap the column stays left-aligned with the page, not centred. */
+.wrap.prose { max-width:1240px; }
+.wrap.prose > * { max-width:760px; }
+.prose * + h2, .prose * + h3 { margin-top:var(--space-8); }
+.prose h2 + *, .prose h3 + * { margin-top:var(--space-3); }
+.prose ol + p, .prose p + ol { margin-top:var(--space-3); }
 .prose p + p, .prose p + ul, .prose ul + p { margin-top:var(--space-3); }
 .prose li + li { margin-top:var(--space-2); }
 .callout { background:var(--surface-alt); border-radius:var(--radius-lg); padding:var(--space-6) var(--space-8); }
@@ -354,3 +360,15 @@ button.btn { font-family:var(--sans); cursor:pointer; }
 .calc-big strong { font:700 40px/48px var(--display); }
 .calc-big span { color:var(--ink-muted); }
 @media (max-width:760px) { .calc { grid-template-columns:1fr; } }
+
+/* ---- Guides and legal pages ---- */
+.guide > *, .legal > * { max-width:760px; }
+
+.guide-table { margin:var(--space-6) 0; overflow-x:auto; }
+.guide-table table { min-width:480px; }
+.guide-table td { white-space:nowrap; }
+.guide-table th[scope="col"] { color:var(--ink-muted); font-weight:600; font-size:14px; background:var(--surface-alt); }
+.guide-table figcaption { margin-top:var(--space-2); }
+.legal code, .prose code { font-size:0.9em; background:var(--surface-alt); padding:1px 5px; border-radius:var(--radius-sm); }
+.legal .foot-cookie { color:var(--brand-ink); font-size:inherit; line-height:inherit; }
+.amazon { margin-top:var(--space-3); }

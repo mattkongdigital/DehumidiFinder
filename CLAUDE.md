@@ -69,6 +69,8 @@ Environment variables the pipeline reads:
 | `NEXT_PUBLIC_GTM_ID` | Overrides `GTM_ID` in `web/lib/config.js` at build time (empty turns GTM off) |
 | `NEXT_PUBLIC_GA_ID` | Overrides `GA_ID` in `web/lib/config.js` at build time |
 | `NEXT_PUBLIC_SITE_URL` | Overrides the canonical origin (default `https://dehumidifinder.co.uk`) |
+| `NEXT_PUBLIC_AMAZON_TAG` | Overrides `AMAZON_TAG` in `web/lib/config.js` (the Associates tracking ID; empty means no Amazon links) |
+| `NEXT_PUBLIC_CONTACT_EMAIL` | Overrides `CONTACT_EMAIL` in `web/lib/config.js` (the address the legal pages publish) |
 
 ## Deploy
 
@@ -307,12 +309,13 @@ URLs follow the site taxonomy. Paths are built in `web/lib/urls.js` only.
 | Brands | `/brands/` | Brands with a hub, the smaller ones named |
 | Brand hub | `/brands/{brand}/` | That maker's models; only once the brand has 3 or more |
 | Comparison | `/compare/{a}-vs-{b}/` | Later; slugs in alphabetical order |
-| Guide | `/guides/{slug}/` | Markdown buyer's guides |
+| Guides | `/guides/` | The guides, in their `order` |
+| Guide | `/guides/{slug}/` | Markdown buyer's guides from `web/content/guides/` (see "Guides" below) |
 | Deals | `/deals/` | Later |
 | Outbound | `/go/{retailer}/{product}/` | Redirect to the shop; blocked in robots.txt |
 | Calculator | `/running-cost-calculator/` | Watts × hours × unit rate, pre-filled per model (`?model=<slug>`, linked from each product page with a wattage) |
 | Stores | `/stores/` | Retailers and how prices are sourced |
-| Legal | `/disclosure/`, `/privacy/`, `/terms/` | From Filmproof, edited |
+| Legal | `/disclosure/`, `/privacy/`, `/terms/` | How we make money, privacy and cookies, terms of use. Written fresh (Filmproof's are in another repo). Always published, even on the holding page, since the cookie banner links to the privacy page |
 
 Taxonomy rules:
 
@@ -345,8 +348,8 @@ Rules carried over from Filmproof:
   `output: 'export'` also fails a dynamic route that produces no paths, so a
   route is added with the data that fills it.
 - **Link only to pages that exist.** The nav and footer grow with the pages;
-  `web/app/sitemap.js` lists every route, and product pages from `site.json`
-  once their route exists (build step 4).
+  `web/app/sitemap.js` lists every route from `publishedPaths()` in
+  `lib/guides.js`, which guides also use to drop links to unpublished pages.
 - **The search box hides itself** while `search-index.json` is empty.
 - **Fonts are committed** under `web/app/fonts` (Quicksand 600/700, Inter
   400/500/600, Latin subset from Fontsource, SIL OFL) and loaded with
@@ -364,6 +367,14 @@ Rules carried over from Filmproof:
   in `web/lib/config.js` (pence per kWh and the dates it covers), the Ofgem
   cap's average direct debit unit rate. Update it by hand when the cap
   changes on 1 January, April, July and October; pages name its period.
+- **Amazon links** (`AMAZON_TAG`): with a tag set, each product page links to
+  Amazon through `/go/amazon/{slug}/`, to the model's own page when
+  `data/models.json` gives an `asin`, otherwise to an Amazon search for it.
+  No Amazon prices are shown (no Creators API access yet), and the
+  Associates statement appears in the footer and on `/disclosure/`. With no
+  tag, none of this renders: an untagged link earns nothing.
+- **Contact** (`CONTACT_EMAIL`): the legal pages' address; while empty they
+  say contact details are coming soon.
 - **Client components get lean data.** A client component's props are
   serialised into the page, so lists pass `leanModel()` from
   `lib/catalogue.js`, and client code imports `lib/format.js` (pure), never
@@ -374,6 +385,8 @@ Files in `web/`:
 - `app/layout.js`: fonts, metadata (title template `%s | DehumidiFinder`), nav,
   footer, analytics, consent banner.
 - `app/page.js`: the home page, or the holding page while `site.json` is empty.
+- `app/guides/` (index and `[slug]/`), `app/disclosure/`, `app/privacy/`,
+  `app/terms/`.
 - `app/product/[slug]/`, `app/dehumidifiers/` (index and `[hub]/`),
   `app/brands/` (index and `[brand]/`), `app/stores/`,
   `app/running-cost-calculator/`, and
@@ -401,8 +414,32 @@ Files in `web/`:
 - `lib/static-params.js`: `staticParams()`, which hands an empty dynamic route
   one placeholder path (`_`) that renders `notFound()`. Without it the CI
   build, whose `site.json` is empty while no shop is approved, fails the export.
-- `lib/config.js`: `GTM_ID`, `GA_ID`, `ANALYTICS_ON`, `UNIT_RATE`.
+- `lib/config.js`: `GTM_ID`, `GA_ID`, `ANALYTICS_ON`, `UNIT_RATE`,
+  `AMAZON_TAG`, `CONTACT_EMAIL`.
+- `lib/guides.js`: reads `content/guides/`, renders a guide, and
+  `publishedPaths()`, the one list of published routes (the sitemap uses it).
+- `content/guides/*.md`: the guides. `components/guide-table.js` draws their
+  data tables; `components/legal.js` is the legal pages' shell.
 - `public/brand/`: the Route A logo files (see its README).
+
+## Guides
+
+Markdown in `web/content/guides/{slug}.md`, published at `/guides/{slug}/`
+with the catalogue (hidden on the holding page). Front matter: `title`,
+`description`, `updated` (YYYY-MM-DD), `order`, `hubs` (hub slugs it
+supports, most relevant first: the guide links to them and lists the first
+one's cheapest models, and each hub lists the guide) and an optional `table`
+(`types` or `running-costs`), placed at `{{table}}` in the body and drawn from
+`specs.json`. `{{unitRate}}`, `{{unitRatePeriod}}`, `{{cost:W:H}}` and
+`{{kwh:K}}` fill in from `UNIT_RATE`, so worked prices follow the cap. Link
+to internal pages by path; a link to a page that isn't published renders as
+plain text, so naming a thin hub never links to a 404. Byline: the
+DehumidiFinder team (Article schema with an Organization author).
+
+The first three are the taxonomy's cornerstones: which type, what size, and
+running costs. The plan's next ones: compressor vs desiccant in more depth,
+the use-case guides (drying clothes, bedroom, cold garage, flat with mould,
+caravan), cheapest to run, condensation and ideal humidity.
 
 ## Brand
 
@@ -454,8 +491,9 @@ One step per Claude Code session.
    verdicts, compare tray, price alerts), which are left out for now.
 5. ~~**Tools:** the filter browser, running-cost calculator and price-history
    append.~~ Done.
-6. **Content:** the first three guides, the disclosure and privacy pages, and
-   Amazon links.
+6. ~~**Content:** the first three guides, the disclosure and privacy pages, and
+   Amazon links.~~ Done, with a terms page. Amazon links wait on an
+   Associates tag (`AMAZON_TAG`), and the legal pages on `CONTACT_EMAIL`.
 7. **Refresh:** create the daily Claude scheduled task that starts the
    workflow.
 8. **Apply:** take the live site to Awin programmes, then add the Awin adapter

@@ -21,3 +21,12 @@ export const UNIT_RATE = {
   from: '2026-10-01',
   to: '2026-12-31',
 };
+
+// Amazon Associates UK tracking ID, e.g. 'dehumidifinder-21'. Empty means no
+// Amazon links anywhere and no Associates statement: an untagged link earns
+// nothing, and Amazon requires the statement only once links carry the tag.
+export const AMAZON_TAG = (process.env.NEXT_PUBLIC_AMAZON_TAG || '').trim();
+
+// The address the privacy, disclosure and terms pages publish for questions
+// and data requests. Empty shows "contact details coming soon".
+export const CONTACT_EMAIL = (process.env.NEXT_PUBLIC_CONTACT_EMAIL || '').trim();
