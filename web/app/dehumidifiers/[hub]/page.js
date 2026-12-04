@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getHubs, getHub, leanModel } from '../../../lib/catalogue';
+import { guidesForHub } from '../../../lib/guides';
 import { HUB_COPY } from '../../../lib/hub-copy';
 import { HUBS_PATH } from '../../../lib/urls';
 import { plural } from '../../../lib/format';
@@ -29,6 +30,7 @@ export default function HubPage({ params }) {
   if (!h) notFound();
   const copy = HUB_COPY[h.slug];
   const others = getHubs().filter((x) => x.slug !== h.slug);
+  const guides = guidesForHub(h.slug);
 
   return (
     <>
@@ -61,6 +63,12 @@ export default function HubPage({ params }) {
           <div className="wrap section prose" style={{ paddingBottom: 'var(--space-12)' }}>
             <h2>What to look for</h2>
             <ul>{copy.tips.map((t) => <li key={t}>{t}</li>)}</ul>
+            {guides.length > 0 && (
+              <>
+                <h2>Guides</h2>
+                <ul>{guides.map((g) => <li key={g.slug}><Link href={g.path}>{g.title}</Link></li>)}</ul>
+              </>
+            )}
           </div>
         </section>
       )}

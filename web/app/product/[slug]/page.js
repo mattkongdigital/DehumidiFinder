@@ -2,8 +2,8 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getModels, getModel, getUpdatedAt, gbp, SITE_URL } from '../../../lib/data';
 import { hubsOf, primaryHub, alternativesTo } from '../../../lib/catalogue';
-import { HUBS_PATH, CALCULATOR_PATH, goPath, GO_REL, productPath } from '../../../lib/urls';
-import { UNIT_RATE } from '../../../lib/config';
+import { HUBS_PATH, CALCULATOR_PATH, AMAZON_RETAILER, goPath, GO_REL, productPath } from '../../../lib/urls';
+import { UNIT_RATE, AMAZON_TAG } from '../../../lib/config';
 import { specRows, specSummary, featureList, hasSpecs, plural, longDate, dayDate, penceAnHour, money } from '../../../lib/format';
 import { PriceChart } from '../../../components/price-chart';
 import { Breadcrumbs } from '../../../components/breadcrumbs';
@@ -127,6 +127,12 @@ export default function ProductPage({ params }) {
           <p className="caption" style={{ marginTop: 'var(--space-2)' }}>
             Prices are from each retailer’s own site. The cheapest in-stock price is listed first. Retailers can change prices at any time, so check the final price before you buy.
           </p>
+          {AMAZON_TAG && (
+            <p className="amazon small">
+              {m.asin ? 'It’s also on Amazon' : 'Amazon may sell it too'}. We don’t track Amazon’s prices, so{' '}
+              <a href={goPath(AMAZON_RETAILER, m.slug)} rel={GO_REL}>{m.asin ? 'check the price on Amazon' : 'search Amazon for it'}</a>.
+            </p>
+          )}
           {watts != null && (
             <p className="running">
               Costs up to <strong className="tabular">{money(penceAnHour(watts, UNIT_RATE.pence))}</strong> an hour to run at {UNIT_RATE.pence}p per kWh.{' '}

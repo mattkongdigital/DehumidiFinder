@@ -5,6 +5,7 @@ import { HUB_COPY } from '../lib/hub-copy';
 import { HUBS_PATH } from '../lib/urls';
 import { plural } from '../lib/format';
 import { ModelRow } from '../components/model-row';
+import { getGuides } from '../lib/guides';
 
 export const metadata = {
   // Absolute, so the layout's "| DehumidiFinder" template is not appended.
@@ -45,6 +46,7 @@ export default function Home() {
   const useCases = hubs.filter((h) => h.kind === 'use-case');
   const types = hubs.filter((h) => h.kind === 'type');
   const brands = getPublishedBrands();
+  const guides = getGuides();
   const shops = new Set(models.flatMap((m) => m.offers.map((o) => o.retailer)));
   // Models stocked at the most shops, where comparing saves the most legwork.
   const compared = models
@@ -99,6 +101,20 @@ export default function Home() {
           <h2>Compared at the most shops</h2>
           <div className="rows">
             {compared.map((m) => <ModelRow key={m.slug} model={m} />)}
+          </div>
+        </section>
+      )}
+
+      {guides.length > 0 && (
+        <section className="wrap section">
+          <h2>Guides</h2>
+          <div className="tiles">
+            {guides.map((g) => (
+              <Link key={g.slug} href={g.path} className="tile tile-line">
+                <strong>{g.title}</strong>
+                <span>{g.description}</span>
+              </Link>
+            ))}
           </div>
         </section>
       )}

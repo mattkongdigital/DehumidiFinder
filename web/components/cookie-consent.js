@@ -31,7 +31,7 @@ export function CookieConsent() {
       <p className="cookie-text">
         We'd like to set Google Analytics cookies to see which pages are popular, so we can
         make DehumidiFinder better. Nothing is set unless you accept. See our{' '}
-        <a href="/privacy">privacy policy</a>.
+        <a href="/privacy/">privacy policy</a>.
       </p>
       <div className="cookie-actions">
         <button className="cookie-btn reject" onClick={() => choose(false)}>Reject</button>
