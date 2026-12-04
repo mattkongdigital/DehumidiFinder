@@ -20,6 +20,7 @@ import { loadProducts, saveProducts } from './src/product-cache.js';
 import { addBarcodes } from './src/barcodes.js';
 import { keepProduct } from './src/filter.js';
 import { buildMatcher } from './src/match.js';
+import { loadHistory, saveHistory, recordDay, summarise, ukDay } from './src/history.js';
 
 const OFFLINE = process.env.DF_OFFLINE === '1';
 
@@ -94,17 +95,6 @@ async function resolveOffers(src) {
   } catch (e) {
     console.warn(`  ${src.retailer}: source error (${e.message}); skipping`);
     return { offers: [], live: false, products: 0 };
-  }
-}
-
-// Seeds the state directory on a first run, and leaves an existing one as it
-// is. Step 5 appends the day's lowest price per model to history.json here.
-function seedState() {
-  mkdirSync(STATE_DIR, { recursive: true });
-  const file = join(STATE_DIR, 'history.json');
-  if (!existsSync(file)) {
-    writeFileSync(file, JSON.stringify({ version: 1, models: {} }, null, 2) + '\n');
-    console.log(`Seeded ${file}.`);
   }
 }
 
@@ -213,6 +203,19 @@ async function run() {
     process.exit(1);
   }
 
+  // --- price history ----------------------------------------------------------
+  // A live run records today's best prices on the state branch (seeding
+  // history.json on a first run); an offline run only reads it. Each model
+  // carries its own summary into site.json for the chart and the flag.
+  const today = ukDay();
+  const history = loadHistory(STATE_DIR);
+  if (!OFFLINE) {
+    const n = recordDay(history, models, today);
+    saveHistory(STATE_DIR, history);
+    console.log(`Price history: recorded ${n} models for ${today} in ${join(STATE_DIR, 'history.json')}.`);
+  }
+  for (const m of models) m.history = summarise(history, m.slug, today);
+
   mkdirSync('./web/data', { recursive: true });
   writeFileSync('./web/data/site.json', JSON.stringify(models, null, 2) + '\n');
   // When these prices were pulled, for a "prices checked" line. Stamped here
@@ -227,8 +230,6 @@ async function run() {
   // `unmatched` never reaches a page; `conflicts` did match, on the title, but
   // carry an EAN that belongs to another model, which is worth a look.
   writeFileSync('./data/review.json', JSON.stringify({ unmatched: review, conflicts }, null, 2) + '\n');
-
-  if (!OFFLINE) seedState();
 
   // --- report ---------------------------------------------------------------
   console.log('\nPer shop:');

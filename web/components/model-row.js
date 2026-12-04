@@ -1,6 +1,5 @@
 import Link from 'next/link';
-import { gbp } from '../lib/data';
-import { specSummary, plural } from '../lib/format';
+import { gbp, specSummary, plural, dayDate } from '../lib/format';
 import { ProductImage } from './product-image';
 
 // One model in a hub or brand list: photo, name, spec line, lowest in-stock
@@ -8,7 +7,8 @@ import { ProductImage } from './product-image';
 export function ModelRow({ model, headingLevel = 3 }) {
   const H = `h${headingLevel}`;
   const summary = specSummary(model.specs);
-  const shops = model.offers.length;
+  const shops = model.shops ?? model.offers.length;
+  const since = model.lowestSince ?? model.history?.lowestSince;
   return (
     <article className="row">
       <div className="row-img"><ProductImage model={model} /></div>
@@ -21,6 +21,7 @@ export function ModelRow({ model, headingLevel = 3 }) {
           <>
             <span className="small muted">from {plural(shops, 'retailer')}</span>
             <strong className="price">{gbp(model.best.price)}</strong>
+            {since && <span className="badge badge-deal">Lowest since {dayDate(since)}</span>}
           </>
         ) : (
           <span className="small muted">Out of stock at {plural(shops, 'retailer')}</span>

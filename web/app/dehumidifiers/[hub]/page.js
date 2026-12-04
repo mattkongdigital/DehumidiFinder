@@ -1,11 +1,11 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { getHubs, getHub } from '../../../lib/catalogue';
+import { getHubs, getHub, leanModel } from '../../../lib/catalogue';
 import { HUB_COPY } from '../../../lib/hub-copy';
 import { HUBS_PATH } from '../../../lib/urls';
 import { plural } from '../../../lib/format';
 import { Breadcrumbs } from '../../../components/breadcrumbs';
-import { ModelRow } from '../../../components/model-row';
+import { ModelBrowser } from '../../../components/model-browser';
 import { staticParams } from '../../../lib/static-params';
 
 export const dynamicParams = false;
@@ -29,7 +29,6 @@ export default function HubPage({ params }) {
   if (!h) notFound();
   const copy = HUB_COPY[h.slug];
   const others = getHubs().filter((x) => x.slug !== h.slug);
-  const inStock = h.models.filter((m) => m.best).length;
 
   return (
     <>
@@ -49,13 +48,12 @@ export default function HubPage({ params }) {
       </section>
 
       <section className="wrap section">
-        <div className="list-head">
-          <span><strong>{h.models.length}</strong> {h.short.toLowerCase()} {h.models.length === 1 ? 'dehumidifier' : 'dehumidifiers'}, {inStock} in stock</span>
-          <span>Cheapest in stock first</span>
-        </div>
-        <div className="rows">
-          {h.models.map((m) => <ModelRow key={m.slug} model={m} />)}
-        </div>
+        <ModelBrowser
+          models={h.models.map(leanModel)}
+          noun={['dehumidifier', 'dehumidifiers']}
+          hideType={h.kind === 'type'}
+          hideQuiet={h.slug === 'bedroom'}
+        />
       </section>
 
       {copy.tips.length > 0 && (

@@ -1,11 +1,11 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getModels } from '../../lib/data';
-import { getHubs, byPrice } from '../../lib/catalogue';
+import { getHubs, byPrice, leanModel } from '../../lib/catalogue';
 import { HUB_COPY } from '../../lib/hub-copy';
 import { HUBS_PATH } from '../../lib/urls';
 import { Breadcrumbs } from '../../components/breadcrumbs';
-import { ModelRow } from '../../components/model-row';
+import { ModelBrowser } from '../../components/model-browser';
 
 export const metadata = {
   title: 'All dehumidifiers',
@@ -58,13 +58,7 @@ export default function AllDehumidifiers() {
 
       <section className="wrap section">
         <h2>Every model</h2>
-        <div className="list-head">
-          <span><strong>{models.length}</strong> dehumidifiers, {models.filter((m) => m.best).length} in stock</span>
-          <span>Cheapest in stock first</span>
-        </div>
-        <div className="rows">
-          {models.map((m) => <ModelRow key={m.slug} model={m} />)}
-        </div>
+        <ModelBrowser models={models.map(leanModel)} noun={['dehumidifier', 'dehumidifiers']} />
       </section>
     </>
   );

@@ -1,9 +1,17 @@
 // lib/format.js — how specs read on the page. An unknown value is shown as an
 // em dash in a spec table cell (the one dash the house style allows) and left
-// out of summaries, never guessed.
+// out of summaries, never guessed. Nothing here reads site.json, so client
+// components can import it without bundling the catalogue.
 
 import { TYPE_HUBS } from './urls';
-import { maxLitres } from './catalogue';
+
+export const gbp = (n) => '£' + Number(n).toFixed(2);
+
+// The best published capacity, whatever its test conditions, or null.
+export function maxLitres(specs) {
+  const rated = (specs?.litresPerDay || []).map((r) => r.value).filter((v) => v != null);
+  return rated.length ? Math.max(...rated) : null;
+}
 
 const num = (n) => (Number.isInteger(n) ? String(n) : String(Number(n.toFixed(1))));
 
@@ -80,6 +88,19 @@ export function hasSpecs(specs) {
 export const plural = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
 
 // "3 December 2026"
+// Pence an hour at a given wattage and unit rate (p/kWh).
+export const penceAnHour = (watts, pence) => (watts / 1000) * pence;
+
+// "4.2p" under a pound, "£1.23" from there.
+export const money = (pence) => (pence < 100 ? `${Number(pence.toFixed(1))}p` : gbp(pence / 100));
+
+// "4 September", or "4 September 2026" when asked, from YYYY-MM-DD.
+export function dayDate(day, withYear = false) {
+  return new Date(`${day}T12:00:00Z`).toLocaleDateString('en-GB', {
+    day: 'numeric', month: 'long', ...(withYear ? { year: 'numeric' } : {}), timeZone: 'UTC',
+  });
+}
+
 export function longDate(iso) {
   return new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/London' });
 }

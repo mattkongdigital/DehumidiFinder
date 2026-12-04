@@ -32,6 +32,7 @@ export const MIN_HUB_PRODUCTS = 3;
 export const HUBS_PATH = '/dehumidifiers/';
 export const BRANDS_PATH = '/brands/';
 export const STORES_PATH = '/stores/';
+export const CALCULATOR_PATH = '/running-cost-calculator/';
 
 export const hubPath = (slug) => `/dehumidifiers/${slug}/`;
 export const productPath = (slug) => `/product/${slug}/`;
