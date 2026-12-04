@@ -11,7 +11,7 @@ const ITEMS = index.map((m) => ({ ...m, hay: `${m.display} ${m.brand}`.toLowerCa
 
 // Renders nothing while the index is empty (the holding page), so there is
 // never a search box that can find nothing.
-export function SearchBox({ placeholder = 'Search dehumidifiers…' } = {}) {
+export function SearchBox({ placeholder = 'Search models or brands' } = {}) {
   const [q, setQ] = useState('');
   const [open, setOpen] = useState(false);
   const router = useRouter();
@@ -54,7 +54,7 @@ export function SearchBox({ placeholder = 'Search dehumidifiers…' } = {}) {
         onChange={(e) => { setQ(e.target.value); setOpen(true); }}
         onFocus={() => setOpen(true)}
         onKeyDown={(e) => {
-          if (e.key === 'Enter' && results[0]) { close(); router.push(`/dehumidifier/${results[0].slug}`); }
+          if (e.key === 'Enter' && results[0]) { close(); router.push(results[0].path); }
           if (e.key === 'Escape') setOpen(false);
         }}
         aria-label="Search dehumidifiers"
@@ -62,9 +62,9 @@ export function SearchBox({ placeholder = 'Search dehumidifiers…' } = {}) {
       {open && q.trim().length >= 2 && (
         <div className="search-results" role="listbox">
           {results.length ? results.map((m) => (
-            <Link key={m.slug} href={`/dehumidifier/${m.slug}`} className="search-hit" onClick={close}>
+            <Link key={m.slug} href={m.path} className="search-hit" onClick={close}>
               <span className="hit-name">{m.display}</span>
-              {m.best != null && <span className="hit-meta">from {gbp(m.best)}</span>}
+              {m.best && <span className="hit-meta">from {gbp(m.best.price)}</span>}
             </Link>
           )) : <div className="search-empty">No dehumidifier matches “{q.trim()}”.</div>}
         </div>

@@ -9,24 +9,29 @@
 
 // Type hubs: /dehumidifiers/{type}/. Keys match `type` in data/specs.json.
 export const TYPE_HUBS = {
-  compressor: { label: 'Compressor dehumidifiers' },
-  desiccant: { label: 'Desiccant dehumidifiers' },
-  mini: { label: 'Mini dehumidifiers' },
-  'whole-house': { label: 'Whole-house dehumidifiers' },
+  compressor: { label: 'Compressor dehumidifiers', short: 'Compressor' },
+  desiccant: { label: 'Desiccant dehumidifiers', short: 'Desiccant' },
+  mini: { label: 'Mini dehumidifiers', short: 'Mini' },
+  'whole-house': { label: 'Whole-house dehumidifiers', short: 'Whole-house' },
 };
 
 // Use-case hubs: /dehumidifiers/{use-case}/. The launch four; basement and
 // cellar, garage, flat and small home, and large home follow.
 export const USE_CASE_HUBS = {
-  'drying-clothes': { label: 'Dehumidifiers for drying clothes' },
-  'mould-and-condensation': { label: 'Dehumidifiers for mould and condensation' },
-  bedroom: { label: 'Quiet dehumidifiers for bedrooms' },
-  'caravan-boat': { label: 'Dehumidifiers for caravans and boats' },
+  'drying-clothes': { label: 'Dehumidifiers for drying clothes', short: 'Drying clothes' },
+  'mould-and-condensation': { label: 'Dehumidifiers for mould and condensation', short: 'Mould and condensation' },
+  bedroom: { label: 'Quiet dehumidifiers for bedrooms', short: 'Bedroom' },
+  'caravan-boat': { label: 'Dehumidifiers for caravans and boats', short: 'Caravan and boat' },
 };
 
 // A hub (type, use case or brand) with fewer products than this is not
 // published, or is noindex while it fills. Brand hubs follow the same floor.
 export const MIN_HUB_PRODUCTS = 3;
+
+// The parent of every hub, and the "Dehumidifiers" step in breadcrumbs.
+export const HUBS_PATH = '/dehumidifiers/';
+export const BRANDS_PATH = '/brands/';
+export const STORES_PATH = '/stores/';
 
 export const hubPath = (slug) => `/dehumidifiers/${slug}/`;
 export const productPath = (slug) => `/product/${slug}/`;
