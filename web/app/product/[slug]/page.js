@@ -1,0 +1,177 @@
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import { getModels, getModel, getUpdatedAt, gbp, SITE_URL } from '../../../lib/data';
+import { hubsOf, primaryHub, alternativesTo } from '../../../lib/catalogue';
+import { HUBS_PATH, goPath, GO_REL, productPath } from '../../../lib/urls';
+import { specRows, specSummary, featureList, hasSpecs, plural, longDate } from '../../../lib/format';
+import { Breadcrumbs } from '../../../components/breadcrumbs';
+import { ProductImage } from '../../../components/product-image';
+import { staticParams } from '../../../lib/static-params';
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return staticParams(getModels().map((m) => ({ slug: m.slug })), 'slug');
+}
+
+export function generateMetadata({ params }) {
+  const m = getModel(params.slug);
+  if (!m) return {};
+  const price = m.best ? ` from ${gbp(m.best.price)}` : '';
+  const shops = plural(m.offers.length, 'UK retailer');
+  return {
+    title: `${m.display} prices compared`,
+    description: `Compare prices for the ${m.display}${price} at ${shops}, with its specs from the maker.`,
+    alternates: { canonical: m.path },
+    openGraph: m.image ? { images: [m.image] } : undefined,
+  };
+}
+
+function productSchema(m) {
+  const inStock = m.offers.filter((o) => o.inStock);
+  const ld = {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: m.display,
+    brand: { '@type': 'Brand', name: m.brand },
+    url: `${SITE_URL}${m.path}`,
+  };
+  if (m.image) ld.image = m.image;
+  if (m.eans?.length) ld.gtin13 = m.eans[0];
+  // Matches the price table: in-stock offers set the range.
+  if (inStock.length) {
+    ld.offers = {
+      '@type': 'AggregateOffer',
+      priceCurrency: 'GBP',
+      lowPrice: inStock[0].price.toFixed(2),
+      highPrice: inStock[inStock.length - 1].price.toFixed(2),
+      offerCount: inStock.length,
+      availability: 'https://schema.org/InStock',
+    };
+  }
+  return ld;
+}
+
+function sourceLabel(m) {
+  const src = m.specs?.source || '';
+  return /manualshive\.com/.test(src) ? `${m.brand}’s own manual` : `${m.brand}’s own spec sheet`;
+}
+
+export default function ProductPage({ params }) {
+  const m = getModel(params.slug);
+  if (!m) notFound();
+
+  const primary = primaryHub(m);
+  const hubs = hubsOf(m);
+  const alts = alternativesTo(m);
+  const summary = specSummary(m.specs);
+  const badges = featureList(m.specs).filter((f) => f === 'Laundry mode' || f === 'Humidistat');
+  const updated = getUpdatedAt();
+  const crumbs = [
+    { name: 'Home', href: '/' },
+    { name: 'Dehumidifiers', href: HUBS_PATH },
+    ...(primary ? [{ name: primary.short, href: primary.path }] : []),
+    { name: m.display },
+  ];
+
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema(m)) }} />
+      <div className="wrap" style={{ paddingTop: 'var(--space-6)' }}>
+        <Breadcrumbs items={crumbs} />
+      </div>
+
+      <section className="wrap product-top">
+        <div className="product-media">
+          <div className="product-photo"><ProductImage model={m} eager /></div>
+        </div>
+
+        <div className="product-info">
+          {badges.length > 0 && (
+            <div className="product-badges">
+              {badges.map((b) => <span key={b} className="badge badge-plain">{b}</span>)}
+            </div>
+          )}
+          <h1>{m.display}</h1>
+          <p className="product-sub">{summary || `${m.brand} dehumidifier`}</p>
+
+          <div className="offers">
+            <div className="offers-head">
+              <strong>Compare {plural(m.offers.length, 'retailer')}</strong>
+              {updated && <span className="small muted">Prices checked {longDate(updated)}</span>}
+            </div>
+            {m.offers.map((o) => {
+              const best = m.best && o.inStock && o.retailer === m.best.retailer && o.price === m.best.price;
+              return (
+                <div key={o.retailerSlug} className={`offer${best ? ' offer-best' : ''}${o.inStock ? '' : ' offer-out'}`}>
+                  <div className="offer-shop">
+                    <strong>{o.retailer}</strong>{' '}
+                    {best && <span className="badge badge-deal">Best price</span>}
+                    <span className="offer-note">{o.inStock ? 'In stock' : 'Out of stock'}</span>
+                  </div>
+                  <strong className="price">{gbp(o.price)}</strong>
+                  {o.inStock && (
+                    <a className="btn" href={goPath(o.retailerSlug, m.slug)} rel={GO_REL}>View deal</a>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+          <p className="caption" style={{ marginTop: 'var(--space-2)' }}>
+            Prices are from each retailer’s own site. The cheapest in-stock price is listed first. Retailers can change prices at any time, so check the final price before you buy.
+          </p>
+        </div>
+      </section>
+
+      <section className="wrap product-more">
+        <div>
+          <h2>Specs</h2>
+          <table className="specs">
+            <tbody>
+              {specRows(m.specs).map(([label, value]) => (
+                <tr key={label}>
+                  <th scope="row">{label}</th>
+                  <td style={{ whiteSpace: 'pre-line' }}>{value ?? '—'}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          {hasSpecs(m.specs) ? (
+            <p className="caption" style={{ marginTop: 'var(--space-2)' }}>
+              From <a href={m.specs.source} rel="nofollow noopener" target="_blank">{sourceLabel(m)}</a>, never from a shop listing. Where the maker doesn’t say, we leave it blank.
+              {m.specs.notes ? ` ${m.specs.notes}` : ''}
+            </p>
+          ) : (
+            <p className="caption" style={{ marginTop: 'var(--space-2)' }}>
+              We haven’t checked this model’s specs against {m.brand}’s own spec sheet yet, so we don’t show any.
+            </p>
+          )}
+        </div>
+
+        {hubs.length > 0 && (
+          <div>
+            <h2>Appears in</h2>
+            <div className="chips" style={{ marginTop: 0 }}>
+              {hubs.map((h) => <Link key={h.slug} href={h.path} className="chip">{h.short}</Link>)}
+            </div>
+          </div>
+        )}
+      </section>
+
+      {alts.length > 0 && (
+        <section className="wrap section">
+          <h2>Similar models</h2>
+          <div className="tiles">
+            {alts.map((a) => (
+              <Link key={a.slug} href={productPath(a.slug)} className="tile tile-line">
+                <strong>{a.display}</strong>
+                <span>{specSummary(a.specs) || a.brand}</span>
+                <span>from <b className="tabular" style={{ color: 'var(--ink)' }}>{gbp(a.best.price)}</b></span>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+    </>
+  );
+}

@@ -1,0 +1,131 @@
+// lib/catalogue.js — everything the pages derive from site.json: which hubs a
+// model belongs to, which hubs and brand pages are published, and the order
+// models are listed in. Pages read the catalogue through here and data.js only.
+
+import { getModels } from './data';
+import { TYPE_HUBS, USE_CASE_HUBS, MIN_HUB_PRODUCTS, hubPath, productPath, brandPath } from './urls';
+
+// The best published capacity, whatever its test conditions, or null.
+export function maxLitres(specs) {
+  const rated = (specs?.litresPerDay || []).map((r) => r.value).filter((v) => v != null);
+  return rated.length ? Math.max(...rated) : null;
+}
+
+// Use cases come from the specs, so a model with an empty spec entry sits in
+// no use-case hub until its specs are filled. A rule only ever reads a value
+// the maker published: null never counts as yes.
+const USE_CASE_RULES = {
+  // Laundry mode, as the maker names it.
+  'drying-clothes': (s) => s.features?.laundryMode === true,
+  // Room dehumidifiers that hold a humidity level or take out 10 litres a day
+  // or more. Minis are for cupboards, not damp rooms.
+  'mould-and-condensation': (s) =>
+    s.type !== 'mini' && (s.features?.humidistat === true || (maxLitres(s) ?? 0) >= 10),
+  // 40 dB or quieter at its quietest stated setting.
+  bedroom: (s) => s.noiseDb != null && s.noiseDb <= 40,
+  // Desiccants keep working in the cold, and minis fit small spaces.
+  'caravan-boat': (s) => s.type === 'desiccant' || s.type === 'mini',
+};
+
+export function useCasesOf(model) {
+  const s = model.specs;
+  if (!s) return [];
+  return Object.keys(USE_CASE_HUBS).filter((slug) => USE_CASE_RULES[slug](s));
+}
+
+export function typeOf(model) {
+  const t = model.specs?.type;
+  return t && TYPE_HUBS[t] ? t : null;
+}
+
+// Models with an in-stock price first, cheapest first; then the rest by name.
+export function byPrice(a, b) {
+  if (a.best && b.best) return a.best.price - b.best.price || a.display.localeCompare(b.display);
+  if (a.best) return -1;
+  if (b.best) return 1;
+  return a.display.localeCompare(b.display);
+}
+
+function hubModels(slug) {
+  const models = getModels();
+  if (TYPE_HUBS[slug]) return models.filter((m) => typeOf(m) === slug);
+  if (USE_CASE_HUBS[slug]) return models.filter((m) => useCasesOf(m).includes(slug));
+  return [];
+}
+
+// A hub is published only with MIN_HUB_PRODUCTS models or more, so there is
+// never a thin or empty page. Use cases are listed before types.
+export function getHubs() {
+  const all = [
+    ...Object.entries(USE_CASE_HUBS).map(([slug, h]) => ({ slug, kind: 'use-case', ...h })),
+    ...Object.entries(TYPE_HUBS).map(([slug, h]) => ({ slug, kind: 'type', ...h })),
+  ];
+  return all
+    .map((h) => ({ ...h, path: hubPath(h.slug), models: hubModels(h.slug).sort(byPrice) }))
+    .filter((h) => h.models.length >= MIN_HUB_PRODUCTS);
+}
+
+export function getHub(slug) {
+  return getHubs().find((h) => h.slug === slug) || null;
+}
+
+// The hubs a model appears in, use cases first, then its type.
+export function hubsOf(model) {
+  const mine = new Set([...useCasesOf(model), typeOf(model)].filter(Boolean));
+  return getHubs().filter((h) => mine.has(h.slug));
+}
+
+// Breadcrumbs go Home › Dehumidifiers › primary hub › product. The primary hub
+// is the model's first published use case, else its type hub, else none.
+export function primaryHub(model) {
+  return hubsOf(model)[0] || null;
+}
+
+// Brand pages need MIN_HUB_PRODUCTS models too.
+export function getBrands() {
+  const by = new Map();
+  for (const m of getModels()) {
+    if (!by.has(m.brandSlug)) by.set(m.brandSlug, { slug: m.brandSlug, name: m.brand, models: [] });
+    by.get(m.brandSlug).models.push(m);
+  }
+  return [...by.values()]
+    .map((b) => ({ ...b, path: brandPath(b.slug), models: b.models.sort(byPrice) }))
+    .sort((a, b) => a.name.localeCompare(b.name));
+}
+
+export function getPublishedBrands() {
+  return getBrands().filter((b) => b.models.length >= MIN_HUB_PRODUCTS);
+}
+
+export function getBrand(slug) {
+  return getPublishedBrands().find((b) => b.slug === slug) || null;
+}
+
+// The shops whose prices are in this build, with how many models each lists.
+export function getRetailers() {
+  const by = new Map();
+  for (const m of getModels()) {
+    for (const o of m.offers) {
+      if (!by.has(o.retailerSlug)) by.set(o.retailerSlug, { slug: o.retailerSlug, name: o.retailer, models: 0, inStock: 0, home: new URL(o.url).origin });
+      const r = by.get(o.retailerSlug);
+      r.models += 1;
+      if (o.inStock) r.inStock += 1;
+    }
+  }
+  return [...by.values()].sort((a, b) => a.name.localeCompare(b.name));
+}
+
+// Other models worth a look: from the same primary hub, nearest in capacity.
+export function alternativesTo(model, n = 3) {
+  const hub = primaryHub(model);
+  if (!hub) return [];
+  const litres = maxLitres(model.specs);
+  return hub.models
+    .filter((m) => m.slug !== model.slug && m.best)
+    .map((m) => ({ m, d: litres == null || maxLitres(m.specs) == null ? 99 : Math.abs(maxLitres(m.specs) - litres) }))
+    .sort((a, b) => a.d - b.d || byPrice(a.m, b.m))
+    .slice(0, n)
+    .map((x) => x.m);
+}
+
+export { productPath };

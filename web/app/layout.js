@@ -12,8 +12,8 @@ import { SITE_URL } from '../lib/data';
 // outright. next/font needs every option written out literally.
 const display = localFont({
   src: [
-    { path: './fonts/inter-tight-latin-700-normal.woff2', weight: '700', style: 'normal' },
-    { path: './fonts/inter-tight-latin-800-normal.woff2', weight: '800', style: 'normal' },
+    { path: './fonts/quicksand-latin-600-normal.woff2', weight: '600', style: 'normal' },
+    { path: './fonts/quicksand-latin-700-normal.woff2', weight: '700', style: 'normal' },
   ],
   variable: '--font-display',
   display: 'swap',

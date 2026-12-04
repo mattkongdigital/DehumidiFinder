@@ -289,11 +289,13 @@ URLs follow the site taxonomy. Paths are built in `web/lib/urls.js` only.
 
 | Page | URL | Content |
 | --- | --- | --- |
-| Home | `/` | Holding page now; later problem and type tiles, top picks, price drops |
-| Type hub | `/dehumidifiers/{type}/`: `compressor`, `desiccant`, `mini`, `whole-house` | Filterable product grid, quick picks, buying advice, FAQs, guide links |
+| Home | `/` | Holding page while the catalogue is empty; otherwise problem and type tiles, the models stocked at the most shops, brands. Later price drops |
+| All dehumidifiers | `/dehumidifiers/` | Problem and type tiles, then every model |
+| Type hub | `/dehumidifiers/{type}/`: `compressor`, `desiccant`, `mini`, `whole-house` | Model list (cheapest in stock first) and buying advice now; filters (step 5), FAQs and guide links later |
 | Use-case hub | `/dehumidifiers/{use-case}/`: launch with `drying-clothes`, `mould-and-condensation`, `bedroom`, `caravan-boat` | As a type hub |
 | Capacity, feature or price landing | `/dehumidifiers/{n}l/`, `/dehumidifiers/quiet/`, `/dehumidifiers/under-100/` | Later, only with proven search demand |
 | Product | `/product/{brand}-{model}/` (e.g. `/product/ecoair-dd1-classic-mk6/`) | Price table across shops (cheapest in-stock offer first), specs block, Product schema, breadcrumbs |
+| Brands | `/brands/` | Brands with a hub, the smaller ones named |
 | Brand hub | `/brands/{brand}/` | That maker's models; only once the brand has 3 or more |
 | Comparison | `/compare/{a}-vs-{b}/` | Later; slugs in alphabetical order |
 | Guide | `/guides/{slug}/` | Markdown buyer's guides |
@@ -333,7 +335,7 @@ Rules carried over from Filmproof:
   `web/app/sitemap.js` lists every route, and product pages from `site.json`
   once their route exists (build step 4).
 - **The search box hides itself** while `search-index.json` is empty.
-- **Fonts are committed** under `web/app/fonts` (Inter Tight 700/800, Inter
+- **Fonts are committed** under `web/app/fonts` (Quicksand 600/700, Inter
   400/500/600, Latin subset from Fontsource, SIL OFL) and loaded with
   `next/font/local`. Loading from Google Fonts during the build failed a
   Filmproof deploy.
@@ -352,17 +354,29 @@ Files in `web/`:
 
 - `app/layout.js`: fonts, metadata (title template `%s | DehumidiFinder`), nav,
   footer, analytics, consent banner.
-- `app/page.js`: the holding page.
+- `app/page.js`: the home page, or the holding page while `site.json` is empty.
+- `app/product/[slug]/`, `app/dehumidifiers/` (index and `[hub]/`),
+  `app/brands/` (index and `[brand]/`), `app/stores/`, and
+  `app/go/[retailer]/[product]/` (a noindex page that forwards by meta refresh
+  and `location.replace`, since Pages cannot send a server redirect).
 - `app/globals.css`: brand tokens as CSS variables (light and dark), then the
   shell's styles.
 - `app/not-found.js`, `app/robots.js` (disallows `/go/`), `app/sitemap.js`, `app/icon.svg`,
   `app/apple-icon.png`.
 - `components/`: `site-nav.js`, `site-footer.js`, `search-box.js`,
   `breadcrumbs.js` (with BreadcrumbList JSON-LD), `analytics.js`,
-  `cookie-consent.js`.
+  `cookie-consent.js`, `model-row.js` (a model in a list), `product-image.js`.
 - `lib/data.js`: the only reader of `site.json`; `SITE_URL`, `gbp()`.
 - `lib/urls.js`: the taxonomy's paths (`hubPath`, `productPath`, `brandPath`,
   `guidePath`, `goPath`), hub lists and `MIN_HUB_PRODUCTS`.
+- `lib/catalogue.js`: everything derived from the models: use cases
+  (`USE_CASE_RULES`), published hubs, brands, retailers, primary hub and
+  similar models.
+- `lib/hub-copy.js`: each hub's tagline, intro, rule and buying tips.
+- `lib/format.js`: spec lines, spec table rows, plurals and dates.
+- `lib/static-params.js`: `staticParams()`, which hands an empty dynamic route
+  one placeholder path (`_`) that renders `notFound()`. Without it the CI
+  build, whose `site.json` is empty while no shop is approved, fails the export.
 - `lib/config.js`: `GTM_ID`, `GA_ID`, `ANALYTICS_ON`.
 - `public/brand/`: the Route A logo files (see its README).
 
@@ -380,8 +394,8 @@ stacked lowercase wordmark beside the dehumidifier icon).
   `teal-900` #064E4D (footer, hero bands), `amber-400` #F5A524 (best price and
   price drops only, never warnings or decoration). Links use `brand-ink`, not
   `teal-700`. In dark theme aqua becomes the brand and link colour.
-- **Type:** Inter Tight 700 to 800 for display, headings and prices (tight
-  tracking on large sizes); Inter 400 to 600 for body and UI; tabular figures
+- **Type:** Quicksand 600 to 700 for display, headings and prices (chosen
+  over the system's Inter Tight, to match the mock-up); Inter 400 to 600 for body and UI; tabular figures
   for prices and specs; sentence case everywhere.
 - **Name:** write DehumidiFinder in running text, one word, capital D and F.
   The lowercase two-line form is artwork only.
@@ -410,8 +424,10 @@ One step per Claude Code session.
    sheets, starting with the models stocked at two or more shops. EcoAir,
    Ebac, Wood's, Igenix and Olimpia Splendid (features only) done; Meaco, Duux and DLUX wait on Awin approaches, and the
    smaller brands are left (see "Specs" above).
-4. **Pages:** product, type hub, use-case hub, brand hub and stores pages,
-   the `/go/` redirects, plus the brand styling. URLs per `web/lib/urls.js`.
+4. ~~**Pages:** product, type hub, use-case hub, brand hub and stores pages,
+   the `/go/` redirects, plus the brand styling. URLs per `web/lib/urls.js`.~~
+   Done, from the design mock-up less its editorial parts (scores, our picks,
+   verdicts, compare tray, price alerts), which are left out for now.
 5. **Tools:** the filter browser, running-cost calculator and price-history
    append.
 6. **Content:** the first three guides, the disclosure and privacy pages, and
@@ -421,9 +437,14 @@ One step per Claude Code session.
 8. **Apply:** take the live site to Awin programmes, then add the Awin adapter
    as each approves.
 
-Open decisions: whether product pages list out-of-stock offers (the data
-keeps them, after the in-stock ones) or price only in-stock ones; how a
-product's use cases are assigned (from specs, or hand-tagged); whether
+Decided in step 4: product pages list out-of-stock offers after the in-stock
+ones, greyed and with no link, and the Product schema prices only in-stock
+ones. Use cases come from specs (`USE_CASE_RULES` in `web/lib/catalogue.js`):
+laundry mode puts a model in drying clothes; a humidistat or 10 L a day or
+more in mould and condensation (not minis); 40 dB or quieter in bedroom;
+desiccant or mini in caravan and boat. A model with no specs yet is in no hub.
+
+Open decisions: whether
 Homcom's unnamed models are worth adding by EAN; which Awin programmes to apply
 to first.
 

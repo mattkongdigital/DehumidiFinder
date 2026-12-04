@@ -1,12 +1,20 @@
-// Holding page until the catalogue is built (build step 4 replaces it with
-// best prices, top picks and guide links).
+import Link from 'next/link';
+import { getModels } from '../lib/data';
+import { getHubs, getPublishedBrands, byPrice } from '../lib/catalogue';
+import { HUB_COPY } from '../lib/hub-copy';
+import { HUBS_PATH } from '../lib/urls';
+import { plural } from '../lib/format';
+import { ModelRow } from '../components/model-row';
+
 export const metadata = {
   // Absolute, so the layout's "| DehumidiFinder" template is not appended.
   title: { absolute: 'DehumidiFinder | Compare UK dehumidifier prices' },
   alternates: { canonical: '/' },
 };
 
-export default function Home() {
+// The holding page stays up while the catalogue is empty (no shop approved);
+// the home page proper appears with the first prices.
+function Holding() {
   return (
     <section className="holding">
       <div className="holding-inner">
@@ -26,5 +34,83 @@ export default function Home() {
       </div>
       <div className="grille" aria-hidden="true"><span /><span /><span /></div>
     </section>
+  );
+}
+
+export default function Home() {
+  const models = getModels();
+  if (!models.length) return <Holding />;
+
+  const hubs = getHubs();
+  const useCases = hubs.filter((h) => h.kind === 'use-case');
+  const types = hubs.filter((h) => h.kind === 'type');
+  const brands = getPublishedBrands();
+  const shops = new Set(models.flatMap((m) => m.offers.map((o) => o.retailer)));
+  // Models stocked at the most shops, where comparing saves the most legwork.
+  const compared = models
+    .filter((m) => m.best && m.offers.length > 1)
+    .sort((a, b) => b.offers.filter((o) => o.inStock).length - a.offers.filter((o) => o.inStock).length || byPrice(a, b))
+    .slice(0, 5);
+
+  const tiles = (list, line = false) => (
+    <div className="tiles">
+      {list.map((h) => (
+        <Link key={h.slug} href={h.path} className={`tile${line ? ' tile-line' : ''}`}>
+          <strong>{h.short}</strong>
+          <span>{HUB_COPY[h.slug].tagline}</span>
+        </Link>
+      ))}
+    </div>
+  );
+
+  return (
+    <>
+      <section className="hero">
+        <div className="wrap hero-inner">
+          <p className="eyebrow">Price comparison · UK retailers</p>
+          <h1>Find the right dehumidifier at the best price</h1>
+          <p className="lead">
+            Start with the problem, and we’ll show you the models that fit, with prices from {plural(shops.size, 'UK retailer')} side by side and specs from the makers.
+          </p>
+          <p style={{ marginTop: 'var(--space-6)' }}>
+            <Link href={HUBS_PATH} className="btn">See all {models.length} dehumidifiers</Link>
+          </p>
+        </div>
+        <div className="grille" aria-hidden="true"><span /><span /><span /></div>
+      </section>
+
+      {useCases.length > 0 && (
+        <section className="wrap section">
+          <p className="eyebrow">Start with the problem</p>
+          <h2>What’s going on at home?</h2>
+          {tiles(useCases, true)}
+        </section>
+      )}
+
+      {types.length > 0 && (
+        <section className="wrap section">
+          <h2>Or shop by type</h2>
+          {tiles(types)}
+        </section>
+      )}
+
+      {compared.length > 0 && (
+        <section className="wrap section">
+          <h2>Compared at the most shops</h2>
+          <div className="rows">
+            {compared.map((m) => <ModelRow key={m.slug} model={m} />)}
+          </div>
+        </section>
+      )}
+
+      {brands.length > 0 && (
+        <section className="wrap section">
+          <h2>Brands</h2>
+          <div className="chips" style={{ marginTop: 0 }}>
+            {brands.map((b) => <Link key={b.slug} href={b.path} className="chip">{b.name}</Link>)}
+          </div>
+        </section>
+      )}
+    </>
   );
 }

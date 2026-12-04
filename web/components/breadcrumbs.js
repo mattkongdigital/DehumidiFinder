@@ -21,7 +21,7 @@ export function Breadcrumbs({ items }) {
         {items.map((it, i) => (
           <span className="crumb-item" key={i}>
             {it.href ? <Link href={it.href}>{it.name}</Link> : <span aria-current="page">{it.name}</span>}
-            {i < items.length - 1 && <span className="crumb-sep">/</span>}
+            {i < items.length - 1 && <span className="crumb-sep" aria-hidden="true">›</span>}
           </span>
         ))}
       </nav>
