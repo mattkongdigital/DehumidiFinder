@@ -51,7 +51,10 @@ cd web && npm install && npm run build # static site in web/out
 
 Behind an HTTPS proxy (a Claude Code cloud session), Node's built-in fetch
 ignores `HTTPS_PROXY` unless the run sets `NODE_USE_ENV_PROXY=1` (Node 22.21+).
-The cloud environment's network allowlist must include each shop's host.
+The cloud environment ("dehumidifinder") allows every site, so no host needs
+adding. That makes the Awin rule under "Specs" a written rule, not a network
+block: never fetch Meaco, Duux, DLUX or Air Con Centre pages until the owner
+has approached them.
 
 Locally, `npx serve web/out` (or any static server) shows the export as Pages
 will. The workflow writes `CNAME` and `.nojekyll` into `web/out` after the
@@ -76,10 +79,16 @@ Environment variables the pipeline reads:
 
 The workflow has no `schedule:`. GitHub ran Filmproof's daily cron 6 to 10
 hours late and sometimes skipped it, so the daily refresh is a Claude Code
-scheduled task on the owner's plan that starts the workflow through
-`workflow_dispatch` (build step 7 sets it up). If the session it wakes is ever
-archived, the task needs setting up again from a new one, or the site stops
-refreshing.
+scheduled task on the owner's plan, "DehumidiFinder daily refresh", that
+starts the workflow through `workflow_dispatch` at 06:33 UK time
+(`CRON_TZ=Europe/London 33 6 * * *`). Each firing starts a fresh cloud session
+in the "dehumidifinder" environment, so no long-lived session has to stay
+unarchived. That session dispatches `refresh.yml` on `main`, waits for the
+run, and reports each job's result (with the failing step and error if one
+fails) as a push notification. It only reports: it never re-runs, pushes or
+changes settings. To change the time or prompt, edit the task from a Claude
+Code session (or the scheduled tasks list on claude.ai); a manual run is the
+workflow's "Run workflow" button.
 
 The workflow's jobs, in order:
 
@@ -283,8 +292,7 @@ to `main` clutters history and collides with PRs. Locally there is usually no
    `approved: false` until it says yes.
 2. Check which platform answers: `/products.json` (Shopify) or
    `/wp-json/wc/store/v1/products` (WooCommerce). Anything else needs its own
-   adapter; there is no scraping of shop pages. In a cloud session, add its
-   host to the environment's network allowlist first.
+   adapter; there is no scraping of shop pages.
 3. Write its `keep` rule from what it labels reliably (product type or tags),
    build, and read its line in the log and `data/review.json`. Add models,
    EANs or code spellings to `data/models.json` until its real dehumidifiers
@@ -494,8 +502,8 @@ One step per Claude Code session.
 6. ~~**Content:** the first three guides, the disclosure and privacy pages, and
    Amazon links.~~ Done, with a terms page. Amazon links wait on an
    Associates tag (`AMAZON_TAG`), and the legal pages on `CONTACT_EMAIL`.
-7. **Refresh:** create the daily Claude scheduled task that starts the
-   workflow.
+7. ~~**Refresh:** create the daily Claude scheduled task that starts the
+   workflow.~~ Done (see "Deploy").
 8. **Apply:** take the live site to Awin programmes, then add the Awin adapter
    as each approves.
 
