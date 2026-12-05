@@ -73,7 +73,7 @@ Environment variables the pipeline reads:
 | `NEXT_PUBLIC_GA_ID` | Overrides `GA_ID` in `web/lib/config.js` at build time |
 | `NEXT_PUBLIC_SITE_URL` | Overrides the canonical origin (default `https://dehumidifinder.co.uk`) |
 | `NEXT_PUBLIC_AMAZON_TAG` | Overrides `AMAZON_TAG` in `web/lib/config.js` (the Associates tracking ID; empty means no Amazon links) |
-| `NEXT_PUBLIC_CONTACT_EMAIL` | Overrides `CONTACT_EMAIL` in `web/lib/config.js` (the address the legal pages publish) |
+| `NEXT_PUBLIC_CONTACT_EMAIL` | Overrides `CONTACT_EMAIL` in `web/lib/config.js` (the address the legal pages publish; empty turns it off) |
 
 ## Deploy
 
@@ -381,8 +381,9 @@ Rules carried over from Filmproof:
   No Amazon prices are shown (no Creators API access yet), and the
   Associates statement appears in the footer and on `/disclosure/`. With no
   tag, none of this renders: an untagged link earns nothing.
-- **Contact** (`CONTACT_EMAIL`): the legal pages' address; while empty they
-  say contact details are coming soon.
+- **Contact** (`CONTACT_EMAIL`): the legal pages' address,
+  hello@dehumidifinder.co.uk (a role address, so no personal name is
+  published). Set to empty, the pages say contact details are coming soon.
 - **Client components get lean data.** A client component's props are
   serialised into the page, so lists pass `leanModel()` from
   `lib/catalogue.js`, and client code imports `lib/format.js` (pure), never
@@ -501,7 +502,7 @@ One step per Claude Code session.
    append.~~ Done.
 6. ~~**Content:** the first three guides, the disclosure and privacy pages, and
    Amazon links.~~ Done, with a terms page. Amazon links wait on an
-   Associates tag (`AMAZON_TAG`), and the legal pages on `CONTACT_EMAIL`.
+   Associates tag (`AMAZON_TAG`).
 7. ~~**Refresh:** create the daily Claude scheduled task that starts the
    workflow.~~ Done (see "Deploy").
 8. **Apply:** take the live site to Awin programmes, then add the Awin adapter

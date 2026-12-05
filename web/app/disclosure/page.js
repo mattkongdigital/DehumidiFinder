@@ -16,7 +16,7 @@ export default function Disclosure() {
     <LegalPage
       title="How we make money"
       lead="DehumidiFinder is free to use. Some links to retailers may earn us a commission. Here’s how that works, and what it never changes."
-      updated="2026-12-04"
+      updated="2026-12-05"
     >
       <h2>Affiliate links</h2>
       <p>

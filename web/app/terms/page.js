@@ -12,7 +12,7 @@ export default function Terms() {
     <LegalPage
       title="Terms of use"
       lead="By using DehumidiFinder you agree to these terms. They’re short, and mostly about how far you can rely on what we show."
-      updated="2026-12-04"
+      updated="2026-12-05"
     >
       <h2>What the site is</h2>
       <p>
