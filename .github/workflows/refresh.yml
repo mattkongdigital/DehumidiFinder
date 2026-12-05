@@ -3,9 +3,9 @@ name: Refresh prices & deploy
 # Each run re-pulls live prices, rebuilds the static site, and publishes it to
 # GitHub Pages. There is deliberately no `schedule:` here. GitHub started this
 # workflow's daily cron 6 to 10 hours late and sometimes not at all, so the
-# daily refresh is a Claude Code scheduled task on the owner's plan that
-# starts it through workflow_dispatch every morning (Filmproof's GitHub cron
-# ran 6 to 10 hours late, so DehumidiFinder never had one).
+# daily refresh is a Claude Code scheduled task on the owner's plan
+# ("DehumidiFinder daily refresh") that starts it through workflow_dispatch at
+# 06:33 UK time. See "Deploy" in CLAUDE.md.
 on:
   workflow_dispatch: {}    # the daily refresh, and the "Run workflow" button
   push:

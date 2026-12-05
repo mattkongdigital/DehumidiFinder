@@ -79,10 +79,16 @@ Environment variables the pipeline reads:
 
 The workflow has no `schedule:`. GitHub ran Filmproof's daily cron 6 to 10
 hours late and sometimes skipped it, so the daily refresh is a Claude Code
-scheduled task on the owner's plan that starts the workflow through
-`workflow_dispatch` (build step 7 sets it up). If the session it wakes is ever
-archived, the task needs setting up again from a new one, or the site stops
-refreshing.
+scheduled task on the owner's plan, "DehumidiFinder daily refresh", that
+starts the workflow through `workflow_dispatch` at 06:33 UK time
+(`CRON_TZ=Europe/London 33 6 * * *`). Each firing starts a fresh cloud session
+in the "dehumidifinder" environment, so no long-lived session has to stay
+unarchived. That session dispatches `refresh.yml` on `main`, waits for the
+run, and reports each job's result (with the failing step and error if one
+fails) as a push notification. It only reports: it never re-runs, pushes or
+changes settings. To change the time or prompt, edit the task from a Claude
+Code session (or the scheduled tasks list on claude.ai); a manual run is the
+workflow's "Run workflow" button.
 
 The workflow's jobs, in order:
 
@@ -496,8 +502,8 @@ One step per Claude Code session.
 6. ~~**Content:** the first three guides, the disclosure and privacy pages, and
    Amazon links.~~ Done, with a terms page. Amazon links wait on an
    Associates tag (`AMAZON_TAG`), and the legal pages on `CONTACT_EMAIL`.
-7. **Refresh:** create the daily Claude scheduled task that starts the
-   workflow.
+7. ~~**Refresh:** create the daily Claude scheduled task that starts the
+   workflow.~~ Done (see "Deploy").
 8. **Apply:** take the live site to Awin programmes, then add the Awin adapter
    as each approves.
 
