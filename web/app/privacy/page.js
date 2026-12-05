@@ -14,7 +14,7 @@ export default function Privacy() {
     <LegalPage
       title="Privacy and cookies"
       lead="We collect as little as we can. There are no accounts or forms, and nothing is tracked unless you agree to analytics cookies."
-      updated="2026-12-04"
+      updated="2026-12-05"
     >
       <h2>Who we are</h2>
       <p>

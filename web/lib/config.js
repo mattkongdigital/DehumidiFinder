@@ -28,5 +28,6 @@ export const UNIT_RATE = {
 export const AMAZON_TAG = (process.env.NEXT_PUBLIC_AMAZON_TAG || '').trim();
 
 // The address the privacy, disclosure and terms pages publish for questions
-// and data requests. Empty shows "contact details coming soon".
-export const CONTACT_EMAIL = (process.env.NEXT_PUBLIC_CONTACT_EMAIL || '').trim();
+// and data requests. NEXT_PUBLIC_CONTACT_EMAIL='' shows "contact details
+// coming soon" instead.
+export const CONTACT_EMAIL = (process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? 'hello@dehumidifinder.co.uk').trim();
