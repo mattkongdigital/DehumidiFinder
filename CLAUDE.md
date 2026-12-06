@@ -379,8 +379,11 @@ Rules carried over from Filmproof:
   Amazon through `/go/amazon/{slug}/`, to the model's own page when
   `data/models.json` gives an `asin`, otherwise to an Amazon search for it.
   No Amazon prices are shown (no Creators API access yet), and the
-  Associates statement appears in the footer and on `/disclosure/`. With no
-  tag, none of this renders: an untagged link earns nothing.
+  Associates statement appears in the footer and on `/disclosure/`, and
+  `/privacy/` gains a paragraph on Amazon's cookies (which the Associates
+  agreement asks for). With no tag, none of this renders: an untagged link
+  earns nothing. When the tag goes in, move the `updated` date on the
+  privacy and disclosure pages to that day.
 - **Contact** (`CONTACT_EMAIL`): the legal pages' address,
   hello@dehumidifinder.co.uk (a role address, so no personal name is
   published). Set to empty, the pages say contact details are coming soon.
