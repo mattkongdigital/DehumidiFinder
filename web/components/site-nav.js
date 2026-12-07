@@ -1,15 +1,19 @@
 import Link from 'next/link';
 import { SearchBox } from './search-box';
+import { MegaMenu } from './mega-menu';
 import { getModels } from '../lib/data';
 import { getHubs, getPublishedBrands } from '../lib/catalogue';
 import { HUBS_PATH, BRANDS_PATH, STORES_PATH, GUIDES_PATH } from '../lib/urls';
 import { getGuides } from '../lib/guides';
+import { HUB_COPY } from '../lib/hub-copy';
 
-// The top bar: logo, browse links and search. Each link appears only once the
+// The top bar: logo, browse links (Dehumidifiers opens a mega menu of the
+// published hubs) and search. Each link appears only once the
 // page behind it exists, so on the holding page it is the logo alone.
 export function SiteNav() {
+  // Only what the menu shows goes to the client: no model lists.
+  const hubs = getHubs().map((h) => ({ slug: h.slug, kind: h.kind, path: h.path, short: h.short, tagline: HUB_COPY[h.slug]?.tagline || '' }));
   const links = [];
-  if (getHubs().length) links.push({ href: HUBS_PATH, label: 'Dehumidifiers' });
   if (getPublishedBrands().length) links.push({ href: BRANDS_PATH, label: 'Brands' });
   if (getGuides().length) links.push({ href: GUIDES_PATH, label: 'Guides' });
   if (getModels().length) links.push({ href: STORES_PATH, label: 'Stores' });
@@ -20,8 +24,17 @@ export function SiteNav() {
         <Link href="/" className="nav-logo" aria-label="DehumidiFinder home">
           <img src="/brand/dehumidifinder-logo.svg" alt="DehumidiFinder" width="141" height="44" />
         </Link>
-        {links.length > 0 && (
+        {(hubs.length > 0 || links.length > 0) && (
           <nav className="nav-links" aria-label="Main">
+            {hubs.length > 0 && (
+              <MegaMenu
+                label="Dehumidifiers"
+                allPath={HUBS_PATH}
+                allCount={getModels().length}
+                useCases={hubs.filter((h) => h.kind === 'use-case')}
+                types={hubs.filter((h) => h.kind === 'type')}
+              />
+            )}
             {links.map((l) => <Link key={l.href} href={l.href}>{l.label}</Link>)}
           </nav>
         )}

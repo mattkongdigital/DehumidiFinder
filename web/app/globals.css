@@ -107,6 +107,48 @@ h3 { font-size:20px; line-height:28px; }
 .nav-links a { color:var(--ink); line-height:44px; }
 .nav-links a[aria-current] { color:var(--brand-ink); }
 
+/* mega menu: the Dehumidifiers item. The panel spans the bar, under it. */
+.nav { position:relative; z-index:30; }
+.nav-links { align-items:center; }
+.mega-btn {
+  display:inline-flex; align-items:center; gap:6px; height:44px; padding:0;
+  font:inherit; font-weight:600; font-size:15px; color:var(--ink);
+  background:none; border:0; cursor:pointer;
+}
+.mega-btn:hover, .mega-btn[aria-expanded="true"], .mega-btn[aria-current] { color:var(--brand-ink); }
+.mega-caret { transition:transform .15s ease; }
+.mega-btn[aria-expanded="true"] .mega-caret { transform:rotate(180deg); }
+.mega-panel {
+  position:absolute; left:0; right:0; top:100%;
+  background:var(--surface-raised); border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+  box-shadow:0 12px 24px rgba(16,43,44,0.10);
+}
+.mega-panel[hidden] { display:none; }
+.mega-inner {
+  max-width:1240px; margin:0 auto; padding:var(--space-6);
+  display:grid; grid-template-columns:2fr 1fr; gap:var(--space-6) var(--space-8);
+}
+.mega-group .eyebrow { margin-bottom:var(--space-3); }
+.mega-list { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(2, 1fr); gap:var(--space-3); }
+.mega-group + .mega-group .mega-list { grid-template-columns:1fr; }
+.mega-link {
+  display:flex; flex-direction:column; gap:2px; height:100%; padding:var(--space-3) var(--space-4);
+  border-radius:var(--radius-md); background:var(--brand-soft); color:var(--ink); line-height:normal;
+}
+.nav-links .mega-link { line-height:normal; }
+.mega-link:hover { text-decoration:none; box-shadow:var(--shadow-card); }
+.mega-link strong { font-family:var(--display); font-size:17px; line-height:24px; }
+.mega-link span { font-weight:400; font-size:13px; line-height:20px; color:var(--ink-muted); }
+.mega-link-line { background:var(--surface); border:1px solid var(--line); }
+.mega-all { grid-column:1 / -1; margin:0; font-size:15px; }
+.nav-links .mega-all a { color:var(--brand-ink); line-height:normal; }
+@media (max-width:900px) { .mega-inner { grid-template-columns:1fr; } }
+@media (max-width:640px) {
+  .mega-inner { padding:var(--space-4); }
+  .mega-list { grid-template-columns:1fr; }
+  .mega-panel { max-height:calc(100vh - 140px); overflow-y:auto; }
+}
+
 /* search */
 .search { position:relative; flex:0 1 300px; min-width:220px; }
 .search-input {

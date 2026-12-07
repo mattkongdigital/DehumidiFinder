@@ -442,7 +442,8 @@ Files in `web/`:
   shell's styles.
 - `app/not-found.js`, `app/robots.js` (disallows `/go/`), `app/sitemap.js`, `app/icon.svg`,
   `app/apple-icon.png`.
-- `components/`: `site-nav.js`, `site-footer.js`, `search-box.js`,
+- `components/`: `site-nav.js` (its Dehumidifiers item is `mega-menu.js`, a client
+  mega menu of the published hubs: problems, then types, then all models), `site-footer.js`, `search-box.js`,
   `breadcrumbs.js` (with BreadcrumbList JSON-LD), `analytics.js`,
   `cookie-consent.js`, `model-row.js` (a model in a list), `product-image.js`,
   and the client components `model-browser.js` (hub filters),
