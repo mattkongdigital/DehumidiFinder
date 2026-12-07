@@ -239,8 +239,11 @@ hand-written specs, and written to `site.json` at build time.
 | Aircare Appliances | https://aircareappliances.co.uk | `product_type` contains "Dehumidifier" but not "Accessory", and is not "Commercial Dehumidifier" | yes |
 | Atlantic Electrics | https://www.atlanticelectrics.co.uk | `product_type` is empty, so the "Dehumidifiers" tag. Air conditioners with a dehumidify mode carry other tags and stay out | yes |
 | Stuart Westmoreland | https://stuartwestmoreland.co.uk | `product_type` "Dehumidifiers" (which includes replacement filters; the shared filter drops them) | yes |
+| Fyfe & McGrouther | https://www.fyfeandmcgrouther.co.uk | `product_type` "Dehumidifier" (a tool and hardware shop; nothing else uses the type) | no |
 
-All three are Shopify. The owner put all three live on 7 December 2026
+All four are Shopify. Fyfe & McGrouther was added on 7 December 2026,
+unapproved until it replies; at its first build it had 3 dehumidifiers (Ebac
+2250e, 2650e and 3850e), all matched on EAN. The owner put the first three live on 7 December 2026
 (`approved: true`), before asking their permission; the permission emails
 follow. If a shop asks to be removed, set it back to `approved: false` (and
 lower `DF_MIN_MODELS` in the workflow if its models take the count under the
