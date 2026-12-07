@@ -55,4 +55,15 @@ export const SOURCES = [
     // filters included; src/filter.js drops those by title.
     keep: (p) => /^dehumidifiers?$/i.test((p.product_type || '').trim()),
   },
+  {
+    retailer: 'Fyfe & McGrouther',
+    kind: 'shopify',
+    baseUrl: 'https://www.fyfeandmcgrouther.co.uk',
+    // Added and put live on 7 December 2026, before the shop replied to the
+    // permission email (the owner's call, as with the launch shops).
+    approved: true,
+    // A Glasgow tool and hardware shop (about 500 products). Its few
+    // dehumidifiers are all product_type "Dehumidifier"; nothing else uses it.
+    keep: (p) => /^dehumidifiers?$/i.test((p.product_type || '').trim()),
+  },
 ];

@@ -30,7 +30,7 @@ Two halves share one repo:
 | Build and refresh | `.github/workflows/refresh.yml`, started daily by a Claude scheduled task; pushes to `main` also rebuild |
 | Site | Next.js 14, static export, React 18 |
 | Data store | JSON files in the repo; state and price history on the `catalogue-state` branch |
-| Launch data | Shopify `/products.json` adapter: Aircare Appliances, Atlantic Electrics, Stuart Westmoreland |
+| Launch data | Shopify `/products.json` adapter: Aircare Appliances, Atlantic Electrics, Stuart Westmoreland, Fyfe & McGrouther |
 | Later data | Awin product feed adapter, Amazon links |
 | Matching | Hand-curated `data/models.json`, keyed on EAN then the model code in the title; never SKU |
 | Specs | Hand-curated `data/specs.json` |
@@ -239,8 +239,11 @@ hand-written specs, and written to `site.json` at build time.
 | Aircare Appliances | https://aircareappliances.co.uk | `product_type` contains "Dehumidifier" but not "Accessory", and is not "Commercial Dehumidifier" | yes |
 | Atlantic Electrics | https://www.atlanticelectrics.co.uk | `product_type` is empty, so the "Dehumidifiers" tag. Air conditioners with a dehumidify mode carry other tags and stay out | yes |
 | Stuart Westmoreland | https://stuartwestmoreland.co.uk | `product_type` "Dehumidifiers" (which includes replacement filters; the shared filter drops them) | yes |
+| Fyfe & McGrouther | https://www.fyfeandmcgrouther.co.uk | `product_type` "Dehumidifier" (a tool and hardware shop; nothing else uses the type) | yes |
 
-All three are Shopify. The owner put all three live on 7 December 2026
+All four are Shopify. Fyfe & McGrouther was added and put live on 7
+December 2026, also before its permission email; at its first build it had 3 dehumidifiers (Ebac
+2250e, 2650e and 3850e), all matched on EAN. The owner put the first three live on 7 December 2026
 (`approved: true`), before asking their permission; the permission emails
 follow. If a shop asks to be removed, set it back to `approved: false` (and
 lower `DF_MIN_MODELS` in the workflow if its models take the count under the
