@@ -54,6 +54,9 @@ jobs:
       - name: Refresh price data
         env:
           DF_APPROVED_ONLY: '1'
+          # Fail rather than deploy a shrunken catalogue: 65 models had offers
+          # when the shops went live (December 2026). Raise as it grows.
+          DF_MIN_MODELS: '45'
         run: node build-site-data.js
 
       # Handed to save-state, which commits it only once the deploy succeeds.

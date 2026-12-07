@@ -5,7 +5,7 @@
 //     retailer: 'Shop Name',
 //     kind: 'shopify',             // or 'woocommerce' (give it a `category`)
 //     baseUrl: 'https://shop.co.uk',
-//     approved: false,             // true once the shop has said yes by email
+//     approved: true,              // false keeps it out of the deployed site
 //     keep: (product) => boolean,  // which raw products are dehumidifiers
 //   }
 //
@@ -16,8 +16,9 @@
 //
 // `approved` gates the deployed site. A shop with approved: false is pulled in
 // local builds only: the refresh workflow sets DF_APPROVED_ONLY=1 and leaves
-// it out entirely, so its prices never go live. Flip it to true when the shop
-// replies with permission.
+// it out entirely, so its prices never go live. The three launch shops went
+// live on 7 December 2026, before replying to the permission email (the
+// owner's call); set a shop back to false if it asks to be removed.
 
 const hasTag = (p, re) => (p.tags || []).some((t) => re.test(t));
 
@@ -26,7 +27,7 @@ export const SOURCES = [
     retailer: 'Aircare Appliances',
     kind: 'shopify',
     baseUrl: 'https://aircareappliances.co.uk',
-    approved: false,
+    approved: true,
     // Product types are "Compressor Dehumidifier", "Desiccant Dehumidifier",
     // "Peltier Dehumidifier" and so on. "Dehumidifier Accessory" and the
     // "Commercial Dehumidifier" range (trade units at £1,000+) are left out.
@@ -39,7 +40,7 @@ export const SOURCES = [
     retailer: 'Atlantic Electrics',
     kind: 'shopify',
     baseUrl: 'https://www.atlanticelectrics.co.uk',
-    approved: false,
+    approved: true,
     // product_type is empty here. The "Dehumidifiers" tag marks real
     // dehumidifiers; portable air conditioners with a dehumidify mode carry
     // "Air Conditioners" instead and are left out.
@@ -49,7 +50,7 @@ export const SOURCES = [
     retailer: 'Stuart Westmoreland',
     kind: 'shopify',
     baseUrl: 'https://stuartwestmoreland.co.uk',
-    approved: false,
+    approved: true,
     // Everything in the range is product_type "Dehumidifiers", replacement
     // filters included; src/filter.js drops those by title.
     keep: (p) => /^dehumidifiers?$/i.test((p.product_type || '').trim()),

@@ -66,7 +66,7 @@ Environment variables the pipeline reads:
 | --- | --- |
 | `DF_OFFLINE=1` | No network; sample-backed sources only, state left alone |
 | `DF_APPROVED_ONLY` | `1` drops every source with `approved: false`. The workflow sets it, and any GitHub Actions run defaults to it; locally the default is every source |
-| `DF_MIN_MODELS` | Floor on models with offers below which the build fails (default 0, which it must stay while no shop is approved; raise it as shops approve) |
+| `DF_MIN_MODELS` | Floor on models with offers below which the build fails (default 0; the workflow sets 45, against 65 at launch; raise it as the catalogue grows) |
 | `DF_ALLOW_EMPTY_SHOPS` | Comma-separated retailer names allowed to contribute nothing, for a shop on its way out of `SOURCES` |
 | `DF_STATE_DIR` | Where the state branch is checked out (default `./state`) |
 | `NEXT_PUBLIC_GTM_ID` | Overrides `GTM_ID` in `web/lib/config.js` at build time (empty turns GTM off) |
@@ -106,7 +106,7 @@ list on claude.ai); a manual refresh is the workflow's "Run workflow" button.
 The workflow's jobs, in order:
 
 1. **build**: extract the `catalogue-state` branch into `./state`, run
-   `node build-site-data.js` with `DF_APPROVED_ONLY=1`, upload `./state` as an artifact, `npm install`
+   `node build-site-data.js` with `DF_APPROVED_ONLY=1` and `DF_MIN_MODELS=45`, upload `./state` as an artifact, `npm install`
    and `npm run build` in `web/`, write `web/out/CNAME`
    (`dehumidifinder.co.uk`) and `web/out/.nojekyll`, upload the Pages artifact.
 2. **deploy**: `actions/deploy-pages`.
@@ -218,16 +218,19 @@ hand-written specs, and written to `site.json` at build time.
 
 | Store | Base URL | Filter (`keep`) | Approved |
 | --- | --- | --- | --- |
-| Aircare Appliances | https://aircareappliances.co.uk | `product_type` contains "Dehumidifier" but not "Accessory", and is not "Commercial Dehumidifier" | no |
-| Atlantic Electrics | https://www.atlanticelectrics.co.uk | `product_type` is empty, so the "Dehumidifiers" tag. Air conditioners with a dehumidify mode carry other tags and stay out | no |
-| Stuart Westmoreland | https://stuartwestmoreland.co.uk | `product_type` "Dehumidifiers" (which includes replacement filters; the shared filter drops them) | no |
+| Aircare Appliances | https://aircareappliances.co.uk | `product_type` contains "Dehumidifier" but not "Accessory", and is not "Commercial Dehumidifier" | yes |
+| Atlantic Electrics | https://www.atlanticelectrics.co.uk | `product_type` is empty, so the "Dehumidifiers" tag. Air conditioners with a dehumidify mode carry other tags and stay out | yes |
+| Stuart Westmoreland | https://stuartwestmoreland.co.uk | `product_type` "Dehumidifiers" (which includes replacement filters; the shared filter drops them) | yes |
 
-All three are Shopify. Each has `approved: false` until it replies to the
-permission email; flip the flag in `sources.config.js` as each says yes.
-An unapproved shop is pulled in local builds only: the workflow runs with
-`DF_APPROVED_ONLY=1`, which leaves it out of the deployed site entirely. With
-no shop approved, the deployed `site.json` is empty and the site stays on the
-holding page.
+All three are Shopify. The owner put all three live on 7 December 2026
+(`approved: true`), before asking their permission; the permission emails
+follow. If a shop asks to be removed, set it back to `approved: false` (and
+lower `DF_MIN_MODELS` in the workflow if its models take the count under the
+floor). An unapproved shop is pulled in local builds only: the workflow runs
+with `DF_APPROVED_ONLY=1`, which leaves it out of the deployed site entirely.
+With no shop approved, the deployed `site.json` is empty and the site falls
+back to the holding page. The stores page and `/disclosure/` say a store can
+ask to be taken off, not that each listed with permission.
 
 At the first full build (December 2026): Aircare 93 dehumidifiers, Atlantic 3,
 Stuart Westmoreland 23. Aircare's other "Dehumidifier" types include trade
@@ -290,7 +293,7 @@ catalogue while every page still rendered:
 
 `catalogue-state` is an orphan branch holding the only data that survives
 from one build to the next: `history.json` (see "Price history" above; it
-stays `{ version: 1, models: {} }` while no shop is approved). Only the refresh workflow writes it, and only after a
+started recording when the shops went live on 7 December 2026). Only the refresh workflow writes it, and only after a
 successful deploy, so a failed deploy never records a day twice. A
 `GITHUB_TOKEN` push starts no workflow, so the commit cannot loop.
 

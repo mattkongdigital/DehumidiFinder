@@ -16,7 +16,7 @@ export default function Disclosure() {
     <LegalPage
       title="How we make money"
       lead="DehumidiFinder is free to use. Some links to retailers may earn us a commission. Here’s how that works, and what it never changes."
-      updated="2026-12-05"
+      updated="2026-12-07"
     >
       <h2>Affiliate links</h2>
       <p>
@@ -31,7 +31,7 @@ export default function Disclosure() {
         {AMAZON_TAG
           ? 'Apart from Amazon, none of the retailers we list pays us yet. '
           : 'At the moment, none of the retailers we list pays us. '}
-        We list each one with its permission, and we’ll update this page as that changes.
+        If a retailer asks us to stop listing it, we will, and we’ll update this page as any of this changes.
       </p>
 
       <h2>What payment never changes</h2>
