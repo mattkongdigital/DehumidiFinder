@@ -4,11 +4,13 @@ import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 
 // The "Dehumidifiers" item in the top bar: a button that opens a panel of the
-// published hubs, use cases ("Start with the problem") then types, with a link
-// to every model. Hover opens it with a mouse; click, Enter or Space toggles
-// it; Escape, a click outside or moving to another page closes it.
-// Props are plain hub summaries (slug, path, short, tagline), never models.
-export function MegaMenu({ label, allPath, allCount, useCases, types }) {
+// published hubs, use cases ("Start with the problem") then types, then the
+// brands with a hub, with links to every model and every brand. Hover opens
+// it with a mouse; click, Enter or Space toggles it; Escape, a click outside
+// or moving to another page closes it.
+// Props are plain summaries (hubs: slug, path, short, tagline; brands: slug,
+// path, name, count), never models.
+export function MegaMenu({ label, allPath, allCount, useCases, types, brands = [], brandsPath }) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
   const wrapRef = useRef(null);
@@ -87,6 +89,25 @@ export function MegaMenu({ label, allPath, allCount, useCases, types }) {
         <div className="mega-inner">
           {group('Start with the problem', useCases, true)}
           {group('Shop by type', types, false)}
+          {brands.length > 0 && (
+            <div className="mega-group">
+              <p className="eyebrow">Shop by brand</p>
+              <ul className="mega-brands">
+                {brands.map((b) => (
+                  <li key={b.slug}>
+                    <Link href={b.path} onClick={close}>
+                      {b.name} <span className="muted">({b.count})</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+              {brandsPath && (
+                <p className="mega-more">
+                  <Link href={brandsPath} onClick={close}>All brands →</Link>
+                </p>
+              )}
+            </div>
+          )}
           <p className="mega-all">
             <Link href={allPath} onClick={close}>See all {allCount} dehumidifiers →</Link>
           </p>

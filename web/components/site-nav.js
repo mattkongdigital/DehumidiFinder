@@ -13,8 +13,9 @@ import { HUB_COPY } from '../lib/hub-copy';
 export function SiteNav() {
   // Only what the menu shows goes to the client: no model lists.
   const hubs = getHubs().map((h) => ({ slug: h.slug, kind: h.kind, path: h.path, short: h.short, tagline: HUB_COPY[h.slug]?.tagline || '' }));
+  const brands = getPublishedBrands().map((b) => ({ slug: b.slug, path: b.path, name: b.name, count: b.models.length }));
   const links = [];
-  if (getPublishedBrands().length) links.push({ href: BRANDS_PATH, label: 'Brands' });
+  if (brands.length) links.push({ href: BRANDS_PATH, label: 'Brands' });
   if (getGuides().length) links.push({ href: GUIDES_PATH, label: 'Guides' });
   if (getModels().length) links.push({ href: STORES_PATH, label: 'Stores' });
 
@@ -33,6 +34,8 @@ export function SiteNav() {
                 allCount={getModels().length}
                 useCases={hubs.filter((h) => h.kind === 'use-case')}
                 types={hubs.filter((h) => h.kind === 'type')}
+                brands={brands}
+                brandsPath={BRANDS_PATH}
               />
             )}
             {links.map((l) => <Link key={l.href} href={l.href}>{l.label}</Link>)}
