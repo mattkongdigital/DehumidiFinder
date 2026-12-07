@@ -5,13 +5,13 @@ import Link from 'next/link';
 
 // The "Dehumidifiers" item in the top bar: a button that opens a panel of the
 // published hubs, use cases ("Start with the problem") then types, then the
-// brands with a hub, and a row of the buyer's guides, with links to every
-// model, brand and guide. Hover opens
+// brands with a hub, and a row of the buyer's guides and the running cost
+// calculator, with links to every model, brand and guide. Hover opens
 // it with a mouse; click, Enter or Space toggles it; Escape, a click outside
 // or moving to another page closes it.
 // Props are plain summaries (hubs: slug, path, short, tagline; brands: slug,
 // path, name, count; guides: slug, path, title), never models.
-export function MegaMenu({ label, allPath, allCount, useCases, types, brands = [], brandsPath, guides = [], guidesPath }) {
+export function MegaMenu({ label, allPath, allCount, useCases, types, brands = [], brandsPath, guides = [], guidesPath, calculatorPath }) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
   const wrapRef = useRef(null);
@@ -109,16 +109,29 @@ export function MegaMenu({ label, allPath, allCount, useCases, types, brands = [
               )}
             </div>
           )}
-          {guides.length > 0 && (
-            <div className="mega-guides">
-              <p className="eyebrow">Buyer’s guides</p>
-              <ul className="mega-guide-list">
-                {guides.map((g) => (
-                  <li key={g.slug}>
-                    <Link href={g.path} onClick={close}>{g.title}</Link>
-                  </li>
-                ))}
-              </ul>
+          {(guides.length > 0 || calculatorPath) && (
+            <div className="mega-extra">
+              {guides.length > 0 && (
+                <div className="mega-guides">
+                  <p className="eyebrow">Buyer’s guides</p>
+                  <ul className="mega-guide-list">
+                    {guides.map((g) => (
+                      <li key={g.slug}>
+                        <Link href={g.path} onClick={close}>{g.title}</Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+              {calculatorPath && (
+                <div className="mega-tools">
+                  <p className="eyebrow">Tools</p>
+                  <Link href={calculatorPath} className="mega-link" onClick={close}>
+                    <strong>Running cost calculator</strong>
+                    <span>What a model costs an hour, a day, a month and a year</span>
+                  </Link>
+                </div>
+              )}
             </div>
           )}
           <p className="mega-all">

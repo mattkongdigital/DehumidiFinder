@@ -3,7 +3,7 @@ import { SearchBox } from './search-box';
 import { MegaMenu } from './mega-menu';
 import { getModels } from '../lib/data';
 import { getHubs, getPublishedBrands } from '../lib/catalogue';
-import { HUBS_PATH, BRANDS_PATH, STORES_PATH, GUIDES_PATH } from '../lib/urls';
+import { HUBS_PATH, BRANDS_PATH, STORES_PATH, GUIDES_PATH, CALCULATOR_PATH } from '../lib/urls';
 import { getGuides } from '../lib/guides';
 import { HUB_COPY } from '../lib/hub-copy';
 
@@ -39,6 +39,7 @@ export function SiteNav() {
                 brandsPath={BRANDS_PATH}
                 guides={guides}
                 guidesPath={GUIDES_PATH}
+                calculatorPath={getModels().length ? CALCULATOR_PATH : undefined}
               />
             )}
             {links.map((l) => <Link key={l.href} href={l.href}>{l.label}</Link>)}
