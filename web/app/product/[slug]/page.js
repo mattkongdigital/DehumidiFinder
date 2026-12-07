@@ -23,7 +23,7 @@ export function generateMetadata({ params }) {
   const shops = plural(m.offers.length, 'UK retailer');
   return {
     title: `${m.display} prices compared`,
-    description: `Compare prices for the ${m.display}${price} at ${shops}, with its specs from the maker.`,
+    description: `Compare prices for the ${m.display}${price} at ${shops}, with its key specs.`,
     alternates: { canonical: m.path },
     openGraph: m.image ? { images: [m.image] } : undefined,
   };
@@ -57,6 +57,46 @@ function productSchema(m) {
 function sourceLabel(m) {
   const src = m.specs?.source || '';
   return /manualshive\.com/.test(src) ? `${m.brand}’s own manual` : `${m.brand}’s own spec sheet`;
+}
+
+// The names the spec table uses, for "Power and weight from …".
+const FIELD_NAMES = {
+  type: 'type', litresPerDay: 'litres a day', tankLitres: 'tank', noiseDb: 'noise', powerWatts: 'power',
+  weightKg: 'weight', 'roomSize.maxM2': 'room size', 'roomSize.bedrooms': 'room size',
+  laundryMode: 'features', humidistat: 'features', continuousDrain: 'features', wifi: 'features', airPurifier: 'features',
+};
+
+function listWords(words) {
+  return words.length < 2 ? words.join('') : `${words.slice(0, -1).join(', ')} and ${words[words.length - 1]}`;
+}
+
+// Where the figures came from: the maker, a retailer's listing, or both.
+function SpecSource({ m }) {
+  const s = m.specs;
+  const r = s.retailerSource;
+  const link = (href, text) => <a href={href} rel="nofollow noopener" target="_blank">{text}</a>;
+  const shop = r && (r.also ? (
+    <>the {link(r.url, r.retailer)} and {link(r.also.url, r.also.retailer)} listings</>
+  ) : (
+    <>the {link(r.url, `${r.retailer} listing`)}</>
+  ));
+  if (s.source && r) {
+    const fields = [...new Set(r.fields.map((f) => FIELD_NAMES[f] || f))];
+    const named = listWords(fields);
+    return (
+      <>
+        From {link(s.source, sourceLabel(m))}, with {named} from {shop}, which the maker doesn’t publish or we haven’t read yet. Where neither says, we leave it blank.
+      </>
+    );
+  }
+  if (r) {
+    return (
+      <>
+        From {shop}. We haven’t checked these against {m.brand}’s own spec sheet yet. Where the listing doesn’t say, we leave it blank.
+      </>
+    );
+  }
+  return <>From {link(s.source, sourceLabel(m))}. Where the maker doesn’t say, we leave it blank.</>;
 }
 
 export default function ProductPage({ params }) {
@@ -157,7 +197,7 @@ export default function ProductPage({ params }) {
           </table>
           {hasSpecs(m.specs) ? (
             <p className="caption" style={{ marginTop: 'var(--space-2)' }}>
-              From <a href={m.specs.source} rel="nofollow noopener" target="_blank">{sourceLabel(m)}</a>, never from a shop listing. Where the maker doesn’t say, we leave it blank.
+              <SpecSource m={m} />
               {m.specs.notes ? ` ${m.specs.notes}` : ''}
             </p>
           ) : (

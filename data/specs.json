@@ -1,7 +1,7 @@
 {
   "version": 1,
   "fields": {
-    "_note": "Hand-entered from the maker spec sheet, never from a shop listing. null = not yet checked. Keyed by model slug from data/models.json.",
+    "_note": "Maker spec sheet or manual first (source). A figure the maker does not publish, or that we cannot read yet, may come from an approved shop’s own listing (retailerSource: retailer, url, and the fields it filled); it never overwrites a maker figure. null = not yet checked. Keyed by model slug from data/models.json.",
     "type": "compressor | desiccant | mini | whole-house (the type hubs; mini = Peltier/thermo-electric)",
     "litresPerDay": "[{ value, tempC, rhPercent }] one entry per rating the maker publishes, e.g. 30°C/80% RH and 27°C/60% RH",
     "tankLitres": "water tank capacity, litres",
@@ -12,13 +12,20 @@
     "features": "laundryMode, humidistat, continuousDrain, wifi, airPurifier: true | false | null",
     "source": "URL of the spec sheet the figures came from",
     "notes": "optional: where a figure needs a caveat (conditions missing, naming, a page disagreeing with itself)",
-    "_falseRule": "false = the maker says no, or its spec list covers that feature and does not have it"
+    "_falseRule": "false = the maker says no, or its spec list covers that feature and does not have it",
+    "retailerSource": "{ retailer, url, fields, also? }: the approved shop listing that filled the named fields; also = a second listing read alongside it"
   },
   "models": {
     "black-decker-bxeh60008gb": {
-      "type": null,
-      "litresPerDay": [],
-      "tankLitres": null,
+      "type": "compressor",
+      "litresPerDay": [
+        {
+          "value": 30,
+          "tempC": null,
+          "rhPercent": null
+        }
+      ],
+      "tankLitres": 4,
       "noiseDb": null,
       "powerWatts": null,
       "roomSize": {
@@ -27,18 +34,35 @@
       },
       "weightKg": null,
       "features": {
-        "laundryMode": null,
-        "humidistat": null,
+        "laundryMode": true,
+        "humidistat": true,
         "continuousDrain": null,
         "wifi": null,
         "airPurifier": null
       },
-      "source": null
+      "source": null,
+      "retailerSource": {
+        "retailer": "Stuart Westmoreland",
+        "url": "https://stuartwestmoreland.co.uk/products/black-decker-30l-dehumidifier-24-hour-timer-bxeh60008gb",
+        "fields": [
+          "type",
+          "litresPerDay",
+          "tankLitres",
+          "laundryMode",
+          "humidistat"
+        ]
+      }
     },
     "black-decker-bxeh60016gb": {
-      "type": null,
-      "litresPerDay": [],
-      "tankLitres": null,
+      "type": "compressor",
+      "litresPerDay": [
+        {
+          "value": 12,
+          "tempC": null,
+          "rhPercent": null
+        }
+      ],
+      "tankLitres": 2.1,
       "noiseDb": null,
       "powerWatts": null,
       "roomSize": {
@@ -47,18 +71,36 @@
       },
       "weightKg": null,
       "features": {
-        "laundryMode": null,
-        "humidistat": null,
+        "laundryMode": true,
+        "humidistat": true,
         "continuousDrain": null,
-        "wifi": null,
+        "wifi": true,
         "airPurifier": null
       },
-      "source": null
+      "source": null,
+      "retailerSource": {
+        "retailer": "Stuart Westmoreland",
+        "url": "https://stuartwestmoreland.co.uk/products/black-and-decker-12l-smart-dehumidifier-bxeh60016gb",
+        "fields": [
+          "type",
+          "litresPerDay",
+          "tankLitres",
+          "laundryMode",
+          "humidistat",
+          "wifi"
+        ]
+      }
     },
     "brolin-br10c-mk3": {
       "type": null,
-      "litresPerDay": [],
-      "tankLitres": null,
+      "litresPerDay": [
+        {
+          "value": 10,
+          "tempC": null,
+          "rhPercent": null
+        }
+      ],
+      "tankLitres": 2.8,
       "noiseDb": null,
       "powerWatts": null,
       "roomSize": {
@@ -68,39 +110,71 @@
       "weightKg": null,
       "features": {
         "laundryMode": null,
-        "humidistat": null,
-        "continuousDrain": null,
+        "humidistat": true,
+        "continuousDrain": true,
         "wifi": null,
         "airPurifier": null
       },
-      "source": null
+      "source": null,
+      "retailerSource": {
+        "retailer": "Aircare Appliances",
+        "url": "https://aircareappliances.co.uk/products/brolin-br10c-mk3-10l-compact-portable-home-dehumidifier",
+        "fields": [
+          "litresPerDay",
+          "tankLitres",
+          "humidistat",
+          "continuousDrain"
+        ]
+      }
     },
     "brolin-br20c-mk2": {
-      "type": null,
-      "litresPerDay": [],
+      "type": "compressor",
+      "litresPerDay": [
+        {
+          "value": 20,
+          "tempC": null,
+          "rhPercent": null
+        }
+      ],
       "tankLitres": null,
       "noiseDb": null,
       "powerWatts": null,
       "roomSize": {
-        "maxM2": null,
+        "maxM2": 50,
         "bedrooms": null
       },
       "weightKg": null,
       "features": {
         "laundryMode": null,
         "humidistat": null,
-        "continuousDrain": null,
+        "continuousDrain": true,
         "wifi": null,
         "airPurifier": null
       },
-      "source": null
+      "source": null,
+      "retailerSource": {
+        "retailer": "Aircare Appliances",
+        "url": "https://aircareappliances.co.uk/products/brolin-br20c-mk2-20l-dehumidifier-with-a-4-5l-capture-tank",
+        "fields": [
+          "type",
+          "litresPerDay",
+          "roomSize.maxM2",
+          "continuousDrain"
+        ]
+      }
     },
     "brolin-br7dd": {
-      "type": null,
-      "litresPerDay": [],
-      "tankLitres": null,
+      "type": "desiccant",
+      "litresPerDay": [
+        {
+          "value": 7,
+          "tempC": 20,
+          "rhPercent": null
+        }
+      ],
+      "tankLitres": 2.4,
       "noiseDb": null,
-      "powerWatts": null,
+      "powerWatts": 640,
       "roomSize": {
         "maxM2": null,
         "bedrooms": null
@@ -108,16 +182,34 @@
       "weightKg": null,
       "features": {
         "laundryMode": null,
-        "humidistat": null,
-        "continuousDrain": null,
+        "humidistat": true,
+        "continuousDrain": true,
         "wifi": null,
         "airPurifier": null
       },
-      "source": null
+      "source": null,
+      "retailerSource": {
+        "retailer": "Aircare Appliances",
+        "url": "https://aircareappliances.co.uk/products/brolin-br7dd-7l-eco-desiccant-clean-air-laundry-drying-dehumidifier",
+        "fields": [
+          "type",
+          "litresPerDay",
+          "tankLitres",
+          "powerWatts",
+          "humidistat",
+          "continuousDrain"
+        ]
+      }
     },
     "clarke-dh10l": {
-      "type": null,
-      "litresPerDay": [],
+      "type": "compressor",
+      "litresPerDay": [
+        {
+          "value": 10,
+          "tempC": null,
+          "rhPercent": null
+        }
+      ],
       "tankLitres": null,
       "noiseDb": null,
       "powerWatts": null,
@@ -128,16 +220,32 @@
       "weightKg": null,
       "features": {
         "laundryMode": null,
-        "humidistat": null,
-        "continuousDrain": null,
+        "humidistat": true,
+        "continuousDrain": true,
         "wifi": null,
         "airPurifier": null
       },
-      "source": null
+      "source": null,
+      "retailerSource": {
+        "retailer": "Aircare Appliances",
+        "url": "https://aircareappliances.co.uk/products/clarke-10l-portable-dehumidifier",
+        "fields": [
+          "type",
+          "litresPerDay",
+          "humidistat",
+          "continuousDrain"
+        ]
+      }
     },
     "clarke-dh20l": {
-      "type": null,
-      "litresPerDay": [],
+      "type": "compressor",
+      "litresPerDay": [
+        {
+          "value": 20,
+          "tempC": null,
+          "rhPercent": null
+        }
+      ],
       "tankLitres": null,
       "noiseDb": null,
       "powerWatts": null,
@@ -148,112 +256,228 @@
       "weightKg": null,
       "features": {
         "laundryMode": null,
-        "humidistat": null,
-        "continuousDrain": null,
+        "humidistat": true,
+        "continuousDrain": true,
         "wifi": null,
         "airPurifier": null
       },
-      "source": null
+      "source": null,
+      "retailerSource": {
+        "retailer": "Aircare Appliances",
+        "url": "https://aircareappliances.co.uk/products/clarke-20l-day-portable-dehumidifier",
+        "fields": [
+          "type",
+          "litresPerDay",
+          "humidistat",
+          "continuousDrain"
+        ]
+      }
     },
     "clarke-dh30l": {
-      "type": null,
-      "litresPerDay": [],
-      "tankLitres": null,
+      "type": "compressor",
+      "litresPerDay": [
+        {
+          "value": 30,
+          "tempC": null,
+          "rhPercent": null
+        }
+      ],
+      "tankLitres": 4,
       "noiseDb": null,
       "powerWatts": null,
       "roomSize": {
         "maxM2": null,
         "bedrooms": null
       },
-      "weightKg": null,
+      "weightKg": 16.5,
       "features": {
         "laundryMode": null,
-        "humidistat": null,
-        "continuousDrain": null,
+        "humidistat": true,
+        "continuousDrain": true,
         "wifi": null,
         "airPurifier": null
       },
-      "source": null
+      "source": null,
+      "retailerSource": {
+        "retailer": "Aircare Appliances",
+        "url": "https://aircareappliances.co.uk/products/clarke-30l-day-portable-dehumidifier",
+        "fields": [
+          "type",
+          "litresPerDay",
+          "tankLitres",
+          "weightKg",
+          "humidistat",
+          "continuousDrain"
+        ]
+      }
     },
     "dlux-12": {
-      "type": null,
-      "litresPerDay": [],
-      "tankLitres": null,
-      "noiseDb": null,
-      "powerWatts": null,
+      "type": "compressor",
+      "litresPerDay": [
+        {
+          "value": 12,
+          "tempC": null,
+          "rhPercent": null
+        }
+      ],
+      "tankLitres": 2,
+      "noiseDb": 42,
+      "powerWatts": 280,
       "roomSize": {
-        "maxM2": null,
+        "maxM2": 55,
         "bedrooms": null
       },
       "weightKg": null,
       "features": {
-        "laundryMode": null,
-        "humidistat": null,
-        "continuousDrain": null,
+        "laundryMode": true,
+        "humidistat": true,
+        "continuousDrain": true,
         "wifi": null,
         "airPurifier": null
       },
-      "source": null
+      "source": null,
+      "retailerSource": {
+        "retailer": "Aircare Appliances",
+        "url": "https://aircareappliances.co.uk/products/dlux-12-intelligent-dehumidifer",
+        "fields": [
+          "type",
+          "litresPerDay",
+          "tankLitres",
+          "noiseDb",
+          "powerWatts",
+          "roomSize.maxM2",
+          "laundryMode",
+          "humidistat",
+          "continuousDrain"
+        ]
+      }
     },
     "dlux-20": {
-      "type": null,
-      "litresPerDay": [],
-      "tankLitres": null,
-      "noiseDb": null,
-      "powerWatts": null,
+      "type": "compressor",
+      "litresPerDay": [
+        {
+          "value": 20,
+          "tempC": null,
+          "rhPercent": null
+        }
+      ],
+      "tankLitres": 6,
+      "noiseDb": 44,
+      "powerWatts": 350,
       "roomSize": {
-        "maxM2": null,
+        "maxM2": 85,
         "bedrooms": null
       },
       "weightKg": null,
       "features": {
-        "laundryMode": null,
-        "humidistat": null,
-        "continuousDrain": null,
+        "laundryMode": true,
+        "humidistat": true,
+        "continuousDrain": true,
         "wifi": null,
         "airPurifier": null
       },
-      "source": null
+      "source": null,
+      "retailerSource": {
+        "retailer": "Aircare Appliances",
+        "url": "https://aircareappliances.co.uk/products/dlux-20-intelligent-dehumidifier",
+        "fields": [
+          "type",
+          "litresPerDay",
+          "tankLitres",
+          "noiseDb",
+          "powerWatts",
+          "roomSize.maxM2",
+          "laundryMode",
+          "humidistat",
+          "continuousDrain"
+        ]
+      }
     },
     "duux-bora-smart-20l": {
-      "type": null,
-      "litresPerDay": [],
-      "tankLitres": null,
-      "noiseDb": null,
-      "powerWatts": null,
+      "type": "compressor",
+      "litresPerDay": [
+        {
+          "value": 20,
+          "tempC": null,
+          "rhPercent": null
+        }
+      ],
+      "tankLitres": 4,
+      "noiseDb": 36,
+      "powerWatts": 260,
       "roomSize": {
-        "maxM2": null,
+        "maxM2": 40,
         "bedrooms": null
       },
-      "weightKg": null,
+      "weightKg": 14.5,
       "features": {
-        "laundryMode": null,
-        "humidistat": null,
-        "continuousDrain": null,
-        "wifi": null,
+        "laundryMode": true,
+        "humidistat": true,
+        "continuousDrain": true,
+        "wifi": true,
         "airPurifier": null
       },
-      "source": null
+      "source": null,
+      "retailerSource": {
+        "retailer": "Stuart Westmoreland",
+        "url": "https://stuartwestmoreland.co.uk/products/duux-bora-smart-20l-dehumidifier-dxdh20uk",
+        "fields": [
+          "type",
+          "litresPerDay",
+          "tankLitres",
+          "noiseDb",
+          "powerWatts",
+          "weightKg",
+          "roomSize.maxM2",
+          "laundryMode",
+          "humidistat",
+          "continuousDrain",
+          "wifi"
+        ]
+      }
     },
     "duux-bora-smart-30l": {
-      "type": null,
-      "litresPerDay": [],
-      "tankLitres": null,
-      "noiseDb": null,
-      "powerWatts": null,
+      "type": "compressor",
+      "litresPerDay": [
+        {
+          "value": 30,
+          "tempC": null,
+          "rhPercent": null
+        }
+      ],
+      "tankLitres": 4,
+      "noiseDb": 36,
+      "powerWatts": 260,
       "roomSize": {
-        "maxM2": null,
+        "maxM2": 50,
         "bedrooms": null
       },
-      "weightKg": null,
+      "weightKg": 14.5,
       "features": {
-        "laundryMode": null,
-        "humidistat": null,
-        "continuousDrain": null,
-        "wifi": null,
+        "laundryMode": true,
+        "humidistat": true,
+        "continuousDrain": true,
+        "wifi": true,
         "airPurifier": null
       },
-      "source": null
+      "source": null,
+      "retailerSource": {
+        "retailer": "Stuart Westmoreland",
+        "url": "https://stuartwestmoreland.co.uk/products/duux-bora-smart-30l-dehumidifier-dxdh30uk",
+        "fields": [
+          "type",
+          "litresPerDay",
+          "tankLitres",
+          "noiseDb",
+          "powerWatts",
+          "weightKg",
+          "roomSize.maxM2",
+          "laundryMode",
+          "humidistat",
+          "continuousDrain",
+          "wifi"
+        ]
+      }
     },
     "ebac-15": {
       "type": "compressor",
@@ -374,7 +598,7 @@
       ],
       "tankLitres": 3.5,
       "noiseDb": 44,
-      "powerWatts": null,
+      "powerWatts": 190,
       "roomSize": {
         "maxM2": 165,
         "bedrooms": 3
@@ -388,7 +612,14 @@
         "airPurifier": false
       },
       "source": "https://ebac.com/sku/DJ415WH-GB",
-      "notes": "Ebac Smart Control, not a humidistat: it sets the humidity itself. Litres per day is the range size (15, 18, 21 L); Ebac gives no test conditions. Drain hose sold separately."
+      "notes": "Ebac Smart Control, not a humidistat: it sets the humidity itself. Litres per day is the range size (15, 18, 21 L); Ebac gives no test conditions. Drain hose sold separately.",
+      "retailerSource": {
+        "retailer": "Stuart Westmoreland",
+        "url": "https://stuartwestmoreland.co.uk/products/ebac-4250-dehumidifier-smart-control-dj415wh-gb",
+        "fields": [
+          "powerWatts"
+        ]
+      }
     },
     "ebac-4650": {
       "type": "compressor",
@@ -401,7 +632,7 @@
       ],
       "tankLitres": 3.5,
       "noiseDb": 44,
-      "powerWatts": null,
+      "powerWatts": 190,
       "roomSize": {
         "maxM2": 180,
         "bedrooms": 4
@@ -415,7 +646,14 @@
         "airPurifier": false
       },
       "source": "https://ebac.com/sku/DJ418WH-GB",
-      "notes": "Ebac Smart Control, not a humidistat: it sets the humidity itself. Litres per day is the range size (15, 18, 21 L); Ebac gives no test conditions. Drain hose sold separately."
+      "notes": "Ebac Smart Control, not a humidistat: it sets the humidity itself. Litres per day is the range size (15, 18, 21 L); Ebac gives no test conditions. Drain hose sold separately.",
+      "retailerSource": {
+        "retailer": "Stuart Westmoreland",
+        "url": "https://stuartwestmoreland.co.uk/products/ebac-4650-dehumidifier-with-smart-control-dj418wh-gb",
+        "fields": [
+          "powerWatts"
+        ]
+      }
     },
     "ebac-4850": {
       "type": "compressor",
@@ -499,29 +737,55 @@
       "notes": "Humidity set from 30 to 80%. 210 W on low."
     },
     "ecoair-dc14-mk2": {
-      "type": null,
-      "litresPerDay": [],
-      "tankLitres": null,
-      "noiseDb": null,
+      "type": "compressor",
+      "litresPerDay": [
+        {
+          "value": 13,
+          "tempC": null,
+          "rhPercent": null
+        }
+      ],
+      "tankLitres": 1.7,
+      "noiseDb": 35,
       "powerWatts": null,
       "roomSize": {
         "maxM2": null,
         "bedrooms": null
       },
-      "weightKg": null,
+      "weightKg": 12,
       "features": {
-        "laundryMode": null,
-        "humidistat": null,
-        "continuousDrain": null,
+        "laundryMode": true,
+        "humidistat": true,
+        "continuousDrain": true,
         "wifi": null,
         "airPurifier": null
       },
-      "source": null
+      "source": null,
+      "retailerSource": {
+        "retailer": "Aircare Appliances",
+        "url": "https://aircareappliances.co.uk/products/ecoair-dc14-mk2-dehumidifier",
+        "fields": [
+          "type",
+          "litresPerDay",
+          "tankLitres",
+          "noiseDb",
+          "weightKg",
+          "laundryMode",
+          "humidistat",
+          "continuousDrain"
+        ]
+      }
     },
     "ecoair-dc18-mk2": {
-      "type": null,
-      "litresPerDay": [],
-      "tankLitres": null,
+      "type": "compressor",
+      "litresPerDay": [
+        {
+          "value": 18,
+          "tempC": null,
+          "rhPercent": null
+        }
+      ],
+      "tankLitres": 6.5,
       "noiseDb": null,
       "powerWatts": null,
       "roomSize": {
@@ -531,12 +795,23 @@
       "weightKg": null,
       "features": {
         "laundryMode": null,
-        "humidistat": null,
-        "continuousDrain": null,
+        "humidistat": true,
+        "continuousDrain": true,
         "wifi": null,
         "airPurifier": null
       },
-      "source": null
+      "source": null,
+      "retailerSource": {
+        "retailer": "Aircare Appliances",
+        "url": "https://aircareappliances.co.uk/products/ecoair-dc18-mk2-dehumidifier-18-litre-per-day-with-carbon-filter-large-6-5l-tank",
+        "fields": [
+          "type",
+          "litresPerDay",
+          "tankLitres",
+          "humidistat",
+          "continuousDrain"
+        ]
+      }
     },
     "ecoair-dc26": {
       "type": "compressor",
@@ -889,7 +1164,7 @@
       "notes": "Peltier unit with a photocatalyst purifier filter. No test conditions given."
     },
     "igenix-ig9813": {
-      "type": null,
+      "type": "compressor",
       "litresPerDay": [
         {
           "value": 12,
@@ -898,7 +1173,7 @@
         }
       ],
       "tankLitres": 2.2,
-      "noiseDb": null,
+      "noiseDb": 45,
       "powerWatts": null,
       "roomSize": {
         "maxM2": 15,
@@ -906,14 +1181,24 @@
       },
       "weightKg": 8.8,
       "features": {
-        "laundryMode": null,
-        "humidistat": null,
+        "laundryMode": true,
+        "humidistat": true,
         "continuousDrain": true,
         "wifi": null,
         "airPurifier": false
       },
       "source": "https://www.igenix.co.uk/products/portable-dehumidifier-extracts-12-litres-per-day",
-      "notes": "Igenix's page states no dehumidifier type, noise, power or test conditions, so those stay null. Has an ioniser, not an air purifier."
+      "notes": "Igenix's page states no dehumidifier type, noise, power or test conditions, so those stay null. Has an ioniser, not an air purifier.",
+      "retailerSource": {
+        "retailer": "Aircare Appliances",
+        "url": "https://aircareappliances.co.uk/products/igenix-ig9813-portable-dehumidifier",
+        "fields": [
+          "type",
+          "noiseDb",
+          "laundryMode",
+          "humidistat"
+        ]
+      }
     },
     "igenix-ig9821": {
       "type": "compressor",
@@ -948,7 +1233,7 @@
       "notes": "From the Igenix IG9821 user manual (spec table on page 5), read on manualshive.com; igenix.co.uk has no page for it. Power is the rated input at 27°C/60%. Noise is stated as up to 48 dB(A). The manual labels a drainage point but gives no hose instructions. Has an ioniser, not an air purifier."
     },
     "igenix-ig9830": {
-      "type": null,
+      "type": "compressor",
       "litresPerDay": [
         {
           "value": 30,
@@ -957,7 +1242,7 @@
         }
       ],
       "tankLitres": 3,
-      "noiseDb": null,
+      "noiseDb": 50,
       "powerWatts": null,
       "roomSize": {
         "maxM2": 73,
@@ -972,10 +1257,18 @@
         "airPurifier": null
       },
       "source": "https://www.igenix.co.uk/products/portable-dehumidifier-extracts-30-litres-per-day",
-      "notes": "Igenix's page states no dehumidifier type, noise, power or test conditions, so those stay null."
+      "notes": "Igenix's page states no dehumidifier type, noise, power or test conditions, so those stay null.",
+      "retailerSource": {
+        "retailer": "Aircare Appliances",
+        "url": "https://aircareappliances.co.uk/products/igenix-ig9813-30-l-day-portable-dehumidifer-copy",
+        "fields": [
+          "type",
+          "noiseDb"
+        ]
+      }
     },
     "igenix-ig9851": {
-      "type": null,
+      "type": "compressor",
       "litresPerDay": [
         {
           "value": 50,
@@ -999,7 +1292,14 @@
         "airPurifier": null
       },
       "source": "https://www.igenix.co.uk/products/portable-dehumidifier-extracts-50-litres-per-day",
-      "notes": "Igenix's page states no dehumidifier type, noise, power or test conditions, so those stay null."
+      "notes": "Igenix's page states no dehumidifier type, noise, power or test conditions, so those stay null.",
+      "retailerSource": {
+        "retailer": "Aircare Appliances",
+        "url": "https://aircareappliances.co.uk/products/igenix-ig9851-50l-portable-dehumidifier",
+        "fields": [
+          "type"
+        ]
+      }
     },
     "igenix-igdh020w": {
       "type": null,
@@ -1029,250 +1329,554 @@
       "notes": "Igenix's page states no dehumidifier type, noise, power or test conditions, so those stay null. Igenix names a \"clean air function\" without saying what it is."
     },
     "meaco-abc-10l": {
-      "type": null,
-      "litresPerDay": [],
-      "tankLitres": null,
-      "noiseDb": null,
-      "powerWatts": null,
+      "type": "compressor",
+      "litresPerDay": [
+        {
+          "value": 10,
+          "tempC": null,
+          "rhPercent": null
+        },
+        {
+          "value": 6,
+          "tempC": 27,
+          "rhPercent": 60
+        }
+      ],
+      "tankLitres": 2.6,
+      "noiseDb": 36,
+      "powerWatts": 165,
       "roomSize": {
         "maxM2": null,
-        "bedrooms": null
+        "bedrooms": 2
       },
       "weightKg": null,
       "features": {
-        "laundryMode": null,
-        "humidistat": null,
+        "laundryMode": true,
+        "humidistat": true,
         "continuousDrain": null,
         "wifi": null,
         "airPurifier": null
       },
-      "source": null
+      "source": null,
+      "retailerSource": {
+        "retailer": "Aircare Appliances",
+        "url": "https://aircareappliances.co.uk/products/meacodry-abc-10l-dehumidifier",
+        "fields": [
+          "type",
+          "litresPerDay",
+          "tankLitres",
+          "noiseDb",
+          "powerWatts",
+          "roomSize.bedrooms",
+          "laundryMode",
+          "humidistat"
+        ]
+      }
     },
     "meaco-abc-12l": {
-      "type": null,
-      "litresPerDay": [],
-      "tankLitres": null,
-      "noiseDb": null,
+      "type": "compressor",
+      "litresPerDay": [
+        {
+          "value": 12,
+          "tempC": null,
+          "rhPercent": null
+        }
+      ],
+      "tankLitres": 2.6,
+      "noiseDb": 36,
       "powerWatts": null,
       "roomSize": {
         "maxM2": null,
-        "bedrooms": null
+        "bedrooms": 3
       },
       "weightKg": null,
       "features": {
-        "laundryMode": null,
-        "humidistat": null,
-        "continuousDrain": null,
+        "laundryMode": true,
+        "humidistat": true,
+        "continuousDrain": true,
         "wifi": null,
         "airPurifier": null
       },
-      "source": null
+      "source": null,
+      "retailerSource": {
+        "retailer": "Aircare Appliances",
+        "url": "https://aircareappliances.co.uk/products/meacodry-abc-12l-dehumidifier",
+        "fields": [
+          "type",
+          "litresPerDay",
+          "tankLitres",
+          "noiseDb",
+          "roomSize.bedrooms",
+          "laundryMode",
+          "humidistat",
+          "continuousDrain"
+        ]
+      }
     },
     "meaco-arete-one-10l": {
       "type": null,
-      "litresPerDay": [],
-      "tankLitres": null,
-      "noiseDb": null,
-      "powerWatts": null,
+      "litresPerDay": [
+        {
+          "value": 10,
+          "tempC": null,
+          "rhPercent": null
+        }
+      ],
+      "tankLitres": 2.5,
+      "noiseDb": 35,
+      "powerWatts": 151,
       "roomSize": {
-        "maxM2": null,
-        "bedrooms": null
+        "maxM2": 25,
+        "bedrooms": 2
       },
-      "weightKg": null,
+      "weightKg": 11.1,
       "features": {
-        "laundryMode": null,
-        "humidistat": null,
+        "laundryMode": true,
+        "humidistat": true,
         "continuousDrain": null,
         "wifi": null,
-        "airPurifier": null
+        "airPurifier": true
       },
-      "source": null
+      "source": null,
+      "retailerSource": {
+        "retailer": "Aircare Appliances",
+        "url": "https://aircareappliances.co.uk/products/meaco-arete-one-10l-dehumidifier-air-purifier",
+        "fields": [
+          "litresPerDay",
+          "tankLitres",
+          "noiseDb",
+          "powerWatts",
+          "weightKg",
+          "roomSize.maxM2",
+          "roomSize.bedrooms",
+          "laundryMode",
+          "humidistat",
+          "airPurifier"
+        ],
+        "also": {
+          "retailer": "Stuart Westmoreland",
+          "url": "https://stuartwestmoreland.co.uk/products/meacodry-arete-one-10l-dehumidifier-air-purifier-areteone10l"
+        }
+      },
+      "notes": "Power is Aircare’s figure, measured at 20°C and 60% RH; Stuart Westmoreland’s listing gives 45W."
     },
     "meaco-arete-one-12l": {
-      "type": null,
-      "litresPerDay": [],
-      "tankLitres": null,
-      "noiseDb": null,
-      "powerWatts": null,
+      "type": "compressor",
+      "litresPerDay": [
+        {
+          "value": 12,
+          "tempC": null,
+          "rhPercent": null
+        }
+      ],
+      "tankLitres": 2.5,
+      "noiseDb": 35,
+      "powerWatts": 151,
       "roomSize": {
         "maxM2": null,
-        "bedrooms": null
+        "bedrooms": 3
       },
       "weightKg": null,
       "features": {
-        "laundryMode": null,
-        "humidistat": null,
-        "continuousDrain": null,
+        "laundryMode": true,
+        "humidistat": true,
+        "continuousDrain": true,
         "wifi": null,
-        "airPurifier": null
+        "airPurifier": true
       },
-      "source": null
+      "source": null,
+      "retailerSource": {
+        "retailer": "Aircare Appliances",
+        "url": "https://aircareappliances.co.uk/products/meaco-arete-one-12l-dehumidifier-air-purifier",
+        "fields": [
+          "type",
+          "litresPerDay",
+          "tankLitres",
+          "noiseDb",
+          "powerWatts",
+          "roomSize.bedrooms",
+          "laundryMode",
+          "humidistat",
+          "continuousDrain",
+          "airPurifier"
+        ],
+        "also": {
+          "retailer": "Stuart Westmoreland",
+          "url": "https://stuartwestmoreland.co.uk/products/meacodry-arete-one-12l-dehumidifier-air-purifier-areteone12l"
+        }
+      },
+      "notes": "Power is Aircare’s figure; Stuart Westmoreland’s listing gives 45W. The two listings disagree on weight (10.9kg and 11.3kg), so we leave it blank."
     },
     "meaco-arete-one-20l": {
-      "type": null,
-      "litresPerDay": [],
-      "tankLitres": null,
-      "noiseDb": null,
-      "powerWatts": null,
+      "type": "compressor",
+      "litresPerDay": [
+        {
+          "value": 20,
+          "tempC": null,
+          "rhPercent": null
+        }
+      ],
+      "tankLitres": 4.8,
+      "noiseDb": 38,
+      "powerWatts": 216,
       "roomSize": {
         "maxM2": null,
-        "bedrooms": null
+        "bedrooms": 4
       },
-      "weightKg": null,
+      "weightKg": 15.3,
       "features": {
-        "laundryMode": null,
-        "humidistat": null,
-        "continuousDrain": null,
+        "laundryMode": true,
+        "humidistat": true,
+        "continuousDrain": true,
         "wifi": null,
-        "airPurifier": null
+        "airPurifier": true
       },
-      "source": null
+      "source": null,
+      "retailerSource": {
+        "retailer": "Aircare Appliances",
+        "url": "https://aircareappliances.co.uk/products/meaco-arete-one-20l-dehumidifier-air-purifier",
+        "fields": [
+          "type",
+          "litresPerDay",
+          "tankLitres",
+          "noiseDb",
+          "powerWatts",
+          "weightKg",
+          "roomSize.bedrooms",
+          "laundryMode",
+          "humidistat",
+          "continuousDrain",
+          "airPurifier"
+        ],
+        "also": {
+          "retailer": "Stuart Westmoreland",
+          "url": "https://stuartwestmoreland.co.uk/products/meacodry-arete-one-20l-dehumidifier-air-purifier-areteone20l"
+        }
+      },
+      "notes": "Power is Aircare’s figure; Stuart Westmoreland’s listing gives 90W."
     },
     "meaco-arete-one-25l": {
-      "type": null,
-      "litresPerDay": [],
-      "tankLitres": null,
-      "noiseDb": null,
-      "powerWatts": null,
+      "type": "compressor",
+      "litresPerDay": [
+        {
+          "value": 25,
+          "tempC": null,
+          "rhPercent": null
+        },
+        {
+          "value": 17.53,
+          "tempC": 20,
+          "rhPercent": 80
+        },
+        {
+          "value": 10.73,
+          "tempC": 20,
+          "rhPercent": 60
+        }
+      ],
+      "tankLitres": 4.8,
+      "noiseDb": 40,
+      "powerWatts": 280,
       "roomSize": {
         "maxM2": null,
-        "bedrooms": null
+        "bedrooms": 5
       },
-      "weightKg": null,
+      "weightKg": 16,
       "features": {
-        "laundryMode": null,
-        "humidistat": null,
-        "continuousDrain": null,
+        "laundryMode": true,
+        "humidistat": true,
+        "continuousDrain": true,
         "wifi": null,
-        "airPurifier": null
+        "airPurifier": true
       },
-      "source": null
+      "source": null,
+      "retailerSource": {
+        "retailer": "Stuart Westmoreland",
+        "url": "https://stuartwestmoreland.co.uk/products/meacodry-arete-one-25l-dehumidifier-air-purifier-charcoal",
+        "fields": [
+          "type",
+          "litresPerDay",
+          "tankLitres",
+          "noiseDb",
+          "powerWatts",
+          "weightKg",
+          "roomSize.bedrooms",
+          "laundryMode",
+          "humidistat",
+          "continuousDrain",
+          "airPurifier"
+        ]
+      }
     },
     "meaco-arete-one-6l": {
-      "type": null,
-      "litresPerDay": [],
-      "tankLitres": null,
-      "noiseDb": null,
-      "powerWatts": null,
+      "type": "compressor",
+      "litresPerDay": [
+        {
+          "value": 6,
+          "tempC": null,
+          "rhPercent": null
+        }
+      ],
+      "tankLitres": 1.8,
+      "noiseDb": 32,
+      "powerWatts": 105,
       "roomSize": {
-        "maxM2": null,
+        "maxM2": 25,
         "bedrooms": null
       },
-      "weightKg": null,
+      "weightKg": 7.9,
       "features": {
-        "laundryMode": null,
-        "humidistat": null,
-        "continuousDrain": null,
+        "laundryMode": true,
+        "humidistat": true,
+        "continuousDrain": true,
         "wifi": null,
-        "airPurifier": null
+        "airPurifier": true
       },
-      "source": null
+      "source": null,
+      "retailerSource": {
+        "retailer": "Aircare Appliances",
+        "url": "https://aircareappliances.co.uk/products/meaco-arete-one-6l-dehumidifier-air-purifier",
+        "fields": [
+          "type",
+          "litresPerDay",
+          "tankLitres",
+          "noiseDb",
+          "powerWatts",
+          "weightKg",
+          "roomSize.maxM2",
+          "laundryMode",
+          "humidistat",
+          "continuousDrain",
+          "airPurifier"
+        ]
+      }
     },
     "meaco-arete-two-10l": {
-      "type": null,
-      "litresPerDay": [],
-      "tankLitres": null,
-      "noiseDb": null,
-      "powerWatts": null,
+      "type": "compressor",
+      "litresPerDay": [
+        {
+          "value": 10,
+          "tempC": null,
+          "rhPercent": null
+        }
+      ],
+      "tankLitres": 2.5,
+      "noiseDb": 35,
+      "powerWatts": 136,
       "roomSize": {
         "maxM2": null,
-        "bedrooms": null
+        "bedrooms": 2
       },
-      "weightKg": null,
+      "weightKg": 10.7,
       "features": {
-        "laundryMode": null,
-        "humidistat": null,
+        "laundryMode": true,
+        "humidistat": true,
         "continuousDrain": null,
-        "wifi": null,
-        "airPurifier": null
+        "wifi": true,
+        "airPurifier": true
       },
-      "source": null
+      "source": null,
+      "retailerSource": {
+        "retailer": "Aircare Appliances",
+        "url": "https://aircareappliances.co.uk/products/meaco-arete-two-10l-dehumidifier-air-purifier",
+        "fields": [
+          "type",
+          "litresPerDay",
+          "tankLitres",
+          "noiseDb",
+          "powerWatts",
+          "weightKg",
+          "roomSize.bedrooms",
+          "laundryMode",
+          "humidistat",
+          "wifi",
+          "airPurifier"
+        ]
+      }
     },
     "meaco-arete-two-12l": {
       "type": null,
-      "litresPerDay": [],
+      "litresPerDay": [
+        {
+          "value": 12,
+          "tempC": null,
+          "rhPercent": null
+        }
+      ],
       "tankLitres": null,
-      "noiseDb": null,
-      "powerWatts": null,
+      "noiseDb": 35,
+      "powerWatts": 136,
       "roomSize": {
         "maxM2": null,
-        "bedrooms": null
+        "bedrooms": 3
       },
       "weightKg": null,
       "features": {
-        "laundryMode": null,
-        "humidistat": null,
+        "laundryMode": true,
+        "humidistat": true,
         "continuousDrain": null,
-        "wifi": null,
-        "airPurifier": null
+        "wifi": true,
+        "airPurifier": true
       },
-      "source": null
+      "source": null,
+      "retailerSource": {
+        "retailer": "Aircare Appliances",
+        "url": "https://aircareappliances.co.uk/products/meaco-arete-two-12l-dehumidifier-air-purifier",
+        "fields": [
+          "litresPerDay",
+          "noiseDb",
+          "powerWatts",
+          "roomSize.bedrooms",
+          "laundryMode",
+          "humidistat",
+          "wifi",
+          "airPurifier"
+        ]
+      }
     },
     "meaco-arete-two-20l": {
-      "type": null,
-      "litresPerDay": [],
-      "tankLitres": null,
-      "noiseDb": null,
-      "powerWatts": null,
+      "type": "compressor",
+      "litresPerDay": [
+        {
+          "value": 20.45,
+          "tempC": 30,
+          "rhPercent": 80
+        },
+        {
+          "value": 8.5,
+          "tempC": 20,
+          "rhPercent": 60
+        }
+      ],
+      "tankLitres": 4.8,
+      "noiseDb": 38,
+      "powerWatts": 271,
       "roomSize": {
         "maxM2": null,
-        "bedrooms": null
+        "bedrooms": 5
       },
-      "weightKg": null,
+      "weightKg": 15.1,
       "features": {
-        "laundryMode": null,
-        "humidistat": null,
-        "continuousDrain": null,
-        "wifi": null,
-        "airPurifier": null
+        "laundryMode": true,
+        "humidistat": true,
+        "continuousDrain": true,
+        "wifi": true,
+        "airPurifier": true
       },
-      "source": null
+      "source": null,
+      "retailerSource": {
+        "retailer": "Stuart Westmoreland",
+        "url": "https://stuartwestmoreland.co.uk/products/meacodry-arete-two-20l-dehumidifier-air-purifier-charcoal",
+        "fields": [
+          "type",
+          "litresPerDay",
+          "tankLitres",
+          "noiseDb",
+          "powerWatts",
+          "weightKg",
+          "roomSize.bedrooms",
+          "laundryMode",
+          "humidistat",
+          "continuousDrain",
+          "wifi",
+          "airPurifier"
+        ]
+      }
     },
     "meaco-arete-two-25l": {
-      "type": null,
-      "litresPerDay": [],
-      "tankLitres": null,
-      "noiseDb": null,
-      "powerWatts": null,
+      "type": "compressor",
+      "litresPerDay": [
+        {
+          "value": 25,
+          "tempC": null,
+          "rhPercent": null
+        }
+      ],
+      "tankLitres": 4.8,
+      "noiseDb": 40,
+      "powerWatts": 250,
       "roomSize": {
         "maxM2": null,
         "bedrooms": null
       },
       "weightKg": null,
       "features": {
-        "laundryMode": null,
+        "laundryMode": true,
         "humidistat": null,
-        "continuousDrain": null,
+        "continuousDrain": true,
         "wifi": null,
-        "airPurifier": null
+        "airPurifier": true
       },
-      "source": null
+      "source": null,
+      "retailerSource": {
+        "retailer": "Aircare Appliances",
+        "url": "https://aircareappliances.co.uk/products/meaco-arete-two-25l-dehumidifier-air-purifier",
+        "fields": [
+          "type",
+          "litresPerDay",
+          "tankLitres",
+          "noiseDb",
+          "powerWatts",
+          "laundryMode",
+          "continuousDrain",
+          "airPurifier"
+        ]
+      },
+      "notes": "Power is the listing’s figure at 20°C and 60% RH; it gives none for the highest setting."
     },
     "meaco-dd8l": {
-      "type": null,
-      "litresPerDay": [],
-      "tankLitres": null,
-      "noiseDb": null,
-      "powerWatts": null,
+      "type": "desiccant",
+      "litresPerDay": [
+        {
+          "value": 7.5,
+          "tempC": 20,
+          "rhPercent": 60
+        }
+      ],
+      "tankLitres": 2,
+      "noiseDb": 39,
+      "powerWatts": 330,
       "roomSize": {
         "maxM2": null,
-        "bedrooms": null
+        "bedrooms": 5
       },
-      "weightKg": null,
+      "weightKg": 6.4,
       "features": {
-        "laundryMode": null,
-        "humidistat": null,
-        "continuousDrain": null,
+        "laundryMode": true,
+        "humidistat": true,
+        "continuousDrain": true,
         "wifi": null,
         "airPurifier": null
       },
-      "source": null
+      "source": null,
+      "retailerSource": {
+        "retailer": "Aircare Appliances",
+        "url": "https://aircareappliances.co.uk/products/meaco-dd8l-dehumidifier",
+        "fields": [
+          "type",
+          "litresPerDay",
+          "tankLitres",
+          "noiseDb",
+          "powerWatts",
+          "weightKg",
+          "roomSize.bedrooms",
+          "laundryMode",
+          "humidistat",
+          "continuousDrain"
+        ]
+      }
     },
     "meaco-dd8l-junior": {
-      "type": null,
-      "litresPerDay": [],
+      "type": "desiccant",
+      "litresPerDay": [
+        {
+          "value": 7.5,
+          "tempC": null,
+          "rhPercent": null
+        }
+      ],
       "tankLitres": null,
-      "noiseDb": null,
+      "noiseDb": 39,
       "powerWatts": null,
       "roomSize": {
         "maxM2": null,
@@ -1280,39 +1884,77 @@
       },
       "weightKg": null,
       "features": {
-        "laundryMode": null,
-        "humidistat": null,
+        "laundryMode": true,
+        "humidistat": true,
         "continuousDrain": null,
         "wifi": null,
         "airPurifier": null
       },
-      "source": null
+      "source": null,
+      "retailerSource": {
+        "retailer": "Aircare Appliances",
+        "url": "https://aircareappliances.co.uk/products/meaco-dd8l-junior-dehumidifier",
+        "fields": [
+          "type",
+          "litresPerDay",
+          "noiseDb",
+          "laundryMode",
+          "humidistat"
+        ]
+      }
     },
     "meaco-dd8l-pro": {
-      "type": null,
-      "litresPerDay": [],
-      "tankLitres": null,
-      "noiseDb": null,
-      "powerWatts": null,
+      "type": "desiccant",
+      "litresPerDay": [
+        {
+          "value": 7.97,
+          "tempC": 20,
+          "rhPercent": 60
+        },
+        {
+          "value": 6.89,
+          "tempC": 10,
+          "rhPercent": 60
+        }
+      ],
+      "tankLitres": 2,
+      "noiseDb": 40,
+      "powerWatts": 630,
       "roomSize": {
         "maxM2": null,
         "bedrooms": null
       },
-      "weightKg": null,
+      "weightKg": 8.7,
       "features": {
-        "laundryMode": null,
-        "humidistat": null,
-        "continuousDrain": null,
-        "wifi": null,
+        "laundryMode": true,
+        "humidistat": true,
+        "continuousDrain": true,
+        "wifi": true,
         "airPurifier": null
       },
-      "source": null
+      "source": null,
+      "retailerSource": {
+        "retailer": "Stuart Westmoreland",
+        "url": "https://stuartwestmoreland.co.uk/products/meaco-dd8l-pro-desiccant-dehumidifier-charcoal-dd8lpro",
+        "fields": [
+          "type",
+          "litresPerDay",
+          "tankLitres",
+          "noiseDb",
+          "powerWatts",
+          "weightKg",
+          "laundryMode",
+          "humidistat",
+          "continuousDrain",
+          "wifi"
+        ]
+      }
     },
     "meaco-dd8l-zambezi": {
-      "type": null,
+      "type": "desiccant",
       "litresPerDay": [],
-      "tankLitres": null,
-      "noiseDb": null,
+      "tankLitres": 3,
+      "noiseDb": 41,
       "powerWatts": null,
       "roomSize": {
         "maxM2": null,
@@ -1320,40 +1962,75 @@
       },
       "weightKg": null,
       "features": {
-        "laundryMode": null,
-        "humidistat": null,
+        "laundryMode": true,
+        "humidistat": true,
         "continuousDrain": null,
         "wifi": null,
         "airPurifier": null
       },
-      "source": null
+      "source": null,
+      "retailerSource": {
+        "retailer": "Aircare Appliances",
+        "url": "https://aircareappliances.co.uk/products/meaco-dd8l-zambezi-dehumidifier",
+        "fields": [
+          "type",
+          "tankLitres",
+          "noiseDb",
+          "laundryMode",
+          "humidistat"
+        ]
+      }
     },
     "meaco-platinum-12l": {
       "type": null,
-      "litresPerDay": [],
-      "tankLitres": null,
-      "noiseDb": null,
-      "powerWatts": null,
+      "litresPerDay": [
+        {
+          "value": 12,
+          "tempC": null,
+          "rhPercent": null
+        }
+      ],
+      "tankLitres": 2.5,
+      "noiseDb": 41,
+      "powerWatts": 157,
       "roomSize": {
         "maxM2": null,
         "bedrooms": null
       },
       "weightKg": null,
       "features": {
-        "laundryMode": null,
-        "humidistat": null,
+        "laundryMode": true,
+        "humidistat": true,
         "continuousDrain": null,
         "wifi": null,
         "airPurifier": null
       },
-      "source": null
+      "source": null,
+      "retailerSource": {
+        "retailer": "Aircare Appliances",
+        "url": "https://aircareappliances.co.uk/products/meaco-12l-low-energy-dehumidifier-and-air-purifier",
+        "fields": [
+          "litresPerDay",
+          "tankLitres",
+          "noiseDb",
+          "powerWatts",
+          "laundryMode",
+          "humidistat"
+        ]
+      }
     },
     "meaco-platinum-20l": {
       "type": null,
-      "litresPerDay": [],
+      "litresPerDay": [
+        {
+          "value": 20.38,
+          "tempC": null,
+          "rhPercent": null
+        }
+      ],
       "tankLitres": null,
       "noiseDb": null,
-      "powerWatts": null,
+      "powerWatts": 219,
       "roomSize": {
         "maxM2": null,
         "bedrooms": null
@@ -1361,21 +2038,37 @@
       "weightKg": null,
       "features": {
         "laundryMode": null,
-        "humidistat": null,
+        "humidistat": true,
         "continuousDrain": null,
         "wifi": null,
-        "airPurifier": null
+        "airPurifier": true
       },
-      "source": null
+      "source": null,
+      "retailerSource": {
+        "retailer": "Aircare Appliances",
+        "url": "https://aircareappliances.co.uk/products/meaco-20l-low-energy-dehumidifier-and-air-purifier",
+        "fields": [
+          "litresPerDay",
+          "powerWatts",
+          "humidistat",
+          "airPurifier"
+        ]
+      }
     },
     "olimpia-splendid-aquaria-s1-10-p": {
       "type": "compressor",
-      "litresPerDay": [],
-      "tankLitres": null,
-      "noiseDb": null,
-      "powerWatts": null,
+      "litresPerDay": [
+        {
+          "value": 10,
+          "tempC": null,
+          "rhPercent": null
+        }
+      ],
+      "tankLitres": 2,
+      "noiseDb": 40,
+      "powerWatts": 216,
       "roomSize": {
-        "maxM2": null,
+        "maxM2": 17,
         "bedrooms": null
       },
       "weightKg": null,
@@ -1387,14 +2080,31 @@
         "airPurifier": null
       },
       "source": "https://manualshive.com/en/manual/olimpia-splendid/aquaria-s1-10-p/3764959",
-      "notes": "From Olimpia Splendid's Aquaria S1 10/12/14/16 P manual, read on manualshive.com. The manual gives no figures (its technical data section refers to the rating plate), so capacity, tank, noise, power and weight stay null. Drain hose supplied; active carbon filter."
+      "notes": "From Olimpia Splendid's Aquaria S1 10/12/14/16 P manual, read on manualshive.com. The manual gives no figures (its technical data section refers to the rating plate), so capacity, tank, noise, power and weight stay null. Drain hose supplied; active carbon filter.",
+      "retailerSource": {
+        "retailer": "Aircare Appliances",
+        "url": "https://aircareappliances.co.uk/products/olimpia-splendid-aquaria-s1-10-p-portable-dehumidifier",
+        "fields": [
+          "litresPerDay",
+          "tankLitres",
+          "noiseDb",
+          "powerWatts",
+          "roomSize.maxM2"
+        ]
+      }
     },
     "olimpia-splendid-aquaria-s1-14-p": {
       "type": "compressor",
-      "litresPerDay": [],
-      "tankLitres": null,
-      "noiseDb": null,
-      "powerWatts": null,
+      "litresPerDay": [
+        {
+          "value": 14,
+          "tempC": null,
+          "rhPercent": null
+        }
+      ],
+      "tankLitres": 2,
+      "noiseDb": 40,
+      "powerWatts": 250,
       "roomSize": {
         "maxM2": null,
         "bedrooms": null
@@ -1408,74 +2118,148 @@
         "airPurifier": null
       },
       "source": "https://manualshive.com/en/manual/olimpia-splendid/aquaria-s1-10-p/3764959",
-      "notes": "From Olimpia Splendid's Aquaria S1 10/12/14/16 P manual, read on manualshive.com. The manual gives no figures (its technical data section refers to the rating plate), so capacity, tank, noise, power and weight stay null. Drain hose supplied; active carbon filter."
+      "notes": "From Olimpia Splendid's Aquaria S1 10/12/14/16 P manual, read on manualshive.com. The manual gives no figures (its technical data section refers to the rating plate), so capacity, tank, noise, power and weight stay null. Drain hose supplied; active carbon filter.",
+      "retailerSource": {
+        "retailer": "Aircare Appliances",
+        "url": "https://aircareappliances.co.uk/products/olimpia-splendid-aquaria-s1-14-p-portable-dehumidifier",
+        "fields": [
+          "litresPerDay",
+          "tankLitres",
+          "noiseDb",
+          "powerWatts"
+        ]
+      }
     },
     "prem-i-air-eh1930": {
-      "type": null,
-      "litresPerDay": [],
+      "type": "compressor",
+      "litresPerDay": [
+        {
+          "value": 10,
+          "tempC": null,
+          "rhPercent": null
+        }
+      ],
       "tankLitres": null,
-      "noiseDb": null,
+      "noiseDb": 38,
       "powerWatts": null,
       "roomSize": {
-        "maxM2": null,
+        "maxM2": 20,
         "bedrooms": null
       },
       "weightKg": null,
       "features": {
-        "laundryMode": null,
-        "humidistat": null,
-        "continuousDrain": null,
+        "laundryMode": true,
+        "humidistat": true,
+        "continuousDrain": true,
         "wifi": null,
         "airPurifier": null
       },
-      "source": null
+      "source": null,
+      "retailerSource": {
+        "retailer": "Aircare Appliances",
+        "url": "https://aircareappliances.co.uk/products/prem-i-air-10l-compact-compressor-dehumidifier-eh1930",
+        "fields": [
+          "type",
+          "litresPerDay",
+          "noiseDb",
+          "roomSize.maxM2",
+          "laundryMode",
+          "humidistat",
+          "continuousDrain"
+        ]
+      }
     },
     "prem-i-air-eh1932": {
-      "type": null,
-      "litresPerDay": [],
-      "tankLitres": null,
-      "noiseDb": null,
+      "type": "compressor",
+      "litresPerDay": [
+        {
+          "value": 12,
+          "tempC": null,
+          "rhPercent": null
+        }
+      ],
+      "tankLitres": 2,
+      "noiseDb": 38,
       "powerWatts": null,
       "roomSize": {
-        "maxM2": null,
+        "maxM2": 25,
         "bedrooms": null
       },
       "weightKg": null,
       "features": {
         "laundryMode": null,
-        "humidistat": null,
-        "continuousDrain": null,
+        "humidistat": true,
+        "continuousDrain": true,
         "wifi": null,
         "airPurifier": null
       },
-      "source": null
+      "source": null,
+      "retailerSource": {
+        "retailer": "Aircare Appliances",
+        "url": "https://aircareappliances.co.uk/products/prem-i-air-12l-compact-compressor-dehumidifier-eh1932",
+        "fields": [
+          "type",
+          "litresPerDay",
+          "tankLitres",
+          "noiseDb",
+          "roomSize.maxM2",
+          "humidistat",
+          "continuousDrain"
+        ]
+      }
     },
     "prem-i-air-eh1934": {
-      "type": null,
-      "litresPerDay": [],
-      "tankLitres": null,
-      "noiseDb": null,
+      "type": "compressor",
+      "litresPerDay": [
+        {
+          "value": 20,
+          "tempC": null,
+          "rhPercent": null
+        }
+      ],
+      "tankLitres": 4,
+      "noiseDb": 45,
       "powerWatts": null,
       "roomSize": {
-        "maxM2": null,
+        "maxM2": 30,
         "bedrooms": null
       },
       "weightKg": null,
       "features": {
-        "laundryMode": null,
-        "humidistat": null,
-        "continuousDrain": null,
+        "laundryMode": true,
+        "humidistat": true,
+        "continuousDrain": true,
         "wifi": null,
         "airPurifier": null
       },
-      "source": null
+      "source": null,
+      "retailerSource": {
+        "retailer": "Aircare Appliances",
+        "url": "https://aircareappliances.co.uk/products/prem-i-air-20l-compact-compressor-dehumidifier-eh1934",
+        "fields": [
+          "type",
+          "litresPerDay",
+          "tankLitres",
+          "noiseDb",
+          "roomSize.maxM2",
+          "laundryMode",
+          "humidistat",
+          "continuousDrain"
+        ]
+      }
     },
     "prem-i-air-eh1936": {
-      "type": null,
-      "litresPerDay": [],
-      "tankLitres": null,
-      "noiseDb": null,
-      "powerWatts": null,
+      "type": "compressor",
+      "litresPerDay": [
+        {
+          "value": 50,
+          "tempC": null,
+          "rhPercent": null
+        }
+      ],
+      "tankLitres": 5.5,
+      "noiseDb": 52,
+      "powerWatts": 600,
       "roomSize": {
         "maxM2": null,
         "bedrooms": null
@@ -1483,12 +2267,25 @@
       "weightKg": null,
       "features": {
         "laundryMode": null,
-        "humidistat": null,
-        "continuousDrain": null,
+        "humidistat": true,
+        "continuousDrain": true,
         "wifi": null,
         "airPurifier": null
       },
-      "source": null
+      "source": null,
+      "retailerSource": {
+        "retailer": "Aircare Appliances",
+        "url": "https://aircareappliances.co.uk/products/prem-i-air-50l-heavy-duty-electronic-commercial-dehumidifier-eh1936",
+        "fields": [
+          "type",
+          "litresPerDay",
+          "tankLitres",
+          "noiseDb",
+          "powerWatts",
+          "humidistat",
+          "continuousDrain"
+        ]
+      }
     },
     "woods-mrd20gw": {
       "type": "compressor",

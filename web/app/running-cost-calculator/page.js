@@ -44,7 +44,7 @@ export default function Calculator() {
         <h2>How we work it out</h2>
         <ul>
           <li>The electricity price starts at {UNIT_RATE.pence}p per kWh, the average unit rate under Ofgem’s price cap for {period}, paying by direct debit. Your own tariff may differ, so change it to match your bill.</li>
-          <li>A model’s wattage is its maker’s figure at the highest setting. On a lower fan speed, or once its humidistat switches it off, it uses less, so this is the most it should cost.</li>
+          <li>A model’s wattage is its published figure at the highest setting. On a lower fan speed, or once its humidistat switches it off, it uses less, so this is the most it should cost.</li>
           <li>Compressor models use the least power in a heated room. Desiccant models draw more, but keep working in the cold, and their heat warms the room a little.</li>
           <li>A month is a year divided by twelve.</li>
         </ul>

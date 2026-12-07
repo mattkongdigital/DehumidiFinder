@@ -12,11 +12,11 @@ export default function Terms() {
     <LegalPage
       title="Terms of use"
       lead="By using DehumidiFinder you agree to these terms. They’re short, and mostly about how far you can rely on what we show."
-      updated="2026-12-05"
+      updated="2026-12-07"
     >
       <h2>What the site is</h2>
       <p>
-        DehumidiFinder compares dehumidifier prices from UK retailers and shows each model’s specs from its maker. We don’t sell anything. When you buy, you buy from the retailer, on its terms, and any question about an order, delivery, a return or a fault is for that retailer.
+        DehumidiFinder compares dehumidifier prices from UK retailers and shows each model’s specs. We don’t sell anything. When you buy, you buy from the retailer, on its terms, and any question about an order, delivery, a return or a fault is for that retailer.
       </p>
 
       <h2>Prices and stock</h2>
@@ -26,12 +26,12 @@ export default function Terms() {
 
       <h2>Specs and advice</h2>
       <p>
-        Specs come from each maker’s own spec sheet or manual, and we leave a figure blank rather than guess it. Makers make mistakes and change products, so check anything that matters to you with the maker or retailer before you buy. Our guides and calculator are general information, not professional advice: for serious damp or mould, speak to a surveyor or a damp specialist.
+        Specs come from each maker’s own spec sheet or manual, or, where we can’t read that yet, from a retailer’s own listing, which the product page names. We leave a figure blank rather than guess it. Makers make mistakes and change products, so check anything that matters to you with the maker or retailer before you buy. Our guides and calculator are general information, not professional advice: for serious damp or mould, speak to a surveyor or a damp specialist.
       </p>
 
       <h2>Running cost estimates</h2>
       <p>
-        Running costs are estimates from the maker’s stated power and an electricity price we set from the energy price cap. What you pay depends on your tariff and how you use the dehumidifier.
+        Running costs are estimates from the stated power and an electricity price we set from the energy price cap. What you pay depends on your tariff and how you use the dehumidifier.
       </p>
 
       <h2>Links to other sites</h2>

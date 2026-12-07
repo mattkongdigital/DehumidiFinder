@@ -81,7 +81,7 @@ export function specRows(specs) {
 }
 
 export function hasSpecs(specs) {
-  return Boolean(specs?.source);
+  return Boolean(specs?.source || specs?.retailerSource);
 }
 
 // "1 retailer" / "3 retailers"

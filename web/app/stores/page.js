@@ -49,7 +49,7 @@ export default function Stores() {
           <li>A store that would rather not be listed can ask us, and we’ll take it off the site.</li>
           <li>Each listing is matched to a model by its barcode, or by the model code in its title. Listings we can’t match with confidence are left out.</li>
           <li>On each product page the cheapest in-stock price comes first, then the other stores in price order. Out-of-stock listings come last.</li>
-          <li>Specs come from the maker, never from a store’s listing.</li>
+          <li>Specs come from the maker’s own spec sheet where we can read it. Where we can’t yet, we take them from a store’s own listing and say so on the product page.</li>
           <li>Stores can change prices at any time, so check the final price on their site before you buy.</li>
         </ul>
       </section>

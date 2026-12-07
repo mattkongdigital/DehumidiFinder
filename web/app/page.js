@@ -72,7 +72,7 @@ export default function Home() {
           <p className="eyebrow">Price comparison · UK retailers</p>
           <h1>Find the right dehumidifier at the best price</h1>
           <p className="lead">
-            Start with the problem, and we’ll show you the models that fit, with prices from {plural(shops.size, 'UK retailer')} side by side and specs from the makers.
+            Start with the problem, and we’ll show you the models that fit, with prices from {plural(shops.size, 'UK retailer')} side by side and their key specs.
           </p>
           <p style={{ marginTop: 'var(--space-6)' }}>
             <Link href={HUBS_PATH} className="btn">See all {models.length} dehumidifiers</Link>

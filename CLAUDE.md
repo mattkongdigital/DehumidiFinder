@@ -157,7 +157,8 @@ hand-written specs, and written to `site.json` at build time.
 7. **Specs** (`data/specs.json`): per model slug, hand-entered from the maker's
    spec sheet, or the maker's own manual where the maker has no page (read on
    manualshive.com; manualslib.com and notice-facile.com sit behind a
-   Cloudflare challenge), never from a shop's listing. Fields (documented in the file's
+   Cloudflare challenge). Where the maker's figure can't be read yet, an
+   approved shop's own listing fills the gap (`retailerSource`, below). Fields (documented in the file's
    `fields` key): `type` (compressor, desiccant, mini, whole-house: the type
    hub keys), `litresPerDay` (a list of `{ value, tempC, rhPercent }`, one per
    published rating such as 30°C/80% and 27°C/60%), `tankLitres`, `noiseDb`,
@@ -170,7 +171,24 @@ hand-written specs, and written to `site.json` at build time.
    per day is the size its menu lists it under, EcoAir Summit S and Vesto).
    Noise is the quietest stated figure, power the highest setting.
 
-   Filled so far (30 of 65): EcoAir (ecoair.org; ecoair.co.uk does not
+   **Shop listings as a fallback** (decided December 2026, at the owner's
+   request, because most live models had no maker figures): a field the
+   maker source leaves null may be filled by hand from an approved shop's
+   own listing (its `body_html` in the bulk pull, so no extra fetch). The
+   model gets `retailerSource: { retailer, url, fields, also? }` naming the
+   listing, the fields it filled and any second listing read with it. A
+   shop figure never overwrites a maker figure. Rules: `type` only when the
+   listing says compressor or desiccant, or names refrigerant gas or
+   defrosting; a headline "up to N litres a day" keeps null conditions;
+   features only `true` when the listing says so (a listing's silence is
+   null, never false); where two shops disagree, prefer the one that states
+   test conditions or matches the range, and say so in `notes`, otherwise
+   leave it null and note both. The product page names the listing and
+   says the figures aren't yet checked against the maker. Replace them
+   with the maker's own as each maker is read; the Awin rule still applies
+   to makers' sites, not to the shops.
+
+   Maker figures so far (30 of 65): EcoAir (ecoair.org; ecoair.co.uk does not
    answer), Ebac (ebac.com/sku/<part code>, which redirects to the product
    page; `xmlsitemap.php?type=products` lists the part codes), Wood's
    MRD20GW (woods.se, the Swedish maker's English page), four Igenix models
@@ -512,7 +530,8 @@ One step per Claude Code session.
 3. **Specs:** fill `data/specs.json` for those models from the makers' spec
    sheets, starting with the models stocked at two or more shops. EcoAir,
    Ebac, Wood's, Igenix and Olimpia Splendid (features only) done; Meaco, Duux and DLUX wait on Awin approaches, and the
-   smaller brands are left (see "Specs" above).
+   smaller brands are left (see "Specs" above). Every live model's gaps are
+   filled from the approved shops' listings for now (`retailerSource`).
 4. ~~**Pages:** product, type hub, use-case hub, brand hub and stores pages,
    the `/go/` redirects, plus the brand styling. URLs per `web/lib/urls.js`.~~
    Done, from the design mock-up less its editorial parts (scores, our picks,
