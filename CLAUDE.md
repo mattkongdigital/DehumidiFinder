@@ -443,7 +443,7 @@ Files in `web/`:
 - `app/not-found.js`, `app/robots.js` (disallows `/go/`), `app/sitemap.js`, `app/icon.svg`,
   `app/apple-icon.png`.
 - `components/`: `site-nav.js` (its Dehumidifiers item is `mega-menu.js`, a client
-  mega menu of the published hubs: problems, types, brands with a hub, guides and the calculator), `site-footer.js`, `search-box.js`,
+  mega menu of the published hubs: problems, types, brands with a hub, guides, the calculator and the stores), `site-footer.js`, `search-box.js`,
   `breadcrumbs.js` (with BreadcrumbList JSON-LD), `analytics.js`,
   `cookie-consent.js`, `model-row.js` (a model in a list), `product-image.js`,
   and the client components `model-browser.js` (hub filters),

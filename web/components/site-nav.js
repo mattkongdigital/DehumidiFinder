@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { SearchBox } from './search-box';
 import { MegaMenu } from './mega-menu';
 import { getModels } from '../lib/data';
-import { getHubs, getPublishedBrands } from '../lib/catalogue';
+import { getHubs, getPublishedBrands, getRetailers } from '../lib/catalogue';
 import { HUBS_PATH, BRANDS_PATH, STORES_PATH, GUIDES_PATH, CALCULATOR_PATH } from '../lib/urls';
 import { getGuides } from '../lib/guides';
 import { HUB_COPY } from '../lib/hub-copy';
@@ -15,6 +15,7 @@ export function SiteNav() {
   const hubs = getHubs().map((h) => ({ slug: h.slug, kind: h.kind, path: h.path, short: h.short, tagline: HUB_COPY[h.slug]?.tagline || '' }));
   const brands = getPublishedBrands().map((b) => ({ slug: b.slug, path: b.path, name: b.name, count: b.models.length }));
   const guides = getGuides().map((g) => ({ slug: g.slug, path: g.path, title: g.title }));
+  const stores = getRetailers().map((r) => ({ slug: r.slug, name: r.name, count: r.models }));
   const links = [];
   if (brands.length) links.push({ href: BRANDS_PATH, label: 'Brands' });
   if (guides.length) links.push({ href: GUIDES_PATH, label: 'Guides' });
@@ -40,6 +41,8 @@ export function SiteNav() {
                 guides={guides}
                 guidesPath={GUIDES_PATH}
                 calculatorPath={getModels().length ? CALCULATOR_PATH : undefined}
+                stores={stores}
+                storesPath={STORES_PATH}
               />
             )}
             {links.map((l) => <Link key={l.href} href={l.href}>{l.label}</Link>)}

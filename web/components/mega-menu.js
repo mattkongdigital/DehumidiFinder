@@ -5,13 +5,15 @@ import Link from 'next/link';
 
 // The "Dehumidifiers" item in the top bar: a button that opens a panel of the
 // published hubs, use cases ("Start with the problem") then types, then the
-// brands with a hub, and a row of the buyer's guides and the running cost
-// calculator, with links to every model, brand and guide. Hover opens
+// brands with a hub, and a row of the buyer's guides, the running cost
+// calculator and the shops we compare, with links to every model, brand and
+// guide and to the stores page. Hover opens
 // it with a mouse; click, Enter or Space toggles it; Escape, a click outside
 // or moving to another page closes it.
 // Props are plain summaries (hubs: slug, path, short, tagline; brands: slug,
-// path, name, count; guides: slug, path, title), never models.
-export function MegaMenu({ label, allPath, allCount, useCases, types, brands = [], brandsPath, guides = [], guidesPath, calculatorPath }) {
+// path, name, count; guides: slug, path, title; stores: slug, name, count),
+// never models.
+export function MegaMenu({ label, allPath, allCount, useCases, types, brands = [], brandsPath, guides = [], guidesPath, calculatorPath, stores = [], storesPath }) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
   const wrapRef = useRef(null);
@@ -109,7 +111,7 @@ export function MegaMenu({ label, allPath, allCount, useCases, types, brands = [
               )}
             </div>
           )}
-          {(guides.length > 0 || calculatorPath) && (
+          {(guides.length > 0 || calculatorPath || stores.length > 0) && (
             <div className="mega-extra">
               {guides.length > 0 && (
                 <div className="mega-guides">
@@ -121,6 +123,11 @@ export function MegaMenu({ label, allPath, allCount, useCases, types, brands = [
                       </li>
                     ))}
                   </ul>
+                  {guidesPath && (
+                    <p className="mega-more">
+                      <Link href={guidesPath} onClick={close}>All guides →</Link>
+                    </p>
+                  )}
                 </div>
               )}
               {calculatorPath && (
@@ -132,13 +139,27 @@ export function MegaMenu({ label, allPath, allCount, useCases, types, brands = [
                   </Link>
                 </div>
               )}
+              {stores.length > 0 && (
+                <div className="mega-stores">
+                  <p className="eyebrow">Shops we compare</p>
+                  <ul className="mega-store-list">
+                    {stores.map((r) => (
+                      <li key={r.slug}>
+                        {r.name} <span className="muted">({r.count})</span>
+                      </li>
+                    ))}
+                  </ul>
+                  {storesPath && (
+                    <p className="mega-more">
+                      <Link href={storesPath} onClick={close}>How we compare prices →</Link>
+                    </p>
+                  )}
+                </div>
+              )}
             </div>
           )}
           <p className="mega-all">
             <Link href={allPath} onClick={close}>See all {allCount} dehumidifiers →</Link>
-            {guides.length > 0 && guidesPath && (
-              <Link href={guidesPath} onClick={close}>All guides →</Link>
-            )}
           </p>
         </div>
       </div>
