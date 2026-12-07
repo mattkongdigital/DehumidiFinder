@@ -39,7 +39,7 @@ function TypesTable() {
         </tbody>
       </table>
       <figcaption className="caption">
-        The {plural(models.length, 'model')} we list whose specs we’ve checked against the maker’s own figures. Makers test litres a day at different temperatures and humidity, so compare within a type, not across types.
+        The {plural(models.length, 'model')} we list whose specs we have, from the maker or, failing that, a retailer’s listing. Makers test litres a day at different temperatures and humidity, so compare within a type, not across types.
       </figcaption>
     </figure>
   );
@@ -72,7 +72,7 @@ function RunningCostsTable() {
         </tbody>
       </table>
       <figcaption className="caption">
-        At {UNIT_RATE.pence}p per kWh, running flat out at the maker’s highest power setting, so the most each should cost. Models whose power we haven’t checked are left out.
+        At {UNIT_RATE.pence}p per kWh, running flat out at the highest power setting published, so the most each should cost. Models whose power we haven’t checked are left out.
       </figcaption>
     </figure>
   );

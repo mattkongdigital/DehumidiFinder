@@ -36,7 +36,7 @@ export default function BrandPage({ params }) {
           <p className="eyebrow">Brand</p>
           <h1>{b.name} dehumidifiers</h1>
           <p className="lead">
-            We compare {plural(b.models.length, `${b.name} model`)} across {plural(shops.size, 'UK retailer')}. Specs come from {b.name}’s own spec sheets where we’ve checked them.
+            We compare {plural(b.models.length, `${b.name} model`)} across {plural(shops.size, 'UK retailer')}. Specs come from {b.name}’s own spec sheets where we’ve checked them, otherwise from a retailer’s listing.
           </p>
         </div>
       </section>

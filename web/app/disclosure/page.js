@@ -38,7 +38,7 @@ export default function Disclosure() {
       <ul>
         <li>The order of prices. On every product page the cheapest in-stock price comes first, whoever sells it, and whether or not that retailer pays us.</li>
         <li>Which models we list. A model is listed because a retailer we compare sells it, not because anyone paid for it.</li>
-        <li>The specs. They come from each maker’s own spec sheet or manual, never from a retailer or an advertiser.</li>
+        <li>The specs. They come from each maker’s own spec sheet or manual, or, where we can’t read that yet, from a retailer’s own product listing, which the product page names. No one pays to change them.</li>
       </ul>
 
       <h2>How links are marked</h2>
