@@ -81,14 +81,27 @@ The workflow has no `schedule:`. GitHub ran Filmproof's daily cron 6 to 10
 hours late and sometimes skipped it, so the daily refresh is a Claude Code
 scheduled task on the owner's plan, "DehumidiFinder daily refresh", that
 starts the workflow through `workflow_dispatch` at 06:33 UK time
-(`CRON_TZ=Europe/London 33 6 * * *`). Each firing starts a fresh cloud session
-in the "dehumidifinder" environment, so no long-lived session has to stay
-unarchived. That session dispatches `refresh.yml` on `main`, waits for the
-run, and reports each job's result (with the failing step and error if one
-fails) as a push notification. It only reports: it never re-runs, pushes or
-changes settings. To change the time or prompt, edit the task from a Claude
-Code session (or the scheduled tasks list on claude.ai); a manual run is the
-workflow's "Run workflow" button.
+(`CRON_TZ=Europe/London 33 6 * * *`). It fires into one long-lived cloud
+session, also titled "DehumidiFinder daily refresh", which was created with
+this repository attached; that attachment is what lets `gh api` dispatch the
+workflow. The session dispatches `refresh.yml` on `main`, waits for the run,
+reports each job's result (with the failing step and error if one fails),
+and sends a push notification when something fails. It only reports: it
+never re-runs, pushes or changes settings.
+
+Two things learnt setting it up (December 2026):
+
+- **A fresh session per firing does not work.** Sessions a scheduled task
+  starts carry no repository, so the dispatch gets HTTP 403 ("GitHub access
+  to this repository is not enabled for this session").
+- **"Run now" is not a test.** A manual run of the task also starts a new
+  session without the repository, whatever session the task targets. To test
+  the real path, schedule a one-off run into the same session.
+
+If that session is ever archived, the refresh stops: create a new session
+with the repository attached and point the task at it. To change the time
+or prompt, edit the task from a Claude Code session (or the scheduled tasks
+list on claude.ai); a manual refresh is the workflow's "Run workflow" button.
 
 The workflow's jobs, in order:
 
