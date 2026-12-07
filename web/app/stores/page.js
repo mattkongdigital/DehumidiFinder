@@ -46,7 +46,7 @@ export default function Stores() {
         <h2>How prices get here</h2>
         <ul>
           <li>We read each store’s own public product catalogue once a day{updated ? `. The last check was on ${longDate(updated)}` : ''}.</li>
-          <li>We only list a store with its permission.</li>
+          <li>A store that would rather not be listed can ask us, and we’ll take it off the site.</li>
           <li>Each listing is matched to a model by its barcode, or by the model code in its title. Listings we can’t match with confidence are left out.</li>
           <li>On each product page the cheapest in-stock price comes first, then the other stores in price order. Out-of-stock listings come last.</li>
           <li>Specs come from the maker, never from a store’s listing.</li>
