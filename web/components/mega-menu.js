@@ -5,12 +5,13 @@ import Link from 'next/link';
 
 // The "Dehumidifiers" item in the top bar: a button that opens a panel of the
 // published hubs, use cases ("Start with the problem") then types, then the
-// brands with a hub, with links to every model and every brand. Hover opens
+// brands with a hub, and a row of the buyer's guides, with links to every
+// model, brand and guide. Hover opens
 // it with a mouse; click, Enter or Space toggles it; Escape, a click outside
 // or moving to another page closes it.
 // Props are plain summaries (hubs: slug, path, short, tagline; brands: slug,
-// path, name, count), never models.
-export function MegaMenu({ label, allPath, allCount, useCases, types, brands = [], brandsPath }) {
+// path, name, count; guides: slug, path, title), never models.
+export function MegaMenu({ label, allPath, allCount, useCases, types, brands = [], brandsPath, guides = [], guidesPath }) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
   const wrapRef = useRef(null);
@@ -108,8 +109,23 @@ export function MegaMenu({ label, allPath, allCount, useCases, types, brands = [
               )}
             </div>
           )}
+          {guides.length > 0 && (
+            <div className="mega-guides">
+              <p className="eyebrow">Buyer’s guides</p>
+              <ul className="mega-guide-list">
+                {guides.map((g) => (
+                  <li key={g.slug}>
+                    <Link href={g.path} onClick={close}>{g.title}</Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
           <p className="mega-all">
             <Link href={allPath} onClick={close}>See all {allCount} dehumidifiers →</Link>
+            {guides.length > 0 && guidesPath && (
+              <Link href={guidesPath} onClick={close}>All guides →</Link>
+            )}
           </p>
         </div>
       </div>
