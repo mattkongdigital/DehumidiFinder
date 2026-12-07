@@ -1,4 +1,4 @@
-import { ANALYTICS_ON } from '../../lib/config';
+import { ANALYTICS_ON, AMAZON_TAG } from '../../lib/config';
 import { PRIVACY_PATH, DISCLOSURE_PATH } from '../../lib/urls';
 import { LegalPage, Contact } from '../../components/legal';
 import { CookieSettingsLink } from '../../components/cookie-consent';
@@ -64,6 +64,12 @@ export default function Privacy() {
       <p>
         Once you follow a link to a retailer, its own privacy policy applies. If the link is an affiliate link (see <a href={DISCLOSURE_PATH}>how we make money</a>), the retailer, or the affiliate network it uses, may set a cookie on its own site to record that you came from us.
       </p>
+      {AMAZON_TAG && (
+        <p>
+          We are a participant in the Amazon Associates programme. When you follow one of our links to Amazon, third parties, including Amazon, may place and read cookies on your browser, or use web beacons or similar technologies, to collect information such as your IP address and the pages you visit, so that a purchase can be credited to us. This happens on Amazon’s site, under{' '}
+          <a href="https://www.amazon.co.uk/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ" rel="noopener" target="_blank">Amazon’s privacy notice</a>. Amazon tells us which products were bought through our links, but never who bought them.
+        </p>
+      )}
 
       <h2>Your rights</h2>
       <p>
