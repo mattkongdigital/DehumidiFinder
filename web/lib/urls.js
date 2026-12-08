@@ -24,7 +24,37 @@ export const USE_CASE_HUBS = {
   'caravan-boat': { label: 'Dehumidifiers for caravans and boats', short: 'Caravan and boat' },
 };
 
-// A hub (type, use case or brand) with fewer products than this is not
+// Size hubs: /dehumidifiers/{n}l/, the taxonomy's capacity hubs. A model sits
+// in the band its headline litres a day falls in (the highest rating its
+// maker gives, the figure shops sell it by), with `min` inclusive and `max`
+// exclusive (null means no top). Minis have their own hub and sit in none.
+// Pure data, so client code (the size finder) can read the bands too.
+export const SIZE_HUBS = {
+  'under-10l': { label: 'Dehumidifiers under 10 litres', short: 'Under 10 L', min: 0, max: 10 },
+  '10l': { label: '10 litre dehumidifiers', short: '10 L', min: 10, max: 12 },
+  '12l': { label: '12 litre dehumidifiers', short: '12 L', min: 12, max: 15 },
+  '15l-to-18l': { label: '15 to 18 litre dehumidifiers', short: '15 to 18 L', min: 15, max: 19 },
+  '20l': { label: '20 litre dehumidifiers', short: '20 L', min: 19, max: 25 },
+  '25l-plus': { label: '25 litre and larger dehumidifiers', short: '25 L and over', min: 25, max: null },
+};
+
+// The size hub a headline capacity falls in, or null.
+export function sizeHubOf(litres) {
+  if (litres == null || !(litres > 0)) return null;
+  const hit = Object.entries(SIZE_HUBS).find(([, b]) => litres >= b.min && (b.max == null || litres < b.max));
+  return hit ? hit[0] : null;
+}
+
+// The size hubs that overlap a range of litres a day ([min, max], max null
+// for "or more"), for the size finder's links.
+export function sizeHubsFor([min, max]) {
+  return Object.keys(SIZE_HUBS).filter((k) => {
+    const b = SIZE_HUBS[k];
+    return (max == null || b.min <= max) && (b.max == null || b.max > min);
+  });
+}
+
+// A hub (type, use case, size or brand) with fewer products than this is not
 // published, or is noindex while it fills. Brand hubs follow the same floor.
 export const MIN_HUB_PRODUCTS = 3;
 

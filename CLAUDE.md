@@ -349,7 +349,8 @@ URLs follow the site taxonomy. Paths are built in `web/lib/urls.js` only.
 | All dehumidifiers | `/dehumidifiers/` | Problem and type tiles, then every model |
 | Type hub | `/dehumidifiers/{type}/`: `compressor`, `desiccant`, `mini`, `whole-house` | Filterable model list (cheapest in stock first), buying advice and links to its guides; FAQs later |
 | Use-case hub | `/dehumidifiers/{use-case}/`: launch with `drying-clothes`, `mould-and-condensation`, `bedroom`, `caravan-boat` | As a type hub |
-| Capacity, feature or price landing | `/dehumidifiers/{n}l/`, `/dehumidifiers/quiet/`, `/dehumidifiers/under-100/` | Later, only with proven search demand |
+| Size hub | `/dehumidifiers/{size}/`: `under-10l`, `10l`, `12l`, `15l-to-18l`, `20l`, `25l-plus` | As a type hub, with the other sizes as chips and a link to the size finder. A model sits in the band its highest published litres a day falls in (`SIZE_HUBS` in `web/lib/urls.js`, `sizeOf()` in `lib/catalogue.js`); minis sit in none. Bands chosen December 2026 from the taxonomy's Under 10L, 10 to 12L, 20L, 25L+ plus a 15 to 18 L band for the Ebac range |
+| Feature or price landing | `/dehumidifiers/quiet/`, `/dehumidifiers/under-100/` | Later, only with proven search demand |
 | Product | `/product/{brand}-{model}/` (e.g. `/product/ecoair-dd1-classic-mk6/`) | Price table across shops (cheapest in-stock offer first), running cost an hour, specs block, price history chart, Product schema, breadcrumbs |
 | Brands | `/brands/` | Brands with a hub, the smaller ones named |
 | Brand hub | `/brands/{brand}/` | That maker's models; only once the brand has 3 or more |
@@ -467,7 +468,9 @@ Files in `web/`:
   `guidePath`, `goPath`), hub lists and `MIN_HUB_PRODUCTS`.
 - `lib/catalogue.js`: everything derived from the models: use cases
   (`USE_CASE_RULES`), published hubs, brands, retailers, primary hub and
-  similar models.
+  similar models. Hubs have a `kind`: `use-case`, `type` or `size`, listed in
+  that order, so a product's primary hub (its breadcrumb) is a use case, then
+  its type, then its size.
 - `lib/hub-copy.js`: each hub's tagline, intro, rule and buying tips.
 - `lib/format.js`: `gbp()`, `maxLitres()`, spec lines, spec table rows,
   running cost, plurals and dates. Reads no data, so client code may use it.

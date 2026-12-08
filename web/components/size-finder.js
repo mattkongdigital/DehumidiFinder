@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { SPACES, ROOM_SIZES, HOME_SIZES, DAMP_LEVELS, recommend, rangeText, fits } from '../lib/size-finder';
 import { plural } from '../lib/format';
+import { sizeHubsFor } from '../lib/urls';
 import { ModelRow } from './model-row';
 
 // A few questions about the space and how damp it is, then a capacity in
@@ -76,6 +77,8 @@ export function SizeFinder({ models, hubs }) {
   const unknown = results.filter((x) => x.r === 'unknown').length;
   const shown = all ? matches : matches.slice(0, SHOW);
   const hub = rec && hubs[rec.kind === 'mini' ? 'mini' : rec.type];
+  // The size hubs the recommended range falls in, where they're published.
+  const sizeHubs = rec?.kind === 'room' ? sizeHubsFor(rec.range).map((k) => hubs[k]).filter(Boolean) : [];
   const extra = rec?.kind === 'room' && [
     rec.laundry && hubs['drying-clothes'],
     (rec.damp === 'mid' || rec.damp === 'high') && hubs['mould-and-condensation'],
@@ -177,9 +180,10 @@ export function SizeFinder({ models, hubs }) {
             {!matches.length && (
               <p className="small">We don’t list a model of this size yet. {hub ? 'Try the full list below.' : ''}</p>
             )}
-            {(hub || extra?.length > 0) && (
+            {(hub || sizeHubs.length > 0 || extra?.length > 0) && (
               <p className="finder-links">
                 {hub && <Link href={hub.path}>All {hub.label.toLowerCase()}</Link>}
+                {sizeHubs.map((h) => <Link key={h.slug} href={h.path}>All {h.label.toLowerCase()}</Link>)}
                 {extra && extra.map((h) => <Link key={h.slug} href={h.path}>{h.label}</Link>)}
               </p>
             )}

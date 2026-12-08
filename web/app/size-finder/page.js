@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { getModels } from '../../lib/data';
 import { getHubs, leanModel } from '../../lib/catalogue';
 import { SIZE_FINDER_PATH, CALCULATOR_PATH, guidePath } from '../../lib/urls';
+import { HUB_COPY } from '../../lib/hub-copy';
 import { SIZE_TABLE, TIER_NAMES, DESICCANT_FACTOR, rangeText } from '../../lib/size-finder';
 import { Breadcrumbs } from '../../components/breadcrumbs';
 import { SizeFinder } from '../../components/size-finder';
@@ -21,7 +22,9 @@ export default function SizeFinderPage() {
   if (!all.length) notFound();
   const models = all.map(leanModel);
   // Only published hubs, so the tool never links to a page that isn't there.
-  const hubs = Object.fromEntries(getHubs().map((h) => [h.slug, { slug: h.slug, path: h.path, label: h.label }]));
+  const published = getHubs();
+  const hubs = Object.fromEntries(published.map((h) => [h.slug, { slug: h.slug, path: h.path, label: h.label }]));
+  const sizes = published.filter((h) => h.kind === 'size');
 
   return (
     <>
@@ -39,6 +42,20 @@ export default function SizeFinderPage() {
       <section className="wrap section">
         <SizeFinder models={models} hubs={hubs} />
       </section>
+
+      {sizes.length > 0 && (
+        <section className="wrap section">
+          <h2>Or browse by size</h2>
+          <div className="tiles">
+            {sizes.map((h) => (
+              <Link key={h.slug} href={h.path} className="tile">
+                <strong>{h.short}</strong>
+                <span>{HUB_COPY[h.slug].tagline}. {h.models.length} models.</span>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
 
       <section className="wrap section prose">
         <h2>How we work it out</h2>

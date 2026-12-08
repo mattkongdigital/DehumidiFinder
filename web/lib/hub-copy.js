@@ -83,4 +83,74 @@ export const HUB_COPY = {
     rule: 'Every model here is a whole-house unit, by its published specs.',
     tips: ['Most need fitting, so check what installation involves before you buy.'],
   },
+
+  // Size hubs. Which homes each size suits follows the "What size" guide and
+  // SIZE_TABLE in lib/size-finder.js (figures at 30°C and 80% RH for a
+  // compressor model); change them together.
+  'under-10l': {
+    tagline: 'Most desiccants, and small compressor models',
+    intro:
+      'Most desiccant dehumidifiers are rated under 10 litres a day, because they’re tested at 20°C and 60% humidity, where every dehumidifier takes out less. A 7 litre desiccant can do the job of a 12 litre compressor model. The compressor models here are small ones, for a single room.',
+    rule: 'Every model here is rated at under 10 litres a day at its highest published rating. Mini dehumidifiers have their own list.',
+    tips: [
+      'Check the type before you compare figures. A desiccant’s figure isn’t comparable with a compressor’s.',
+      'A desiccant suits a cold room, garage or caravan, and uses more power for the water it takes out.',
+      'A small compressor model suits a bedroom or small room in a heated home.',
+    ],
+  },
+  '10l': {
+    tagline: 'For a room, or a flat with a little damp',
+    intro:
+      'A 10 litre dehumidifier suits a single room, or a flat or small home with a little condensation.',
+    rule: 'Every model here is rated at 10 or 11 litres a day at its highest published rating.',
+    tips: [
+      'Check the test conditions. Most compressor models quote 30°C and 80% humidity, and some add a lower figure at 27°C and 60%.',
+      'For a damp room or drying washing, a 12 litre model gets the air dry sooner.',
+      'A desiccant model rated at 10 litres does about the work of a much bigger compressor model.',
+    ],
+  },
+  '12l': {
+    tagline: 'For a 1 or 2 bedroom home, or a damp room',
+    intro:
+      'A 12 litre dehumidifier is the most common size in UK homes. It suits a flat or a one or two bedroom home with condensation, or a single damp room.',
+    rule: 'Every model here is rated at 12 to 14 litres a day at its highest published rating.',
+    tips: [
+      'Compare models at the same test conditions where you can.',
+      'A humidistat lets it switch off once the room is dry enough, which keeps the running cost down.',
+      'For drying washing most days, a laundry mode and a size up both help.',
+    ],
+  },
+  '15l-to-18l': {
+    tagline: 'For a 3 or 4 bedroom home, or daily washing',
+    intro:
+      'A 15 to 18 litre dehumidifier suits a three or four bedroom home, a large room, or drying washing indoors most days.',
+    rule: 'Every model here is rated at 15 to 18 litres a day at its highest published rating.',
+    tips: [
+      'Bigger models are heavier, so look for wheels if you’ll move it between rooms.',
+      'A continuous drain hose saves emptying the tank when it runs all day.',
+      'Some makers give a size with no test conditions. We say so on each product page.',
+    ],
+  },
+  '20l': {
+    tagline: 'For a large or very damp home',
+    intro:
+      'A 20 litre dehumidifier suits a large home, a very damp one, or a cellar. It dries the air faster than a smaller model, then switches off or slows down once the room is dry.',
+    rule: 'Every model here is rated at 19 to 24 litres a day at its highest published rating.',
+    tips: [
+      'Check the power figure. A bigger compressor usually draws more, though it runs for less time.',
+      'Check the noise figure if it will run in a living room or bedroom.',
+      'A continuous drain hose is worth having at this size.',
+    ],
+  },
+  '25l-plus': {
+    tagline: 'For large homes, cellars and serious damp',
+    intro:
+      'Dehumidifiers rated at 25 litres a day or more are for large homes, cellars, flood drying and serious damp.',
+    rule: 'Every model here is rated at 25 litres a day or more at its highest published rating.',
+    tips: [
+      'Most homes don’t need this much capacity. Our size finder suggests a figure for yours.',
+      'Check the weight and the size of the unit before you buy.',
+      'In a very damp space, a continuous drain hose saves emptying the tank several times a day.',
+    ],
+  },
 };

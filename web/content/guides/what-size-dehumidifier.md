@@ -1,9 +1,9 @@
 ---
 title: What size dehumidifier do I need?
 description: What 10, 12 and 20 litres a day really mean, how to read the test conditions behind them, and a rule of thumb for your home.
-updated: 2026-12-04
+updated: 2026-12-08
 order: 2
-hubs: [mould-and-condensation, drying-clothes, compressor, desiccant]
+hubs: [mould-and-condensation, drying-clothes, compressor, desiccant, under-10l, 10l, 12l, 15l-to-18l, 20l, 25l-plus]
 ---
 
 ## The short answer
@@ -43,6 +43,19 @@ Many makers also give a room size, either in square metres or as a number of bed
 ## Tank size and draining
 
 A bigger model fills its tank faster. If you will be drying washing or running it in a damp room every day, check the tank size, and whether it has a continuous drain, a hose outlet that lets it empty into a sink or drain so you never empty the tank. Both are in the specs on each product page.
+
+## Browse by size
+
+Every model we list sits in one size band, by its highest published rating:
+
+- [Under 10 litres](/dehumidifiers/under-10l/): most desiccant models, and small compressor models.
+- [10 litres](/dehumidifiers/10l/): a single room, or a flat with a little damp.
+- [12 litres](/dehumidifiers/12l/): a one or two bedroom home, or a damp room.
+- [15 to 18 litres](/dehumidifiers/15l-to-18l/): a three or four bedroom home, or drying washing most days.
+- [20 litres](/dehumidifiers/20l/): a large or very damp home.
+- [25 litres and over](/dehumidifiers/25l-plus/): large homes, cellars and serious damp.
+
+Remember that a desiccant model's figure is measured in cooler, drier air, so compare it with other desiccants.
 
 ## Where to start
 
