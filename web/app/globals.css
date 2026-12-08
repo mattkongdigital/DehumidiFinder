@@ -140,6 +140,12 @@ h3 { font-size:20px; line-height:28px; }
 .mega-inner-split { grid-template-columns:3fr 1fr; }
 .mega-inner-split .mega-tools .eyebrow { margin-bottom:var(--space-3); }
 .mega-guide-cards { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fill, minmax(220px, 1fr)); gap:var(--space-3); }
+.mega-card { display:flex; flex-direction:column; gap:2px; padding:var(--space-3) var(--space-4); border-radius:var(--radius-md); background:var(--surface); border:1px solid var(--line); line-height:normal; }
+.mega-card strong { font-family:var(--display); font-size:17px; line-height:24px; }
+.mega-card span { font-weight:400; font-size:13px; line-height:20px; color:var(--ink-muted); }
+.nav-links .mega-card a { margin-top:var(--space-1); font-size:14px; line-height:20px; font-weight:500; color:var(--brand-ink); }
+.mega-how ul { margin:0; padding-left:18px; font-weight:400; font-size:14px; line-height:22px; color:var(--ink); }
+.mega-how li + li { margin-top:var(--space-1); }
 .mega-brand-cards { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); gap:var(--space-3); }
 .mega-smaller .small { margin:var(--space-2) 0 0; font-weight:400; }
 .mega-smaller .mega-store-list { display:grid; grid-template-columns:repeat(auto-fill, minmax(160px, 1fr)); column-gap:var(--space-4); }
@@ -151,9 +157,11 @@ h3 { font-size:20px; line-height:28px; }
 @media (max-width:640px) {
   .mega-inner { padding:var(--space-4); }
   .mega-list { grid-template-columns:1fr; }
-  .nav-links { column-gap:var(--space-4); }
+  .nav-links { column-gap:var(--space-3); }
+  .mega-btn { gap:3px; font-size:14px; }
   .mega-panel { max-height:calc(100vh - 140px); overflow-y:auto; }
 }
+@media (max-width:380px) { .nav-links { column-gap:var(--space-2); } .mega-btn { gap:2px; } }
 
 /* search */
 .search { position:relative; flex:0 1 300px; min-width:220px; }

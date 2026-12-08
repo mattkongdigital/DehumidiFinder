@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { getModels } from '../lib/data';
+import { getModels, getUpdatedAt } from '../lib/data';
 import { getHubs, getBrands, getPublishedBrands, getRetailers, byPrice } from '../lib/catalogue';
 import {
   HUBS_PATH, BRANDS_PATH, STORES_PATH, GUIDES_PATH, CALCULATOR_PATH, SIZE_FINDER_PATH,
@@ -7,7 +7,7 @@ import {
 } from '../lib/urls';
 import { getGuides } from '../lib/guides';
 import { HUB_COPY } from '../lib/hub-copy';
-import { gbp, plural } from '../lib/format';
+import { gbp, plural, longDate } from '../lib/format';
 
 // The mega menu panels, rendered on the server and opened by NavMenu
 // (components/nav-menu.js). Each links only to pages that exist.
@@ -154,6 +154,51 @@ export function GuidesPanel() {
       <p className="mega-all">
         <Link href={GUIDES_PATH}>All guides →</Link>
       </p>
+    </div>
+  );
+}
+
+// Stores: a card for each shop (models listed, in stock, and how many it is
+// cheapest for), its own site linked as on the stores page, then how the
+// prices get here, in brief, with a link to the stores page.
+export function StoresPanel() {
+  const models = getModels();
+  const shops = getRetailers();
+  const updated = getUpdatedAt();
+  const cheapest = new Map();
+  for (const m of models) {
+    if (m.best) cheapest.set(m.best.retailer, (cheapest.get(m.best.retailer) || 0) + 1);
+  }
+
+  return (
+    <div className="mega-inner mega-inner-split">
+      <div className="mega-group">
+        <p className="eyebrow">Shops we compare</p>
+        <ul className="mega-guide-cards">
+          {shops.map((s) => {
+            const n = cheapest.get(s.name) || 0;
+            return (
+              <li key={s.slug} className="mega-card">
+                <strong>{s.name}</strong>
+                <span>{plural(s.models, 'model')} listed, {s.inStock} in stock</span>
+                {n > 0 && <span>Cheapest for {plural(n, 'model')}</span>}
+                <a href={s.home} rel="nofollow noopener" target="_blank">{s.home.replace(/^https?:\/\/(www\.)?/, '')}</a>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+      <div className="mega-group mega-how">
+        <p className="eyebrow">How prices get here</p>
+        <ul>
+          <li>We read each shop’s own public catalogue once a day{updated ? `, last on ${longDate(updated)}` : ''}.</li>
+          <li>Listings are matched to a model by barcode or model code.</li>
+          <li>Check the final price on the shop’s site before you buy.</li>
+        </ul>
+        <p className="mega-more">
+          <Link href={STORES_PATH}>How we compare prices →</Link>
+        </p>
+      </div>
     </div>
   );
 }
