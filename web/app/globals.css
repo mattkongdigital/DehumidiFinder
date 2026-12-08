@@ -32,27 +32,10 @@
   --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px;
   --space-6:24px; --space-8:32px; --space-12:48px; --space-16:64px;
   --radius-sm:4px; --radius-md:8px; --radius-lg:16px; --radius-pill:999px;
-  color-scheme:light dark;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --surface:#0B1A1B;
-    --surface-alt:#112526;
-    --surface-raised:#142B2C;
-    --ink:#E4F1F0;
-    --ink-muted:#9DB8B7;
-    --line:#24403F;
-    --line-strong:#4F6E6D;
-    --brand:var(--aqua-400);
-    --on-brand:#062A2A;
-    --brand-ink:var(--aqua-400);
-    --brand-soft:#0F3534;
-    --deal-soft:#2A2110;
-    --deal-ink:var(--amber-400);
-    --danger:#F97066;
-    --focus:var(--aqua-400);
-    --shadow-card:0 1px 2px rgba(0,0,0,0.4);
-  }
+  /* One light theme everywhere, whatever the device's setting ("only"
+     also asks browsers not to force-darken it). Every text
+     colour here meets WCAG AA (4.5:1) on the surfaces it sits on. */
+  color-scheme:only light;
 }
 
 * { box-sizing:border-box; margin:0; padding:0; }
@@ -99,10 +82,6 @@ h3 { font-size:20px; line-height:28px; }
 @media (max-width:640px) { .nav-inner { padding:var(--space-3) var(--space-4); } }
 .nav-logo { display:block; line-height:0; }
 .nav-logo img { height:44px; width:auto; }
-@media (prefers-color-scheme: dark) {
-  /* The logo is only ever teal-700 or white; white on the dark surface. */
-  .nav-logo img { content:url('/brand/dehumidifinder-logo-white.svg'); }
-}
 .nav-links { display:flex; flex-wrap:wrap; gap:var(--space-1) var(--space-6); font-weight:600; font-size:15px; flex:1 1 auto; }
 .nav-links a { color:var(--ink); line-height:44px; }
 .nav-links a[aria-current] { color:var(--brand-ink); }
@@ -304,7 +283,6 @@ button.btn { font-family:var(--sans); cursor:pointer; }
   background:var(--aqua-400); color:var(--ink); padding:var(--space-2) var(--space-4);
   border-radius:var(--radius-pill);
 }
-@media (prefers-color-scheme: dark) { .holding-status { color:#102B2C; } }
 /* The three-bar grille from the icon, the brand's graphic device. */
 .grille {
   position:absolute; right:-40px; bottom:-40px; display:flex; flex-direction:column; gap:28px;

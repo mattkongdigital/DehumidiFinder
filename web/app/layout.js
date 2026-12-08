@@ -28,6 +28,9 @@ const body = localFont({
   display: 'swap',
 });
 
+// One light theme on every device; see color-scheme in globals.css.
+export const viewport = { colorScheme: 'only light', themeColor: '#FFFFFF' };
+
 export const metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
