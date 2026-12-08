@@ -33,6 +33,7 @@ export const HUBS_PATH = '/dehumidifiers/';
 export const BRANDS_PATH = '/brands/';
 export const STORES_PATH = '/stores/';
 export const CALCULATOR_PATH = '/running-cost-calculator/';
+export const SIZE_FINDER_PATH = '/size-finder/';
 export const GUIDES_PATH = '/guides/';
 export const PRIVACY_PATH = '/privacy/';
 export const DISCLOSURE_PATH = '/disclosure/';

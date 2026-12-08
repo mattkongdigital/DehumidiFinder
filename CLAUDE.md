@@ -359,6 +359,7 @@ URLs follow the site taxonomy. Paths are built in `web/lib/urls.js` only.
 | Deals | `/deals/` | Later |
 | Outbound | `/go/{retailer}/{product}/` | Redirect to the shop; blocked in robots.txt |
 | Calculator | `/running-cost-calculator/` | Watts × hours × unit rate, pre-filled per model (`?model=<slug>`, linked from each product page with a wattage) |
+| Size finder | `/size-finder/` | Space (cupboard, room by m², home by bedrooms), how damp, drying washing, cold space, then litres a day and the models that fit. Answers sit in URL parameters so a result can be shared |
 | Stores | `/stores/` | Retailers and how prices are sourced |
 | Legal | `/disclosure/`, `/privacy/`, `/terms/` | How we make money, privacy and cookies, terms of use. Written fresh (Filmproof's are in another repo). Always published, even on the holding page, since the cookie banner links to the privacy page |
 
@@ -438,7 +439,7 @@ Files in `web/`:
   `app/terms/`.
 - `app/product/[slug]/`, `app/dehumidifiers/` (index and `[hub]/`),
   `app/brands/` (index and `[brand]/`), `app/stores/`,
-  `app/running-cost-calculator/`, and
+  `app/running-cost-calculator/`, `app/size-finder/`, and
   `app/go/[retailer]/[product]/` (a noindex page that forwards by meta refresh
   and `location.replace`, since Pages cannot send a server redirect).
 - `app/globals.css`: brand tokens as CSS variables (one light theme, `color-scheme: only light`), then the
@@ -451,7 +452,7 @@ Files in `web/`:
   `cookie-consent.js`, `model-row.js` (a model in a list), `product-image.js`,
   and the client components `model-browser.js` (hub filters),
   `price-chart.js` (the price history step line, with a crosshair and
-  keyboard reading) and `cost-calculator.js`.
+  keyboard reading), `cost-calculator.js` and `size-finder.js`.
 - `lib/data.js`: the only reader of `site.json`; `SITE_URL`, `gbp()`.
 - `lib/urls.js`: the taxonomy's paths (`hubPath`, `productPath`, `brandPath`,
   `guidePath`, `goPath`), hub lists and `MIN_HUB_PRODUCTS`.
@@ -464,6 +465,7 @@ Files in `web/`:
 - `lib/static-params.js`: `staticParams()`, which hands an empty dynamic route
   one placeholder path (`_`) that renders `notFound()`. Without it the CI
   build, whose `site.json` is empty while no shop is approved, fails the export.
+- `lib/size-finder.js`: the size finder's rule of thumb (`SIZE_TABLE`, litres a day at 30°C/80% by space and damp level, matching the "What size" guide; change both together), the desiccant factor and `fits()`. Pure, like `lib/format.js`.
 - `lib/config.js`: `GTM_ID`, `GA_ID`, `ANALYTICS_ON`, `UNIT_RATE`,
   `AMAZON_TAG`, `CONTACT_EMAIL`.
 - `lib/guides.js`: reads `content/guides/`, renders a guide, and

@@ -16,6 +16,8 @@ As a rule of thumb, for a compressor model in a heated home:
 
 For a desiccant model, the same homes need a smaller figure, because desiccant models are rated in cooler, drier test conditions. The rest of this guide explains why, and how to check a model's own figures.
 
+To get a figure for your own room or home, and the models that fit it, try our [size finder](/size-finder/).
+
 ## What litres a day means
 
 The size of a dehumidifier is the most water it can take out of the air in 24 hours, in litres, at the test conditions its maker chose. It is a measure of capacity, not of what it will do in your home every day. In a home with normal humidity, a dehumidifier takes out much less, and once the room reaches the humidity you set, a model with a humidistat switches off until it rises again.

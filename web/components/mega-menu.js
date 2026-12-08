@@ -13,7 +13,7 @@ import Link from 'next/link';
 // Props are plain summaries (hubs: slug, path, short, tagline; brands: slug,
 // path, name, count; guides: slug, path, title; stores: slug, name, count),
 // never models.
-export function MegaMenu({ label, allPath, allCount, useCases, types, brands = [], brandsPath, guides = [], guidesPath, calculatorPath, stores = [], storesPath }) {
+export function MegaMenu({ label, allPath, allCount, useCases, types, brands = [], brandsPath, guides = [], guidesPath, tools = [], stores = [], storesPath }) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
   const wrapRef = useRef(null);
@@ -111,7 +111,7 @@ export function MegaMenu({ label, allPath, allCount, useCases, types, brands = [
               )}
             </div>
           )}
-          {(guides.length > 0 || calculatorPath || stores.length > 0) && (
+          {(guides.length > 0 || tools.length > 0 || stores.length > 0) && (
             <div className="mega-extra">
               {guides.length > 0 && (
                 <div className="mega-guides">
@@ -130,13 +130,15 @@ export function MegaMenu({ label, allPath, allCount, useCases, types, brands = [
                   )}
                 </div>
               )}
-              {calculatorPath && (
+              {tools.length > 0 && (
                 <div className="mega-tools">
                   <p className="eyebrow">Tools</p>
-                  <Link href={calculatorPath} className="mega-link" onClick={close}>
-                    <strong>Running cost calculator</strong>
-                    <span>What a model costs an hour, a day, a month and a year</span>
-                  </Link>
+                  {tools.map((t) => (
+                    <Link key={t.path} href={t.path} className="mega-link" onClick={close}>
+                      <strong>{t.title}</strong>
+                      <span>{t.blurb}</span>
+                    </Link>
+                  ))}
                 </div>
               )}
               {stores.length > 0 && (
