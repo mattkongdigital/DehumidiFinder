@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { getModels } from '../lib/data';
 import { getHubs, getPublishedBrands, byPrice } from '../lib/catalogue';
 import { HUB_COPY } from '../lib/hub-copy';
-import { HUBS_PATH } from '../lib/urls';
+import { HUBS_PATH, SIZE_FINDER_PATH } from '../lib/urls';
 import { plural } from '../lib/format';
 import { ModelRow } from '../components/model-row';
 import { getGuides } from '../lib/guides';
@@ -75,7 +75,8 @@ export default function Home() {
             Start with the problem, and we’ll show you the models that fit, with prices from {plural(shops.size, 'UK retailer')} side by side and their key specs.
           </p>
           <p style={{ marginTop: 'var(--space-6)' }}>
-            <Link href={HUBS_PATH} className="btn">See all {models.length} dehumidifiers</Link>
+            <Link href={HUBS_PATH} className="btn">See all {models.length} dehumidifiers</Link>{' '}
+            <Link href={SIZE_FINDER_PATH} className="btn btn-ghost">What size do I need?</Link>
           </p>
         </div>
         <div className="grille" aria-hidden="true"><span /><span /><span /></div>

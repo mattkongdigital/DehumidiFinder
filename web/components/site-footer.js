@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { CookieSettingsLink } from './cookie-consent';
 import { getModels } from '../lib/data';
 import { getHubs } from '../lib/catalogue';
-import { STORES_PATH, CALCULATOR_PATH, PRIVACY_PATH, DISCLOSURE_PATH, TERMS_PATH } from '../lib/urls';
+import { STORES_PATH, CALCULATOR_PATH, SIZE_FINDER_PATH, PRIVACY_PATH, DISCLOSURE_PATH, TERMS_PATH } from '../lib/urls';
 import { getGuides } from '../lib/guides';
 import { AMAZON_TAG } from '../lib/config';
 
@@ -44,6 +44,7 @@ export function SiteFooter() {
         )}
         <div className="foot-col">
           <strong>About</strong>
+          {hasModels && <Link href={SIZE_FINDER_PATH}>Size finder</Link>}
           {hasModels && <Link href={CALCULATOR_PATH}>Running cost calculator</Link>}
           {hasModels && <Link href={STORES_PATH}>Stores and prices</Link>}
           <Link href={DISCLOSURE_PATH}>How we make money</Link>

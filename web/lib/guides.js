@@ -19,7 +19,7 @@ import { getHubs, getPublishedBrands } from './catalogue';
 import { UNIT_RATE } from './config';
 import { dayDate, penceAnHour, money } from './format';
 import {
-  HUBS_PATH, BRANDS_PATH, STORES_PATH, CALCULATOR_PATH, GUIDES_PATH,
+  HUBS_PATH, BRANDS_PATH, STORES_PATH, CALCULATOR_PATH, SIZE_FINDER_PATH, GUIDES_PATH,
   PRIVACY_PATH, DISCLOSURE_PATH, TERMS_PATH, guidePath,
 } from './urls';
 
@@ -68,7 +68,7 @@ export function publishedPaths() {
   const paths = ['/', PRIVACY_PATH, DISCLOSURE_PATH, TERMS_PATH];
   const models = getModels();
   if (!models.length) return paths;
-  paths.push(HUBS_PATH, STORES_PATH, CALCULATOR_PATH, GUIDES_PATH);
+  paths.push(HUBS_PATH, STORES_PATH, SIZE_FINDER_PATH, CALCULATOR_PATH, GUIDES_PATH);
   paths.push(...getHubs().map((h) => h.path));
   const brands = getPublishedBrands();
   if (brands.length) paths.push(BRANDS_PATH, ...brands.map((b) => b.path));
