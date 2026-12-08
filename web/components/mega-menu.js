@@ -119,6 +119,45 @@ export function DehumidifiersPanel() {
   );
 }
 
+// Guides: a card for each guide with its description, then the tools that
+// answer the same questions for a given room or model.
+export function GuidesPanel() {
+  const guides = getGuides();
+  const tools = getModels().length ? TOOLS : [];
+
+  return (
+    <div className="mega-inner mega-inner-split">
+      <div className="mega-group">
+        <p className="eyebrow">Buyer’s guides</p>
+        <ul className="mega-guide-cards">
+          {guides.map((g) => (
+            <li key={g.slug}>
+              <Link href={g.path} className="mega-link mega-link-line">
+                <strong>{g.title}</strong>
+                <span>{g.description}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+      {tools.length > 0 && (
+        <div className="mega-tools">
+          <p className="eyebrow">Tools</p>
+          {tools.map((t) => (
+            <Link key={t.path} href={t.path} className="mega-link">
+              <strong>{t.title}</strong>
+              <span>{t.blurb}</span>
+            </Link>
+          ))}
+        </div>
+      )}
+      <p className="mega-all">
+        <Link href={GUIDES_PATH}>All guides →</Link>
+      </p>
+    </div>
+  );
+}
+
 // "Compressor and desiccant": the types a brand's checked specs cover, in
 // the type hubs' order. Null when none of its models has a type yet.
 function typesLine(models) {
@@ -137,7 +176,7 @@ export function BrandsPanel() {
   const smaller = getBrands().filter((b) => b.models.length < MIN_HUB_PRODUCTS);
 
   return (
-    <div className="mega-inner mega-inner-brands">
+    <div className="mega-inner mega-inner-split">
       <div className="mega-group">
         <p className="eyebrow">Brands we compare</p>
         <ul className="mega-brand-cards">
