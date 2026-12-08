@@ -441,7 +441,7 @@ Files in `web/`:
   `app/running-cost-calculator/`, and
   `app/go/[retailer]/[product]/` (a noindex page that forwards by meta refresh
   and `location.replace`, since Pages cannot send a server redirect).
-- `app/globals.css`: brand tokens as CSS variables (light and dark), then the
+- `app/globals.css`: brand tokens as CSS variables (one light theme, `color-scheme: only light`), then the
   shell's styles.
 - `app/not-found.js`, `app/robots.js` (disallows `/go/`), `app/sitemap.js`, `app/icon.svg`,
   `app/apple-icon.png`.
@@ -497,14 +497,15 @@ From the DehumidiFinder design system (2020 brand ID draft, Route A: the
 stacked lowercase wordmark beside the dehumidifier icon).
 
 - **Logo:** only ever `teal-700` (#0C8381) or white. Primary on light
-  backgrounds, reversed on `teal-900`, `teal-700` and the dark theme. Never
+  backgrounds, reversed on `teal-900` and `teal-700`. Never
   recoloured, stretched, split onto separate rows or re-set in a live font.
   Minimum 120px wide; below that, the app icon.
 - **Colour:** `teal-700` #0C8381 (primary), `teal-600` #08A19F (fills, large
   type only), `aqua-400` #17C3C3 (decorative; ink text on it, never white),
   `teal-900` #064E4D (footer, hero bands), `amber-400` #F5A524 (best price and
   price drops only, never warnings or decoration). Links use `brand-ink`, not
-  `teal-700`. In dark theme aqua becomes the brand and link colour.
+  `teal-700`. The site has one light theme on every device (no dark mode),
+  and every text colour meets WCAG AA (4.5:1) on its background.
 - **Type:** Quicksand 600 to 700 for display, headings and prices (chosen
   over the system's Inter Tight, to match the mock-up); Inter 400 to 600 for body and UI; tabular figures
   for prices and specs; sentence case everywhere.
