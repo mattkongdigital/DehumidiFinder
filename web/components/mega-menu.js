@@ -1,170 +1,180 @@
-'use client';
-import { useState, useRef, useEffect, useId } from 'react';
-import { usePathname } from 'next/navigation';
 import Link from 'next/link';
+import { getModels } from '../lib/data';
+import { getHubs, getBrands, getPublishedBrands, getRetailers, byPrice } from '../lib/catalogue';
+import {
+  HUBS_PATH, BRANDS_PATH, STORES_PATH, GUIDES_PATH, CALCULATOR_PATH, SIZE_FINDER_PATH,
+  TYPE_HUBS, MIN_HUB_PRODUCTS,
+} from '../lib/urls';
+import { getGuides } from '../lib/guides';
+import { HUB_COPY } from '../lib/hub-copy';
+import { gbp, plural } from '../lib/format';
 
-// The "Dehumidifiers" item in the top bar: a button that opens a panel of the
-// published hubs, use cases ("Start with the problem") then types, then the
-// brands with a hub, and a row of the buyer's guides, the running cost
-// calculator and the shops we compare, with links to every model, brand and
-// guide and to the stores page. Hover opens
-// it with a mouse; click, Enter or Space toggles it; Escape, a click outside
-// or moving to another page closes it.
-// Props are plain summaries (hubs: slug, path, short, tagline; brands: slug,
-// path, name, count; guides: slug, path, title; stores: slug, name, count),
-// never models.
-export function MegaMenu({ label, allPath, allCount, useCases, types, brands = [], brandsPath, guides = [], guidesPath, tools = [], stores = [], storesPath }) {
-  const [open, setOpen] = useState(false);
-  const pathname = usePathname();
-  const wrapRef = useRef(null);
-  const btnRef = useRef(null);
-  const timer = useRef(null);
-  const panelId = useId();
+// The mega menu panels, rendered on the server and opened by NavMenu
+// (components/nav-menu.js). Each links only to pages that exist.
 
-  useEffect(() => setOpen(false), [pathname]);
+// The tools, in the Dehumidifiers menu once the catalogue is live.
+const TOOLS = [
+  { path: SIZE_FINDER_PATH, title: 'Size finder', blurb: 'The litres a day your room or home needs, and the models that fit' },
+  { path: CALCULATOR_PATH, title: 'Running cost calculator', blurb: 'What a model costs an hour, a day, a month and a year' },
+];
 
-  useEffect(() => {
-    if (!open) return undefined;
-    const onDown = (e) => {
-      if (wrapRef.current && !wrapRef.current.contains(e.target)) setOpen(false);
-    };
-    const onKey = (e) => {
-      if (e.key === 'Escape') {
-        setOpen(false);
-        btnRef.current?.focus();
-      }
-    };
-    document.addEventListener('pointerdown', onDown);
-    document.addEventListener('keydown', onKey);
-    return () => {
-      document.removeEventListener('pointerdown', onDown);
-      document.removeEventListener('keydown', onKey);
-    };
-  }, [open]);
+function Group({ title, hubs, line }) {
+  if (!hubs.length) return null;
+  return (
+    <div className="mega-group">
+      <p className="eyebrow">{title}</p>
+      <ul className="mega-list">
+        {hubs.map((h) => (
+          <li key={h.slug}>
+            <Link href={h.path} className={`mega-link${line ? ' mega-link-line' : ''}`}>
+              <strong>{h.short}</strong>
+              <span>{HUB_COPY[h.slug]?.tagline}</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
 
-  useEffect(() => () => clearTimeout(timer.current), []);
-
-  // Hover only for a mouse, with a short delay on leaving so a diagonal move
-  // from the button to the panel doesn't snap it shut.
-  const hover = (next) => (e) => {
-    if (e.pointerType !== 'mouse') return;
-    clearTimeout(timer.current);
-    timer.current = setTimeout(() => setOpen(next), next ? 0 : 150);
-  };
-
-  const active = pathname?.startsWith(allPath);
-  const close = () => setOpen(false);
-
-  const group = (title, hubs, line) =>
-    hubs.length > 0 && (
-      <div className="mega-group">
-        <p className="eyebrow">{title}</p>
-        <ul className="mega-list">
-          {hubs.map((h) => (
-            <li key={h.slug}>
-              <Link href={h.path} className={`mega-link${line ? ' mega-link-line' : ''}`} onClick={close}>
-                <strong>{h.short}</strong>
-                <span>{h.tagline}</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </div>
-    );
+// Dehumidifiers: problems, types and brands, then guides, tools and shops.
+export function DehumidifiersPanel() {
+  const models = getModels();
+  const hubs = getHubs();
+  const brands = getPublishedBrands();
+  const guides = getGuides();
+  const stores = getRetailers();
+  const tools = models.length ? TOOLS : [];
 
   return (
-    <div className="mega" ref={wrapRef} onPointerEnter={hover(true)} onPointerLeave={hover(false)}>
-      <button
-        ref={btnRef}
-        type="button"
-        className="mega-btn"
-        aria-expanded={open}
-        aria-controls={panelId}
-        aria-current={active ? 'page' : undefined}
-        onClick={() => setOpen((o) => !o)}
-      >
-        {label}
-        <svg className="mega-caret" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
-          <path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      </button>
-      <div id={panelId} className="mega-panel" hidden={!open}>
-        <div className="mega-inner">
-          {group('Start with the problem', useCases, true)}
-          {group('Shop by type', types, false)}
-          {brands.length > 0 && (
-            <div className="mega-group">
-              <p className="eyebrow">Shop by brand</p>
-              <ul className="mega-brands">
-                {brands.map((b) => (
-                  <li key={b.slug}>
-                    <Link href={b.path} onClick={close}>
-                      {b.name} <span className="muted">({b.count})</span>
-                    </Link>
+    <div className="mega-inner">
+      <Group title="Start with the problem" hubs={hubs.filter((h) => h.kind === 'use-case')} line />
+      <Group title="Shop by type" hubs={hubs.filter((h) => h.kind === 'type')} />
+      {brands.length > 0 && (
+        <div className="mega-group">
+          <p className="eyebrow">Shop by brand</p>
+          <ul className="mega-brands">
+            {brands.map((b) => (
+              <li key={b.slug}>
+                <Link href={b.path}>
+                  {b.name} <span className="muted">({b.models.length})</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <p className="mega-more">
+            <Link href={BRANDS_PATH}>All brands →</Link>
+          </p>
+        </div>
+      )}
+      {(guides.length > 0 || tools.length > 0 || stores.length > 0) && (
+        <div className="mega-extra">
+          {guides.length > 0 && (
+            <div className="mega-guides">
+              <p className="eyebrow">Buyer’s guides</p>
+              <ul className="mega-guide-list">
+                {guides.map((g) => (
+                  <li key={g.slug}>
+                    <Link href={g.path}>{g.title}</Link>
                   </li>
                 ))}
               </ul>
-              {brandsPath && (
-                <p className="mega-more">
-                  <Link href={brandsPath} onClick={close}>All brands →</Link>
-                </p>
-              )}
+              <p className="mega-more">
+                <Link href={GUIDES_PATH}>All guides →</Link>
+              </p>
             </div>
           )}
-          {(guides.length > 0 || tools.length > 0 || stores.length > 0) && (
-            <div className="mega-extra">
-              {guides.length > 0 && (
-                <div className="mega-guides">
-                  <p className="eyebrow">Buyer’s guides</p>
-                  <ul className="mega-guide-list">
-                    {guides.map((g) => (
-                      <li key={g.slug}>
-                        <Link href={g.path} onClick={close}>{g.title}</Link>
-                      </li>
-                    ))}
-                  </ul>
-                  {guidesPath && (
-                    <p className="mega-more">
-                      <Link href={guidesPath} onClick={close}>All guides →</Link>
-                    </p>
-                  )}
-                </div>
-              )}
-              {tools.length > 0 && (
-                <div className="mega-tools">
-                  <p className="eyebrow">Tools</p>
-                  {tools.map((t) => (
-                    <Link key={t.path} href={t.path} className="mega-link" onClick={close}>
-                      <strong>{t.title}</strong>
-                      <span>{t.blurb}</span>
-                    </Link>
-                  ))}
-                </div>
-              )}
-              {stores.length > 0 && (
-                <div className="mega-stores">
-                  <p className="eyebrow">Shops we compare</p>
-                  <ul className="mega-store-list">
-                    {stores.map((r) => (
-                      <li key={r.slug}>
-                        {r.name} <span className="muted">({r.count})</span>
-                      </li>
-                    ))}
-                  </ul>
-                  {storesPath && (
-                    <p className="mega-more">
-                      <Link href={storesPath} onClick={close}>How we compare prices →</Link>
-                    </p>
-                  )}
-                </div>
-              )}
+          {tools.length > 0 && (
+            <div className="mega-tools">
+              <p className="eyebrow">Tools</p>
+              {tools.map((t) => (
+                <Link key={t.path} href={t.path} className="mega-link">
+                  <strong>{t.title}</strong>
+                  <span>{t.blurb}</span>
+                </Link>
+              ))}
             </div>
           )}
-          <p className="mega-all">
-            <Link href={allPath} onClick={close}>See all {allCount} dehumidifiers →</Link>
-          </p>
+          {stores.length > 0 && (
+            <div className="mega-stores">
+              <p className="eyebrow">Shops we compare</p>
+              <ul className="mega-store-list">
+                {stores.map((r) => (
+                  <li key={r.slug}>
+                    {r.name} <span className="muted">({r.models})</span>
+                  </li>
+                ))}
+              </ul>
+              <p className="mega-more">
+                <Link href={STORES_PATH}>How we compare prices →</Link>
+              </p>
+            </div>
+          )}
         </div>
+      )}
+      <p className="mega-all">
+        <Link href={HUBS_PATH}>See all {models.length} dehumidifiers →</Link>
+      </p>
+    </div>
+  );
+}
+
+// "Compressor and desiccant": the types a brand's checked specs cover, in
+// the type hubs' order. Null when none of its models has a type yet.
+function typesLine(models) {
+  const have = new Set(models.map((m) => m.specs?.type).filter(Boolean));
+  const names = Object.entries(TYPE_HUBS).filter(([k]) => have.has(k)).map(([, t]) => t.short.toLowerCase());
+  if (!names.length) return null;
+  const text = names.length === 1 ? names[0] : `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`;
+  return text.charAt(0).toUpperCase() + text.slice(1);
+}
+
+// Brands: a card for each brand with a page (its model count, cheapest
+// in-stock price and types), then the smaller brands, named without links
+// since they have no page yet.
+export function BrandsPanel() {
+  const brands = getPublishedBrands();
+  const smaller = getBrands().filter((b) => b.models.length < MIN_HUB_PRODUCTS);
+
+  return (
+    <div className="mega-inner mega-inner-brands">
+      <div className="mega-group">
+        <p className="eyebrow">Brands we compare</p>
+        <ul className="mega-brand-cards">
+          {brands.map((b) => {
+            const cheapest = b.models.filter((m) => m.best).sort(byPrice)[0];
+            const types = typesLine(b.models);
+            return (
+              <li key={b.slug}>
+                <Link href={b.path} className="mega-link mega-link-line">
+                  <strong>{b.name}</strong>
+                  <span>
+                    {plural(b.models.length, 'model')}
+                    {cheapest ? `, from ${gbp(cheapest.best.price)}` : ''}
+                  </span>
+                  {types && <span>{types}</span>}
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
       </div>
+      {smaller.length > 0 && (
+        <div className="mega-group mega-smaller">
+          <p className="eyebrow">Also listed</p>
+          <ul className="mega-store-list">
+            {smaller.map((b) => (
+              <li key={b.slug}>
+                {b.name} <span className="muted">({b.models.length})</span>
+              </li>
+            ))}
+          </ul>
+          <p className="small muted">Find their models with the search box, or by problem and type.</p>
+        </div>
+      )}
+      <p className="mega-all">
+        <Link href={BRANDS_PATH}>All brands →</Link>
+      </p>
     </div>
   );
 }
