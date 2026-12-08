@@ -103,7 +103,7 @@ function Chip({ on, onClick, children }) {
   );
 }
 
-export function ModelBrowser({ models, noun, hideType = false, hideQuiet = false }) {
+export function ModelBrowser({ models, noun, hideType = false, hideQuiet = false, hideLitres = false }) {
   const [s, setS] = useState(EMPTY);
   const [ready, setReady] = useState(false);
   // Phones only: the filters fold behind a button so the list comes first.
@@ -128,11 +128,11 @@ export function ModelBrowser({ models, noun, hideType = false, hideQuiet = false
   const facets = useMemo(() => ({
     types: hideType ? [] : Object.keys(TYPE_HUBS).filter((t) => splits((m) => tests.type(m, t))),
     prices: PRICES.filter((p) => splits((m) => tests.max(m, p))),
-    litres: LITRES.filter((l) => splits((m) => tests.min(m, l))),
+    litres: hideLitres ? [] : LITRES.filter((l) => splits((m) => tests.min(m, l))),
     features: Object.keys(FEATURES).filter((k) => splits((m) => tests.feature(m, k))),
     quiet: !hideQuiet && splits((m) => tests.quiet(m)),
     stock: splits((m) => tests.stock(m)),
-  }), [models, hideType, hideQuiet]); // eslint-disable-line react-hooks/exhaustive-deps
+  }), [models, hideType, hideQuiet, hideLitres]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const results = models.map((m) => ({ m, r: check(m, s) }));
   const shown = results.filter((x) => x.r === 'yes').map((x) => x.m).sort(SORT_FNS[s.sort]);

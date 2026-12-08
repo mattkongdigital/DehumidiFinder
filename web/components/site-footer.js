@@ -16,6 +16,7 @@ export function SiteFooter() {
   const hubs = getHubs();
   const useCases = hubs.filter((h) => h.kind === 'use-case');
   const types = hubs.filter((h) => h.kind === 'type');
+  const sizes = hubs.filter((h) => h.kind === 'size');
   const hasModels = getModels().length > 0;
   const guides = getGuides();
 
@@ -36,6 +37,12 @@ export function SiteFooter() {
           <nav className="foot-col" aria-label="By type">
             <strong>By type</strong>
             {types.map((h) => <Link key={h.slug} href={h.path}>{h.short}</Link>)}
+          </nav>
+        )}
+        {sizes.length > 0 && (
+          <nav className="foot-col" aria-label="By size">
+            <strong>By size</strong>
+            {sizes.map((h) => <Link key={h.slug} href={h.path}>{h.short}</Link>)}
           </nav>
         )}
         {guides.length > 0 && (

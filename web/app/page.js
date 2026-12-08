@@ -45,6 +45,7 @@ export default function Home() {
   const hubs = getHubs();
   const useCases = hubs.filter((h) => h.kind === 'use-case');
   const types = hubs.filter((h) => h.kind === 'type');
+  const sizes = hubs.filter((h) => h.kind === 'size');
   const brands = getPublishedBrands();
   const guides = getGuides();
   const shops = new Set(models.flatMap((m) => m.offers.map((o) => o.retailer)));
@@ -94,6 +95,13 @@ export default function Home() {
         <section className="wrap section">
           <h2>Or shop by type</h2>
           {tiles(types)}
+        </section>
+      )}
+
+      {sizes.length > 0 && (
+        <section className="wrap section">
+          <h2>Or shop by size</h2>
+          {tiles(sizes)}
         </section>
       )}
 

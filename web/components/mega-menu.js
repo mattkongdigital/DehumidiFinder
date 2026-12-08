@@ -37,7 +37,29 @@ function Group({ title, hubs, line }) {
   );
 }
 
-// Dehumidifiers: problems, types and brands, then guides, tools and shops.
+// Sizes as a compact two-column list of links: the band is the label.
+function SizeGroup({ hubs }) {
+  if (!hubs.length) return null;
+  return (
+    <div className="mega-group">
+      <p className="eyebrow">Shop by size</p>
+      <ul className="mega-brands mega-sizes">
+        {hubs.map((h) => (
+          <li key={h.slug}>
+            <Link href={h.path}>
+              {h.short} <span className="muted">({h.models.length})</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+      <p className="mega-more">
+        <Link href={SIZE_FINDER_PATH}>What size do I need? →</Link>
+      </p>
+    </div>
+  );
+}
+
+// Dehumidifiers: problems, types and sizes, brands, then guides, tools and shops.
 export function DehumidifiersPanel() {
   const models = getModels();
   const hubs = getHubs();
@@ -49,7 +71,10 @@ export function DehumidifiersPanel() {
   return (
     <div className="mega-inner">
       <Group title="Start with the problem" hubs={hubs.filter((h) => h.kind === 'use-case')} line />
-      <Group title="Shop by type" hubs={hubs.filter((h) => h.kind === 'type')} />
+      <div className="mega-col">
+        <Group title="Shop by type" hubs={hubs.filter((h) => h.kind === 'type')} />
+        <SizeGroup hubs={hubs.filter((h) => h.kind === 'size')} />
+      </div>
       {brands.length > 0 && (
         <div className="mega-group">
           <p className="eyebrow">Shop by brand</p>
@@ -277,6 +302,7 @@ export function MobileMenuSections() {
   const tools = models.length ? TOOLS : [];
   const useCases = hubs.filter((h) => h.kind === 'use-case');
   const types = hubs.filter((h) => h.kind === 'type');
+  const sizes = hubs.filter((h) => h.kind === 'size');
 
   const hubList = (title, list) =>
     list.length > 0 && (
@@ -303,6 +329,21 @@ export function MobileMenuSections() {
           <div className="drawer-sec-body">
             {hubList('Start with the problem', useCases)}
             {hubList('Shop by type', types)}
+            {sizes.length > 0 && (
+              <>
+                <p className="eyebrow">Shop by size</p>
+                <ul className="drawer-list drawer-list-2">
+                  {sizes.map((h) => (
+                    <li key={h.slug}>
+                      <Link href={h.path}>
+                        <strong>{h.short}</strong>
+                        <span>{plural(h.models.length, 'model')}</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
             <p className="drawer-more"><Link href={HUBS_PATH}>See all {models.length} dehumidifiers →</Link></p>
           </div>
         </details>

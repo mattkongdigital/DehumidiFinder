@@ -9,7 +9,7 @@ import { ModelBrowser } from '../../components/model-browser';
 
 export const metadata = {
   title: 'All dehumidifiers',
-  description: 'Every dehumidifier we compare, by problem, by type and by price at UK retailers.',
+  description: 'Every dehumidifier we compare, by problem, by type, by size and by price at UK retailers.',
   alternates: { canonical: HUBS_PATH },
 };
 
@@ -21,6 +21,7 @@ export default function AllDehumidifiers() {
   const hubs = getHubs();
   const useCases = hubs.filter((h) => h.kind === 'use-case');
   const types = hubs.filter((h) => h.kind === 'type');
+  const sizes = hubs.filter((h) => h.kind === 'size');
 
   const tiles = (list) => (
     <div className="tiles">
@@ -39,7 +40,7 @@ export default function AllDehumidifiers() {
         <div className="wrap band-inner">
           <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'Dehumidifiers' }]} />
           <h1>All dehumidifiers</h1>
-          <p className="lead">Start with the problem you need to fix, or the type you want. Every list shows prices from UK retailers side by side.</p>
+          <p className="lead">Start with the problem you need to fix, the type you want or the size you need. Every list shows prices from UK retailers side by side.</p>
         </div>
       </section>
 
@@ -53,6 +54,12 @@ export default function AllDehumidifiers() {
         <section className="wrap section">
           <h2>By type</h2>
           {tiles(types)}
+        </section>
+      )}
+      {sizes.length > 0 && (
+        <section className="wrap section">
+          <h2>By size</h2>
+          {tiles(sizes)}
         </section>
       )}
 
