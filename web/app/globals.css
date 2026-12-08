@@ -373,7 +373,7 @@ button.btn { font-family:var(--sans); cursor:pointer; }
 .nf-code { font-family:var(--display); font-weight:700; font-size:64px; line-height:1; color:var(--brand-ink); margin-bottom:var(--space-4); }
 
 /* footer */
-.site-footer { background:var(--teal-900); color:#E4F1F0; margin-top:auto; }
+.site-footer { background:var(--teal-900); color:#E4F1F0; margin-top:auto; padding-bottom:var(--cookie-space, 0px); }
 .foot-inner { max-width:1240px; margin:0 auto; padding:var(--space-12) var(--space-6) var(--space-8); display:flex; flex-wrap:wrap; gap:var(--space-8) var(--space-12); font-size:14px; line-height:24px; }
 .foot-brand { flex:1 1 260px; }
 .foot-brand img { height:44px; width:auto; display:block; margin-bottom:var(--space-3); }
@@ -382,7 +382,18 @@ button.btn { font-family:var(--sans); cursor:pointer; }
 .foot-col a, .foot-cookie { color:#E4F1F0; }
 .foot-cookie { font:inherit; font-size:14px; line-height:24px; background:none; border:0; text-align:left; text-decoration:underline; cursor:pointer; padding:0; }
 .foot-legal { max-width:1240px; margin:0 auto; padding:var(--space-4) var(--space-6) var(--space-8); border-top:1px solid #24403F; font-size:12px; line-height:18px; color:#C9DEDD; }
-@media (max-width:640px) { .foot-inner, .foot-legal { padding-left:var(--space-4); padding-right:var(--space-4); } }
+@media (max-width:640px) {
+  .foot-inner, .foot-legal { padding-left:var(--space-4); padding-right:var(--space-4); }
+  /* Phones: a two-column grid, Guides and About full width, taller links */
+  .foot-inner { display:grid; grid-template-columns:1fr 1fr; gap:var(--space-6) var(--space-4); padding-top:var(--space-8); padding-bottom:var(--space-6); }
+  .foot-brand, .foot-col-wide { grid-column:1 / -1; }
+  .foot-brand span { display:block; font-size:14px; line-height:22px; }
+  .foot-col strong { margin-bottom:var(--space-1); }
+  .foot-col a, .foot-col .foot-cookie { padding:8px 0; line-height:24px; }
+  .foot-col-about { display:grid; grid-template-columns:1fr 1fr; column-gap:var(--space-4); align-items:start; }
+  .foot-col-about strong { grid-column:1 / -1; }
+  .foot-legal { padding-bottom:calc(var(--space-6) + env(safe-area-inset-bottom)); }
+}
 
 /* cookie banner (only when GA_ID is set) */
 .cookie-banner {

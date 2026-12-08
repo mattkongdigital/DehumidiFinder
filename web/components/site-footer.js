@@ -8,7 +8,9 @@ import { AMAZON_TAG } from '../lib/config';
 
 // Columns list only pages that exist: published hubs, guides, then the tools
 // and stores page. The legal pages always exist (the cookie banner links to
-// the privacy page), so their links show even on the holding page.
+// the privacy page), so their links show even on the holding page. On phones
+// the columns pack into a two-column grid (Guides and About full width) with
+// taller links to tap.
 export function SiteFooter() {
   const year = new Date().getFullYear();
   const hubs = getHubs();
@@ -37,12 +39,12 @@ export function SiteFooter() {
           </nav>
         )}
         {guides.length > 0 && (
-          <nav className="foot-col" aria-label="Guides">
+          <nav className="foot-col foot-col-wide" aria-label="Guides">
             <strong>Guides</strong>
             {guides.map((g) => <Link key={g.slug} href={g.path}>{g.title}</Link>)}
           </nav>
         )}
-        <div className="foot-col">
+        <div className="foot-col foot-col-wide foot-col-about">
           <strong>About</strong>
           {hasModels && <Link href={SIZE_FINDER_PATH}>Size finder</Link>}
           {hasModels && <Link href={CALCULATOR_PATH}>Running cost calculator</Link>}

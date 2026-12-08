@@ -1,5 +1,5 @@
 'use client';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { ANALYTICS_ON } from '../lib/config';
 
 const KEY = 'dehumidifinder-consent';
@@ -7,6 +7,24 @@ const KEY = 'dehumidifinder-consent';
 // The banner. Shows once until a choice is made; re-openable via the footer link.
 export function CookieConsent() {
   const [visible, setVisible] = useState(false);
+  const ref = useRef(null);
+
+  // The banner is fixed to the bottom of the screen, so while it shows, the
+  // page gets room at its foot (--cookie-space, read by .site-footer) to
+  // scroll the footer's last links out from under it.
+  useEffect(() => {
+    const root = document.documentElement;
+    const el = ref.current;
+    if (!visible || !el) return undefined;
+    const set = () => root.style.setProperty('--cookie-space', `${el.offsetHeight + 32}px`);
+    set();
+    const ro = new ResizeObserver(set);
+    ro.observe(el);
+    return () => {
+      ro.disconnect();
+      root.style.removeProperty('--cookie-space');
+    };
+  }, [visible]);
 
   useEffect(() => {
     if (!ANALYTICS_ON) return;
@@ -27,7 +45,7 @@ export function CookieConsent() {
   if (!ANALYTICS_ON || !visible) return null;
 
   return (
-    <div className="cookie-banner" role="dialog" aria-label="Cookie consent">
+    <div ref={ref} className="cookie-banner" role="dialog" aria-label="Cookie consent">
       <p className="cookie-text">
         We'd like to set Google Analytics cookies to see which pages are popular, so we can
         make DehumidiFinder better. Nothing is set unless you accept. See our{' '}
