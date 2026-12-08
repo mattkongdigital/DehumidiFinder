@@ -296,8 +296,12 @@ button.btn { font-family:var(--sans); cursor:pointer; }
 .hero-inner { padding-top:var(--space-16); padding-bottom:var(--space-16); position:relative; z-index:1; }
 .hero h1 { font-size:48px; line-height:52px; max-width:720px; }
 @media (max-width:640px) { .hero h1 { font-size:34px; line-height:40px; } .hero-inner { padding-top:var(--space-12); padding-bottom:var(--space-12); } }
-.hero .grille { opacity:.18; }
+.hero .grille { opacity:.18; top:50%; bottom:auto; transform:translateY(-50%); }
 .hero .grille span { background:var(--teal-600); }
+/* Narrower screens: shorter bars so they stay clear of the copy, then none
+   once the copy spans the full width. */
+@media (max-width:1199px) { .hero .grille span { width:240px; } }
+@media (max-width:899px) { .hero .grille { display:none; } }
 
 /* 404 */
 .doc { padding-top:var(--space-12); padding-bottom:var(--space-16); }
