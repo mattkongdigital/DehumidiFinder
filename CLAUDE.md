@@ -450,7 +450,10 @@ Files in `web/`:
   menus: `nav-menu.js`, the client open and close behaviour, wraps a panel
   from `mega-menu.js`, rendered on the server: hubs, brands, guides, tools
   and shops for Dehumidifiers; brand cards and the smaller brands for Brands; guide cards and the tools
-  for Guides; shop cards and how prices get here for Stores), `site-footer.js`, `search-box.js`,
+  for Guides; shop cards and how prices get here for Stores. Below 940px
+  wide the bar shows a Menu button instead: `mobile-menu.js` opens a native
+  modal `<dialog>` from the right holding `MobileMenuSections` from
+  `mega-menu.js`, the four menus as collapsible sections), `site-footer.js`, `search-box.js`,
   `breadcrumbs.js` (with BreadcrumbList JSON-LD), `analytics.js`,
   `cookie-consent.js`, `model-row.js` (a model in a list), `product-image.js`,
   and the client components `model-browser.js` (hub filters),

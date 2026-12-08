@@ -86,7 +86,8 @@ h3 { font-size:20px; line-height:28px; }
 .nav-links a { color:var(--ink); line-height:44px; }
 .nav-links a[aria-current] { color:var(--brand-ink); }
 
-/* mega menus: Dehumidifiers and Brands. Each panel spans the bar, under it. */
+/* mega menus: Dehumidifiers, Brands, Guides and Stores, from 940px wide.
+   Each panel spans the bar, under it. */
 .nav { position:relative; z-index:30; }
 .nav-links { align-items:center; }
 .mega-btn {
@@ -157,11 +158,56 @@ h3 { font-size:20px; line-height:28px; }
 @media (max-width:640px) {
   .mega-inner { padding:var(--space-4); }
   .mega-list { grid-template-columns:1fr; }
-  .nav-links { column-gap:var(--space-3); }
-  .mega-btn { gap:3px; font-size:14px; }
   .mega-panel { max-height:calc(100vh - 140px); overflow-y:auto; }
 }
-@media (max-width:380px) { .nav-links { column-gap:var(--space-2); } .mega-btn { gap:2px; } }
+
+/* mobile menu: below 940px the mega menus give way to a Menu button and a
+   drawer (components/mobile-menu.js), a native modal dialog from the right */
+.menu-btn {
+  display:none; align-items:center; gap:8px; height:44px; padding:0 var(--space-3);
+  font:inherit; font-weight:600; font-size:15px; color:var(--ink);
+  background:var(--surface); border:1px solid var(--line-strong); border-radius:var(--radius-md); cursor:pointer;
+}
+@media (max-width:939px) {
+  .nav-links { display:none; }
+  .menu-btn { display:inline-flex; margin-left:auto; }
+  .nav-inner .search { order:3; flex:1 1 100%; }
+}
+html.menu-open { overflow:hidden; }
+.drawer {
+  position:fixed; inset:0 0 0 auto; margin:0; padding:0; border:0;
+  width:min(100%, 420px); max-width:100%; height:100%; max-height:none;
+  background:var(--surface); color:var(--ink); box-shadow:-8px 0 24px rgba(16,43,44,0.15);
+}
+.drawer::backdrop { background:rgba(6,30,30,0.45); }
+.drawer-sheet { display:flex; flex-direction:column; height:100%; }
+.drawer-head { display:flex; align-items:center; justify-content:space-between; padding:var(--space-2) var(--space-2) var(--space-2) var(--space-4); border-bottom:1px solid var(--line); }
+.drawer-title { font-family:var(--display); font-weight:700; font-size:20px; }
+.drawer-close { width:44px; height:44px; display:inline-flex; align-items:center; justify-content:center; background:none; border:0; border-radius:var(--radius-md); color:var(--ink); cursor:pointer; }
+.drawer-body { flex:1; overflow-y:auto; overscroll-behavior:contain; padding-bottom:var(--space-8); }
+.drawer-sec { border-bottom:1px solid var(--line); }
+.drawer-sec summary {
+  list-style:none; display:flex; align-items:center; justify-content:space-between; min-height:56px;
+  padding:0 var(--space-4); font-family:var(--display); font-weight:700; font-size:18px; cursor:pointer;
+}
+.drawer-sec summary::-webkit-details-marker { display:none; }
+.drawer-sec summary::after {
+  content:''; width:8px; height:8px; margin-right:4px; border-right:2px solid currentColor; border-bottom:2px solid currentColor;
+  transform:translateY(-2px) rotate(45deg); transition:transform .15s ease;
+}
+.drawer-sec[open] summary { color:var(--brand-ink); }
+.drawer-sec[open] summary::after { transform:translateY(2px) rotate(-135deg); }
+.drawer-sec-body { padding:0 var(--space-4) var(--space-4); }
+.drawer-sec-body .eyebrow { margin:var(--space-3) 0 var(--space-1); }
+.drawer-list { list-style:none; margin:0; padding:0; }
+.drawer-list a, .drawer-plain { display:flex; flex-direction:column; padding:10px 0; color:var(--ink); }
+.drawer-list a:hover { text-decoration:none; color:var(--brand-ink); }
+.drawer-list strong { font-weight:600; font-size:16px; line-height:24px; }
+.drawer-list span { font-size:13px; line-height:20px; color:var(--ink-muted); }
+.drawer-list-2 { display:grid; grid-template-columns:1fr 1fr; column-gap:var(--space-4); }
+.drawer-note { margin:var(--space-2) 0 0; }
+.drawer-more { margin:var(--space-3) 0 0; font-weight:600; }
+.drawer-more a { color:var(--brand-ink); }
 
 /* search */
 .search { position:relative; flex:0 1 300px; min-width:220px; }

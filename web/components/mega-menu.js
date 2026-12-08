@@ -262,3 +262,121 @@ export function BrandsPanel() {
     </div>
   );
 }
+
+// The same four menus for the mobile drawer (components/mobile-menu.js), as
+// collapsible sections, all closed at first and one open at a time, with
+// compact lists in place of the cards. Each section shows only when its
+// desktop menu would.
+export function MobileMenuSections() {
+  const models = getModels();
+  const hubs = getHubs();
+  const brands = getPublishedBrands();
+  const smaller = getBrands().filter((b) => b.models.length < MIN_HUB_PRODUCTS);
+  const guides = getGuides();
+  const shops = getRetailers();
+  const tools = models.length ? TOOLS : [];
+  const useCases = hubs.filter((h) => h.kind === 'use-case');
+  const types = hubs.filter((h) => h.kind === 'type');
+
+  const hubList = (title, list) =>
+    list.length > 0 && (
+      <>
+        <p className="eyebrow">{title}</p>
+        <ul className="drawer-list">
+          {list.map((h) => (
+            <li key={h.slug}>
+              <Link href={h.path}>
+                <strong>{h.short}</strong>
+                <span>{HUB_COPY[h.slug]?.tagline}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </>
+    );
+
+  return (
+    <nav aria-label="Main">
+      {hubs.length > 0 && (
+        <details className="drawer-sec" name="drawer">
+          <summary>Dehumidifiers</summary>
+          <div className="drawer-sec-body">
+            {hubList('Start with the problem', useCases)}
+            {hubList('Shop by type', types)}
+            <p className="drawer-more"><Link href={HUBS_PATH}>See all {models.length} dehumidifiers →</Link></p>
+          </div>
+        </details>
+      )}
+      {brands.length > 0 && (
+        <details className="drawer-sec" name="drawer">
+          <summary>Brands</summary>
+          <div className="drawer-sec-body">
+            <ul className="drawer-list drawer-list-2">
+              {brands.map((b) => (
+                <li key={b.slug}>
+                  <Link href={b.path}>
+                    <strong>{b.name}</strong>
+                    <span>{plural(b.models.length, 'model')}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            {smaller.length > 0 && (
+              <p className="small muted drawer-note">
+                Also listed: {smaller.map((b) => b.name).join(', ')}. Find their models with the search box.
+              </p>
+            )}
+            <p className="drawer-more"><Link href={BRANDS_PATH}>All brands →</Link></p>
+          </div>
+        </details>
+      )}
+      {guides.length > 0 && (
+        <details className="drawer-sec" name="drawer">
+          <summary>Guides</summary>
+          <div className="drawer-sec-body">
+            <p className="eyebrow">Buyer’s guides</p>
+            <ul className="drawer-list">
+              {guides.map((g) => (
+                <li key={g.slug}>
+                  <Link href={g.path}><strong>{g.title}</strong></Link>
+                </li>
+              ))}
+            </ul>
+            {tools.length > 0 && (
+              <>
+                <p className="eyebrow">Tools</p>
+                <ul className="drawer-list">
+                  {tools.map((t) => (
+                    <li key={t.path}>
+                      <Link href={t.path}>
+                        <strong>{t.title}</strong>
+                        <span>{t.blurb}</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
+            <p className="drawer-more"><Link href={GUIDES_PATH}>All guides →</Link></p>
+          </div>
+        </details>
+      )}
+      {shops.length > 0 && (
+        <details className="drawer-sec" name="drawer">
+          <summary>Stores</summary>
+          <div className="drawer-sec-body">
+            <ul className="drawer-list">
+              {shops.map((s) => (
+                <li key={s.slug} className="drawer-plain">
+                  <strong>{s.name}</strong>
+                  <span>{plural(s.models, 'model')} listed, {s.inStock} in stock</span>
+                </li>
+              ))}
+            </ul>
+            <p className="drawer-more"><Link href={STORES_PATH}>How we compare prices →</Link></p>
+          </div>
+        </details>
+      )}
+    </nav>
+  );
+}

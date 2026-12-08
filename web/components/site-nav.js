@@ -1,14 +1,17 @@
 import Link from 'next/link';
 import { SearchBox } from './search-box';
 import { NavMenu } from './nav-menu';
-import { DehumidifiersPanel, BrandsPanel, GuidesPanel, StoresPanel } from './mega-menu';
+import { MobileMenu } from './mobile-menu';
+import { DehumidifiersPanel, BrandsPanel, GuidesPanel, StoresPanel, MobileMenuSections } from './mega-menu';
 import { getHubs, getPublishedBrands, getRetailers } from '../lib/catalogue';
 import { HUBS_PATH, BRANDS_PATH, STORES_PATH, GUIDES_PATH } from '../lib/urls';
 import { getGuides } from '../lib/guides';
 
 // The top bar: logo, browse links and search. Dehumidifiers, Brands, Guides and
-// Stores open mega menus (components/mega-menu.js). Each item appears only once the page
-// behind it exists, so on the holding page it is the logo alone.
+// Stores open mega menus (components/mega-menu.js); below 940px wide they
+// give way to a Menu button and drawer (components/mobile-menu.js). Each item
+// appears only once the page behind it exists, so on the holding page it is
+// the logo alone.
 export function SiteNav() {
   const hasHubs = getHubs().length > 0;
   const hasBrands = getPublishedBrands().length > 0;
@@ -44,6 +47,11 @@ export function SiteNav() {
               </NavMenu>
             )}
           </nav>
+        )}
+        {(hasHubs || hasBrands || hasGuides || hasStores) && (
+          <MobileMenu>
+            <MobileMenuSections />
+          </MobileMenu>
         )}
         <SearchBox />
       </div>
