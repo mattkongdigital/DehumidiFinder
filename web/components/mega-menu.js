@@ -64,9 +64,6 @@ export function DehumidifiersPanel() {
   const models = getModels();
   const hubs = getHubs();
   const brands = getPublishedBrands();
-  const guides = getGuides();
-  const stores = getRetailers();
-  const tools = models.length ? TOOLS : [];
 
   return (
     <div className="mega-inner">
@@ -90,51 +87,6 @@ export function DehumidifiersPanel() {
           <p className="mega-more">
             <Link href={BRANDS_PATH}>All brands →</Link>
           </p>
-        </div>
-      )}
-      {(guides.length > 0 || tools.length > 0 || stores.length > 0) && (
-        <div className="mega-extra">
-          {guides.length > 0 && (
-            <div className="mega-guides">
-              <p className="eyebrow">Buyer’s guides</p>
-              <ul className="mega-guide-list">
-                {guides.map((g) => (
-                  <li key={g.slug}>
-                    <Link href={g.path}>{g.title}</Link>
-                  </li>
-                ))}
-              </ul>
-              <p className="mega-more">
-                <Link href={GUIDES_PATH}>All guides →</Link>
-              </p>
-            </div>
-          )}
-          {tools.length > 0 && (
-            <div className="mega-tools">
-              <p className="eyebrow">Tools</p>
-              {tools.map((t) => (
-                <Link key={t.path} href={t.path} className="mega-link">
-                  <strong>{t.title}</strong>
-                  <span>{t.blurb}</span>
-                </Link>
-              ))}
-            </div>
-          )}
-          {stores.length > 0 && (
-            <div className="mega-stores">
-              <p className="eyebrow">Shops we compare</p>
-              <ul className="mega-store-list">
-                {stores.map((r) => (
-                  <li key={r.slug}>
-                    {r.name} <span className="muted">({r.models})</span>
-                  </li>
-                ))}
-              </ul>
-              <p className="mega-more">
-                <Link href={STORES_PATH}>How we compare prices →</Link>
-              </p>
-            </div>
-          )}
         </div>
       )}
       <p className="mega-all">

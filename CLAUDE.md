@@ -455,8 +455,9 @@ Files in `web/`:
   `app/apple-icon.png`.
 - `components/`: `site-nav.js` (its Dehumidifiers, Brands, Guides and Stores items are mega
   menus: `nav-menu.js`, the client open and close behaviour, wraps a panel
-  from `mega-menu.js`, rendered on the server: hubs, brands, guides, tools
-  and shops for Dehumidifiers; brand cards and the smaller brands for Brands; guide cards and the tools
+  from `mega-menu.js`, rendered on the server: the problem, type and size
+  hubs and the brands for Dehumidifiers (guides, tools and shops have their
+  own menus); brand cards and the smaller brands for Brands; guide cards and the tools
   for Guides; shop cards and how prices get here for Stores. Below 940px
   wide the bar shows a Menu button instead: `mobile-menu.js` opens a native
   modal `<dialog>` from the right holding `MobileMenuSections` from
