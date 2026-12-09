@@ -31,3 +31,17 @@ export const AMAZON_TAG = (process.env.NEXT_PUBLIC_AMAZON_TAG || '').trim();
 // and data requests. NEXT_PUBLIC_CONTACT_EMAIL='' shows "contact details
 // coming soon" instead.
 export const CONTACT_EMAIL = (process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? 'hello@dehumidifinder.co.uk').trim();
+
+// Skimlinks publisher ID (the part of the snippet's file name before
+// ".skimlinks.js"). Set, every page carries Skimlinks' script tag at the end of
+// <body>, inert until the visitor accepts cookies (the same Accept as
+// analytics), and the privacy and disclosure pages describe it. Empty turns it off.
+export const SKIMLINKS_ID = (process.env.NEXT_PUBLIC_SKIMLINKS_ID ?? '314529X1803335').trim();
+
+// impact.com Universal Tracking Tag ID (the snippet's file name, without the
+// leading "P-" and the ".js"). Set, every page's <head> carries impact.com's
+// snippet, inert like Skimlinks' until the visitor accepts cookies. Empty turns it off.
+export const IMPACT_UTT_ID = (process.env.NEXT_PUBLIC_IMPACT_UTT_ID ?? 'A8418211-2037-49af-aca8-99fd8d5575231').trim();
+
+// Anything that sets cookies, and so needs the banner.
+export const CONSENT_ON = Boolean(ANALYTICS_ON || SKIMLINKS_ID || IMPACT_UTT_ID);

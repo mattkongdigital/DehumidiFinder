@@ -1,4 +1,4 @@
-import { ANALYTICS_ON, AMAZON_TAG } from '../../lib/config';
+import { ANALYTICS_ON, AMAZON_TAG, SKIMLINKS_ID, IMPACT_UTT_ID } from '../../lib/config';
 import { PRIVACY_PATH, DISCLOSURE_PATH } from '../../lib/urls';
 import { LegalPage, Contact } from '../../components/legal';
 import { CookieSettingsLink } from '../../components/cookie-consent';
@@ -13,8 +13,8 @@ export default function Privacy() {
   return (
     <LegalPage
       title="Privacy and cookies"
-      lead="We collect as little as we can. There are no accounts or forms, and nothing is tracked unless you agree to analytics cookies."
-      updated="2026-12-05"
+      lead="We collect as little as we can. There are no accounts or forms, and we set no cookies unless you agree to them."
+      updated="2026-12-09"
     >
       <h2>Who we are</h2>
       <p>
@@ -64,6 +64,18 @@ export default function Privacy() {
       <p>
         Once you follow a link to a retailer, its own privacy policy applies. If the link is an affiliate link (see <a href={DISCLOSURE_PATH}>how we make money</a>), the retailer, or the affiliate network it uses, may set a cookie on its own site to record that you came from us.
       </p>
+      {SKIMLINKS_ID && (
+        <p>
+          We use Skimlinks, an affiliate service, to turn some links to retailers into affiliate links. It loads only if you accept cookies in our banner, the same choice as analytics. It then loads from Skimlinks’ servers, which receive your IP address and the page you are on, and records when you follow a link to a shop so that a purchase can be credited to us. Skimlinks, and the retailers and networks it works with, may set cookies to do this, under{' '}
+          <a href="https://skimlinks.com/privacy-policy/" rel="noopener" target="_blank">Skimlinks’ privacy policy</a>. Skimlinks tells us which links earned a commission, but never who bought anything. If you change your mind, use the cookie settings link at the bottom of every page, and Skimlinks stops loading from the next page you open.
+        </p>
+      )}
+      {IMPACT_UTT_ID && (
+        <p>
+          We use impact.com, a partnership network that some retailers use to run their affiliate programmes. Its tracking tag also loads only if you accept cookies. It then loads from impact.com’s servers, which receive your IP address and the page you are on, record that the page was viewed, and turn links to retailers that work with impact.com into affiliate links, so that a purchase can be credited to us. impact.com and those retailers may set cookies to do this, under{' '}
+          <a href="https://impact.com/privacy-policy/" rel="noopener" target="_blank">impact.com’s privacy policy</a>. The cookie settings link at the bottom of every page lets you change your mind.
+        </p>
+      )}
       {AMAZON_TAG && (
         <p>
           We are a participant in the Amazon Associates programme. When you follow one of our links to Amazon, third parties, including Amazon, may place and read cookies on your browser, or use web beacons or similar technologies, to collect information such as your IP address and the pages you visit, so that a purchase can be credited to us. This happens on Amazon’s site, under{' '}
