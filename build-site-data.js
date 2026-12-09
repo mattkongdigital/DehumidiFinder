@@ -187,6 +187,7 @@ async function run() {
       display: `${m.brand} ${m.model}`,
       eans: m.eans || [],
       asin: m.asin || null,
+      amazon: m.amazon !== false,
       image: ranked.find((o) => o.image)?.image || null,
       specs: specs[m.slug] || null,
       offers: ranked,

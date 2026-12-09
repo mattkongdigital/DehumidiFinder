@@ -2,7 +2,7 @@ import { notFound } from 'next/navigation';
 import { getModels, getModel } from '../../../../lib/data';
 import { staticParams } from '../../../../lib/static-params';
 import { AMAZON_TAG } from '../../../../lib/config';
-import { AMAZON_RETAILER, amazonUrl } from '../../../../lib/urls';
+import { AMAZON_RETAILER, amazonUrl, showAmazon } from '../../../../lib/urls';
 import { Redirect } from './redirect';
 
 // /go/{retailer}/{product}/: the outbound hop to a shop. GitHub Pages can't
@@ -14,14 +14,14 @@ export const dynamicParams = false;
 export function generateStaticParams() {
   const params = getModels().flatMap((m) => [
     ...m.offers.map((o) => ({ retailer: o.retailerSlug, product: m.slug })),
-    ...(AMAZON_TAG ? [{ retailer: AMAZON_RETAILER, product: m.slug }] : []),
+    ...(showAmazon(m, AMAZON_TAG) ? [{ retailer: AMAZON_RETAILER, product: m.slug }] : []),
   ]);
   return staticParams(params, 'retailer', 'product');
 }
 
 function offerFor(params) {
   const m = getModel(params.product);
-  if (m && AMAZON_TAG && params.retailer === AMAZON_RETAILER) {
+  if (m && showAmazon(m, AMAZON_TAG) && params.retailer === AMAZON_RETAILER) {
     return { m, o: { retailer: 'Amazon', url: amazonUrl(m, AMAZON_TAG) } };
   }
   const o = m?.offers.find((x) => x.retailerSlug === params.retailer);

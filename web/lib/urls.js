@@ -81,8 +81,13 @@ export const GO_REL = 'sponsored nofollow';
 
 // Amazon: the model's own page when models.json gives its ASIN, otherwise an
 // Amazon search for it. Both carry the Associates tag. No Amazon prices are
-// shown: without the Creators API they can't be kept current.
+// shown: without the Creators API they can't be kept current. A model with
+// "amazon": false in models.json gets no Amazon row at all, for one whose
+// Amazon listing can't be told apart from another size's yet.
 export const AMAZON_RETAILER = 'amazon';
+export function showAmazon(model, tag) {
+  return Boolean(tag) && model.amazon !== false;
+}
 export function amazonUrl(model, tag) {
   const q = new URLSearchParams({ tag });
   return model.asin

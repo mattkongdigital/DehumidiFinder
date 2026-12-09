@@ -463,7 +463,7 @@
     "codes": [
       "arete one 10l"
     ],
-    "asin": "B09TBHGQXR"
+    "amazon": false
   },
   {
     "slug": "meaco-arete-one-12l",
@@ -496,7 +496,8 @@
     ],
     "codes": [
       "arete one 25l"
-    ]
+    ],
+    "amazon": false
   },
   {
     "slug": "meaco-arete-one-6l",
