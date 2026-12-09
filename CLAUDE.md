@@ -423,6 +423,11 @@ Rules carried over from Filmproof:
   (Settings → Secrets and variables → Actions → Variables), so turning
   Amazon on needs no code change. Add an ASIN only once it's checked on
   amazon.co.uk (the `/dp/` code in the product URL, or SiteStripe).
+  Where a model's Amazon listing can't be told apart from another size's
+  (Amazon groups sizes as options on one listing, and a link copied with
+  a size selected carries that size's ASIN), `"amazon": false` on the
+  model drops its Amazon row and `/go/amazon/` page entirely (`showAmazon()`
+  in `lib/urls.js`). The Arete One 10L has it, from December 2026.
   No Amazon prices are shown (no Creators API access yet), and the
   Associates statement appears in the footer and on `/disclosure/`, and
   `/privacy/` gains a paragraph on Amazon's cookies (which the Associates

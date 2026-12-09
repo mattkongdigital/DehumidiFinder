@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getModels, getModel, getUpdatedAt, gbp, SITE_URL } from '../../../lib/data';
 import { hubsOf, primaryHub, alternativesTo } from '../../../lib/catalogue';
-import { HUBS_PATH, CALCULATOR_PATH, AMAZON_RETAILER, goPath, GO_REL, productPath } from '../../../lib/urls';
+import { HUBS_PATH, CALCULATOR_PATH, AMAZON_RETAILER, showAmazon, goPath, GO_REL, productPath } from '../../../lib/urls';
 import { UNIT_RATE, AMAZON_TAG } from '../../../lib/config';
 import { specRows, specSummary, featureList, hasSpecs, plural, longDate, dayDate, penceAnHour, money } from '../../../lib/format';
 import { PriceChart } from '../../../components/price-chart';
@@ -167,7 +167,7 @@ export default function ProductPage({ params }) {
                 </div>
               );
             })}
-            {AMAZON_TAG && (
+            {showAmazon(m, AMAZON_TAG) && (
               <div className="offer offer-amazon">
                 <div className="offer-shop">
                   <strong>Amazon</strong>
@@ -181,7 +181,7 @@ export default function ProductPage({ params }) {
           </div>
           <p className="caption" style={{ marginTop: 'var(--space-2)' }}>
             Prices are from each retailer’s own site. The cheapest in-stock price is listed first. Retailers can change prices at any time, so check the final price before you buy.
-            {AMAZON_TAG && ' We don’t show Amazon’s price, because we can’t keep it up to date. As an Amazon Associate we earn from qualifying purchases.'}
+            {showAmazon(m, AMAZON_TAG) && ' We don’t show Amazon’s price, because we can’t keep it up to date. As an Amazon Associate we earn from qualifying purchases.'}
           </p>
           {watts != null && (
             <p className="running">
