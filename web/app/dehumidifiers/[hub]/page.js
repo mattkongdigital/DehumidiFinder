@@ -54,7 +54,7 @@ export default function HubPage({ params }) {
         </div>
       </section>
 
-      <section className="wrap section">
+      <section className="wrap section browse-section">
         <ModelBrowser
           models={h.models.map(leanModel)}
           noun={['dehumidifier', 'dehumidifiers']}

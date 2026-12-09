@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { ModelRow } from './model-row';
 import { maxLitres, plural } from '../lib/format';
 import { TYPE_HUBS } from '../lib/urls';
@@ -106,8 +106,32 @@ function Chip({ on, onClick, children }) {
 export function ModelBrowser({ models, noun, hideType = false, hideQuiet = false, hideLitres = false }) {
   const [s, setS] = useState(EMPTY);
   const [ready, setReady] = useState(false);
-  // Phones only: the filters fold behind a button so the list comes first.
+  // Phones only: the filters fold behind a button in the list's toolbar and
+  // open as a sheet from the foot of the screen.
   const [open, setOpen] = useState(false);
+  const toggleRef = useRef(null);
+  const closeRef = useRef(null);
+  const wasOpen = useRef(false);
+
+  useEffect(() => {
+    if (!open) {
+      if (wasOpen.current) toggleRef.current?.focus();
+      wasOpen.current = false;
+      return undefined;
+    }
+    wasOpen.current = true;
+    const phone = window.matchMedia('(max-width:900px)').matches;
+    if (phone) {
+      document.documentElement.classList.add('menu-open');
+      closeRef.current?.focus();
+    }
+    const onKey = (e) => { if (e.key === 'Escape') setOpen(false); };
+    window.addEventListener('keydown', onKey);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      document.documentElement.classList.remove('menu-open');
+    };
+  }, [open]);
 
   useEffect(() => {
     setS(fromQuery(window.location.search));
@@ -150,10 +174,12 @@ export function ModelBrowser({ models, noun, hideType = false, hideQuiet = false
       {anyFacet ? (
         <aside className={`filters${open ? ' open' : ''}`} aria-label="Filters">
           <h2 className="filters-title">Filter</h2>
-          <button type="button" className="btn btn-ghost filters-toggle" aria-expanded={open} aria-controls="filters-body" onClick={() => setOpen(!open)}>
-            {open ? 'Hide filters' : `Filter${active ? ` (${nActive})` : ''}`}
-          </button>
-          <div className="filters-body" id="filters-body">
+          <div className="filters-scrim" aria-hidden="true" onClick={() => setOpen(false)} />
+          <div className="filters-body" id="filters-body" role={open ? 'dialog' : undefined} aria-modal={open ? 'true' : undefined} aria-label={open ? 'Filters' : undefined}>
+          <div className="sheet-head">
+            <strong>Filter</strong>
+            <button type="button" ref={closeRef} className="drawer-close" aria-label="Close filters" onClick={() => setOpen(false)}>✕</button>
+          </div>
           {facets.types.length > 0 && (
             <fieldset>
               <legend>Type</legend>
@@ -200,14 +226,26 @@ export function ModelBrowser({ models, noun, hideType = false, hideQuiet = false
             <button type="button" className="btn btn-ghost" onClick={() => setS({ ...EMPTY, sort: s.sort })}>Clear filters</button>
           )}
           <p className="caption">Filters only reshuffle this list. They never make a new page.</p>
+          <div className="sheet-foot">
+            <button type="button" className="btn" onClick={() => setOpen(false)}>
+              Show {shown.length} {shown.length === 1 ? noun[0] : noun[1]}
+            </button>
+          </div>
           </div>
         </aside>
       ) : null}
 
       <div className="browse-list">
         <div className="list-head">
-          <span aria-live="polite">
-            <strong>{shown.length}</strong> {active ? `of ${models.length} ` : ''}{shown.length === 1 ? noun[0] : noun[1]}
+          {anyFacet ? (
+            <button type="button" ref={toggleRef} className="btn btn-ghost filters-toggle" aria-expanded={open} aria-controls="filters-body" onClick={() => setOpen(!open)}>
+              <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M4.5 8h7M7 12h2" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg>
+              Filter{active ? ` (${nActive})` : ''}
+            </button>
+          ) : null}
+          <span className="list-count" aria-live="polite">
+            <span className="list-count-long"><strong>{shown.length}</strong> {active ? `of ${models.length} ` : ''}{shown.length === 1 ? noun[0] : noun[1]}</span>
+            <span className="list-count-short" aria-hidden="true"><strong>{shown.length}</strong> {active ? `of ${models.length}` : (shown.length === 1 ? 'model' : 'models')}</span>
           </span>
           <label className="sort">
             <span className="visually-hidden">Sort</span>

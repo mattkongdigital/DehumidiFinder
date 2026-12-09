@@ -460,11 +460,14 @@ Files in `web/`:
   `cookie-consent.js` sets to the banner's height while the banner shows, so the
   last links scroll clear of it), `search-box.js`,
   `breadcrumbs.js` (with BreadcrumbList JSON-LD), `analytics.js`,
-  `cookie-consent.js`, `model-row.js` (a model in a list), `product-image.js`,
+  `cookie-consent.js`, `model-row.js` (a model in a list; on phones a compact
+  card whose whole area links to the model), `product-image.js`,
   and the client components `buy-bar.js` (on phones, a bar at the foot of a
   product page with the best price and its deal link, once the price table has
   scrolled out of view; it adds `--buy-space` under the footer while it shows),
-  `model-browser.js` (hub filters),
+  `model-browser.js` (hub filters; below 900px wide a sticky toolbar with
+  Filter, the count and Sort, and the filters open as a sheet from the foot of
+  the screen with a "Show N" button),
   `price-chart.js` (the price history step line, with a crosshair and
   keyboard reading), `cost-calculator.js` and `size-finder.js`.
 - `lib/data.js`: the only reader of `site.json`; `SITE_URL`, `gbp()`.
