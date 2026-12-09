@@ -1,6 +1,6 @@
 'use client';
 import { useState, useEffect, useRef } from 'react';
-import { ANALYTICS_ON, SKIMLINKS_ID, IMPACT_UTT_ID, CONSENT_ON } from '../lib/config';
+import { ANALYTICS_ON, SKIMLINKS_ID, CONSENT_ON } from '../lib/config';
 
 const KEY = 'dehumidifinder-consent';
 
@@ -61,12 +61,12 @@ export function CookieConsent() {
   );
 }
 
-const AFFILIATES = [SKIMLINKS_ID && 'Skimlinks', IMPACT_UTT_ID && 'impact.com'].filter(Boolean);
+const AFFILIATES = [SKIMLINKS_ID && 'Skimlinks'].filter(Boolean);
 
 function bannerText() {
   const ga = 'Google Analytics, to see which pages are popular';
   const aff = AFFILIATES.length
-    ? `our affiliate partners (${AFFILIATES.join(' and ')}), to record when you go on to a shop so a purchase can be credited to us`
+    ? `our affiliate partner, ${AFFILIATES.join(' and ')}, to record when you go on to a shop so a purchase can be credited to us`
     : '';
   if (ANALYTICS_ON && aff) return `We'd like to set cookies for ${ga}, and for ${aff}.`;
   if (aff) return `We'd like to set cookies for ${aff}.`;

@@ -5,10 +5,7 @@ import { SiteFooter } from '../components/site-footer';
 import { Analytics } from '../components/analytics';
 import { CookieConsent } from '../components/cookie-consent';
 import { SITE_URL } from '../lib/data';
-import { SKIMLINKS_ID, IMPACT_UTT_ID } from '../lib/config';
-
-// impact.com's Universal Tracking Tag, exactly as its dashboard gives it.
-const impactSnippet = (id) => `(function(i,m,p,a,c,t){c.ire_o=p;c[p]=c[p]||function(){(c[p].a=c[p].a||[]).push(arguments)};t=a.createElement(m);var z=a.getElementsByTagName(m)[0];t.async=1;t.src=i;z.parentNode.insertBefore(t,z)})('https://utt.impactcdn.com/P-${id}.js','script','impactStat',document,window);impactStat('transformLinks');impactStat('trackImpression');`;
+import { SKIMLINKS_ID } from '../lib/config';
 
 // Affiliate scripts sit in the HTML where each network asks, as
 // type="text/plain" with data-consent, which a browser never runs.
@@ -59,11 +56,6 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en-GB" className={`${display.variable} ${body.variable}`}>
-      <head>
-        {IMPACT_UTT_ID && (
-          <script type="text/plain" data-consent="impact" dangerouslySetInnerHTML={{ __html: impactSnippet(IMPACT_UTT_ID) }} />
-        )}
-      </head>
       <body>
         <Analytics />
         <SiteNav />
@@ -74,7 +66,7 @@ export default function RootLayout({ children }) {
         {SKIMLINKS_ID && (
           <script type="text/plain" data-consent="skimlinks" src={`https://s.skimresources.com/js/${SKIMLINKS_ID}.skimlinks.js`} />
         )}
-        {(SKIMLINKS_ID || IMPACT_UTT_ID) && <script dangerouslySetInnerHTML={{ __html: LOADER }} />}
+        {SKIMLINKS_ID && <script dangerouslySetInnerHTML={{ __html: LOADER }} />}
       </body>
     </html>
   );
