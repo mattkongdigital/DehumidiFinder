@@ -163,16 +163,22 @@ export default function ProductPage({ params }) {
                 </div>
               );
             })}
+            {AMAZON_TAG && (
+              <div className="offer offer-amazon">
+                <div className="offer-shop">
+                  <strong>Amazon</strong>
+                  <span className="offer-note">{m.asin ? 'Price and stock on Amazon' : 'Search Amazon for this model'}</span>
+                </div>
+                <a className="btn btn-ghost" href={goPath(AMAZON_RETAILER, m.slug)} rel={GO_REL}>
+                  {m.asin ? 'Check price on Amazon' : 'Search Amazon'}
+                </a>
+              </div>
+            )}
           </div>
           <p className="caption" style={{ marginTop: 'var(--space-2)' }}>
             Prices are from each retailer’s own site. The cheapest in-stock price is listed first. Retailers can change prices at any time, so check the final price before you buy.
+            {AMAZON_TAG && ' We don’t show Amazon’s price, because we can’t keep it up to date. As an Amazon Associate we earn from qualifying purchases.'}
           </p>
-          {AMAZON_TAG && (
-            <p className="amazon small">
-              {m.asin ? 'It’s also on Amazon' : 'Amazon may sell it too'}. We don’t track Amazon’s prices, so{' '}
-              <a href={goPath(AMAZON_RETAILER, m.slug)} rel={GO_REL}>{m.asin ? 'check the price on Amazon' : 'search Amazon for it'}</a>.
-            </p>
-          )}
           {watts != null && (
             <p className="running">
               Costs up to <strong className="tabular">{money(penceAnHour(watts, UNIT_RATE.pence))}</strong> an hour to run at {UNIT_RATE.pence}p per kWh.{' '}
