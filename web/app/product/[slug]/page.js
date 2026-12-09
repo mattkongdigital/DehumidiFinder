@@ -8,6 +8,7 @@ import { specRows, specSummary, featureList, hasSpecs, plural, longDate, dayDate
 import { PriceChart } from '../../../components/price-chart';
 import { Breadcrumbs } from '../../../components/breadcrumbs';
 import { ProductImage } from '../../../components/product-image';
+import { BuyBar } from '../../../components/buy-bar';
 import { staticParams } from '../../../lib/static-params';
 
 export const dynamicParams = false;
@@ -113,6 +114,7 @@ export default function ProductPage({ params }) {
   // The chart needs a week of prices to say anything.
   const chartable = hist && hist.points.length >= 7;
   const watts = m.specs?.powerWatts;
+  const bestOffer = m.best && m.offers.find((o) => o.inStock && o.retailer === m.best.retailer && o.price === m.best.price);
   const crumbs = [
     { name: 'Home', href: '/' },
     { name: 'Dehumidifiers', href: HUBS_PATH },
@@ -123,7 +125,7 @@ export default function ProductPage({ params }) {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema(m)) }} />
-      <div className="wrap" style={{ paddingTop: 'var(--space-6)' }}>
+      <div className="wrap product-crumbs" style={{ paddingTop: 'var(--space-6)' }}>
         <Breadcrumbs items={crumbs} />
       </div>
 
@@ -133,6 +135,7 @@ export default function ProductPage({ params }) {
         </div>
 
         <div className="product-info">
+          <div className="product-head">
           {(badges.length > 0 || hist?.lowestSince) && (
             <div className="product-badges">
               {hist?.lowestSince && <span className="badge badge-deal">Lowest price since {dayDate(hist.lowestSince)}</span>}
@@ -141,8 +144,9 @@ export default function ProductPage({ params }) {
           )}
           <h1>{m.display}</h1>
           <p className="product-sub">{summary || `${m.brand} dehumidifier`}</p>
+          </div>
 
-          <div className="offers">
+          <div className="offers" id="offers">
             <div className="offers-head">
               <strong>Compare {plural(m.offers.length, 'retailer')}</strong>
               {updated && <span className="small muted">Prices checked {longDate(updated)}</span>}
@@ -244,6 +248,15 @@ export default function ProductPage({ params }) {
             </p>
           )}
         </section>
+      )}
+
+      {bestOffer && (
+        <BuyBar
+          price={gbp(bestOffer.price)}
+          retailer={bestOffer.retailer}
+          href={goPath(bestOffer.retailerSlug, m.slug)}
+          rel={GO_REL}
+        />
       )}
 
       {alts.length > 0 && (

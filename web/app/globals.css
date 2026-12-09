@@ -302,6 +302,46 @@ button.btn { font-family:var(--sans); cursor:pointer; }
 .offer-out .offer-note { color:var(--danger); }
 .offer-out .price { color:var(--ink-muted); }
 @media (max-width:640px) { .offers-head, .offer { padding-left:var(--space-4); padding-right:var(--space-4); } }
+/* Phones: title first, a shorter photo, so the prices start near the top of
+   the screen; each offer packs its price and button into a right-hand column */
+@media (max-width:640px) {
+  .product-top { flex-direction:column; flex-wrap:nowrap; gap:var(--space-4); padding-top:0; padding-bottom:var(--space-6); }
+  .product-top > * { flex:none; width:100%; }
+  .product-info { display:contents; }
+  .product-head { order:-1; }
+  .product-head h1 { font-size:26px; line-height:32px; }
+  .product-sub { margin-bottom:0; font-size:15px; line-height:22px; }
+  .product-photo { aspect-ratio:auto; height:180px; }
+  .offers-head { padding-top:var(--space-3); padding-bottom:var(--space-3); }
+  .offer { display:grid; grid-template-columns:1fr auto; column-gap:var(--space-3); row-gap:var(--space-2); padding-top:var(--space-3); padding-bottom:var(--space-3); }
+  .offer-shop { grid-row:1 / span 2; align-self:center; }
+  .offer .price { justify-self:end; font-size:22px; line-height:26px; }
+  .offer .btn { justify-self:end; height:40px; padding:0 14px; font-size:14px; }
+  .offer-out .price { grid-row:1 / span 2; align-self:center; }
+  .crumbs { margin-bottom:var(--space-4); }
+  /* the last crumb and the feature badges repeat the title and the line under it */
+  .product-crumbs .crumb-item:last-child, .product-crumbs .crumb-item:nth-last-child(2) .crumb-sep { display:none; }
+  .product-badges .badge-plain { display:none; }
+  .product-badges:not(:has(.badge-deal)) { display:none; }
+  .product-badges { margin-bottom:var(--space-2); }
+  .crumbs a, .running a { display:inline-block; padding:10px 0; margin:-10px 0; }
+  .product-more .chip { padding:8px 14px; }
+}
+/* the phone bar that keeps the best price in reach */
+.buy-bar { display:none; }
+@media (max-width:640px) {
+  .buy-bar {
+    display:flex; align-items:center; gap:var(--space-3); position:fixed; left:0; right:0; bottom:0; z-index:40;
+    padding:var(--space-3) var(--space-4) calc(var(--space-3) + env(safe-area-inset-bottom));
+    background:var(--surface-raised); border-top:1px solid var(--line); box-shadow:0 -4px 16px rgba(6,78,77,.12);
+    transform:translateY(110%); visibility:hidden; transition:transform .2s ease, visibility 0s linear .2s;
+  }
+  .buy-bar-on { transform:none; visibility:visible; transition:transform .2s ease; }
+  .buy-bar-text { flex:1; min-width:0; display:flex; flex-wrap:wrap; align-items:center; column-gap:var(--space-2); }
+  .buy-bar-text .price { font-size:22px; line-height:26px; }
+  .buy-bar-shop { flex-basis:100%; font-size:13px; line-height:18px; color:var(--ink-muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+}
+@media (max-width:640px) and (prefers-reduced-motion:reduce) { .buy-bar, .buy-bar-on { transition:none; } }
 
 .product-more { display:flex; flex-wrap:wrap; gap:var(--space-8) var(--space-12); align-items:flex-start; padding-bottom:var(--space-8); }
 .product-more > * { flex:1 1 400px; min-width:0; }
@@ -375,7 +415,7 @@ button.btn { font-family:var(--sans); cursor:pointer; }
 .nf-code { font-family:var(--display); font-weight:700; font-size:64px; line-height:1; color:var(--brand-ink); margin-bottom:var(--space-4); }
 
 /* footer */
-.site-footer { background:var(--teal-900); color:#E4F1F0; margin-top:auto; padding-bottom:var(--cookie-space, 0px); }
+.site-footer { background:var(--teal-900); color:#E4F1F0; margin-top:auto; padding-bottom:calc(var(--cookie-space, 0px) + var(--buy-space, 0px)); }
 .foot-inner { max-width:1240px; margin:0 auto; padding:var(--space-12) var(--space-6) var(--space-8); display:flex; flex-wrap:wrap; gap:var(--space-8) var(--space-12); font-size:14px; line-height:24px; }
 .foot-brand { flex:1 1 260px; }
 .foot-brand img { height:44px; width:auto; display:block; margin-bottom:var(--space-3); }
