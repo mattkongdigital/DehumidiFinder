@@ -73,6 +73,7 @@ Environment variables the pipeline reads:
 | `NEXT_PUBLIC_GA_ID` | Overrides `GA_ID` in `web/lib/config.js` at build time |
 | `NEXT_PUBLIC_SITE_URL` | Overrides the canonical origin (default `https://dehumidifinder.co.uk`) |
 | `NEXT_PUBLIC_AMAZON_TAG` | Overrides `AMAZON_TAG` in `web/lib/config.js` (the Associates tracking ID; empty means no Amazon links) |
+| `NEXT_PUBLIC_SKIMLINKS_ID` | Overrides `SKIMLINKS_ID` in `web/lib/config.js` (the Skimlinks publisher ID, `314529X1803335`; its script loads at the end of every page's `<body>`; empty turns it off) |
 | `NEXT_PUBLIC_CONTACT_EMAIL` | Overrides `CONTACT_EMAIL` in `web/lib/config.js` (the address the legal pages publish; empty turns it off) |
 
 ## Deploy

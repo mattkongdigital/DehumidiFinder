@@ -5,6 +5,7 @@ import { SiteFooter } from '../components/site-footer';
 import { Analytics } from '../components/analytics';
 import { CookieConsent } from '../components/cookie-consent';
 import { SITE_URL } from '../lib/data';
+import { SKIMLINKS_ID } from '../lib/config';
 
 // Fonts are committed under ./fonts (Latin subset, from Fontsource, SIL OFL)
 // rather than loaded with next/font/google, which downloads them from Google
@@ -55,6 +56,10 @@ export default function RootLayout({ children }) {
         <main className="main">{children}</main>
         <SiteFooter />
         <CookieConsent />
+        {/* Skimlinks, as its snippet asks: a plain script just before </body>. */}
+        {SKIMLINKS_ID && (
+          <script type="text/javascript" src={`https://s.skimresources.com/js/${SKIMLINKS_ID}.skimlinks.js`} />
+        )}
       </body>
     </html>
   );

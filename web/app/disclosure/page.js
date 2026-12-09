@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { AMAZON_TAG } from '../../lib/config';
+import { AMAZON_TAG, SKIMLINKS_ID } from '../../lib/config';
 import { DISCLOSURE_PATH, STORES_PATH } from '../../lib/urls';
 import { getModels } from '../../lib/data';
 import { LegalPage, Contact } from '../../components/legal';
@@ -16,12 +16,17 @@ export default function Disclosure() {
     <LegalPage
       title="How we make money"
       lead="DehumidiFinder is free to use. Some links to retailers may earn us a commission. Here’s how that works, and what it never changes."
-      updated="2026-12-07"
+      updated="2026-12-09"
     >
       <h2>Affiliate links</h2>
       <p>
         When a retailer runs an affiliate programme and accepts us into it, our links to that retailer become affiliate links. If you follow one and buy something, the retailer may pay us a small commission. You pay the same price either way.
       </p>
+      {SKIMLINKS_ID ? (
+        <p>
+          We also use Skimlinks, a service that can turn a link to a retailer into an affiliate link when that retailer works with it. Skimlinks then shares any commission with us.
+        </p>
+      ) : null}
       {AMAZON_TAG ? (
         <p>
           <strong>As an Amazon Associate we earn from qualifying purchases.</strong> Our links to Amazon are affiliate links. We don’t show Amazon’s prices, because we can’t keep them up to date.

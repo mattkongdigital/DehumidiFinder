@@ -31,3 +31,8 @@ export const AMAZON_TAG = (process.env.NEXT_PUBLIC_AMAZON_TAG || '').trim();
 // and data requests. NEXT_PUBLIC_CONTACT_EMAIL='' shows "contact details
 // coming soon" instead.
 export const CONTACT_EMAIL = (process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? 'hello@dehumidifinder.co.uk').trim();
+
+// Skimlinks publisher ID (the part of the snippet's file name before
+// ".skimlinks.js"). Set, every page loads Skimlinks' script at the end of
+// <body>, and the privacy and disclosure pages describe it. Empty turns it off.
+export const SKIMLINKS_ID = (process.env.NEXT_PUBLIC_SKIMLINKS_ID ?? '314529X1803335').trim();
