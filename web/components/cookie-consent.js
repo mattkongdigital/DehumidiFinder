@@ -1,6 +1,6 @@
 'use client';
 import { useState, useEffect, useRef } from 'react';
-import { ANALYTICS_ON } from '../lib/config';
+import { ANALYTICS_ON, SKIMLINKS_ID, CONSENT_ON } from '../lib/config';
 
 const KEY = 'dehumidifinder-consent';
 
@@ -27,7 +27,7 @@ export function CookieConsent() {
   }, [visible]);
 
   useEffect(() => {
-    if (!ANALYTICS_ON) return;
+    if (!CONSENT_ON) return;
     try { if (!localStorage.getItem(KEY)) setVisible(true); } catch (e) {}
     const open = () => setVisible(true);
     window.addEventListener('dehumidifinder:cookie-settings', open);
@@ -39,16 +39,22 @@ export function CookieConsent() {
     if (typeof window.gtag === 'function') {
       window.gtag('consent', 'update', { analytics_storage: granted ? 'granted' : 'denied' });
     }
+    // Skimlinks can't be unloaded: after a Reject it stops from the next page.
+    if (granted && typeof window.dfLoadSkimlinks === 'function') window.dfLoadSkimlinks();
     setVisible(false);
   };
 
-  if (!ANALYTICS_ON || !visible) return null;
+  if (!CONSENT_ON || !visible) return null;
 
   return (
     <div ref={ref} className="cookie-banner" role="dialog" aria-label="Cookie consent">
       <p className="cookie-text">
-        We'd like to set Google Analytics cookies to see which pages are popular, so we can
-        make DehumidiFinder better. Nothing is set unless you accept. See our{' '}
+        {ANALYTICS_ON && SKIMLINKS_ID
+          ? "We'd like to set cookies for Google Analytics, to see which pages are popular, and for Skimlinks, to record when you go on to a shop so a purchase can be credited to us."
+          : ANALYTICS_ON
+            ? "We'd like to set Google Analytics cookies to see which pages are popular, so we can make DehumidiFinder better."
+            : "We'd like to use Skimlinks, which sets cookies to record when you go on to a shop so a purchase can be credited to us."}
+        {' '}Nothing is set unless you accept. See our{' '}
         <a href="/privacy/">privacy policy</a>.
       </p>
       <div className="cookie-actions">
@@ -61,7 +67,7 @@ export function CookieConsent() {
 
 // Footer link that re-opens the banner so a visitor can change their mind.
 export function CookieSettingsLink() {
-  if (!ANALYTICS_ON) return null;
+  if (!CONSENT_ON) return null;
   return (
     <button
       type="button"

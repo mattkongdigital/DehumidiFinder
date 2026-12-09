@@ -56,9 +56,19 @@ export default function RootLayout({ children }) {
         <main className="main">{children}</main>
         <SiteFooter />
         <CookieConsent />
-        {/* Skimlinks, as its snippet asks: a plain script just before </body>. */}
+        {/* Skimlinks' snippet, just before </body> as it asks, but inert
+            (text/plain is never run) until the visitor accepts cookies:
+            dfLoadSkimlinks() copies it into a live script, here for a visitor
+            who accepted before and from the banner's Accept. */}
         {SKIMLINKS_ID && (
-          <script type="text/javascript" src={`https://s.skimresources.com/js/${SKIMLINKS_ID}.skimlinks.js`} />
+          <>
+            <script id="skimlinks" type="text/plain" src={`https://s.skimresources.com/js/${SKIMLINKS_ID}.skimlinks.js`} />
+            <script
+              dangerouslySetInnerHTML={{
+                __html: "window.dfLoadSkimlinks=function(){if(window.dfSkimlinks)return;var t=document.getElementById('skimlinks');if(!t)return;window.dfSkimlinks=1;var s=document.createElement('script');s.type='text/javascript';s.src=t.getAttribute('src');document.body.appendChild(s);};try{if(localStorage.getItem('dehumidifinder-consent')==='granted')window.dfLoadSkimlinks();}catch(e){}",
+              }}
+            />
+          </>
         )}
       </body>
     </html>

@@ -13,7 +13,7 @@ export default function Privacy() {
   return (
     <LegalPage
       title="Privacy and cookies"
-      lead="We collect as little as we can. There are no accounts or forms, and no analytics cookies are set unless you agree to them."
+      lead="We collect as little as we can. There are no accounts or forms, and we set no cookies unless you agree to them."
       updated="2026-12-09"
     >
       <h2>Who we are</h2>
@@ -66,8 +66,8 @@ export default function Privacy() {
       </p>
       {SKIMLINKS_ID && (
         <p>
-          We use Skimlinks, an affiliate service, to turn some links to retailers into affiliate links. Its script loads on every page from Skimlinks’ servers, which receive your IP address and the page you are on, and record when you follow a link to a shop so that a purchase can be credited to us. Skimlinks, and the retailers and networks it works with, may set cookies to do this, under{' '}
-          <a href="https://skimlinks.com/privacy-policy/" rel="noopener" target="_blank">Skimlinks’ privacy policy</a>. Skimlinks tells us which links earned a commission, but never who bought anything.
+          We use Skimlinks, an affiliate service, to turn some links to retailers into affiliate links. It loads only if you accept cookies in our banner, the same choice as analytics. It then loads from Skimlinks’ servers, which receive your IP address and the page you are on, and records when you follow a link to a shop so that a purchase can be credited to us. Skimlinks, and the retailers and networks it works with, may set cookies to do this, under{' '}
+          <a href="https://skimlinks.com/privacy-policy/" rel="noopener" target="_blank">Skimlinks’ privacy policy</a>. Skimlinks tells us which links earned a commission, but never who bought anything. If you change your mind, use the cookie settings link at the bottom of every page, and Skimlinks stops loading from the next page you open.
         </p>
       )}
       {AMAZON_TAG && (
