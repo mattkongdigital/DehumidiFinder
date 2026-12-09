@@ -427,7 +427,8 @@ Rules carried over from Filmproof:
   (Amazon groups sizes as options on one listing, and a link copied with
   a size selected carries that size's ASIN), `"amazon": false` on the
   model drops its Amazon row and `/go/amazon/` page entirely (`showAmazon()`
-  in `lib/urls.js`). The Arete One 10L and 25L have it, from December 2026.
+  in `lib/urls.js`). No model has it now (the Arete One 10L and 25L had it
+  briefly in December 2026; a search link can't go to the wrong size).
   No Amazon prices are shown (no Creators API access yet), and the
   Associates statement appears in the footer and on `/disclosure/`, and
   `/privacy/` gains a paragraph on Amazon's cookies (which the Associates
