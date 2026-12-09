@@ -126,7 +126,7 @@ export default function ProductPage({ params }) {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema(m)) }} />
       <div className="wrap product-crumbs" style={{ paddingTop: 'var(--space-6)' }}>
-        <Breadcrumbs items={crumbs} />
+        <Breadcrumbs trim items={crumbs} />
       </div>
 
       <section className="wrap product-top">

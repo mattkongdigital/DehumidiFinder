@@ -32,7 +32,7 @@ const AUTHOR = 'The DehumidiFinder team';
 export default function GuidePage({ params }) {
   const g = getGuide(params.slug);
   if (!g) notFound();
-  const { before, after } = renderGuide(g);
+  const { before, after, toc } = renderGuide(g);
   const hubs = g.hubs.map(getHub).filter(Boolean);
   // A few models from the guide's main list, cheapest in stock first.
   const lead = hubs[0];
@@ -54,7 +54,7 @@ export default function GuidePage({ params }) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
       <section className="band">
         <div className="wrap band-inner">
-          <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'Guides', href: GUIDES_PATH }, { name: g.title }]} />
+          <Breadcrumbs trim items={[{ name: 'Home', href: '/' }, { name: 'Guides', href: GUIDES_PATH }, { name: g.title }]} />
           <p className="eyebrow">Guide</p>
           <h1>{g.title}</h1>
           <p className="lead">{g.description}</p>
@@ -65,6 +65,14 @@ export default function GuidePage({ params }) {
       </section>
 
       <article className="wrap section guide">
+        {toc.length > 2 && (
+          <details className="toc">
+            <summary>In this guide <span className="muted">({toc.length} sections)</span></summary>
+            <ol>
+              {toc.map((t) => <li key={t.id}><a href={`#${t.id}`}>{t.text}</a></li>)}
+            </ol>
+          </details>
+        )}
         <div className="prose" dangerouslySetInnerHTML={{ __html: before }} />
         {g.table && <GuideTable kind={g.table} />}
         {after && <div className="prose" dangerouslySetInnerHTML={{ __html: after }} />}

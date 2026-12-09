@@ -11,7 +11,8 @@ const range = (xs, unit) => {
   if (!xs.length) return '—';
   const lo = Math.min(...xs), hi = Math.max(...xs);
   const f = (n) => String(Number(n.toFixed(1)));
-  return lo === hi ? `${f(lo)} ${unit}` : `${f(lo)} to ${f(hi)} ${unit}`;
+  // Non-breaking spaces keep each figure with its unit on a narrow screen.
+  return lo === hi ? `${f(lo)}\u00a0${unit}` : `${f(lo)} to ${f(hi)}\u00a0${unit}`;
 };
 
 function TypesTable() {
@@ -24,13 +25,13 @@ function TypesTable() {
     <figure className="guide-table">
       <table className="specs">
         <thead>
-          <tr><th scope="col">Type</th><th scope="col">Models</th><th scope="col">Litres a day</th><th scope="col">Power</th><th scope="col">Quietest</th></tr>
+          <tr><th scope="col">Type</th><th scope="col" className="col-models">Models</th><th scope="col">Litres a day</th><th scope="col">Power</th><th scope="col">Quietest</th></tr>
         </thead>
         <tbody>
           {rows.map(({ t, list }) => (
             <tr key={t}>
-              <th scope="row">{TYPE_HUBS[t].short}</th>
-              <td>{list.length}</td>
+              <th scope="row">{TYPE_HUBS[t].short}<span className="cell-sub">{plural(list.length, 'model')}</span></th>
+              <td className="col-models">{list.length}</td>
               <td>{range(list.map((m) => maxLitres(m.specs)).filter((x) => x != null), 'L')}</td>
               <td>{range(list.map((m) => m.specs.powerWatts).filter((x) => x != null), 'W')}</td>
               <td>{range([Math.min(...list.map((m) => m.specs.noiseDb ?? Infinity))].filter(Number.isFinite), 'dB')}</td>
@@ -55,7 +56,7 @@ function RunningCostsTable() {
     <figure className="guide-table">
       <table className="specs">
         <thead>
-          <tr><th scope="col">Model</th><th scope="col">Power</th><th scope="col">An hour</th><th scope="col">{hours} hours a day for {days} days</th></tr>
+          <tr><th scope="col">Model</th><th scope="col" className="num">Power</th><th scope="col" className="num">An hour</th><th scope="col" className="num"><span className="wide-only">{hours} hours a day for {days} days</span><span className="phone-only">A month</span></th></tr>
         </thead>
         <tbody>
           {list.map((m) => {
@@ -63,16 +64,16 @@ function RunningCostsTable() {
             return (
               <tr key={m.slug}>
                 <th scope="row"><Link href={m.path}>{m.display}</Link></th>
-                <td className="tabular">{m.specs.powerWatts} W</td>
-                <td className="tabular">{money(p)}</td>
-                <td className="tabular">{money(p * hours * days)}</td>
+                <td className="tabular num">{m.specs.powerWatts}{'\u00a0'}W</td>
+                <td className="tabular num">{money(p)}</td>
+                <td className="tabular num">{money(p * hours * days)}</td>
               </tr>
             );
           })}
         </tbody>
       </table>
       <figcaption className="caption">
-        At {UNIT_RATE.pence}p per kWh, running flat out at the highest power setting published, so the most each should cost. Models whose power we haven’t checked are left out.
+        At {UNIT_RATE.pence}p per kWh, running flat out at the highest power setting published, so the most each should cost. A month is {hours} hours a day for {days} days. Models whose power we haven’t checked are left out.
       </figcaption>
     </figure>
   );

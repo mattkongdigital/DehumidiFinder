@@ -94,6 +94,17 @@ export function renderGuide(guide) {
     const path = href.split(/[?#]/)[0];
     return live.has(path) ? all : text;
   });
+  // Give each section heading an id, for the contents list.
+  const toc = [];
+  const used = new Set();
+  html = html.replace(/<h2>([\s\S]*?)<\/h2>/g, (all, inner) => {
+    const text = inner.replace(/<[^>]+>/g, '').replace(/&#39;|&rsquo;/g, '’').replace(/&amp;/g, '&').trim();
+    let id = text.toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'section';
+    while (used.has(id)) id += '-2';
+    used.add(id);
+    toc.push({ id, text });
+    return `<h2 id="${id}">${inner}</h2>`;
+  });
   const [before, after = ''] = html.split(/<p>\{\{table\}\}<\/p>\n?/);
-  return { before, after };
+  return { before, after, toc };
 }

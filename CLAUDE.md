@@ -459,7 +459,8 @@ Files in `web/`:
   two-column grid with taller links; it pads its foot by `--cookie-space`, which
   `cookie-consent.js` sets to the banner's height while the banner shows, so the
   last links scroll clear of it), `search-box.js`,
-  `breadcrumbs.js` (with BreadcrumbList JSON-LD), `analytics.js`,
+  `breadcrumbs.js` (with BreadcrumbList JSON-LD; `trim` hides the last item on
+  phones, where it would repeat the page's heading), `analytics.js`,
   `cookie-consent.js`, `model-row.js` (a model in a list; on phones a compact
   card whose whole area links to the model), `product-image.js`,
   and the client components `buy-bar.js` (on phones, a bar at the foot of a
@@ -489,8 +490,9 @@ Files in `web/`:
   `AMAZON_TAG`, `CONTACT_EMAIL`.
 - `lib/guides.js`: reads `content/guides/`, renders a guide, and
   `publishedPaths()`, the one list of published routes (the sitemap uses it).
-- `content/guides/*.md`: the guides. `components/guide-table.js` draws their
-  data tables; `components/legal.js` is the legal pages' shell.
+- `content/guides/*.md`: the guides. Each `##` heading gets an id and a line in
+  the page's folded "In this guide" list (with three or more). `components/guide-table.js` draws their
+  data tables (on phones squeezed to the screen's width, not scrolled sideways); `components/legal.js` is the legal pages' shell.
 - `public/brand/`: the Route A logo files (see its README).
 
 ## Guides
