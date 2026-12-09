@@ -1,4 +1,4 @@
-import { ANALYTICS_ON, AMAZON_TAG, SKIMLINKS_ID } from '../../lib/config';
+import { ANALYTICS_ON, AMAZON_TAG, SKIMLINKS_ID, IMPACT_UTT_ID } from '../../lib/config';
 import { PRIVACY_PATH, DISCLOSURE_PATH } from '../../lib/urls';
 import { LegalPage, Contact } from '../../components/legal';
 import { CookieSettingsLink } from '../../components/cookie-consent';
@@ -68,6 +68,12 @@ export default function Privacy() {
         <p>
           We use Skimlinks, an affiliate service, to turn some links to retailers into affiliate links. It loads only if you accept cookies in our banner, the same choice as analytics. It then loads from Skimlinks’ servers, which receive your IP address and the page you are on, and records when you follow a link to a shop so that a purchase can be credited to us. Skimlinks, and the retailers and networks it works with, may set cookies to do this, under{' '}
           <a href="https://skimlinks.com/privacy-policy/" rel="noopener" target="_blank">Skimlinks’ privacy policy</a>. Skimlinks tells us which links earned a commission, but never who bought anything. If you change your mind, use the cookie settings link at the bottom of every page, and Skimlinks stops loading from the next page you open.
+        </p>
+      )}
+      {IMPACT_UTT_ID && (
+        <p>
+          We use impact.com, a partnership network that some retailers use to run their affiliate programmes. Its tracking tag also loads only if you accept cookies. It then loads from impact.com’s servers, which receive your IP address and the page you are on, record that the page was viewed, and turn links to retailers that work with impact.com into affiliate links, so that a purchase can be credited to us. impact.com and those retailers may set cookies to do this, under{' '}
+          <a href="https://impact.com/privacy-policy/" rel="noopener" target="_blank">impact.com’s privacy policy</a>. The cookie settings link at the bottom of every page lets you change your mind.
         </p>
       )}
       {AMAZON_TAG && (

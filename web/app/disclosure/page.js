@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { AMAZON_TAG, SKIMLINKS_ID } from '../../lib/config';
+import { AMAZON_TAG, SKIMLINKS_ID, IMPACT_UTT_ID } from '../../lib/config';
 import { DISCLOSURE_PATH, STORES_PATH } from '../../lib/urls';
 import { getModels } from '../../lib/data';
 import { LegalPage, Contact } from '../../components/legal';
@@ -25,6 +25,11 @@ export default function Disclosure() {
       {SKIMLINKS_ID ? (
         <p>
           We also use Skimlinks, a service that can turn a link to a retailer into an affiliate link when that retailer works with it. Skimlinks then shares any commission with us.
+        </p>
+      ) : null}
+      {IMPACT_UTT_ID ? (
+        <p>
+          Some retailers run their affiliate programmes through impact.com, a partnership network. Where we join one of those programmes, impact.com tracks our links to that retailer and pays us any commission.
         </p>
       ) : null}
       {AMAZON_TAG ? (
