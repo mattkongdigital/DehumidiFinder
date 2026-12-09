@@ -78,6 +78,10 @@ jobs:
           # If you ever deploy WITHOUT a custom domain, set this to
           # /${{ github.event.repository.name }} instead.
           PAGES_BASE_PATH: ''
+          # Amazon Associates UK tracking ID, from the repository variable
+          # AMAZON_TAG (Settings → Secrets and variables → Actions → Variables).
+          # Unset, the site shows no Amazon links and no Associates statement.
+          NEXT_PUBLIC_AMAZON_TAG: ${{ vars.AMAZON_TAG }}
         run: npm run build
 
       # Tell GitHub Pages which custom domain to serve on.
