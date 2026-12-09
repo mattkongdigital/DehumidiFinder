@@ -72,7 +72,7 @@ Environment variables the pipeline reads:
 | `NEXT_PUBLIC_GTM_ID` | Overrides `GTM_ID` in `web/lib/config.js` at build time (empty turns GTM off) |
 | `NEXT_PUBLIC_GA_ID` | Overrides `GA_ID` in `web/lib/config.js` at build time |
 | `NEXT_PUBLIC_SITE_URL` | Overrides the canonical origin (default `https://dehumidifinder.co.uk`) |
-| `NEXT_PUBLIC_AMAZON_TAG` | Overrides `AMAZON_TAG` in `web/lib/config.js` (the Associates tracking ID; empty means no Amazon links) |
+| `NEXT_PUBLIC_AMAZON_TAG` | Overrides `AMAZON_TAG` in `web/lib/config.js` (the Associates tracking ID; empty means no Amazon links). The workflow fills it from the repository variable `AMAZON_TAG` |
 | `NEXT_PUBLIC_SKIMLINKS_ID` | Overrides `SKIMLINKS_ID` in `web/lib/config.js` (the Skimlinks publisher ID, `314529X1803335`; its tag sits at the end of every page's `<body>` as `type="text/plain"`, so it never runs until the visitor accepts the cookie banner, which covers analytics and Skimlinks together; empty turns it off) |
 | `NEXT_PUBLIC_CONTACT_EMAIL` | Overrides `CONTACT_EMAIL` in `web/lib/config.js` (the address the legal pages publish; empty turns it off) |
 
@@ -415,9 +415,14 @@ Rules carried over from Filmproof:
   in `web/lib/config.js` (pence per kWh and the dates it covers), the Ofgem
   cap's average direct debit unit rate. Update it by hand when the cap
   changes on 1 January, April, July and October; pages name its period.
-- **Amazon links** (`AMAZON_TAG`): with a tag set, each product page links to
-  Amazon through `/go/amazon/{slug}/`, to the model's own page when
+- **Amazon links** (`AMAZON_TAG`): with a tag set, each product page's price
+  table ends with an Amazon row and a "Check price on Amazon" button (or
+  "Search Amazon" with no ASIN) through `/go/amazon/{slug}/`, to the model's own page when
   `data/models.json` gives an `asin`, otherwise to an Amazon search for it.
+  The workflow reads the tag from the repository variable `AMAZON_TAG`
+  (Settings → Secrets and variables → Actions → Variables), so turning
+  Amazon on needs no code change. Add an ASIN only once it's checked on
+  amazon.co.uk (the `/dp/` code in the product URL, or SiteStripe).
   No Amazon prices are shown (no Creators API access yet), and the
   Associates statement appears in the footer and on `/disclosure/`, and
   `/privacy/` gains a paragraph on Amazon's cookies (which the Associates

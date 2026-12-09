@@ -610,4 +610,4 @@ button.btn { font-family:var(--sans); cursor:pointer; }
 .guide-table figcaption { margin-top:var(--space-2); }
 .legal code, .prose code { font-size:0.9em; background:var(--surface-alt); padding:1px 5px; border-radius:var(--radius-sm); }
 .legal .foot-cookie { color:var(--brand-ink); font-size:inherit; line-height:inherit; }
-.amazon { margin-top:var(--space-3); }
+.offer-amazon .offer-shop { flex-basis:220px; }
