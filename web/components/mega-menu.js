@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { getModels, getUpdatedAt } from '../lib/data';
 import { getHubs, getBrands, getPublishedBrands, getRetailers, byPrice } from '../lib/catalogue';
 import {
-  HUBS_PATH, BRANDS_PATH, STORES_PATH, GUIDES_PATH, CALCULATOR_PATH, SIZE_FINDER_PATH,
+  HUBS_PATH, BRANDS_PATH, STORES_PATH, GUIDES_PATH, CALCULATOR_PATH, SIZE_FINDER_PATH, DRYING_COST_PATH,
   TYPE_HUBS, MIN_HUB_PRODUCTS,
 } from '../lib/urls';
 import { getGuides } from '../lib/guides';
@@ -16,6 +16,7 @@ import { gbp, plural, longDate } from '../lib/format';
 const TOOLS = [
   { path: SIZE_FINDER_PATH, title: 'Size finder', blurb: 'The litres a day your room or home needs, and the models that fit' },
   { path: CALCULATOR_PATH, title: 'Running cost calculator', blurb: 'What a model costs an hour, a day, a month and a year' },
+  { path: DRYING_COST_PATH, title: 'Clothes drying costs', blurb: 'A dehumidifier against a tumble dryer and the radiators, a load and a year' },
 ];
 
 function Group({ title, hubs, line }) {

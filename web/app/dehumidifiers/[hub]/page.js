@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import { getHubs, getHub, leanModel } from '../../../lib/catalogue';
 import { guidesForHub } from '../../../lib/guides';
 import { HUB_COPY } from '../../../lib/hub-copy';
-import { HUBS_PATH, SIZE_FINDER_PATH } from '../../../lib/urls';
+import { HUBS_PATH, SIZE_FINDER_PATH, DRYING_COST_PATH } from '../../../lib/urls';
 import { plural } from '../../../lib/format';
 import { Breadcrumbs } from '../../../components/breadcrumbs';
 import { ModelBrowser } from '../../../components/model-browser';
@@ -45,6 +45,11 @@ export default function HubPage({ params }) {
           <p className="eyebrow">{EYEBROW[h.kind]}</p>
           <h1>{h.label}</h1>
           <p className="lead">{copy.intro} {copy.rule}</p>
+          {h.slug === 'drying-clothes' && (
+            <p className="hub-tool">
+              Cheaper than a tumble dryer? <Link href={DRYING_COST_PATH}>Compare the cost of drying a load</Link>
+            </p>
+          )}
           {others.length > 0 && (
             <nav className="chips" aria-label="Other lists">
               <span className="muted">{isSize ? 'Other sizes:' : 'Also see:'}</span>
@@ -69,6 +74,11 @@ export default function HubPage({ params }) {
           <div className="wrap section prose" style={{ paddingBottom: 'var(--space-12)' }}>
             <h2>What to look for</h2>
             <ul>{copy.tips.map((t) => <li key={t}>{t}</li>)}</ul>
+            {h.slug === 'drying-clothes' && (
+              <p>
+                The <Link href={DRYING_COST_PATH}>clothes drying cost calculator</Link> works out what a load costs with a dehumidifier, a tumble dryer or the radiators, at your own energy prices.
+              </p>
+            )}
             {isSize && (
               <p>
                 Not sure which size you need? The <Link href={SIZE_FINDER_PATH}>size finder</Link> suggests a figure for your room or home.

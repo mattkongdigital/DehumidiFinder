@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { CookieSettingsLink } from './cookie-consent';
 import { getModels } from '../lib/data';
 import { getHubs } from '../lib/catalogue';
-import { STORES_PATH, CALCULATOR_PATH, SIZE_FINDER_PATH, PRIVACY_PATH, DISCLOSURE_PATH, TERMS_PATH, ABOUT_PATH } from '../lib/urls';
+import { STORES_PATH, CALCULATOR_PATH, SIZE_FINDER_PATH, DRYING_COST_PATH, PRIVACY_PATH, DISCLOSURE_PATH, TERMS_PATH, ABOUT_PATH } from '../lib/urls';
 import { getGuides } from '../lib/guides';
 import { AMAZON_TAG } from '../lib/config';
 
@@ -50,6 +50,7 @@ export function SiteFooter() {
             <strong>Tools</strong>
             <Link href={SIZE_FINDER_PATH}>Size finder</Link>
             <Link href={CALCULATOR_PATH}>Running cost calculator</Link>
+            <Link href={DRYING_COST_PATH}>Clothes drying costs</Link>
           </nav>
         )}
         {guides.length > 0 && (

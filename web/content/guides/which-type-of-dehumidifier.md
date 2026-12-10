@@ -1,7 +1,7 @@
 ---
 title: Which type of dehumidifier do I need?
 description: Compressor, desiccant or mini. The short answer depends on how warm the room is, and the rest of this guide explains why.
-updated: 2026-12-04
+updated: 2026-12-10
 order: 1
 hubs: [compressor, desiccant, mini, mould-and-condensation, caravan-boat]
 table: types
@@ -45,7 +45,7 @@ So a 10 litre desiccant model and a 12 litre compressor model may take out a sim
 
 ## Drying clothes indoors
 
-Both types dry washing well. A compressor model in a heated room costs less to run. A desiccant model's warm, dry air helps in a cold room. Either way, look for a laundry mode, which runs the fan at full speed until the washing is dry. See [dehumidifiers for drying clothes](/dehumidifiers/drying-clothes/).
+Both types dry washing well. A compressor model in a heated room costs less to run. A desiccant model's warm, dry air helps in a cold room. Either way, look for a laundry mode, which runs the fan at full speed until the washing is dry. To see what a load costs against a tumble dryer, try our [clothes drying cost calculator](/clothes-drying-cost-calculator/). See [dehumidifiers for drying clothes](/dehumidifiers/drying-clothes/).
 
 ## Running costs
 

@@ -361,6 +361,7 @@ URLs follow the site taxonomy. Paths are built in `web/lib/urls.js` only.
 | Deals | `/deals/` | Later |
 | Outbound | `/go/{retailer}/{product}/` | Redirect to the shop; blocked in robots.txt |
 | Calculator | `/running-cost-calculator/` | Watts × hours × unit rate, pre-filled per model (`?model=<slug>`, linked from each product page with a wattage) |
+| Clothes drying costs | `/clothes-drying-cost-calculator/` | One load of washing dried with a dehumidifier, a vented, condenser or heat pump tumble dryer, or the radiators (gas boiler, electric heaters or heat pump), a load and a year, from load size, spin speed and the cap's electricity and gas rates (`lib/drying-costs.js`). `?model=<slug>` fills in a dehumidifier's wattage; product pages with a laundry mode and the drying clothes hub link here |
 | Size finder | `/size-finder/` | Space (cupboard, room by m², home by bedrooms), how damp, drying washing, cold space, then litres a day and the models that fit. Answers sit in URL parameters so a result can be shared |
 | Stores | `/stores/` | Retailers and how prices are sourced |
 | About | `/about/` | Who we are, why the site exists, how prices and specs are collected, how shortlists are chosen, how we're paid, privacy in brief and contact. Always published; the catalogue figures and links to tools, stores and guides appear once those pages exist |
@@ -412,10 +413,14 @@ Rules carried over from Filmproof:
   added to the container would double-count every page view. Any tag added to
   the container must respect consent, or it sets cookies before the visitor
   accepts. With both IDs empty, no script and no banner.
-- **Unit rate:** the calculator's default electricity price is `UNIT_RATE`
-  in `web/lib/config.js` (pence per kWh and the dates it covers), the Ofgem
-  cap's average direct debit unit rate. Update it by hand when the cap
-  changes on 1 January, April, July and October; pages name its period.
+- **Unit rate:** the calculators' default electricity and gas prices are
+  `UNIT_RATE` and `GAS_RATE` in `web/lib/config.js`, picked by build date
+  (UK time) from `PRICE_CAPS`: one entry per quarter with the Ofgem cap's
+  average direct debit unit rates as customers pay them (gas with 5% VAT;
+  electricity has no VAT from 1 October 2026 to 30 June 2027). Add each
+  quarter when Ofgem announces it (late February, May, August and
+  November); the daily rebuild moves to it on the day it starts, and with
+  no entry for today the latest one stays. Pages name its period.
 - **Amazon links** (`AMAZON_TAG`): with a tag set, each product page's price
   table ends with an Amazon row and a "Check price on Amazon" button (or
   "Search Amazon" with no ASIN) through `/go/amazon/{slug}/`, to the model's own page when
@@ -453,7 +458,7 @@ Files in `web/`:
   `app/privacy/`, `app/terms/`.
 - `app/product/[slug]/`, `app/dehumidifiers/` (index and `[hub]/`),
   `app/brands/` (index and `[brand]/`), `app/stores/`,
-  `app/running-cost-calculator/`, `app/size-finder/`, and
+  `app/running-cost-calculator/`, `app/clothes-drying-cost-calculator/`, `app/size-finder/`, and
   `app/go/[retailer]/[product]/` (a noindex page that forwards by meta refresh
   and `location.replace`, since Pages cannot send a server redirect).
 - `app/globals.css`: brand tokens as CSS variables (one light theme, `color-scheme: only light`), then the
@@ -483,7 +488,7 @@ Files in `web/`:
   Filter, the count and Sort, and the filters open as a sheet from the foot of
   the screen with a "Show N" button),
   `price-chart.js` (the price history step line, with a crosshair and
-  keyboard reading), `cost-calculator.js` and `size-finder.js`.
+  keyboard reading), `cost-calculator.js`, `drying-cost-calculator.js` and `size-finder.js`.
 - `lib/data.js`: the only reader of `site.json`; `SITE_URL`, `gbp()`.
 - `lib/urls.js`: the taxonomy's paths (`hubPath`, `productPath`, `brandPath`,
   `guidePath`, `goPath`), hub lists and `MIN_HUB_PRODUCTS`.
@@ -499,7 +504,8 @@ Files in `web/`:
   one placeholder path (`_`) that renders `notFound()`. Without it the CI
   build, whose `site.json` is empty while no shop is approved, fails the export.
 - `lib/size-finder.js`: the size finder's rule of thumb (`SIZE_TABLE`, litres a day at 30°C/80% by space and damp level, matching the "What size" guide; change both together), the desiccant factor and `fits()`. Pure, like `lib/format.js`.
-- `lib/config.js`: `GTM_ID`, `GA_ID`, `ANALYTICS_ON`, `UNIT_RATE`,
+- `lib/drying-costs.js`: the clothes drying calculator's assumptions (moisture by spin speed, tumble dryer kWh a litre of water, heat to evaporate a litre, heating efficiencies) and `dryingCosts()`. Pure, like `lib/format.js`.
+- `lib/config.js`: `GTM_ID`, `GA_ID`, `ANALYTICS_ON`, `PRICE_CAPS`, `UNIT_RATE`, `GAS_RATE`,
   `AMAZON_TAG`, `CONTACT_EMAIL`.
 - `lib/guides.js`: reads `content/guides/`, renders a guide, and
   `publishedPaths()`, the one list of published routes (the sitemap uses it).

@@ -26,7 +26,7 @@ export default function Terms() {
 
       <h2>Specs and advice</h2>
       <p>
-        Specs come from each maker’s own spec sheet or manual, or, where we can’t read that yet, from a retailer’s own listing, which the product page names. We leave a figure blank rather than guess it. Makers make mistakes and change products, so check anything that matters to you with the maker or retailer before you buy. Our guides and calculator are general information, not professional advice: for serious damp or mould, speak to a surveyor or a damp specialist.
+        Specs come from each maker’s own spec sheet or manual, or, where we can’t read that yet, from a retailer’s own listing, which the product page names. We leave a figure blank rather than guess it. Makers make mistakes and change products, so check anything that matters to you with the maker or retailer before you buy. Our guides and calculators are general information, not professional advice: for serious damp or mould, speak to a surveyor or a damp specialist.
       </p>
 
       <h2>Running cost estimates</h2>

@@ -23,7 +23,7 @@ export default function Privacy() {
 
       <h2>What you tell us</h2>
       <p>
-        Nothing. The site has no accounts, sign-ups or forms. The search box, filters and running cost calculator work entirely in your browser, and what you type in them is never sent to us.
+        Nothing. The site has no accounts, sign-ups or forms. The search box, filters and calculators work entirely in your browser, and what you type in them is never sent to us.
       </p>
 
       {ANALYTICS_ON && (
