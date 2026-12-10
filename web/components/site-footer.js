@@ -2,15 +2,15 @@ import Link from 'next/link';
 import { CookieSettingsLink } from './cookie-consent';
 import { getModels } from '../lib/data';
 import { getHubs } from '../lib/catalogue';
-import { STORES_PATH, CALCULATOR_PATH, SIZE_FINDER_PATH, PRIVACY_PATH, DISCLOSURE_PATH, TERMS_PATH } from '../lib/urls';
+import { STORES_PATH, CALCULATOR_PATH, SIZE_FINDER_PATH, PRIVACY_PATH, DISCLOSURE_PATH, TERMS_PATH, ABOUT_PATH } from '../lib/urls';
 import { getGuides } from '../lib/guides';
 import { AMAZON_TAG } from '../lib/config';
 
-// Columns list only pages that exist: published hubs, guides, then the tools
-// and stores page. The legal pages always exist (the cookie banner links to
-// the privacy page), so their links show even on the holding page. On phones
-// the columns pack into a two-column grid (Guides and About full width) with
-// taller links to tap.
+// Columns list only pages that exist: published hubs, the tools, guides, then
+// About. The About page and the legal pages always exist (the cookie banner
+// links to the privacy page), so their links show even on the holding page.
+// On phones the columns pack into a two-column grid (Guides and About full
+// width) with taller links to tap.
 export function SiteFooter() {
   const year = new Date().getFullYear();
   const hubs = getHubs();
@@ -45,6 +45,13 @@ export function SiteFooter() {
             {sizes.map((h) => <Link key={h.slug} href={h.path}>{h.short}</Link>)}
           </nav>
         )}
+        {hasModels && (
+          <nav className="foot-col" aria-label="Tools">
+            <strong>Tools</strong>
+            <Link href={SIZE_FINDER_PATH}>Size finder</Link>
+            <Link href={CALCULATOR_PATH}>Running cost calculator</Link>
+          </nav>
+        )}
         {guides.length > 0 && (
           <nav className="foot-col foot-col-wide" aria-label="Guides">
             <strong>Guides</strong>
@@ -53,8 +60,7 @@ export function SiteFooter() {
         )}
         <div className="foot-col foot-col-wide foot-col-about">
           <strong>About</strong>
-          {hasModels && <Link href={SIZE_FINDER_PATH}>Size finder</Link>}
-          {hasModels && <Link href={CALCULATOR_PATH}>Running cost calculator</Link>}
+          <Link href={ABOUT_PATH}>About us</Link>
           {hasModels && <Link href={STORES_PATH}>Stores and prices</Link>}
           <Link href={DISCLOSURE_PATH}>How we make money</Link>
           <Link href={PRIVACY_PATH}>Privacy and cookies</Link>

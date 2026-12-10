@@ -20,7 +20,7 @@ import { UNIT_RATE } from './config';
 import { dayDate, penceAnHour, money } from './format';
 import {
   HUBS_PATH, BRANDS_PATH, STORES_PATH, CALCULATOR_PATH, SIZE_FINDER_PATH, GUIDES_PATH,
-  PRIVACY_PATH, DISCLOSURE_PATH, TERMS_PATH, guidePath,
+  PRIVACY_PATH, DISCLOSURE_PATH, TERMS_PATH, ABOUT_PATH, guidePath,
 } from './urls';
 
 const DIR = join(process.cwd(), 'content', 'guides');
@@ -65,7 +65,7 @@ export function guidesForHub(hubSlug) {
 
 // Every page the export publishes, apart from /go/ and the placeholders.
 export function publishedPaths() {
-  const paths = ['/', PRIVACY_PATH, DISCLOSURE_PATH, TERMS_PATH];
+  const paths = ['/', ABOUT_PATH, PRIVACY_PATH, DISCLOSURE_PATH, TERMS_PATH];
   const models = getModels();
   if (!models.length) return paths;
   paths.push(HUBS_PATH, STORES_PATH, SIZE_FINDER_PATH, CALCULATOR_PATH, GUIDES_PATH);
