@@ -363,6 +363,7 @@ URLs follow the site taxonomy. Paths are built in `web/lib/urls.js` only.
 | Calculator | `/running-cost-calculator/` | Watts × hours × unit rate, pre-filled per model (`?model=<slug>`, linked from each product page with a wattage) |
 | Size finder | `/size-finder/` | Space (cupboard, room by m², home by bedrooms), how damp, drying washing, cold space, then litres a day and the models that fit. Answers sit in URL parameters so a result can be shared |
 | Stores | `/stores/` | Retailers and how prices are sourced |
+| About | `/about/` | Who we are, why the site exists, how prices and specs are collected, how shortlists are chosen, how we're paid, privacy in brief and contact. Always published; the catalogue figures and links to tools, stores and guides appear once those pages exist |
 | Legal | `/disclosure/`, `/privacy/`, `/terms/` | How we make money, privacy and cookies, terms of use. Written fresh (Filmproof's are in another repo). Always published, even on the holding page, since the cookie banner links to the privacy page |
 
 Taxonomy rules:
@@ -448,8 +449,8 @@ Files in `web/`:
 - `app/layout.js`: fonts, metadata (title template `%s | DehumidiFinder`), nav,
   footer, analytics, consent banner.
 - `app/page.js`: the home page, or the holding page while `site.json` is empty.
-- `app/guides/` (index and `[slug]/`), `app/disclosure/`, `app/privacy/`,
-  `app/terms/`.
+- `app/guides/` (index and `[slug]/`), `app/about/`, `app/disclosure/`,
+  `app/privacy/`, `app/terms/`.
 - `app/product/[slug]/`, `app/dehumidifiers/` (index and `[hub]/`),
   `app/brands/` (index and `[brand]/`), `app/stores/`,
   `app/running-cost-calculator/`, `app/size-finder/`, and
@@ -467,7 +468,7 @@ Files in `web/`:
   for Guides; shop cards and how prices get here for Stores. Below 940px
   wide the bar shows a Menu button instead: `mobile-menu.js` opens a native
   modal `<dialog>` from the right holding `MobileMenuSections` from
-  `mega-menu.js`, the four menus as collapsible sections), `site-footer.js` (on phones a
+  `mega-menu.js`, the four menus as collapsible sections), `site-footer.js` (columns for the problem, type and size hubs, Tools, Guides and About; on phones a
   two-column grid with taller links; it pads its foot by `--cookie-space`, which
   `cookie-consent.js` sets to the banner's height while the banner shows, so the
   last links scroll clear of it), `search-box.js`,

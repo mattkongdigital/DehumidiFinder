@@ -68,6 +68,7 @@ export const GUIDES_PATH = '/guides/';
 export const PRIVACY_PATH = '/privacy/';
 export const DISCLOSURE_PATH = '/disclosure/';
 export const TERMS_PATH = '/terms/';
+export const ABOUT_PATH = '/about/';
 
 export const hubPath = (slug) => `/dehumidifiers/${slug}/`;
 export const productPath = (slug) => `/product/${slug}/`;
