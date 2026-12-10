@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getModels, getModel, getUpdatedAt, gbp, SITE_URL } from '../../../lib/data';
 import { hubsOf, primaryHub, alternativesTo } from '../../../lib/catalogue';
-import { HUBS_PATH, CALCULATOR_PATH, AMAZON_RETAILER, showAmazon, goPath, GO_REL, productPath } from '../../../lib/urls';
+import { HUBS_PATH, CALCULATOR_PATH, DRYING_COST_PATH, AMAZON_RETAILER, showAmazon, goPath, GO_REL, productPath } from '../../../lib/urls';
 import { UNIT_RATE, AMAZON_TAG } from '../../../lib/config';
 import { specRows, specSummary, featureList, hasSpecs, plural, longDate, dayDate, penceAnHour, money } from '../../../lib/format';
 import { PriceChart } from '../../../components/price-chart';
@@ -187,6 +187,9 @@ export default function ProductPage({ params }) {
             <p className="running">
               Costs up to <strong className="tabular">{money(penceAnHour(watts, UNIT_RATE.pence))}</strong> an hour to run at {UNIT_RATE.pence}p per kWh.{' '}
               <Link href={`${CALCULATOR_PATH}?model=${m.slug}`}>Work out your running cost</Link>
+              {m.specs.features?.laundryMode === true && (
+                <> or <Link href={`${DRYING_COST_PATH}?model=${m.slug}`}>compare drying a load with a tumble dryer</Link></>
+              )}
             </p>
           )}
         </div>

@@ -12,15 +12,29 @@ export const GA_ID = (process.env.NEXT_PUBLIC_GA_ID || 'G-H8EMCDWJCJ').trim();
 // both empty, no script loads, no cookies are set and no banner shows.
 export const ANALYTICS_ON = Boolean(GTM_ID || GA_ID);
 
-// The calculator's default electricity price, in pence per kWh including VAT:
-// the Ofgem price cap's average unit rate for direct debit. Update it by hand
-// when the cap changes (every January, April, July and October), with the
-// dates it covers. Pages say which period the rate is for.
-export const UNIT_RATE = {
-  pence: 26.32,
-  from: '2026-10-01',
-  to: '2026-12-31',
-};
+// Ofgem's price cap, one entry per quarter: the average unit rates for
+// direct debit across England, Scotland and Wales, in pence per kWh, as
+// customers pay them. Gas includes 5% VAT. Electricity carries no VAT from
+// 1 October 2026 to 30 June 2027, so its figure has none. Source:
+// ofgem.gov.uk "Energy price cap unit rates and standing charges".
+// Ofgem announces each quarter's cap about five weeks ahead (late February,
+// May, August and November): add it here then. The site rebuilds daily, so
+// it moves to the new rates on the day they start.
+export const PRICE_CAPS = [
+  { from: '2026-10-01', to: '2026-12-31', electricity: 26.32, gas: 7.97 },
+  { from: '2027-01-01', to: '2027-03-31', electricity: 32.69, gas: 10.96 },
+];
+
+// The cap in force on the day of the build (UK time), or the latest one if
+// none covers it yet, so a missed update keeps the last known rates.
+const today = new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/London' });
+const CAP = PRICE_CAPS.find((c) => c.from <= today && today <= c.to)
+  || [...PRICE_CAPS].sort((a, b) => b.from.localeCompare(a.from))[0];
+
+// The calculators' default electricity and gas prices, with the dates they
+// cover. Pages say which period the rate is for.
+export const UNIT_RATE = { pence: CAP.electricity, from: CAP.from, to: CAP.to };
+export const GAS_RATE = { pence: CAP.gas, from: CAP.from, to: CAP.to };
 
 // Amazon Associates UK tracking ID, e.g. 'dehumidifinder-21'. Empty means no
 // Amazon links anywhere and no Associates statement: an untagged link earns

@@ -1,7 +1,7 @@
 ---
 title: Dehumidifier running costs explained
 description: What a dehumidifier costs to run an hour and a month at the current price cap, why desiccant models cost more, and how it compares with a tumble dryer.
-updated: 2026-12-04
+updated: 2026-12-10
 order: 3
 hubs: [compressor, desiccant, drying-clothes, bedroom]
 table: running-costs
@@ -39,7 +39,7 @@ Compressor models use far less power, so they cost less to run in a heated home.
 
 Drying a load of washing on an airer with a dehumidifier usually costs less than a tumble dryer. A 200 watt compressor model running for six hours uses 1.2 kWh, which costs {{kwh:1.2}}. The energy labels of most heat pump tumble dryers work out at around 1 to 2 kWh a cycle, and vented and condenser dryers at around 3 to 5 kWh, or {{kwh:3}} to {{kwh:5}} a load.
 
-The dehumidifier is slower, but it dries the room as well as the washing, so the water ends up in the tank rather than on your windows. See [dehumidifiers for drying clothes](/dehumidifiers/drying-clothes/).
+The dehumidifier is slower, but it dries the room as well as the washing, so the water ends up in the tank rather than on your windows. Our [clothes drying cost calculator](/clothes-drying-cost-calculator/) compares the two, and the radiators, for your own load and energy prices. See [dehumidifiers for drying clothes](/dehumidifiers/drying-clothes/).
 
 ## Leaving it on overnight
 

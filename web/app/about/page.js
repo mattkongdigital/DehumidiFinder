@@ -3,7 +3,7 @@ import { getModels, getUpdatedAt, SITE_URL } from '../../lib/data';
 import { getBrands, getRetailers } from '../../lib/catalogue';
 import {
   ABOUT_PATH, DISCLOSURE_PATH, PRIVACY_PATH, STORES_PATH, GUIDES_PATH, HUBS_PATH,
-  SIZE_FINDER_PATH, CALCULATOR_PATH,
+  SIZE_FINDER_PATH, CALCULATOR_PATH, DRYING_COST_PATH,
 } from '../../lib/urls';
 import { getGuides } from '../../lib/guides';
 import { AMAZON_TAG, SKIMLINKS_ID, CONTACT_EMAIL } from '../../lib/config';
@@ -107,8 +107,8 @@ export default function About() {
           <li>
             <strong>Free tools.</strong>{' '}
             {live
-              ? <>The <Link href={SIZE_FINDER_PATH}>size finder</Link> suggests the litres a day your space needs, and the <Link href={CALCULATOR_PATH}>running cost calculator</Link> works out what a model costs an hour, a day and a year at today’s energy price cap.</>
-              : <>A size finder suggests the litres a day your space needs, and a running cost calculator works out what a model costs to run at today’s energy price cap.</>}
+              ? <>The <Link href={SIZE_FINDER_PATH}>size finder</Link> suggests the litres a day your space needs, and the <Link href={CALCULATOR_PATH}>running cost calculator</Link> works out what a model costs an hour, a day and a year at today’s energy price cap. The <Link href={DRYING_COST_PATH}>clothes drying cost calculator</Link> sets a dehumidifier against a tumble dryer and the radiators.</>
+              : <>A size finder suggests the litres a day your space needs, and a running cost calculator works out what a model costs to run at today’s energy price cap. A clothes drying cost calculator sets a dehumidifier against a tumble dryer and the radiators.</>}
           </li>
           {guides.length > 0 && (
             <li>

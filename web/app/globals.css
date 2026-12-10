@@ -582,6 +582,26 @@ button.btn { font-family:var(--sans); cursor:pointer; }
 .calc-big span { color:var(--ink-muted); }
 @media (max-width:760px) { .calc { grid-template-columns:1fr; } }
 
+/* ---- Clothes drying costs ---- */
+.hub-tool { margin-top:var(--space-3); font-weight:600; }
+.calc-group { border:0; padding:0; margin:0; min-width:0; display:flex; flex-direction:column; gap:var(--space-4); }
+.calc-group legend { font:700 18px/26px var(--display); margin-bottom:var(--space-2); padding:0; }
+.calc-group + .calc-group { padding-top:var(--space-4); border-top:1px solid var(--line); }
+.drying-result { position:sticky; top:var(--space-4); }
+.drying-rows { list-style:none; margin:var(--space-4) 0 0; padding:0; display:flex; flex-direction:column; gap:var(--space-3); }
+.drying-rows li { padding:var(--space-3); border-radius:var(--radius-md); background:var(--surface); }
+.drying-rows li.is-own { box-shadow:inset 0 0 0 2px var(--brand); }
+.drying-row-head, .drying-row-foot { display:flex; justify-content:space-between; gap:var(--space-3); align-items:baseline; }
+.drying-row-head strong { font-size:15px; line-height:22px; }
+.drying-row-head > span { font:700 18px/24px var(--display); white-space:nowrap; }
+.drying-row-head > span .muted { font:400 13px var(--sans); }
+.drying-row-foot { font-size:13px; line-height:18px; }
+.drying-row-foot span:last-child { white-space:nowrap; }
+.drying-bar { height:8px; margin:6px 0; border-radius:4px; background:var(--line); overflow:hidden; }
+.drying-bar span { display:block; height:100%; border-radius:4px; background:var(--teal-600); }
+.drying-rows li.is-own .drying-bar span { background:var(--brand); }
+@media (max-width:760px) { .drying-result { position:static; } }
+
 /* ---- Size finder ---- */
 .finder { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:var(--space-8); align-items:start; }
 .finder-form { display:flex; flex-direction:column; gap:var(--space-6); }
