@@ -468,7 +468,7 @@ Files in `web/`:
   for Guides; shop cards and how prices get here for Stores. Below 940px
   wide the bar shows a Menu button instead: `mobile-menu.js` opens a native
   modal `<dialog>` from the right holding `MobileMenuSections` from
-  `mega-menu.js`, the four menus as collapsible sections), `site-footer.js` (columns for the problem, type and size hubs, Tools, Guides and About; on phones a
+  `mega-menu.js`, the four menus as collapsible sections), `site-footer.js` (the brand on its own row, then columns for the problem, type and size hubs, Tools, Guides and About in six equal tracks, three on tablets; on phones a
   two-column grid with taller links; it pads its foot by `--cookie-space`, which
   `cookie-consent.js` sets to the banner's height while the banner shows, so the
   last links scroll clear of it), `search-box.js`,
