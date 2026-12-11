@@ -85,7 +85,7 @@ export default function Home() {
 
       {useCases.length > 0 && (
         <section className="wrap section">
-          <p className="eyebrow">Start with the problem</p>
+          <p className="eyebrow">Shop dehumidifiers by problem</p>
           <h2>What’s going on at home?</h2>
           {tiles(useCases, true)}
         </section>
@@ -93,21 +93,21 @@ export default function Home() {
 
       {types.length > 0 && (
         <section className="wrap section">
-          <h2>Or shop by type</h2>
+          <h2>Or shop dehumidifiers by type</h2>
           {tiles(types)}
         </section>
       )}
 
       {sizes.length > 0 && (
         <section className="wrap section">
-          <h2>Or shop by size</h2>
+          <h2>Or shop dehumidifiers by size</h2>
           {tiles(sizes)}
         </section>
       )}
 
       {compared.length > 0 && (
         <section className="wrap section">
-          <h2>Compared at the most shops</h2>
+          <h2>Dehumidifiers compared at the most shops</h2>
           <div className="rows">
             {compared.map((m) => <ModelRow key={m.slug} model={m} />)}
           </div>
@@ -116,7 +116,7 @@ export default function Home() {
 
       {guides.length > 0 && (
         <section className="wrap section">
-          <h2>Guides</h2>
+          <h2>Dehumidifier buying guides</h2>
           <div className="tiles">
             {guides.map((g) => (
               <Link key={g.slug} href={g.path} className="tile tile-line">
@@ -130,7 +130,7 @@ export default function Home() {
 
       {brands.length > 0 && (
         <section className="wrap section">
-          <h2>Brands</h2>
+          <h2>Dehumidifier brands</h2>
           <div className="chips" style={{ marginTop: 0 }}>
             {brands.map((b) => <Link key={b.slug} href={b.path} className="chip">{b.name}</Link>)}
           </div>
