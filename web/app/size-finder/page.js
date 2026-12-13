@@ -49,7 +49,7 @@ export default function SizeFinderPage() {
           <div className="tiles">
             {sizes.map((h) => (
               <Link key={h.slug} href={h.path} className="tile">
-                <strong>{h.link}</strong>
+                <strong>{h.short}</strong>
                 <span>{HUB_COPY[h.slug].tagline}. {h.models.length} models.</span>
               </Link>
             ))}
