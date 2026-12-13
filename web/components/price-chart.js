@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 
-// The lowest in-stock price per day, as a step line (a price holds until it
+// The lowest price on offer per day (not out of stock), as a step line (a price holds until it
 // changes). Drawn on the server at a default width, then redrawn at the
 // container's width in the browser, where a crosshair snaps to the nearest
 // day on hover, touch or arrow keys. The table under it carries every value
@@ -78,7 +78,7 @@ export function PriceChart({ points }) {
         height={H}
         viewBox={`0 0 ${W} ${H}`}
         role="img"
-        aria-label={`Lowest in-stock price per day, from ${dayLabel(points[0].d, true)} to ${dayLabel(last.d, true)}. Use the arrow keys to read each day.`}
+        aria-label={`Lowest price on offer per day, from ${dayLabel(points[0].d, true)} to ${dayLabel(last.d, true)}. Use the arrow keys to read each day.`}
         tabIndex={0}
         onPointerMove={(e) => setActive(nearest(e.clientX))}
         onPointerDown={(e) => setActive(nearest(e.clientX))}

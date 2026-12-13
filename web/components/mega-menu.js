@@ -7,7 +7,7 @@ import {
 } from '../lib/urls';
 import { getGuides } from '../lib/guides';
 import { HUB_COPY } from '../lib/hub-copy';
-import { gbp, plural, longDate } from '../lib/format';
+import { gbp, plural, longDate, shopLine } from '../lib/format';
 
 // The mega menu panels, rendered on the server and opened by NavMenu
 // (components/nav-menu.js). Each links only to pages that exist.
@@ -136,7 +136,8 @@ export function GuidesPanel() {
   );
 }
 
-// Stores: a card for each shop (models listed, in stock, and how many it is
+// Stores: a card for each shop (models listed, in stock or stock not
+// confirmed, and how many it is
 // cheapest for), its own site linked as on the stores page, then how the
 // prices get here, in brief, with a link to the stores page.
 export function StoresPanel() {
@@ -158,7 +159,7 @@ export function StoresPanel() {
             return (
               <li key={s.slug} className="mega-card">
                 <strong>{s.name}</strong>
-                <span>{plural(s.models, 'model')} listed, {s.inStock} in stock</span>
+                <span>{shopLine(s)}</span>
                 {n > 0 && <span>Cheapest for {plural(n, 'model')}</span>}
                 <a href={s.home} rel="nofollow noopener" target="_blank">{s.home.replace(/^https?:\/\/(www\.)?/, '')}</a>
               </li>
@@ -169,7 +170,12 @@ export function StoresPanel() {
       <div className="mega-group mega-how">
         <p className="eyebrow">How prices get here</p>
         <ul>
-          <li>We read each shop’s own public catalogue once a day{updated ? `, last on ${longDate(updated)}` : ''}.</li>
+          <li>
+            {shops.some((s) => s.network === 'sovrn')
+              ? 'We check prices once a day, from each shop’s own catalogue or through the affiliate network Sovrn'
+              : 'We read each shop’s own public catalogue once a day'}
+            {updated ? `, last on ${longDate(updated)}` : ''}.
+          </li>
           <li>Listings are matched to a model by barcode or model code.</li>
           <li>Check the final price on the shop’s site before you buy.</li>
         </ul>
@@ -363,7 +369,7 @@ export function MobileMenuSections() {
               {shops.map((s) => (
                 <li key={s.slug} className="drawer-plain">
                   <strong>{s.name}</strong>
-                  <span>{plural(s.models, 'model')} listed, {s.inStock} in stock</span>
+                  <span>{shopLine(s)}</span>
                 </li>
               ))}
             </ul>

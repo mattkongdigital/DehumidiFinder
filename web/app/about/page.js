@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { getModels, getUpdatedAt, SITE_URL } from '../../lib/data';
-import { getBrands, getRetailers } from '../../lib/catalogue';
+import { getBrands, getRetailers, usesSovrn } from '../../lib/catalogue';
 import {
   ABOUT_PATH, DISCLOSURE_PATH, PRIVACY_PATH, STORES_PATH, GUIDES_PATH, HUBS_PATH,
   SIZE_FINDER_PATH, CALCULATOR_PATH, DRYING_COST_PATH,
@@ -28,6 +28,7 @@ export default function About() {
   const guides = getGuides();
   const updated = getUpdatedAt();
   const withMakerSpecs = models.filter((m) => m.specs?.source).length;
+  const sovrn = usesSovrn();
 
   const ld = {
     '@context': 'https://schema.org',
@@ -93,7 +94,7 @@ export default function About() {
         <h2>What you’ll find here</h2>
         <ul>
           <li>
-            <strong>Price comparison.</strong> Every model page lists the price at each store we compare, cheapest in stock first, with a price history once we’ve recorded enough days.
+            <strong>Price comparison.</strong> Every model page lists the price at each store we compare, cheapest first, with a price history once we’ve recorded enough days.
           </li>
           <li>
             <strong>Specs in one format.</strong> Extraction rate with its test conditions, tank size, noise, power, weight, room size and features such as laundry mode, a humidistat or continuous drainage.
@@ -122,10 +123,12 @@ export default function About() {
           {live
             ? <>We compare {plural(shops.length, 'UK retailer')} at the moment. </>
             : null}
-          Once a day we read each store’s own public product catalogue, keep the dehumidifiers, and leave out accessories, spare filters and refurbished, graded or ex-display units. Each listing is then matched to a model by its barcode, or by the model code in its title. If we can’t match a listing with confidence, it stays off the site rather than risk showing you the wrong machine.
+          Once a day we read each store’s own public product catalogue, keep the dehumidifiers, and leave out accessories, spare filters and refurbished, graded or ex-display units.
+          {sovrn ? ' Prices from some larger stores come instead through Sovrn, an affiliate network that collects them from each store’s product feed, and we look each model up there by its barcode.' : ''}
+          {' '}Each listing is then matched to a model by its barcode, or by the model code in its title. If we can’t match a listing with confidence, it stays off the site rather than risk showing you the wrong machine.
         </p>
         <p>
-          Prices on each model page are sorted cheapest in-stock first, whoever sells it. Out-of-stock listings sit at the bottom. Shops can change prices at any time, so always check the final price on their site before you buy.
+          Prices on each model page are sorted cheapest first, whoever sells it. Listings we know are out of stock sit at the bottom{sovrn ? ', and prices that come through Sovrn say “Stock not confirmed”, because Sovrn doesn’t tell us' : ''}. Shops can change prices at any time, so always check the final price on their site before you buy.
           {live && <> See <Link href={STORES_PATH}>every store we compare</Link>.</>}
         </p>
 
@@ -149,6 +152,7 @@ export default function About() {
         <p>
           DehumidiFinder is free to use and isn’t owned by, or affiliated with, any retailer or manufacturer. To pay for the site, some links to retailers may become affiliate links: if you follow one and buy something, the retailer may pay us a small commission, at no extra cost to you.
           {AMAZON_TAG ? ' As an Amazon Associate we earn from qualifying purchases.' : ''}
+          {sovrn ? ' Links to the stores whose prices come through Sovrn are Sovrn affiliate links.' : ''}
           {SKIMLINKS_ID ? ' We also use Skimlinks, which can turn a link to a retailer into an affiliate link where that retailer works with it.' : ''}
         </p>
         <p>

@@ -52,7 +52,7 @@ export default function Home() {
   // Models stocked at the most shops, where comparing saves the most legwork.
   const compared = models
     .filter((m) => m.best && m.offers.length > 1)
-    .sort((a, b) => b.offers.filter((o) => o.inStock).length - a.offers.filter((o) => o.inStock).length || byPrice(a, b))
+    .sort((a, b) => b.offers.filter((o) => o.inStock !== false).length - a.offers.filter((o) => o.inStock !== false).length || byPrice(a, b))
     .slice(0, 5);
 
   const tiles = (list, line = false) => (

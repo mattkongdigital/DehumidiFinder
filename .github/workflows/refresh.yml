@@ -57,6 +57,11 @@ jobs:
           # Fail rather than deploy a shrunken catalogue: 65 models had offers
           # when the shops went live (December 2026). Raise as it grows.
           DF_MIN_MODELS: '45'
+          # Sovrn Commerce (sources.config.js). The site key is a repository
+          # variable, the secret key a repository secret. With no site key the
+          # Sovrn source is skipped and the other shops still build.
+          SOVRN_SITE_KEY: ${{ vars.SOVRN_SITE_KEY }}
+          SOVRN_SECRET_KEY: ${{ secrets.SOVRN_SECRET_KEY }}
         run: node build-site-data.js
 
       # Handed to save-state, which commits it only once the deploy succeeds.

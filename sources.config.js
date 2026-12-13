@@ -66,4 +66,32 @@ export const SOURCES = [
     // dehumidifiers are all product_type "Dehumidifier"; nothing else uses it.
     keep: (p) => /^dehumidifiers?$/i.test((p.product_type || '').trim()),
   },
+  {
+    // Not one shop: UK retailers reached through Sovrn Commerce, an affiliate
+    // network, looked up by EAN (src/adapters/sovrn.js). Joined December 2026.
+    // Runs only when SOVRN_SITE_KEY is set (the workflow reads the repository
+    // variable of that name, and the secret SOVRN_SECRET_KEY); without it the
+    // build carries on with the other shops and says so.
+    retailer: 'Sovrn',
+    kind: 'sovrn',
+    approved: true,
+    requiresEnv: 'SOVRN_SITE_KEY',
+    // Sovrn's merchant name -> the name the site shows and the shop's home
+    // page (its offers' links are Sovrn redirects, so the stores page needs
+    // the real address from here). Only these merchants' results are used.
+    // Left out on purpose: Back Market (refurbished), Meaco and any other
+    // maker with an Awin programme (not until the owner approaches them).
+    merchants: {
+      'B&Q': { name: 'B&Q', home: 'https://www.diy.com' },
+      'Currys': { name: 'Currys', home: 'https://www.currys.co.uk' },
+      'Very': { name: 'Very', home: 'https://www.very.co.uk' },
+      'John Lewis & Partners': { name: 'John Lewis', home: 'https://www.johnlewis.com' },
+      'Hughes': { name: 'Hughes', home: 'https://www.hughes.co.uk' },
+      'Machine Mart': { name: 'Machine Mart', home: 'https://www.machinemart.co.uk' },
+      'Dunelm': { name: 'Dunelm', home: 'https://www.dunelm.com' },
+      'Argos': { name: 'Argos', home: 'https://www.argos.co.uk' },
+      'AO.com': { name: 'AO.com', home: 'https://ao.com' },
+      'Appliances Direct (BID)': { name: 'Appliances Direct', home: 'https://www.appliancesdirect.co.uk' },
+    },
+  },
 ];

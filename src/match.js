@@ -91,10 +91,28 @@ export function buildMatcher(models) {
       if (byCode.model && byCode.model !== m) {
         return { ...byCode, conflict: `EAN ${offer.barcode} is ${m.slug}, title says ${byCode.model.slug}` };
       }
+      // A title that names another capacity, but no model code, can't be
+      // trusted to be this model either. Sovrn gave John Lewis's "Arete One
+      // Dehumidifier & Air Purifier, 25L" under the 20L's EAN.
+      const wrongSize = sizeClash(m, offer.title);
+      if (!byCode.model && wrongSize) {
+        return { model: null, reason: `EAN ${offer.barcode} is ${m.slug}, but the title says ${wrongSize}` };
+      }
       return { model: m, via: 'ean' };
     }
     return byCode;
   };
+
+  // The litres a model's codes name as a word of their own ("arete one 20l",
+  // not "dd8l" or "dh10l"), against those in the title. Returns the title's
+  // figures when the model names one and the title names only others.
+  function sizeClash(m, title) {
+    const litres = (s) => normalise(s).split(' ').filter((w) => /^\d+(\.\d+)?l$/.test(w));
+    const own = new Set((m.codes || []).flatMap(litres));
+    if (!own.size) return null;
+    const said = litres(title);
+    return said.length && !said.some((w) => own.has(w)) ? said.join(', ') : null;
+  }
 
   function matchCode(offer) {
     const title = normalise(offer.title);

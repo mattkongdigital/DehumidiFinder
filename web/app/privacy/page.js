@@ -1,6 +1,7 @@
 import { ANALYTICS_ON, AMAZON_TAG, SKIMLINKS_ID } from '../../lib/config';
 import { PRIVACY_PATH, DISCLOSURE_PATH } from '../../lib/urls';
 import { LegalPage, Contact } from '../../components/legal';
+import { usesSovrn } from '../../lib/catalogue';
 import { CookieSettingsLink } from '../../components/cookie-consent';
 
 export const metadata = {
@@ -10,11 +11,12 @@ export const metadata = {
 };
 
 export default function Privacy() {
+  const sovrn = usesSovrn();
   return (
     <LegalPage
       title="Privacy and cookies"
       lead="We collect as little as we can. There are no accounts or forms, and we set no cookies unless you agree to them."
-      updated="2026-12-09"
+      updated="2026-12-13"
     >
       <h2>Who we are</h2>
       <p>
@@ -64,6 +66,12 @@ export default function Privacy() {
       <p>
         Once you follow a link to a retailer, its own privacy policy applies. If the link is an affiliate link (see <a href={DISCLOSURE_PATH}>how we make money</a>), the retailer, or the affiliate network it uses, may set a cookie on its own site to record that you came from us.
       </p>
+      {sovrn && (
+        <p>
+          Links to some stores go through Sovrn, an affiliate network, on their way to the store (they pass through redirect.viglink.com, Sovrn’s address for them). Following one sends Sovrn your IP address and the page you came from, so that a purchase can be credited to us, and Sovrn may set cookies to do this, under{' '}
+          <a href="https://www.sovrn.com/legal/privacy-policy/" rel="noopener" target="_blank">Sovrn’s privacy policy</a>. This only happens when you choose to follow a link to one of those stores. Sovrn tells us which links earned a commission, but never who bought anything.
+        </p>
+      )}
       {SKIMLINKS_ID && (
         <p>
           We use Skimlinks, an affiliate service, to turn some links to retailers into affiliate links. It loads only if you accept cookies in our banner, the same choice as analytics. It then loads from Skimlinks’ servers, which receive your IP address and the page you are on, and records when you follow a link to a shop so that a purchase can be credited to us. Skimlinks, and the retailers and networks it works with, may set cookies to do this, under{' '}
