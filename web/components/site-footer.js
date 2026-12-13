@@ -42,7 +42,7 @@ export function SiteFooter() {
         {sizes.length > 0 && (
           <nav className="foot-col" aria-label="By size">
             <strong>By size</strong>
-            {sizes.map((h) => <Link key={h.slug} href={h.path}>{h.short}</Link>)}
+            {sizes.map((h) => <Link key={h.slug} href={h.path}>{h.link}</Link>)}
           </nav>
         )}
         {hasModels && (

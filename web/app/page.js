@@ -59,7 +59,7 @@ export default function Home() {
     <div className="tiles">
       {list.map((h) => (
         <Link key={h.slug} href={h.path} className={`tile${line ? ' tile-line' : ''}`}>
-          <strong>{h.short}</strong>
+          <strong>{h.link || h.short}</strong>
           <span>{HUB_COPY[h.slug].tagline}</span>
         </Link>
       ))}

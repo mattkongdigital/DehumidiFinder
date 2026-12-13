@@ -29,13 +29,16 @@ export const USE_CASE_HUBS = {
 // maker gives, the figure shops sell it by), with `min` inclusive and `max`
 // exclusive (null means no top). Minis have their own hub and sit in none.
 // Pure data, so client code (the size finder) can read the bands too.
+// `short` names the band where the context already says dehumidifiers
+// (breadcrumbs, chips, the menu's compact size list); `link` is the fuller
+// anchor text for size tiles and the footer.
 export const SIZE_HUBS = {
-  'under-10l': { label: 'Dehumidifiers under 10 litres', short: 'Under 10 L', min: 0, max: 10 },
-  '10l': { label: '10 litre dehumidifiers', short: '10 L', min: 10, max: 12 },
-  '12l': { label: '12 litre dehumidifiers', short: '12 L', min: 12, max: 15 },
-  '15l-to-18l': { label: '15 to 18 litre dehumidifiers', short: '15 to 18 L', min: 15, max: 19 },
-  '20l': { label: '20 litre dehumidifiers', short: '20 L', min: 19, max: 25 },
-  '25l-plus': { label: '25 litre and larger dehumidifiers', short: '25 L and over', min: 25, max: null },
+  'under-10l': { label: 'Dehumidifiers under 10 litres', short: 'Under 10 L', link: 'Under 10 L dehumidifiers', min: 0, max: 10 },
+  '10l': { label: '10 litre dehumidifiers', short: '10 L', link: '10 L dehumidifiers', min: 10, max: 12 },
+  '12l': { label: '12 litre dehumidifiers', short: '12 L', link: '12 L dehumidifiers', min: 12, max: 15 },
+  '15l-to-18l': { label: '15 to 18 litre dehumidifiers', short: '15 to 18 L', link: '15 to 18 L dehumidifiers', min: 15, max: 19 },
+  '20l': { label: '20 litre dehumidifiers', short: '20 L', link: '20 L dehumidifiers', min: 19, max: 25 },
+  '25l-plus': { label: '25 litre and larger dehumidifiers', short: '25 L and over', link: '25 L and over dehumidifiers', min: 25, max: null },
 };
 
 // The size hub a headline capacity falls in, or null.

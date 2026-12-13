@@ -27,7 +27,7 @@ export default function AllDehumidifiers() {
     <div className="tiles">
       {list.map((h) => (
         <Link key={h.slug} href={h.path} className="tile">
-          <strong>{h.short}</strong>
+          <strong>{h.link || h.short}</strong>
           <span>{HUB_COPY[h.slug].tagline}. {h.models.length} models.</span>
         </Link>
       ))}
