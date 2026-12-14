@@ -115,14 +115,31 @@ export function getRetailers() {
   const by = new Map();
   for (const m of getModels()) {
     for (const o of m.offers) {
-      if (!by.has(o.retailerSlug)) by.set(o.retailerSlug, { slug: o.retailerSlug, name: o.retailer, models: 0, inStock: 0, home: new URL(o.url).origin });
+      // A network's offer links to its redirect, so it brings the shop's own
+      // home page as shopUrl.
+      if (!by.has(o.retailerSlug)) {
+        by.set(o.retailerSlug, {
+          slug: o.retailerSlug, name: o.retailer, models: 0, inStock: 0, unconfirmed: 0,
+          home: o.shopUrl || new URL(o.url).origin, network: o.network || null,
+        });
+      }
       const r = by.get(o.retailerSlug);
       r.models += 1;
-      if (o.inStock) r.inStock += 1;
+      if (o.inStock === true) r.inStock += 1;
+      if (o.inStock == null) r.unconfirmed += 1;
     }
   }
   return [...by.values()].sort((a, b) => a.name.localeCompare(b.name));
 }
+
+// Whether any price in this build came through Sovrn, for the pages that
+// say how prices are collected and how we're paid.
+export function usesSovrn() {
+  return getModels().some((m) => m.offers.some((o) => o.network === 'sovrn'));
+}
+
+// A model with at least one offer confirmed in stock.
+export const confirmedInStock = (m) => m.offers.some((o) => o.inStock === true);
 
 // Other models worth a look: from the same primary hub, nearest in capacity.
 export function alternativesTo(model, n = 3) {
@@ -152,6 +169,7 @@ export function leanModel(m) {
     image: m.image,
     specs: m.specs ? specs : null,
     best: m.best,
+    inStock: confirmedInStock(m),
     shops: m.offers.length,
     lowestSince: m.history?.lowestSince || null,
   };

@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { AMAZON_TAG, SKIMLINKS_ID } from '../../lib/config';
 import { DISCLOSURE_PATH, STORES_PATH } from '../../lib/urls';
 import { getModels } from '../../lib/data';
+import { usesSovrn } from '../../lib/catalogue';
 import { LegalPage, Contact } from '../../components/legal';
 
 export const metadata = {
@@ -12,16 +13,23 @@ export const metadata = {
 
 export default function Disclosure() {
   const live = getModels().length > 0;
+  const sovrn = usesSovrn();
+  const payers = [AMAZON_TAG && 'Amazon', sovrn && 'the stores whose prices come through Sovrn'].filter(Boolean);
   return (
     <LegalPage
       title="How we make money"
       lead="DehumidiFinder is free to use. Some links to retailers may earn us a commission. Here’s how that works, and what it never changes."
-      updated="2026-12-09"
+      updated="2026-12-13"
     >
       <h2>Affiliate links</h2>
       <p>
         When a retailer runs an affiliate programme and accepts us into it, our links to that retailer become affiliate links. If you follow one and buy something, the retailer may pay us a small commission. You pay the same price either way.
       </p>
+      {sovrn ? (
+        <p>
+          Prices from some stores, marked on our <Link href={STORES_PATH}>stores page</Link>, come through Sovrn, an affiliate network. Our links to those stores are Sovrn affiliate links: if you buy through one, the store pays Sovrn a commission and Sovrn shares it with us.
+        </p>
+      ) : null}
       {SKIMLINKS_ID ? (
         <p>
           We also use Skimlinks, a service that can turn a link to a retailer into an affiliate link when that retailer works with it. Skimlinks then shares any commission with us.
@@ -33,15 +41,15 @@ export default function Disclosure() {
         </p>
       ) : null}
       <p>
-        {AMAZON_TAG
-          ? 'Apart from Amazon, none of the retailers we list pays us yet. '
+        {payers.length
+          ? `Apart from ${payers.join(' and ')}, none of the retailers we list pays us yet. `
           : 'At the moment, none of the retailers we list pays us. '}
         If a retailer asks us to stop listing it, we will, and we’ll update this page as any of this changes.
       </p>
 
       <h2>What payment never changes</h2>
       <ul>
-        <li>The order of prices. On every product page the cheapest in-stock price comes first, whoever sells it, and whether or not that retailer pays us.</li>
+        <li>The order of prices. On every product page the cheapest price comes first (leaving aside any we know are out of stock), whoever sells it, and whether or not that retailer pays us.</li>
         <li>Which models we list. A model is listed because a retailer we compare sells it, not because anyone paid for it.</li>
         <li>The specs. They come from each maker’s own spec sheet or manual, or, where we can’t read that yet, from a retailer’s own product listing, which the product page names. No one pays to change them.</li>
       </ul>

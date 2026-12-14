@@ -31,6 +31,7 @@ Two halves share one repo:
 | Site | Next.js 14, static export, React 18 |
 | Data store | JSON files in the repo; state and price history on the `catalogue-state` branch |
 | Launch data | Shopify `/products.json` adapter: Aircare Appliances, Atlantic Electrics, Stuart Westmoreland, Fyfe & McGrouther |
+| Network data | Sovrn Commerce Price Comparisons API, by EAN: B&Q, Currys, John Lewis and other big shops (December 2026) |
 | Later data | Awin product feed adapter, Amazon links |
 | Matching | Hand-curated `data/models.json`, keyed on EAN then the model code in the title; never SKU |
 | Specs | Hand-curated `data/specs.json` |
@@ -69,6 +70,8 @@ Environment variables the pipeline reads:
 | `DF_MIN_MODELS` | Floor on models with offers below which the build fails (default 0; the workflow sets 45, against 65 at launch; raise it as the catalogue grows) |
 | `DF_ALLOW_EMPTY_SHOPS` | Comma-separated retailer names allowed to contribute nothing, for a shop on its way out of `SOURCES` |
 | `DF_STATE_DIR` | Where the state branch is checked out (default `./state`) |
+| `SOVRN_SITE_KEY` | Sovrn's site key (`22e90613…`, public: it is in Sovrn's link script). Unset, the Sovrn source is skipped and the other shops still build. The workflow reads the repository variable of that name |
+| `SOVRN_SECRET_KEY` | Sovrn's secret key, sent as `authorization: secret <key>`. The workflow reads the repository secret of that name. In a Claude Code cloud session leave it unset: the "dehumidifinder" environment holds it as a network secret for `comparisons.sovrn.com`, and the proxy replaces the placeholder the adapter sends |
 | `NEXT_PUBLIC_GTM_ID` | Overrides `GTM_ID` in `web/lib/config.js` at build time (empty turns GTM off) |
 | `NEXT_PUBLIC_GA_ID` | Overrides `GA_ID` in `web/lib/config.js` at build time |
 | `NEXT_PUBLIC_SITE_URL` | Overrides the canonical origin (default `https://dehumidifinder.co.uk`) |
@@ -118,8 +121,10 @@ Pages must be set to Settings → Pages → Source → **GitHub Actions**, with 
 custom domain `dehumidifinder.co.uk` and Enforce HTTPS on once the certificate
 issues.
 
-Secrets: none at launch. `AWIN_FEED_URL` (it contains the API key) and any
-Amazon credentials go in GitHub Actions secrets, never in the repo.
+Secrets: `SOVRN_SECRET_KEY` (Settings → Secrets and variables → Actions →
+Secrets), with `SOVRN_SITE_KEY` beside it under Variables. `AWIN_FEED_URL`
+(it contains the API key) and any Amazon credentials go in GitHub Actions
+secrets too, never in the repo.
 
 ## Data pipeline
 
@@ -133,6 +138,11 @@ hand-written specs, and written to `site.json` at build time.
    - `src/adapters/woocommerce.js` reshapes a WooCommerce Store API pull into
      Shopify's product shape, so a WooCommerce shop needs only a config entry
      (with its dehumidifier `category`).
+   - `src/adapters/sovrn.js` is not one shop but many: it looks up every EAN
+     in `models.json` on Sovrn Commerce's Price Comparisons API (UK market
+     `gbp_en`) and keeps results from the merchants in its source's
+     `merchants` allowlist, each offer under the merchant's own name. See
+     "Sovrn" below.
    - Later: `src/adapters/awin.js` reads an Awin Create-a-Feed CSV and outputs
      the same offer shape; Amazon links via Associates.
 2. **Bulk pull** (`fetchAllProducts()` in `src/adapters/shopify.js`): every
@@ -151,7 +161,10 @@ hand-written specs, and written to `site.json` at build time.
 5. **Offer shape** (`productsToOffers()` in `src/adapters/shopify.js`):
    `retailer`, `retailerSku`, `title`, `listing`, `vendor`, `barcode`, `price`,
    `inStock`, `url`, `productType`, `tags`, `image`. Every adapter outputs
-   exactly this, so nothing downstream knows where an offer came from.
+   exactly this, so nothing downstream knows where an offer came from. Two
+   exceptions from a network: `inStock` may be `null` (not confirmed), and
+   the offer adds `shopUrl` (the shop's home page, since `url` is the
+   network's redirect) and `network` (`'sovrn'`).
 6. **Match** (`src/match.js`, `data/models.json`): see "Matching" below.
    Unmatched offers go to `data/review.json` (gitignored) and never reach a
    page.
@@ -254,6 +267,46 @@ With no shop approved, the deployed `site.json` is empty and the site falls
 back to the holding page. The stores page and `/disclosure/` say a store can
 ask to be taken off, not that each listed with permission.
 
+### Sovrn
+
+Joined December 2026 (account approved, API answering). One entry in
+`SOURCES` (`kind: 'sovrn'`, `requiresEnv: 'SOVRN_SITE_KEY'`) whose
+`merchants` map is the allowlist: Sovrn's merchant name to the name shown and
+the shop's home page. At its first build: 42 EANs looked up, 53 offers from
+B&Q (25), Currys (12), Very, Machine Mart, Hughes, John Lewis (3 each), Dunelm
+(2), Argos and AO.com (1 each), for 32 models; models at two or more shops
+went from 13 to 34.
+
+- **EAN lookups only.** Keyword search returns unrelated products
+  (cosmetics, golf, cycling), so a model with no EAN gets no Sovrn offer.
+  Adding EANs to `models.json` is the way to grow its coverage.
+- **No stock.** The API has no availability field and Sovrn's docs don't say
+  results are in stock only, so every offer has `inStock: null`. Offers rank
+  with the in-stock ones by price (a confirmed one first on a tie), can be
+  the best price (`best.stockConfirmed: false`), and pages label them "Stock
+  not confirmed". The "In stock" filter counts confirmed stock only. The
+  Product Data API does report stock, but takes the shop's own URL, which
+  the response only gives encoded inside the tracked `deeplink`.
+- **Never request a `deeplink`** from a build or a test: it is Sovrn's
+  click redirect, and following it records a click.
+- **Left out on purpose:** Back Market (refurbished), and Meaco, Duux, DLUX
+  or Air Con Centre as merchants (the Awin rule under "Specs"). A new
+  merchant shows in the log as "results from merchants not in its list";
+  add it to `merchants` once it is a real UK dehumidifier shop.
+- Sovrn's results by EAN sometimes include a neighbouring size, so the
+  matcher's title rules matter here (see "Matching"), and a price guard in
+  `build-site-data.js` sends any offer under £30, or under half the median
+  of three or more other offers for the model, to `review.json` (John Lewis
+  came back once at £8).
+- A bad or missing secret key answers HTTP 500 "authorization error", which
+  stops the build by name. Rate limit 100 requests a second; the adapter
+  waits 120 ms between lookups and caches the raw results for three hours in
+  `data/products/sovrn.json`.
+- Terms: Sovrn's publisher code of conduct defers price and image display to
+  each merchant's terms, and bans diverting other affiliates' commission.
+  Skimlinks stays as the only script on the page; Sovrn links are built on
+  the server.
+
 At the first full build (December 2026): Aircare 93 dehumidifiers, Atlantic 3,
 Stuart Westmoreland 23. Aircare's other "Dehumidifier" types include trade
 kit (LGR, swimming pool, industrial desiccant) that passes the filter but is
@@ -281,6 +334,10 @@ list) and `codes` (the model code as titles spell it, e.g. `dd1 classic mk6`,
    MK3's EAN, its DD3 Simple the DD3 Slimline's, and three unrelated EcoAir
    products share …001321), so the offer goes to the model the title names,
    and the clash is listed under `conflicts` in `review.json`.
+4. **A title naming another capacity blocks an EAN** when the model's code
+   names litres as a word of its own (`arete one 20l`) and the title names
+   only other figures (Sovrn gave John Lewis's "Arete One … 25L" under the
+   20L's EAN). The offer goes to review.
 
 Rules for keeping `models.json` honest:
 
@@ -309,7 +366,10 @@ catalogue while every page still rendered:
 - **Whole catalogue:** fewer than `DF_MIN_MODELS` models with offers fails the
   build. Raise the floor as the catalogue grows.
 - A shop answering in another currency stops the build rather than mispricing
-  (`country=GB` on Shopify pulls; the WooCommerce adapter checks `GBP`).
+  (`country=GB` on Shopify pulls; the WooCommerce adapter checks `GBP`; the
+  Sovrn adapter checks each allowlisted merchant's `currency`).
+- **Prices that can't be right** (under £30, or under half the median of
+  three or more other offers for the model) go to review, not the page.
 
 ### State branch
 
@@ -389,7 +449,8 @@ Taxonomy rules:
   (`goPath()`, `GO_REL`); `/go/` is disallowed in `web/app/robots.js`.
 - **Product schema:** Product with brand, gtin and an AggregateOffer
   (lowPrice, highPrice, offerCount, GBP) that matches the visible price
-  table.
+  table: every offer with a link (in stock or stock not confirmed), with
+  `availability: InStock` only when all of them are confirmed.
 
 Rules carried over from Filmproof:
 
@@ -595,7 +656,7 @@ One step per Claude Code session.
 
 Decided in step 4: product pages list out-of-stock offers after the in-stock
 ones, greyed and with no link, and the Product schema prices only in-stock
-ones. Use cases come from specs (`USE_CASE_RULES` in `web/lib/catalogue.js`):
+ones (since Sovrn, offers whose stock isn't confirmed count with them). Use cases come from specs (`USE_CASE_RULES` in `web/lib/catalogue.js`):
 laundry mode puts a model in drying clothes; a humidistat or 10 L a day or
 more in mould and condensation (not minis); 40 dB or quieter in bedroom;
 desiccant or mini in caravan and boat. A model with no specs yet is in no hub.

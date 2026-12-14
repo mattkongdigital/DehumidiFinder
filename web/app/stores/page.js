@@ -2,7 +2,7 @@ import { notFound } from 'next/navigation';
 import { getUpdatedAt } from '../../lib/data';
 import { getRetailers } from '../../lib/catalogue';
 import { STORES_PATH } from '../../lib/urls';
-import { plural, longDate } from '../../lib/format';
+import { plural, longDate, shopLine } from '../../lib/format';
 import { Breadcrumbs } from '../../components/breadcrumbs';
 
 export const metadata = {
@@ -11,10 +11,14 @@ export const metadata = {
   alternates: { canonical: STORES_PATH },
 };
 
+const listWords = (w) => (w.length < 2 ? w.join('') : `${w.slice(0, -1).join(', ')} and ${w[w.length - 1]}`);
+
 export default function Stores() {
   const shops = getRetailers();
   if (!shops.length) notFound();
   const updated = getUpdatedAt();
+  const viaSovrn = shops.filter((s) => s.network === 'sovrn').map((s) => s.name);
+  const direct = shops.length - viaSovrn.length;
 
   return (
     <>
@@ -33,7 +37,8 @@ export default function Stores() {
           {shops.map((s) => (
             <div key={s.slug} className="store">
               <h3>{s.name}</h3>
-              <p className="small muted">{plural(s.models, 'model')} listed, {s.inStock} in stock</p>
+              <p className="small muted">{shopLine(s)}</p>
+              {s.network === 'sovrn' && <p className="small muted">Prices through Sovrn</p>}
               <p className="small" style={{ marginTop: 'var(--space-2)' }}>
                 <a href={s.home} rel="nofollow noopener" target="_blank">{s.home.replace(/^https?:\/\//, '')}</a>
               </p>
@@ -45,10 +50,17 @@ export default function Stores() {
       <section className="wrap section prose">
         <h2>How prices get here</h2>
         <ul>
-          <li>We read each store’s own public product catalogue once a day{updated ? `. The last check was on ${longDate(updated)}` : ''}.</li>
+          {viaSovrn.length > 0 ? (
+            <>
+              {direct > 0 && <li>We read {direct === 1 ? 'one store’s' : 'some stores’'} own public product catalogue once a day{updated ? `. The last check was on ${longDate(updated)}` : ''}.</li>}
+              <li>Prices from {listWords(viaSovrn)} come through Sovrn, an affiliate network that collects them from each store’s product feed. We fetch them once a day too, by each model’s barcode. Sovrn doesn’t tell us whether a store has a model in stock, so those prices say “Stock not confirmed”.</li>
+            </>
+          ) : (
+            <li>We read each store’s own public product catalogue once a day{updated ? `. The last check was on ${longDate(updated)}` : ''}.</li>
+          )}
           <li>A store that would rather not be listed can ask us, and we’ll take it off the site.</li>
           <li>Each listing is matched to a model by its barcode, or by the model code in its title. Listings we can’t match with confidence are left out.</li>
-          <li>On each product page the cheapest in-stock price comes first, then the other stores in price order. Out-of-stock listings come last.</li>
+          <li>On each product page the cheapest price comes first, then the other stores in price order. Listings we know are out of stock come last.</li>
           <li>Specs come from the maker’s own spec sheet where we can read it. Where we can’t yet, we take them from a store’s own listing and say so on the product page.</li>
           <li>Stores can change prices at any time, so check the final price on their site before you buy.</li>
         </ul>

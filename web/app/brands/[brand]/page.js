@@ -26,7 +26,7 @@ export default function BrandPage({ params }) {
   const b = getBrand(params.brand);
   if (!b) notFound();
   const shops = new Set(b.models.flatMap((m) => m.offers.map((o) => o.retailer)));
-  const inStock = b.models.filter((m) => m.best).length;
+  const priced = b.models.filter((m) => m.best).length;
 
   return (
     <>
@@ -43,8 +43,8 @@ export default function BrandPage({ params }) {
 
       <section className="wrap section">
         <div className="list-head">
-          <span><strong>{b.models.length}</strong> models, {inStock} in stock</span>
-          <span>Cheapest in stock first</span>
+          <span><strong>{b.models.length}</strong> models, {priced} with a price</span>
+          <span>Cheapest first</span>
         </div>
         <div className="rows">
           {b.models.map((m) => <ModelRow key={m.slug} model={m} />)}

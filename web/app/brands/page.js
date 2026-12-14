@@ -32,7 +32,7 @@ export default function Brands() {
           {brands.map((b) => (
             <Link key={b.slug} href={b.path} className="tile tile-line">
               <strong>{b.name}</strong>
-              <span>{plural(b.models.length, 'model')}, {b.models.filter((m) => m.best).length} in stock</span>
+              <span>{plural(b.models.length, 'model')}, {b.models.filter((m) => m.best).length} with a price</span>
             </Link>
           ))}
         </div>

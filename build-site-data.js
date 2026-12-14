@@ -16,6 +16,7 @@ import { join } from 'node:path';
 import { SOURCES } from './sources.config.js';
 import { fetchAllProducts, productsToOffers } from './src/adapters/shopify.js';
 import { fetchAllProducts as fetchWooProducts } from './src/adapters/woocommerce.js';
+import { fetchSovrnOffers } from './src/adapters/sovrn.js';
 import { loadProducts, saveProducts } from './src/product-cache.js';
 import { addBarcodes } from './src/barcodes.js';
 import { keepProduct } from './src/filter.js';
@@ -59,8 +60,31 @@ const fetchProducts = (src) => (src.kind === 'woocommerce'
 
 // Returns { offers, live }. `live` is true only when the offers came from a
 // live fetch just now.
-async function resolveOffers(src) {
+async function resolveOffers(src, catalogue) {
   try {
+    if (src.kind === 'sovrn') {
+      if (OFFLINE) return { offers: [], live: false, products: 0 };
+      // Fatal on failure, unlike a shop's live fetch: Sovrn has no sample to
+      // fall back on, and the per-shop guard would stop the build anyway.
+      const cached = loadProducts(src.retailer);
+      const r = await fetchSovrnOffers(catalogue, {
+        siteKey: process.env.SOVRN_SITE_KEY,
+        secretKey: process.env.SOVRN_SECRET_KEY,
+        merchants: src.merchants,
+        cached,
+      });
+      saveProducts(src.retailer, r.raw);
+      const byShop = {};
+      for (const o of r.offers) byShop[o.retailer] = (byShop[o.retailer] || 0) + 1;
+      const heldOut = Object.values(r.held).reduce((a, b) => a + b, 0);
+      console.log(
+        `  ${src.retailer}: live${r.lookups ? '' : ' (cached pull)'}, ${Object.keys(r.raw).length} EANs looked up, ` +
+        `${r.offers.length} offers from ${Object.keys(byShop).length} merchants` +
+        (heldOut ? `, ${heldOut} results from merchants not in its list left out` : '')
+      );
+      for (const [shop, n] of Object.entries(byShop).sort((a, b) => b[1] - a[1])) console.log(`    ${shop}: ${n}`);
+      return { offers: r.offers, live: true, products: r.offers.length };
+    }
     if (src.kind === 'shopify' || src.kind === 'woocommerce') {
       if (!OFFLINE && src.baseUrl) {
         try {
@@ -93,14 +117,35 @@ async function resolveOffers(src) {
     console.warn(`  ${src.retailer}: no adapter for kind "${src.kind}"; skipping`);
     return { offers: [], live: false, products: 0 };
   } catch (e) {
+    if (src.kind === 'sovrn') throw e;
     console.warn(`  ${src.retailer}: source error (${e.message}); skipping`);
     return { offers: [], live: false, products: 0 };
   }
 }
 
-// In stock first, each half cheapest first. The best price is the first
-// in-stock offer; a model with nothing in stock has no best price.
-const rankOffers = (a, b) => (b.inStock - a.inStock) || (a.price - b.price);
+// An offer's stock is true, false, or null when the source doesn't say
+// (every Sovrn offer). Unconfirmed offers count as available: they rank with
+// the in-stock ones, cheapest first (a confirmed one first on a tie), and can
+// be the best price, which then carries stockConfirmed: false so pages can
+// say so. Out-of-stock offers come last, and a model with nothing available
+// has no best price.
+const available = (o) => o.inStock !== false;
+const rankOffers = (a, b) =>
+  (available(b) - available(a)) || (a.price - b.price) || ((b.inStock === true) - (a.inStock === true));
+
+// Prices that can't be right. Sovrn once gave a £299.99 John Lewis listing as
+// £8. An offer under the floor, or under half the median of at least three
+// other offers for the same model, goes to review instead of the page. No
+// domestic dehumidifier we list sells for under £30 (the cheapest was £64.96
+// when this was written).
+const PRICE_FLOOR = 30;
+function implausiblePrice(o, all) {
+  if (o.price < PRICE_FLOOR) return `price £${o.price} is under £${PRICE_FLOOR}`;
+  const others = all.filter((x) => x !== o).map((x) => x.price).sort((a, b) => a - b);
+  if (others.length < 3) return null;
+  const median = others[Math.floor(others.length / 2)];
+  return o.price < median / 2 ? `price £${o.price} is under half the median of other offers (£${median})` : null;
+}
 
 // One offer per shop per model. A shop that lists a model twice (Aircare does)
 // or once per colour keeps its cheapest in-stock listing.
@@ -118,13 +163,21 @@ async function run() {
     (held ? ` (${held} not yet approved, left out: DF_APPROVED_ONLY)` : '') + '...'
   );
 
+  const catalogue = readJson('./data/models.json', []);
   const offers = [];
   const empty = [];
   const perShop = [];
   for (const src of sources) {
-    const { offers: srcOffers, products } = await resolveOffers(src);
+    if (src.requiresEnv && !process.env[src.requiresEnv]) {
+      console.log(`  ${src.retailer}: skipped, ${src.requiresEnv} is not set`);
+      continue;
+    }
+    const { offers: srcOffers, products } = await resolveOffers(src, catalogue);
     offers.push(...srcOffers);
-    perShop.push({ retailer: src.retailer, approved: !!src.approved, products, offers: srcOffers.length });
+    // A network's offers carry their merchant's name, so it is counted by the
+    // names it brought in.
+    const names = new Set(srcOffers.map((o) => o.retailer).concat(src.retailer));
+    perShop.push({ retailer: src.retailer, names, approved: !!src.approved, products, offers: srcOffers.length });
     if (srcOffers.length === 0 && !MAY_BE_EMPTY.has(src.retailer)) empty.push(src.retailer);
   }
 
@@ -141,7 +194,6 @@ async function run() {
   }
 
   // --- match ----------------------------------------------------------------
-  const catalogue = readJson('./data/models.json', []);
   const specs = readJson('./data/specs.json', { models: {} }).models || {};
   const match = buildMatcher(catalogue);
 
@@ -162,10 +214,22 @@ async function run() {
     }
   }
 
+  // Drop prices that can't be right, before choosing one offer per shop.
+  for (const [slug, mo] of matched) {
+    const bad = mo.map((o) => [o, implausiblePrice(o, mo)]).filter(([, why]) => why);
+    for (const [o, why] of bad) {
+      review.push({
+        retailer: o.retailer, title: o.title, vendor: o.vendor, barcode: o.barcode,
+        price: o.price, inStock: o.inStock, productType: o.productType, url: o.url, reason: `${slug}: ${why}`,
+      });
+    }
+    if (bad.length) matched.set(slug, mo.filter((o) => !bad.some(([b]) => b === o)));
+  }
+
   const models = [];
   for (const m of catalogue) {
     const mo = matched.get(m.slug);
-    if (!mo) continue;
+    if (!mo?.length) continue;
     const ranked = onePerShop(mo).map((o) => ({
       retailer: o.retailer,
       retailerSlug: slugify(o.retailer),
@@ -173,11 +237,14 @@ async function run() {
       price: o.price,
       inStock: o.inStock,
       url: o.url,
+      // The shop's home page, where the offer's url is a network's redirect.
+      ...(o.shopUrl ? { shopUrl: o.shopUrl } : {}),
+      ...(o.network ? { network: o.network } : {}),
       barcode: o.barcode,
       image: o.image,
       matchedVia: o.matchedVia,
     }));
-    const inStock = ranked.filter((o) => o.inStock);
+    const inStock = ranked.filter(available);
     models.push({
       slug: m.slug,
       path: `/product/${m.slug}/`,
@@ -191,7 +258,7 @@ async function run() {
       image: ranked.find((o) => o.image)?.image || null,
       specs: specs[m.slug] || null,
       offers: ranked,
-      best: inStock[0] ? { price: inStock[0].price, retailer: inStock[0].retailer } : null,
+      best: inStock[0] ? { price: inStock[0].price, retailer: inStock[0].retailer, stockConfirmed: inStock[0].inStock === true } : null,
       priceRange: inStock.length ? { low: inStock[0].price, high: inStock[inStock.length - 1].price } : null,
     });
   }
@@ -236,14 +303,14 @@ async function run() {
   // --- report ---------------------------------------------------------------
   console.log('\nPer shop:');
   for (const s of perShop) {
-    const n = models.filter((m) => m.offers.some((o) => o.retailer === s.retailer)).length;
-    const unmatched = review.filter((r) => r.retailer === s.retailer).length;
+    const n = models.filter((m) => m.offers.some((o) => s.names.has(o.retailer))).length;
+    const unmatched = review.filter((r) => s.names.has(r.retailer)).length;
     console.log(`  ${s.retailer}${s.approved ? '' : ' (not approved)'}: ${s.products} dehumidifiers, ` +
       `${s.offers} offers, ${n} models matched, ${unmatched} offers to review`);
   }
   const multi = models.filter((m) => m.offers.length >= 2);
   console.log(`\nModels at two or more shops: ${multi.length}`);
-  for (const m of multi) console.log(`  ${m.display}: ${m.offers.map((o) => `${o.retailer} £${o.price.toFixed(2)}${o.inStock ? '' : ' (out)'}`).join(', ')}`);
+  for (const m of multi) console.log(`  ${m.display}: ${m.offers.map((o) => `${o.retailer} £${o.price.toFixed(2)}${o.inStock === false ? ' (out)' : o.inStock == null ? ' (?)' : ''}`).join(', ')}`);
   if (conflicts.length) {
     console.log(`\nEAN conflicts, matched on the title instead: ${conflicts.length}`);
     for (const c of conflicts) console.log(`  ${c.retailer}: ${c.title} (${c.conflict})`);

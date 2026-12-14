@@ -61,7 +61,9 @@ const tests = {
   min: (m, v) => { const l = maxLitres(m.specs); return l == null ? null : l >= v; },
   feature: (m, k) => { const x = m.specs?.features?.[FEATURES[k].key]; return x == null ? null : x === true; },
   quiet: (m) => (m.specs?.noiseDb == null ? null : m.specs.noiseDb <= QUIET_DB),
-  stock: (m) => Boolean(m.best),
+  // Confirmed in stock: a model whose only prices come without stock (through
+  // Sovrn) doesn't pass.
+  stock: (m) => m.inStock === true,
 };
 
 function check(m, s) {

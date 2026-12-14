@@ -4,7 +4,7 @@ import { getModels, getModel, getUpdatedAt, gbp, SITE_URL } from '../../../lib/d
 import { hubsOf, primaryHub, alternativesTo } from '../../../lib/catalogue';
 import { HUBS_PATH, CALCULATOR_PATH, DRYING_COST_PATH, AMAZON_RETAILER, showAmazon, goPath, GO_REL, productPath } from '../../../lib/urls';
 import { UNIT_RATE, AMAZON_TAG } from '../../../lib/config';
-import { specRows, specSummary, featureList, hasSpecs, plural, longDate, dayDate, penceAnHour, money } from '../../../lib/format';
+import { specRows, specSummary, featureList, hasSpecs, plural, longDate, dayDate, penceAnHour, money, available, stockNote } from '../../../lib/format';
 import { PriceChart } from '../../../components/price-chart';
 import { Breadcrumbs } from '../../../components/breadcrumbs';
 import { ProductImage } from '../../../components/product-image';
@@ -31,7 +31,7 @@ export function generateMetadata({ params }) {
 }
 
 function productSchema(m) {
-  const inStock = m.offers.filter((o) => o.inStock);
+  const inStock = m.offers.filter(available);
   const ld = {
     '@context': 'https://schema.org',
     '@type': 'Product',
@@ -41,7 +41,9 @@ function productSchema(m) {
   };
   if (m.image) ld.image = m.image;
   if (m.eans?.length) ld.gtin13 = m.eans[0];
-  // Matches the price table: in-stock offers set the range.
+  // Matches the price table: the offers with a link (in stock, or stock not
+  // confirmed) set the range. InStock only when every one of them is
+  // confirmed.
   if (inStock.length) {
     ld.offers = {
       '@type': 'AggregateOffer',
@@ -49,8 +51,8 @@ function productSchema(m) {
       lowPrice: inStock[0].price.toFixed(2),
       highPrice: inStock[inStock.length - 1].price.toFixed(2),
       offerCount: inStock.length,
-      availability: 'https://schema.org/InStock',
     };
+    if (inStock.every((o) => o.inStock === true)) ld.offers.availability = 'https://schema.org/InStock';
   }
   return ld;
 }
@@ -114,7 +116,8 @@ export default function ProductPage({ params }) {
   // The chart needs a week of prices to say anything.
   const chartable = hist && hist.points.length >= 7;
   const watts = m.specs?.powerWatts;
-  const bestOffer = m.best && m.offers.find((o) => o.inStock && o.retailer === m.best.retailer && o.price === m.best.price);
+  const bestOffer = m.best && m.offers.find((o) => available(o) && o.retailer === m.best.retailer && o.price === m.best.price);
+  const unconfirmed = m.offers.some((o) => o.inStock == null);
   const crumbs = [
     { name: 'Home', href: '/' },
     { name: 'Dehumidifiers', href: HUBS_PATH },
@@ -152,16 +155,16 @@ export default function ProductPage({ params }) {
               {updated && <span className="small muted">Prices checked {longDate(updated)}</span>}
             </div>
             {m.offers.map((o) => {
-              const best = m.best && o.inStock && o.retailer === m.best.retailer && o.price === m.best.price;
+              const best = m.best && available(o) && o.retailer === m.best.retailer && o.price === m.best.price;
               return (
-                <div key={o.retailerSlug} className={`offer${best ? ' offer-best' : ''}${o.inStock ? '' : ' offer-out'}`}>
+                <div key={o.retailerSlug} className={`offer${best ? ' offer-best' : ''}${available(o) ? '' : ' offer-out'}`}>
                   <div className="offer-shop">
                     <strong>{o.retailer}</strong>{' '}
                     {best && <span className="badge badge-deal">Best price</span>}
-                    <span className="offer-note">{o.inStock ? 'In stock' : 'Out of stock'}</span>
+                    <span className="offer-note">{stockNote(o)}</span>
                   </div>
                   <strong className="price">{gbp(o.price)}</strong>
-                  {o.inStock && (
+                  {available(o) && (
                     <a className="btn" href={goPath(o.retailerSlug, m.slug)} rel={GO_REL}>View deal</a>
                   )}
                 </div>
@@ -180,7 +183,10 @@ export default function ProductPage({ params }) {
             )}
           </div>
           <p className="caption" style={{ marginTop: 'var(--space-2)' }}>
-            Prices are from each retailer’s own site. The cheapest in-stock price is listed first. Retailers can change prices at any time, so check the final price before you buy.
+            {unconfirmed
+              ? 'Prices are from each retailer’s own site or product feed. The cheapest price is listed first. Some retailers don’t tell us their stock, so check it on their site. '
+              : 'Prices are from each retailer’s own site. The cheapest in-stock price is listed first. '}
+            Retailers can change prices at any time, so check the final price before you buy.
             {showAmazon(m, AMAZON_TAG) && ' We don’t show Amazon’s price, because we can’t keep it up to date. As an Amazon Associate we earn from qualifying purchases.'}
           </p>
           {watts != null && (
@@ -236,7 +242,7 @@ export default function ProductPage({ params }) {
           {chartable ? (
             <>
               <p className="muted small" style={{ marginBottom: 'var(--space-3)' }}>
-                The lowest in-stock price each day since {dayDate(hist.points[0].d, true)}: between <strong className="tabular">{gbp(hist.low)}</strong> and <strong className="tabular">{gbp(hist.high)}</strong> over the last 90 days.
+                The lowest price on offer each day since {dayDate(hist.points[0].d, true)}: between <strong className="tabular">{gbp(hist.low)}</strong> and <strong className="tabular">{gbp(hist.high)}</strong> over the last 90 days.
               </p>
               <PriceChart points={hist.points} />
               <details className="chart-table">

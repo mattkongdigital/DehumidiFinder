@@ -87,6 +87,20 @@ export function hasSpecs(specs) {
 // "1 retailer" / "3 retailers"
 export const plural = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
 
+// An offer's stock is true, false, or null where the source doesn't say
+// (offers through Sovrn). Unconfirmed offers are shown with their price and
+// link, labelled "Stock not confirmed".
+export const available = (o) => o.inStock !== false;
+export const stockNote = (o) => (o.inStock === true ? 'In stock' : o.inStock === false ? 'Out of stock' : 'Stock not confirmed');
+
+// "12 models listed, 9 in stock" for a shop from getRetailers(), or
+// "stock not confirmed" for a shop whose stock we're never told.
+export function shopLine(s) {
+  const listed = `${plural(s.models, 'model')} listed`;
+  if (s.inStock > 0 || !s.unconfirmed) return `${listed}, ${s.inStock} in stock`;
+  return `${listed}, stock not confirmed`;
+}
+
 // "3 December 2026"
 // Pence an hour at a given wattage and unit rate (p/kWh).
 export const penceAnHour = (watts, pence) => (watts / 1000) * pence;
