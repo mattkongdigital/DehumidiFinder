@@ -245,11 +245,8 @@ hand-written specs, and written to `site.json` at build time.
    - Black+Decker: blackanddecker.co.uk covers tools only; the BXEH60016GB
      manual is only on manuals.plus, behind a bot check, and Amazon's "user
      guide" for it is the BXEH60002GB's. The BXEH60014GB (added later)
-     likewise.
-   - Russell Hobbs RHDH1002B: no manual found (Appliances Direct has the
-     RHDH1001 and RHDH2002 ones, not this).
-   - Midea MDDQ-12DEN7-QA3: the only spec sheet found is on Air Con
-     Centre's CDN, which the Awin rule rules out.
+     likewise: manuals.co.uk has only the 60002GB and 60003GB, B&Q has no
+     manual for it, and no approved shop lists it, so not even shop figures.
 
    **The models Sovrn found** (16 added 14 December 2026, taking the
    catalogue to 81): their sources are the makers' own pages where they
@@ -260,7 +257,14 @@ hand-written specs, and written to `site.json` at build time.
    otherwise manuals: Beldray's (linked from beldray.com), Sealey's,
    Morphy Richards's (its product page text describes the 30L, not the
    25L), and the RHDH1001 and RHDH2002 manuals on Appliances Direct for
-   the black B versions. 13 of the 16 have maker figures.
+   the black B versions. Two more came later the same day: the
+   RHDH1002B from its own manual on B&Q's media server (B&Q keeps
+   marketplace manuals at
+   `media.diy.com/is/content/KingfisherDigital/Marketplace/<EAN>_MNL_MP`),
+   and the Midea MDDQ-12DEN7-QA3 from Midea's UK product page (filed under
+   another product's address) plus its manual on manuals.co.uk, which
+   renders manuals as HTML with no bot check. 15 of the 16 have maker
+   figures; the BXEH60014GB is the one left.
 
    Manual sites with a bot check (manualshive.com, which used to answer,
    manuals.plus, manualslib.com, notice-facile.com) are not to be worked
@@ -268,7 +272,7 @@ hand-written specs, and written to `site.json` at build time.
 
    **Source links:** a product page links a spec source only when it is a UK
    site (`ukSite()` in `app/product/[slug]/page.js`: a `.uk` address, or a
-   UK business on another domain, listed in `UK_HOSTS`); any other source is
+   UK business on another domain, listed in `UK_HOSTS`, such as B&Q's `media.diy.com`); any other source is
    named without a link. Add a host to `UK_HOSTS` only for a UK business.
 8. **Build**: `build-site-data.js` writes `web/data/site.json`, an array of
    models with offers: `slug`, `path` (`/product/<slug>/`), `brand`,
