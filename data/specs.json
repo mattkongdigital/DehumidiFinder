@@ -246,32 +246,23 @@
           "rhPercent": null
         }
       ],
-      "tankLitres": null,
+      "tankLitres": 4,
       "noiseDb": null,
-      "powerWatts": null,
+      "powerWatts": 400,
       "roomSize": {
         "maxM2": null,
         "bedrooms": null
       },
-      "weightKg": null,
+      "weightKg": 15,
       "features": {
-        "laundryMode": null,
+        "laundryMode": true,
         "humidistat": true,
         "continuousDrain": true,
         "wifi": null,
         "airPurifier": null
       },
-      "source": null,
-      "retailerSource": {
-        "retailer": "Aircare Appliances",
-        "url": "https://aircareappliances.co.uk/products/clarke-20l-day-portable-dehumidifier",
-        "fields": [
-          "type",
-          "litresPerDay",
-          "humidistat",
-          "continuousDrain"
-        ]
-      }
+      "source": "https://www.anglianpumping.com/app/uploads/2023/03/DH20L-Dehumidifier-R290_Rev-1.pdf",
+      "notes": "From Clarke’s DH20L operation and maintenance instructions (hosted by Anglian Pumping). No test conditions are given for its 20 litres a day, and no noise figure. It has a drying clothes mode."
     },
     "clarke-dh30l": {
       "type": "compressor",
@@ -321,13 +312,13 @@
         }
       ],
       "tankLitres": 2,
-      "noiseDb": 42,
+      "noiseDb": 40,
       "powerWatts": 280,
       "roomSize": {
         "maxM2": 55,
         "bedrooms": null
       },
-      "weightKg": null,
+      "weightKg": 10,
       "features": {
         "laundryMode": true,
         "humidistat": true,
@@ -335,22 +326,16 @@
         "wifi": null,
         "airPurifier": null
       },
-      "source": null,
+      "source": "https://www.farnell.com/datasheets/4000337.pdf",
       "retailerSource": {
         "retailer": "Aircare Appliances",
         "url": "https://aircareappliances.co.uk/products/dlux-12-intelligent-dehumidifer",
         "fields": [
-          "type",
-          "litresPerDay",
-          "tankLitres",
-          "noiseDb",
-          "powerWatts",
           "roomSize.maxM2",
-          "laundryMode",
-          "humidistat",
           "continuousDrain"
         ]
-      }
+      },
+      "notes": "From the DLUX-12 data sheet (hosted by Farnell). No test conditions are given for its 12 litres a day. Noise is the low fan speed."
     },
     "dlux-20": {
       "type": "compressor",
@@ -362,13 +347,13 @@
         }
       ],
       "tankLitres": 6,
-      "noiseDb": 44,
+      "noiseDb": 41,
       "powerWatts": 350,
       "roomSize": {
         "maxM2": 85,
         "bedrooms": null
       },
-      "weightKg": null,
+      "weightKg": 13.3,
       "features": {
         "laundryMode": true,
         "humidistat": true,
@@ -376,22 +361,16 @@
         "wifi": null,
         "airPurifier": null
       },
-      "source": null,
+      "source": "https://www.farnell.com/datasheets/4000338.pdf",
       "retailerSource": {
         "retailer": "Aircare Appliances",
         "url": "https://aircareappliances.co.uk/products/dlux-20-intelligent-dehumidifier",
         "fields": [
-          "type",
-          "litresPerDay",
-          "tankLitres",
-          "noiseDb",
-          "powerWatts",
           "roomSize.maxM2",
-          "laundryMode",
-          "humidistat",
           "continuousDrain"
         ]
-      }
+      },
+      "notes": "From the DLUX-20 data sheet (hosted by Farnell). No test conditions are given for its 20 litres a day. Noise is the low fan speed."
     },
     "duux-bora-smart-20l": {
       "type": "compressor",
@@ -794,24 +773,22 @@
       },
       "weightKg": null,
       "features": {
-        "laundryMode": null,
+        "laundryMode": true,
         "humidistat": true,
         "continuousDrain": true,
         "wifi": null,
         "airPurifier": null
       },
-      "source": null,
+      "source": "https://s3-eu-west-1.amazonaws.com/media.markselectrical.co.uk/manuals/DC-100019.pdf",
       "retailerSource": {
         "retailer": "Aircare Appliances",
         "url": "https://aircareappliances.co.uk/products/ecoair-dc18-mk2-dehumidifier-18-litre-per-day-with-carbon-filter-large-6-5l-tank",
         "fields": [
-          "type",
           "litresPerDay",
-          "tankLitres",
-          "humidistat",
-          "continuousDrain"
+          "tankLitres"
         ]
-      }
+      },
+      "notes": "Features from EcoAir’s DC18 MK2 and DC26 user manual (hosted by Mark’s Electrical), which has no figures; those still come from the shop listing."
     },
     "ecoair-dc26": {
       "type": "compressor",
@@ -1333,150 +1310,144 @@
       "litresPerDay": [
         {
           "value": 10,
-          "tempC": null,
-          "rhPercent": null
+          "tempC": 30,
+          "rhPercent": 80
         },
         {
-          "value": 6,
-          "tempC": 27,
+          "value": 5,
+          "tempC": 26.7,
           "rhPercent": 60
         }
       ],
       "tankLitres": 2.6,
-      "noiseDb": 36,
-      "powerWatts": 165,
+      "noiseDb": 40,
+      "powerWatts": 160,
       "roomSize": {
         "maxM2": null,
         "bedrooms": 2
       },
-      "weightKg": null,
+      "weightKg": 10.5,
       "features": {
         "laundryMode": true,
         "humidistat": true,
-        "continuousDrain": null,
+        "continuousDrain": true,
         "wifi": null,
-        "airPurifier": null
+        "airPurifier": false
       },
-      "source": null,
+      "source": "https://www.appliancesdirect.co.uk/files/pdf/Meaco%20ABC%20manual.pdf",
       "retailerSource": {
         "retailer": "Aircare Appliances",
         "url": "https://aircareappliances.co.uk/products/meacodry-abc-10l-dehumidifier",
         "fields": [
-          "type",
-          "litresPerDay",
-          "tankLitres",
-          "noiseDb",
-          "powerWatts",
-          "roomSize.bedrooms",
-          "laundryMode",
-          "humidistat"
+          "roomSize.bedrooms"
         ]
-      }
+      },
+      "notes": "From Meaco’s ABC instruction manual (hosted by Appliances Direct). Noise is given as under 40 dB(A) at one metre. Washable dust filter only."
     },
     "meaco-abc-12l": {
       "type": "compressor",
       "litresPerDay": [
         {
           "value": 12,
-          "tempC": null,
-          "rhPercent": null
+          "tempC": 30,
+          "rhPercent": 80
+        },
+        {
+          "value": 6.5,
+          "tempC": 26.7,
+          "rhPercent": 60
         }
       ],
       "tankLitres": 2.6,
-      "noiseDb": 36,
-      "powerWatts": null,
+      "noiseDb": 40,
+      "powerWatts": 180,
       "roomSize": {
         "maxM2": null,
         "bedrooms": 3
       },
-      "weightKg": null,
+      "weightKg": 11.2,
       "features": {
         "laundryMode": true,
         "humidistat": true,
         "continuousDrain": true,
         "wifi": null,
-        "airPurifier": null
+        "airPurifier": false
       },
-      "source": null,
+      "source": "https://www.appliancesdirect.co.uk/files/pdf/Meaco%20ABC%20manual.pdf",
       "retailerSource": {
         "retailer": "Aircare Appliances",
         "url": "https://aircareappliances.co.uk/products/meacodry-abc-12l-dehumidifier",
         "fields": [
-          "type",
-          "litresPerDay",
-          "tankLitres",
-          "noiseDb",
-          "roomSize.bedrooms",
-          "laundryMode",
-          "humidistat",
-          "continuousDrain"
+          "roomSize.bedrooms"
         ]
-      }
+      },
+      "notes": "From Meaco’s ABC instruction manual (hosted by Appliances Direct). Noise is given as under 40 dB(A) at one metre. Washable dust filter only."
     },
     "meaco-arete-one-10l": {
-      "type": null,
+      "type": "compressor",
       "litresPerDay": [
         {
-          "value": 10,
-          "tempC": null,
-          "rhPercent": null
+          "value": 10.4,
+          "tempC": 30,
+          "rhPercent": 80
+        },
+        {
+          "value": 6.9,
+          "tempC": 30,
+          "rhPercent": 60
         }
       ],
       "tankLitres": 2.5,
       "noiseDb": 35,
-      "powerWatts": 151,
+      "powerWatts": 199,
       "roomSize": {
         "maxM2": 25,
-        "bedrooms": 2
+        "bedrooms": 5
       },
-      "weightKg": 11.1,
+      "weightKg": 10.7,
       "features": {
         "laundryMode": true,
         "humidistat": true,
-        "continuousDrain": null,
+        "continuousDrain": true,
         "wifi": null,
         "airPurifier": true
       },
-      "source": null,
+      "source": "https://farnell.com/datasheets/4015944.pdf",
       "retailerSource": {
         "retailer": "Aircare Appliances",
         "url": "https://aircareappliances.co.uk/products/meaco-arete-one-10l-dehumidifier-air-purifier",
         "fields": [
-          "litresPerDay",
-          "tankLitres",
-          "noiseDb",
-          "powerWatts",
-          "weightKg",
-          "roomSize.maxM2",
-          "roomSize.bedrooms",
-          "laundryMode",
-          "humidistat",
-          "airPurifier"
+          "roomSize.maxM2"
         ],
         "also": {
           "retailer": "Stuart Westmoreland",
           "url": "https://stuartwestmoreland.co.uk/products/meacodry-arete-one-10l-dehumidifier-air-purifier-areteone10l"
         }
       },
-      "notes": "Power is Aircare’s figure, measured at 20°C and 60% RH; Stuart Westmoreland’s listing gives 45W."
+      "notes": "From Meaco’s Arete One brochure and spec sheet (hosted by Farnell). Litres a day and power from its extraction rate table; power is at 30°C/80%, the highest it lists. Noise is the low fan speed. Meaco gives a house size (flats to 5 bedrooms) rather than a room size."
     },
     "meaco-arete-one-12l": {
       "type": "compressor",
       "litresPerDay": [
         {
-          "value": 12,
-          "tempC": null,
-          "rhPercent": null
+          "value": 12.2,
+          "tempC": 30,
+          "rhPercent": 80
+        },
+        {
+          "value": 8.2,
+          "tempC": 30,
+          "rhPercent": 60
         }
       ],
       "tankLitres": 2.5,
       "noiseDb": 35,
-      "powerWatts": 151,
+      "powerWatts": 198,
       "roomSize": {
         "maxM2": null,
-        "bedrooms": 3
+        "bedrooms": 5
       },
-      "weightKg": null,
+      "weightKg": 10.9,
       "features": {
         "laundryMode": true,
         "humidistat": true,
@@ -1484,46 +1455,31 @@
         "wifi": null,
         "airPurifier": true
       },
-      "source": null,
-      "retailerSource": {
-        "retailer": "Aircare Appliances",
-        "url": "https://aircareappliances.co.uk/products/meaco-arete-one-12l-dehumidifier-air-purifier",
-        "fields": [
-          "type",
-          "litresPerDay",
-          "tankLitres",
-          "noiseDb",
-          "powerWatts",
-          "roomSize.bedrooms",
-          "laundryMode",
-          "humidistat",
-          "continuousDrain",
-          "airPurifier"
-        ],
-        "also": {
-          "retailer": "Stuart Westmoreland",
-          "url": "https://stuartwestmoreland.co.uk/products/meacodry-arete-one-12l-dehumidifier-air-purifier-areteone12l"
-        }
-      },
-      "notes": "Power is Aircare’s figure; Stuart Westmoreland’s listing gives 45W. The two listings disagree on weight (10.9kg and 11.3kg), so we leave it blank."
+      "source": "https://farnell.com/datasheets/4015944.pdf",
+      "notes": "From Meaco’s Arete One brochure and spec sheet (hosted by Farnell). Litres a day and power from its extraction rate table; power is at 30°C/80%, the highest it lists. Noise is the low fan speed. Meaco gives a house size (flats to 5 bedrooms) rather than a room size."
     },
     "meaco-arete-one-20l": {
       "type": "compressor",
       "litresPerDay": [
         {
           "value": 20,
-          "tempC": null,
-          "rhPercent": null
+          "tempC": 30,
+          "rhPercent": 80
+        },
+        {
+          "value": 11.9,
+          "tempC": 26.7,
+          "rhPercent": 60
         }
       ],
       "tankLitres": 4.8,
       "noiseDb": 38,
-      "powerWatts": 216,
+      "powerWatts": 281,
       "roomSize": {
         "maxM2": null,
-        "bedrooms": 4
+        "bedrooms": 5
       },
-      "weightKg": 15.3,
+      "weightKg": 15,
       "features": {
         "laundryMode": true,
         "humidistat": true,
@@ -1531,52 +1487,26 @@
         "wifi": null,
         "airPurifier": true
       },
-      "source": null,
-      "retailerSource": {
-        "retailer": "Aircare Appliances",
-        "url": "https://aircareappliances.co.uk/products/meaco-arete-one-20l-dehumidifier-air-purifier",
-        "fields": [
-          "type",
-          "litresPerDay",
-          "tankLitres",
-          "noiseDb",
-          "powerWatts",
-          "weightKg",
-          "roomSize.bedrooms",
-          "laundryMode",
-          "humidistat",
-          "continuousDrain",
-          "airPurifier"
-        ],
-        "also": {
-          "retailer": "Stuart Westmoreland",
-          "url": "https://stuartwestmoreland.co.uk/products/meacodry-arete-one-20l-dehumidifier-air-purifier-areteone20l"
-        }
-      },
-      "notes": "Power is Aircare’s figure; Stuart Westmoreland’s listing gives 90W."
+      "source": "https://farnell.com/datasheets/4015944.pdf",
+      "notes": "From Meaco’s Arete One brochure and spec sheet (hosted by Farnell). Litres a day and power from its extraction rate table; power is at 30°C/80%, the highest it lists. Noise is the low fan speed. Meaco gives a house size (flats to 5 bedrooms) rather than a room size."
     },
     "meaco-arete-one-25l": {
       "type": "compressor",
       "litresPerDay": [
         {
-          "value": 25,
-          "tempC": null,
-          "rhPercent": null
-        },
-        {
-          "value": 17.53,
-          "tempC": 20,
+          "value": 25.7,
+          "tempC": 30,
           "rhPercent": 80
         },
         {
-          "value": 10.73,
-          "tempC": 20,
+          "value": 14.3,
+          "tempC": 26.7,
           "rhPercent": 60
         }
       ],
       "tankLitres": 4.8,
       "noiseDb": 40,
-      "powerWatts": 280,
+      "powerWatts": 365,
       "roomSize": {
         "maxM2": null,
         "bedrooms": 5
@@ -1589,32 +1519,21 @@
         "wifi": null,
         "airPurifier": true
       },
-      "source": null,
-      "retailerSource": {
-        "retailer": "Stuart Westmoreland",
-        "url": "https://stuartwestmoreland.co.uk/products/meacodry-arete-one-25l-dehumidifier-air-purifier-charcoal",
-        "fields": [
-          "type",
-          "litresPerDay",
-          "tankLitres",
-          "noiseDb",
-          "powerWatts",
-          "weightKg",
-          "roomSize.bedrooms",
-          "laundryMode",
-          "humidistat",
-          "continuousDrain",
-          "airPurifier"
-        ]
-      }
+      "source": "https://farnell.com/datasheets/4015944.pdf",
+      "notes": "From Meaco’s Arete One brochure and spec sheet (hosted by Farnell). Litres a day and power from its extraction rate table; power is at 30°C/80%, the highest it lists. Noise is the low fan speed. Meaco gives a house size (flats to 5 bedrooms) rather than a room size."
     },
     "meaco-arete-one-6l": {
       "type": "compressor",
       "litresPerDay": [
         {
           "value": 6,
-          "tempC": null,
-          "rhPercent": null
+          "tempC": 30,
+          "rhPercent": 80
+        },
+        {
+          "value": 3.5,
+          "tempC": 27,
+          "rhPercent": 60
         }
       ],
       "tankLitres": 1.8,
@@ -1632,37 +1551,33 @@
         "wifi": null,
         "airPurifier": true
       },
-      "source": null,
+      "source": "https://argos-support.co.uk/storage/files/8809485_D001.pdf",
       "retailerSource": {
         "retailer": "Aircare Appliances",
         "url": "https://aircareappliances.co.uk/products/meaco-arete-one-6l-dehumidifier-air-purifier",
         "fields": [
-          "type",
-          "litresPerDay",
-          "tankLitres",
-          "noiseDb",
-          "powerWatts",
-          "weightKg",
-          "roomSize.maxM2",
-          "laundryMode",
-          "humidistat",
-          "continuousDrain",
-          "airPurifier"
+          "roomSize.maxM2"
         ]
-      }
+      },
+      "notes": "From Meaco’s Arete One 6L instruction manual (hosted by Argos). Type from its R290 refrigerant. It comes with an H13 HEPA filter."
     },
     "meaco-arete-two-10l": {
       "type": "compressor",
       "litresPerDay": [
         {
           "value": 10,
-          "tempC": null,
-          "rhPercent": null
+          "tempC": 30,
+          "rhPercent": 80
+        },
+        {
+          "value": 6,
+          "tempC": 27,
+          "rhPercent": 60
         }
       ],
       "tankLitres": 2.5,
       "noiseDb": 35,
-      "powerWatts": 136,
+      "powerWatts": 152,
       "roomSize": {
         "maxM2": null,
         "bedrooms": 2
@@ -1671,86 +1586,76 @@
       "features": {
         "laundryMode": true,
         "humidistat": true,
-        "continuousDrain": null,
+        "continuousDrain": true,
         "wifi": true,
         "airPurifier": true
       },
-      "source": null,
+      "source": "https://storage.aico.swiss/19856_61ea09/files/AreteTwo-10L12L-Manual-DE-FR-IT-EN.pdf",
       "retailerSource": {
         "retailer": "Aircare Appliances",
         "url": "https://aircareappliances.co.uk/products/meaco-arete-two-10l-dehumidifier-air-purifier",
         "fields": [
-          "type",
-          "litresPerDay",
-          "tankLitres",
-          "noiseDb",
-          "powerWatts",
-          "weightKg",
-          "roomSize.bedrooms",
-          "laundryMode",
-          "humidistat",
-          "wifi",
-          "airPurifier"
+          "roomSize.bedrooms"
         ]
-      }
+      },
+      "notes": "From Meaco’s Arete Two 10L and 12L instruction manual (English section; hosted by its Swiss distributor). Power is at 27°C/60%, the only figure it gives. Type from its R290 refrigerant. WiFi through the Meaco app; H13 HEPA filter."
     },
     "meaco-arete-two-12l": {
-      "type": null,
+      "type": "compressor",
       "litresPerDay": [
         {
           "value": 12,
-          "tempC": null,
-          "rhPercent": null
+          "tempC": 30,
+          "rhPercent": 80
+        },
+        {
+          "value": 7.5,
+          "tempC": 27,
+          "rhPercent": 60
         }
       ],
-      "tankLitres": null,
+      "tankLitres": 2.5,
       "noiseDb": 35,
-      "powerWatts": 136,
+      "powerWatts": 155,
       "roomSize": {
         "maxM2": null,
         "bedrooms": 3
       },
-      "weightKg": null,
+      "weightKg": 10.9,
       "features": {
         "laundryMode": true,
         "humidistat": true,
-        "continuousDrain": null,
+        "continuousDrain": true,
         "wifi": true,
         "airPurifier": true
       },
-      "source": null,
+      "source": "https://storage.aico.swiss/19856_61ea09/files/AreteTwo-10L12L-Manual-DE-FR-IT-EN.pdf",
       "retailerSource": {
         "retailer": "Aircare Appliances",
         "url": "https://aircareappliances.co.uk/products/meaco-arete-two-12l-dehumidifier-air-purifier",
         "fields": [
-          "litresPerDay",
-          "noiseDb",
-          "powerWatts",
-          "roomSize.bedrooms",
-          "laundryMode",
-          "humidistat",
-          "wifi",
-          "airPurifier"
+          "roomSize.bedrooms"
         ]
-      }
+      },
+      "notes": "From Meaco’s Arete Two 10L and 12L instruction manual (English section; hosted by its Swiss distributor). Power is at 27°C/60%, the only figure it gives. Type from its R290 refrigerant. WiFi through the Meaco app; H13 HEPA filter."
     },
     "meaco-arete-two-20l": {
       "type": "compressor",
       "litresPerDay": [
         {
-          "value": 20.45,
+          "value": 20,
           "tempC": 30,
           "rhPercent": 80
         },
         {
-          "value": 8.5,
-          "tempC": 20,
+          "value": 12,
+          "tempC": 27,
           "rhPercent": 60
         }
       ],
       "tankLitres": 4.8,
       "noiseDb": 38,
-      "powerWatts": 271,
+      "powerWatts": 230,
       "roomSize": {
         "maxM2": null,
         "bedrooms": 5
@@ -1763,79 +1668,60 @@
         "wifi": true,
         "airPurifier": true
       },
-      "source": null,
+      "source": "https://www.costco.co.uk/mediapermalink/668206_Manual",
       "retailerSource": {
         "retailer": "Stuart Westmoreland",
         "url": "https://stuartwestmoreland.co.uk/products/meacodry-arete-two-20l-dehumidifier-air-purifier-charcoal",
         "fields": [
-          "type",
-          "litresPerDay",
-          "tankLitres",
-          "noiseDb",
-          "powerWatts",
-          "weightKg",
-          "roomSize.bedrooms",
-          "laundryMode",
-          "humidistat",
-          "continuousDrain",
-          "wifi",
-          "airPurifier"
+          "roomSize.bedrooms"
         ]
-      }
+      },
+      "notes": "From Meaco’s Arete Two 20L and 25L instruction manual (hosted by Costco). Type from its R290 refrigerant. WiFi through the Meaco app; H13 HEPA filter."
     },
     "meaco-arete-two-25l": {
       "type": "compressor",
       "litresPerDay": [
         {
           "value": 25,
-          "tempC": null,
-          "rhPercent": null
+          "tempC": 30,
+          "rhPercent": 80
+        },
+        {
+          "value": 15,
+          "tempC": 27,
+          "rhPercent": 60
         }
       ],
       "tankLitres": 4.8,
       "noiseDb": 40,
-      "powerWatts": 250,
+      "powerWatts": 290,
       "roomSize": {
         "maxM2": null,
         "bedrooms": null
       },
-      "weightKg": null,
+      "weightKg": 16.1,
       "features": {
         "laundryMode": true,
-        "humidistat": null,
+        "humidistat": true,
         "continuousDrain": true,
-        "wifi": null,
+        "wifi": true,
         "airPurifier": true
       },
-      "source": null,
-      "retailerSource": {
-        "retailer": "Aircare Appliances",
-        "url": "https://aircareappliances.co.uk/products/meaco-arete-two-25l-dehumidifier-air-purifier",
-        "fields": [
-          "type",
-          "litresPerDay",
-          "tankLitres",
-          "noiseDb",
-          "powerWatts",
-          "laundryMode",
-          "continuousDrain",
-          "airPurifier"
-        ]
-      },
-      "notes": "Power is the listing’s figure at 20°C and 60% RH; it gives none for the highest setting."
+      "source": "https://www.costco.co.uk/mediapermalink/668206_Manual",
+      "notes": "From Meaco’s Arete Two 20L and 25L instruction manual (hosted by Costco). Type from its R290 refrigerant. WiFi through the Meaco app; H13 HEPA filter."
     },
     "meaco-dd8l": {
       "type": "desiccant",
       "litresPerDay": [
         {
-          "value": 7.5,
-          "tempC": 20,
-          "rhPercent": 60
+          "value": 8,
+          "tempC": null,
+          "rhPercent": null
         }
       ],
       "tankLitres": 2,
       "noiseDb": 39,
-      "powerWatts": 330,
+      "powerWatts": 650,
       "roomSize": {
         "maxM2": null,
         "bedrooms": 5
@@ -1848,60 +1734,42 @@
         "wifi": null,
         "airPurifier": null
       },
-      "source": null,
-      "retailerSource": {
-        "retailer": "Aircare Appliances",
-        "url": "https://aircareappliances.co.uk/products/meaco-dd8l-dehumidifier",
-        "fields": [
-          "type",
-          "litresPerDay",
-          "tankLitres",
-          "noiseDb",
-          "powerWatts",
-          "weightKg",
-          "roomSize.bedrooms",
-          "laundryMode",
-          "humidistat",
-          "continuousDrain"
-        ]
-      }
+      "source": "https://www.appliancesdirect.co.uk/Files/pdf/Meaco_DD8L_manual.pdf",
+      "notes": "From Meaco’s DD8L instruction manual (hosted by Appliances Direct) and its spec sheet (hosted by Farnell): 8 litres a day at all conditions in its operating range. Noise is the low setting, power the highest. Meaco gives a house size (a small 5 bedroom house)."
     },
     "meaco-dd8l-junior": {
       "type": "desiccant",
       "litresPerDay": [
         {
-          "value": 7.5,
+          "value": 8,
           "tempC": null,
           "rhPercent": null
         }
       ],
-      "tankLitres": null,
+      "tankLitres": 2,
       "noiseDb": 39,
-      "powerWatts": null,
+      "powerWatts": 650,
       "roomSize": {
         "maxM2": null,
-        "bedrooms": null
+        "bedrooms": 5
       },
-      "weightKg": null,
+      "weightKg": 6.4,
       "features": {
         "laundryMode": true,
         "humidistat": true,
-        "continuousDrain": null,
+        "continuousDrain": true,
         "wifi": null,
-        "airPurifier": null
+        "airPurifier": false
       },
-      "source": null,
+      "source": "https://www.farnell.com/datasheets/1655744.pdf",
       "retailerSource": {
         "retailer": "Aircare Appliances",
         "url": "https://aircareappliances.co.uk/products/meaco-dd8l-junior-dehumidifier",
         "fields": [
-          "type",
-          "litresPerDay",
-          "noiseDb",
-          "laundryMode",
-          "humidistat"
+          "laundryMode"
         ]
-      }
+      },
+      "notes": "From Meaco’s DD8L and DD8L Junior spec sheet (hosted by Farnell): 8 litres a day at all temperatures. The Junior has a standard dust filter and no ioniser. Meaco gives homes of 4 to 5 bedrooms."
     },
     "meaco-dd8l-pro": {
       "type": "desiccant",
@@ -1955,49 +1823,51 @@
       "litresPerDay": [],
       "tankLitres": 3,
       "noiseDb": 41,
-      "powerWatts": null,
+      "powerWatts": 660,
       "roomSize": {
         "maxM2": null,
-        "bedrooms": null
+        "bedrooms": 5
       },
-      "weightKg": null,
+      "weightKg": 7.8,
       "features": {
         "laundryMode": true,
         "humidistat": true,
-        "continuousDrain": null,
+        "continuousDrain": true,
         "wifi": null,
         "airPurifier": null
       },
-      "source": null,
+      "source": "https://www.appliancesdirect.co.uk/files/pdf/meaco-dd8l-zambezi-manual.pdf",
       "retailerSource": {
         "retailer": "Aircare Appliances",
         "url": "https://aircareappliances.co.uk/products/meaco-dd8l-zambezi-dehumidifier",
         "fields": [
-          "type",
-          "tankLitres",
-          "noiseDb",
-          "laundryMode",
-          "humidistat"
+          "tankLitres"
         ]
-      }
+      },
+      "notes": "From Meaco’s DD8L Zambezi instruction manual (hosted by Appliances Direct). Its specification labels are pictures, so only figures that read unambiguously are used: noise (low setting), power (highest) and net weight. Meaco says it suits up to a small 5 bedroom house."
     },
     "meaco-platinum-12l": {
-      "type": null,
+      "type": "compressor",
       "litresPerDay": [
         {
           "value": 12,
-          "tempC": null,
-          "rhPercent": null
+          "tempC": 30,
+          "rhPercent": 80
+        },
+        {
+          "value": 6.5,
+          "tempC": 26.7,
+          "rhPercent": 60
         }
       ],
       "tankLitres": 2.5,
-      "noiseDb": 41,
-      "powerWatts": 157,
+      "noiseDb": 44,
+      "powerWatts": 165,
       "roomSize": {
         "maxM2": null,
         "bedrooms": null
       },
-      "weightKg": null,
+      "weightKg": 9.8,
       "features": {
         "laundryMode": true,
         "humidistat": true,
@@ -2005,37 +1875,38 @@
         "wifi": null,
         "airPurifier": null
       },
-      "source": null,
+      "source": "https://www.cxdinternational.com/content/files/PDFs/manuals/EQMEDE0020_Meaco_Platinum_Range_instruction_manual.pdf",
       "retailerSource": {
         "retailer": "Aircare Appliances",
         "url": "https://aircareappliances.co.uk/products/meaco-12l-low-energy-dehumidifier-and-air-purifier",
         "fields": [
-          "litresPerDay",
-          "tankLitres",
-          "noiseDb",
-          "powerWatts",
-          "laundryMode",
-          "humidistat"
+          "laundryMode"
         ]
-      }
+      },
+      "notes": "From Meaco’s Platinum range (12L and 20L Low Energy) instruction manual, hosted by a distributor. Noise is the maximum, the only figure it gives. The HEPA filter is optional."
     },
     "meaco-platinum-20l": {
-      "type": null,
+      "type": "compressor",
       "litresPerDay": [
         {
-          "value": 20.38,
-          "tempC": null,
-          "rhPercent": null
+          "value": 20,
+          "tempC": 30,
+          "rhPercent": 80
+        },
+        {
+          "value": 11.5,
+          "tempC": 26.7,
+          "rhPercent": 60
         }
       ],
-      "tankLitres": null,
-      "noiseDb": null,
-      "powerWatts": 219,
+      "tankLitres": 6,
+      "noiseDb": 46,
+      "powerWatts": 255,
       "roomSize": {
         "maxM2": null,
         "bedrooms": null
       },
-      "weightKg": null,
+      "weightKg": 13.6,
       "features": {
         "laundryMode": null,
         "humidistat": true,
@@ -2043,17 +1914,15 @@
         "wifi": null,
         "airPurifier": true
       },
-      "source": null,
+      "source": "https://www.cxdinternational.com/content/files/PDFs/manuals/EQMEDE0020_Meaco_Platinum_Range_instruction_manual.pdf",
       "retailerSource": {
         "retailer": "Aircare Appliances",
         "url": "https://aircareappliances.co.uk/products/meaco-20l-low-energy-dehumidifier-and-air-purifier",
         "fields": [
-          "litresPerDay",
-          "powerWatts",
-          "humidistat",
           "airPurifier"
         ]
-      }
+      },
+      "notes": "From Meaco’s Platinum range (12L and 20L Low Energy) instruction manual, hosted by a distributor. Noise is the maximum, the only figure it gives. The HEPA filter is optional."
     },
     "olimpia-splendid-aquaria-s1-10-p": {
       "type": "compressor",
