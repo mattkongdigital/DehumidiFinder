@@ -85,7 +85,9 @@
     "slug": "dlux-12",
     "brand": "DLUX",
     "model": "DLUX-12",
-    "eans": [],
+    "eans": [
+      "5060974530595"
+    ],
     "codes": [
       "dlux 12"
     ]
@@ -94,7 +96,9 @@
     "slug": "dlux-20",
     "brand": "DLUX",
     "model": "DLUX-20",
-    "eans": [],
+    "eans": [
+      "5060974530601"
+    ],
     "codes": [
       "dlux 20"
     ]
@@ -408,7 +412,9 @@
     "slug": "igenix-ig9821",
     "brand": "Igenix",
     "model": "IG9821",
-    "eans": [],
+    "eans": [
+      "5016398065601"
+    ],
     "codes": [
       "ig9821"
     ]
@@ -574,7 +580,9 @@
     "slug": "meaco-dd8l",
     "brand": "Meaco",
     "model": "DD8L",
-    "eans": [],
+    "eans": [
+      "5060216550022"
+    ],
     "codes": [
       "dd8l"
     ]
@@ -605,7 +613,9 @@
     "slug": "meaco-dd8l-zambezi",
     "brand": "Meaco",
     "model": "DD8L Zambezi",
-    "eans": [],
+    "eans": [
+      "5060409600091"
+    ],
     "codes": [
       "dd8l zambezi"
     ]
@@ -638,7 +648,9 @@
     "slug": "olimpia-splendid-aquaria-s1-10-p",
     "brand": "Olimpia Splendid",
     "model": "Aquaria S1 10 P",
-    "eans": [],
+    "eans": [
+      "8021183020601"
+    ],
     "codes": [
       "aquaria s1 10 p"
     ]
@@ -647,7 +659,9 @@
     "slug": "olimpia-splendid-aquaria-s1-14-p",
     "brand": "Olimpia Splendid",
     "model": "Aquaria S1 14 P",
-    "eans": [],
+    "eans": [
+      "8021183020625"
+    ],
     "codes": [
       "aquaria s1 14 p"
     ]

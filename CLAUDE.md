@@ -288,11 +288,15 @@ went from 13 to 34.
   two independent public listings, or one plus a big shop's listing that
   Sovrn returns under it and whose title names the model. Meaco numbers its
   EANs in sequence (Arete Two 10L …604235, 12L …604242, 20L …604259, 25L
-  …604266), which settled the Arete Two 20L/25L clash. Still without one,
-  for want of a second source: Brolin (3), DLUX 12 and 20, EcoAir DC14 MK2,
-  Igenix IG9821, Meaco DD8L and DD8L Zambezi, both Olimpia Splendid
-  Aquarias, Prem-I-Air EH1932 (…846802 fits its range and B&Q lists a
-  12L unit under it, but nothing names it).
+  …604266), which settled the Arete Two 20L/25L clash. Seven more on 14
+  December 2026 (DLUX 12 and 20, Igenix IG9821, Meaco DD8L and DD8L
+  Zambezi, both Olimpia Splendid Aquarias), each from two or more
+  listings; Sovrn has none of them yet, so they only firm up shop matches.
+  Olimpia's EANs follow its product codes (S1 14 P, code 02062, is
+  8021183020625, so S1 10 P, code 02060, is …020601, which MediaWorld
+  lists). Still without one, for want of any source: Brolin (3), EcoAir
+  DC14 MK2 (gone from the maker's site), Prem-I-Air EH1932 (…846802 fits
+  its range and B&Q lists a 12L unit under it, but nothing names it).
 - **No stock.** The API has no availability field and Sovrn's docs don't say
   results are in stock only, so every offer has `inStock: null`. Offers rank
   with the in-stock ones by price (a confirmed one first on a tie), can be
