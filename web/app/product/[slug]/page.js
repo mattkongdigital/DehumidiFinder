@@ -67,7 +67,7 @@ function sourceLabel(m) {
 
 // Sources are linked only when they are UK sites: a .uk address, or a UK
 // business on another domain. Anything else is named without a link.
-const UK_HOSTS = ['ecoair.org', 'ebac.com', 'farnell.com', 'anglianpumping.com'];
+const UK_HOSTS = ['ecoair.org', 'ebac.com', 'farnell.com', 'anglianpumping.com', 'media.diy.com'];
 
 function ukSite(href) {
   try {

@@ -2089,25 +2089,31 @@
       "notes": "From Meaco’s Platinum range (12L and 20L Low Energy) instruction manual, hosted by a distributor. Noise is the maximum, the only figure it gives. The HEPA filter is optional."
     },
     "midea-mddq-12den7-qa3": {
-      "type": null,
-      "litresPerDay": [],
-      "tankLitres": null,
+      "type": "compressor",
+      "litresPerDay": [
+        {
+          "value": 12,
+          "tempC": null,
+          "rhPercent": null
+        }
+      ],
+      "tankLitres": 1.6,
       "noiseDb": null,
-      "powerWatts": null,
+      "powerWatts": 380,
       "roomSize": {
-        "maxM2": null,
+        "maxM2": 35,
         "bedrooms": null
       },
-      "weightKg": null,
+      "weightKg": 12,
       "features": {
-        "laundryMode": null,
-        "humidistat": null,
-        "continuousDrain": null,
-        "wifi": null,
+        "laundryMode": true,
+        "humidistat": true,
+        "continuousDrain": true,
+        "wifi": true,
         "airPurifier": null
       },
-      "source": null,
-      "notes": "No Midea spec sheet for the MDDQ-12DEN7-QA3 found yet outside Air Con Centre’s site, which is not used."
+      "source": "https://www.midea.com/uk/air-treatment/midea-ams150-pbw-air-purifier-bladeless-fan11.ams150-pbw",
+      "notes": "From Midea’s UK product page. The modes and the humidity range (35% to 85%) are from the MDDQ-10/12DEN7-QA3 manual. Midea gives no test conditions for the 12 litres a day and no noise figure. It has an ioniser, not an air purifier."
     },
     "morphy-richards-purefresh-25l": {
       "type": "compressor",
@@ -2385,25 +2391,31 @@
       "notes": "From the RHDH1001 instruction manual (hosted by Appliances Direct); the RHDH1001B is the same unit in black. The manual gives no tank size or noise figure and no laundry mode. Humidity can be set from 35% to 85%. Compressor with R290 refrigerant."
     },
     "russell-hobbs-rhdh1002b": {
-      "type": null,
-      "litresPerDay": [],
+      "type": "compressor",
+      "litresPerDay": [
+        {
+          "value": 10,
+          "tempC": 30,
+          "rhPercent": 80
+        }
+      ],
       "tankLitres": null,
       "noiseDb": null,
-      "powerWatts": null,
+      "powerWatts": 300,
       "roomSize": {
         "maxM2": null,
         "bedrooms": null
       },
-      "weightKg": null,
+      "weightKg": 9.38,
       "features": {
-        "laundryMode": null,
-        "humidistat": null,
-        "continuousDrain": null,
+        "laundryMode": true,
+        "humidistat": true,
+        "continuousDrain": true,
         "wifi": null,
         "airPurifier": null
       },
-      "source": null,
-      "notes": "No Russell Hobbs spec sheet or manual for the RHDH1002B found yet."
+      "source": "https://media.diy.com/is/content/KingfisherDigital/Marketplace/5056233840772_MNL_MP",
+      "notes": "From the RHDH1002/B operating manual (B&Q’s copy). It gives no tank size or noise figure. Humidity can be set from 35% to 85%; refrigerant R290."
     },
     "russell-hobbs-rhdh2002b": {
       "type": "compressor",
