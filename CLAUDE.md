@@ -202,7 +202,7 @@ hand-written specs, and written to `site.json` at build time.
    with the maker's own as each maker is read; the Awin rule still applies
    to makers' sites, not to the shops.
 
-   Maker figures so far (59 of 65): EcoAir (ecoair.org; ecoair.co.uk does not
+   Maker figures so far (59 of the first 65): EcoAir (ecoair.org; ecoair.co.uk does not
    answer), Ebac (ebac.com/sku/<part code>, which redirects to the product
    page; `xmlsitemap.php?type=products` lists the part codes), Wood's
    MRD20GW (woods.se, the Swedish maker's English page), four Igenix models
@@ -244,7 +244,23 @@ hand-written specs, and written to `site.json` at build time.
      no copy.
    - Black+Decker: blackanddecker.co.uk covers tools only; the BXEH60016GB
      manual is only on manuals.plus, behind a bot check, and Amazon's "user
-     guide" for it is the BXEH60002GB's.
+     guide" for it is the BXEH60002GB's. The BXEH60014GB (added later)
+     likewise.
+   - Russell Hobbs RHDH1002B: no manual found (Appliances Direct has the
+     RHDH1001 and RHDH2002 ones, not this).
+   - Midea MDDQ-12DEN7-QA3: the only spec sheet found is on Air Con
+     Centre's CDN, which the Awin rule rules out.
+
+   **The models Sovrn found** (16 added 14 December 2026, taking the
+   catalogue to 81): their sources are the makers' own pages where they
+   have one (De'Longhi's UK pages, whose data sits in the page as `c_`
+   attributes; Wood's; Bosch Home Comfort's Croatian page, as the UK site
+   has no Dry 6000i; the Shopify shops of Daewoo, Electrolux's UK licensee
+   and High Street TV for SmartAir, read through `/products/<handle>.json`),
+   otherwise manuals: Beldray's (linked from beldray.com), Sealey's,
+   Morphy Richards's (its product page text describes the 30L, not the
+   25L), and the RHDH1001 and RHDH2002 manuals on Appliances Direct for
+   the black B versions. 13 of the 16 have maker figures.
 
    Manual sites with a bot check (manualshive.com, which used to answer,
    manuals.plus, manualslib.com, notice-facile.com) are not to be worked
@@ -336,7 +352,15 @@ went from 13 to 34.
   (gitignored). It is research only: keyword results never reach the
   build, and a pick still needs its EAN from two sources and its maker's
   figures before it goes into `models.json`. First run (14 December 2026):
-  90 listings, 11 already listed, 74 candidates.
+  90 listings, 11 already listed, 74 candidates, of which the owner took
+  16. Their EANs came from the makers' own catalogues or product pages
+  where they have one, otherwise from a shop listing (Euronics shows a
+  "Barcode/EAN" row, B&Q puts the EAN in its URL, Appliances Direct and
+  Mark's Electrical in their JSON-LD, Shopify shops in
+  `/products/<handle>.json`), and each was then looked up on Sovrn by
+  barcode: a big shop's listing that comes back naming the model confirms
+  it. Russell Hobbs gives the RHDH1001B and RHDH2002B two EANs each (one
+  at Euronics, one at B&Q), and Sovrn returns each model under both.
 - **No stock.** The API has no availability field and Sovrn's docs don't say
   results are in stock only, so every offer has `inStock: null`. Offers rank
   with the in-stock ones by price (a confirmed one first on a tie), can be
