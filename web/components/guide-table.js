@@ -1,11 +1,14 @@
 import Link from 'next/link';
 import { getModels } from '../lib/data';
+import { isIndustrial } from '../lib/catalogue';
 import { UNIT_RATE } from '../lib/config';
 import { TYPE_HUBS } from '../lib/urls';
 import { maxLitres, penceAnHour, money, plural } from '../lib/format';
 
 // Tables a guide can place with {{table}}, drawn from the specs we hold, so
 // they grow as specs are filled and never quote a figure we haven't checked.
+// The guides are about homes, so trade units stay out of them.
+const homeModels = () => getModels().filter((m) => !isIndustrial(m));
 
 const range = (xs, unit) => {
   if (!xs.length) return '—';
@@ -16,7 +19,7 @@ const range = (xs, unit) => {
 };
 
 function TypesTable() {
-  const models = getModels().filter((m) => m.specs?.type);
+  const models = homeModels().filter((m) => m.specs?.type);
   const rows = Object.keys(TYPE_HUBS)
     .map((t) => ({ t, list: models.filter((m) => m.specs.type === t) }))
     .filter((r) => r.list.length);
@@ -47,7 +50,7 @@ function TypesTable() {
 }
 
 function RunningCostsTable() {
-  const list = getModels()
+  const list = homeModels()
     .filter((m) => m.specs?.powerWatts != null)
     .sort((a, b) => a.specs.powerWatts - b.specs.powerWatts || a.display.localeCompare(b.display));
   if (!list.length) return null;

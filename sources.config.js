@@ -29,11 +29,13 @@ export const SOURCES = [
     baseUrl: 'https://aircareappliances.co.uk',
     approved: true,
     // Product types are "Compressor Dehumidifier", "Desiccant Dehumidifier",
-    // "Peltier Dehumidifier" and so on. "Dehumidifier Accessory" and the
-    // "Commercial Dehumidifier" range (trade units at £1,000+) are left out.
+    // "Commercial Dehumidifier", "LGR Dehumidifier" and so on; only
+    // "Dehumidifier Accessory" is left out. The commercial range came in for
+    // the industrial hub (December 2026). Its pool, ducted, wall-mounted and
+    // three-phase units aren't in data/models.json, so they stay in review.
     keep: (p) => {
       const t = p.product_type || '';
-      return /dehumidifier/i.test(t) && !/accessory/i.test(t) && !/^commercial dehumidifier$/i.test(t.trim());
+      return /dehumidifier/i.test(t) && !/accessory/i.test(t);
     },
   },
   {

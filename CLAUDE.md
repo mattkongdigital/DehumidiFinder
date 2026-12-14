@@ -299,7 +299,7 @@ hand-written specs, and written to `site.json` at build time.
 
 | Store | Base URL | Filter (`keep`) | Approved |
 | --- | --- | --- | --- |
-| Aircare Appliances | https://aircareappliances.co.uk | `product_type` contains "Dehumidifier" but not "Accessory", and is not "Commercial Dehumidifier" | yes |
+| Aircare Appliances | https://aircareappliances.co.uk | `product_type` contains "Dehumidifier" but not "Accessory" (the "Commercial Dehumidifier" range came in for the industrial hub, December 2026) | yes |
 | Atlantic Electrics | https://www.atlanticelectrics.co.uk | `product_type` is empty, so the "Dehumidifiers" tag. Air conditioners with a dehumidify mode carry other tags and stay out | yes |
 | Stuart Westmoreland | https://stuartwestmoreland.co.uk | `product_type` "Dehumidifiers" (which includes replacement filters; the shared filter drops them) | yes |
 | Fyfe & McGrouther | https://www.fyfeandmcgrouther.co.uk | `product_type` "Dehumidifier" (a tool and hardware shop; nothing else uses the type) | yes |
@@ -453,8 +453,39 @@ Rules for keeping `models.json` honest:
   (`ecoair-dd1-classic-mk6`, `meaco-arete-one-20l`). Where the model already
   starts with the brand, drop the repeat (`dlux-12`, not `dlux-dlux-12`). A
   slug is a URL: never change one once it is live.
-- Domestic models only for now: no LGR, swimming pool or industrial desiccant
-  units.
+- Home models, plus portable trade units for the industrial hub (see
+  "Industrial units" below). Never swimming pool, ducted, wall-mounted or
+  three-phase units: leave them out of `models.json` and they stay in review.
+
+### Industrial units
+
+Added 14 December 2026, at the owner's request, at
+`/dehumidifiers/industrial/` ("Industrial and commercial dehumidifiers"; the
+owner chose the address). Aircare's `keep` rule no longer drops its
+"Commercial Dehumidifier" type (about 80 portable trade units out of 110 in
+its commercial collection), and the shared filter drops hire listings by
+title or handle (Aircare lists a Welsch LGR for hire at £120).
+
+- A trade unit has `industrial: true` in `specs.json`. It sits in the
+  industrial hub only: no type, size or other use-case hub, and the size
+  finder and the guides' tables leave it out (`isIndustrial()` in
+  `lib/catalogue.js`). A home model joins the hub too, without leaving its
+  own, at 45 L a day or more (the Prem-I-Air EH1936 and Igenix IG9851).
+- Two features only trade units carry: `pump` (condensate pump) and
+  `volts110` (sold in a 110 V version, which UK sites often require). The
+  hub's filters step higher for price and litres (`TRADE_FILTERS` in the
+  hub page).
+- First batch (16): Clarke IDH50L and IDH70L, Broughton Mighty Dry 30, 50
+  and 70, Trotec TTK 165 ECO, Master DH732 and DH752, Ebac BD70 and BD150,
+  Dri-Eaz BD1000 and DrizAir 1200, Brolin BR55C and BR85C, Heylo KT45 and
+  XPOWER XD-85LH. They match on model code; none has an EAN yet, and every
+  figure is from Aircare's listing (`retailerSource`), with obviously wrong
+  ones left null and noted (Broughton MD30's 130 kg, Ebac BD150's 80 g).
+- Next: EANs (Machine Mart sells the Clarke range on Sovrn), makers' spec
+  sheets, and second shops for the rest (Screwfix, Toolstation and Wickes
+  sell Draper's and Ebac's site units; National Heater Shops, RS, Sitebox
+  and Lawson HIS are trade sellers). Plan: the "Industrial dehumidifier
+  category plan" doc.
 
 ### Guards
 
@@ -511,7 +542,7 @@ URLs follow the site taxonomy. Paths are built in `web/lib/urls.js` only.
 | Home | `/` | Holding page while the catalogue is empty; otherwise problem and type tiles, the models stocked at the most shops, brands. Later price drops |
 | All dehumidifiers | `/dehumidifiers/` | Problem and type tiles, then every model |
 | Type hub | `/dehumidifiers/{type}/`: `compressor`, `desiccant`, `mini`, `whole-house` | Filterable model list (cheapest in stock first), buying advice and links to its guides; FAQs later |
-| Use-case hub | `/dehumidifiers/{use-case}/`: launch with `drying-clothes`, `mould-and-condensation`, `bedroom`, `caravan-boat` | As a type hub |
+| Use-case hub | `/dehumidifiers/{use-case}/`: launch with `drying-clothes`, `mould-and-condensation`, `bedroom`, `caravan-boat`, then `industrial` | As a type hub |
 | Size hub | `/dehumidifiers/{size}/`: `under-10l`, `10l`, `12l`, `15l-to-18l`, `20l`, `25l-plus` | As a type hub, with the other sizes as chips and a link to the size finder. A model sits in the band its highest published litres a day falls in (`SIZE_HUBS` in `web/lib/urls.js`, `sizeOf()` in `lib/catalogue.js`); minis sit in none. Bands chosen December 2026 from the taxonomy's Under 10L, 10 to 12L, 20L, 25L+ plus a 15 to 18 L band for the Ebac range. Every size link, breadcrumb and chip reads "10 L dehumidifiers" (`short`), never a bare "10 L", for the anchor text |
 | Feature or price landing | `/dehumidifiers/quiet/`, `/dehumidifiers/under-100/` | Later, only with proven search demand |
 | Product | `/product/{brand}-{model}/` (e.g. `/product/ecoair-dd1-classic-mk6/`) | Price table across shops (cheapest in-stock offer first), running cost an hour, specs block, price history chart, Product schema, breadcrumbs |
@@ -763,7 +794,8 @@ ones, greyed and with no link, and the Product schema prices only in-stock
 ones (since Sovrn, offers whose stock isn't confirmed count with them). Use cases come from specs (`USE_CASE_RULES` in `web/lib/catalogue.js`):
 laundry mode puts a model in drying clothes; a humidistat or 10 L a day or
 more in mould and condensation (not minis); 40 dB or quieter in bedroom;
-desiccant or mini in caravan and boat. A model with no specs yet is in no hub.
+desiccant or mini in caravan and boat; a trade unit, or 45 L a day or more, in
+industrial. A model with no specs yet is in no hub.
 
 Open decisions: whether
 Homcom's unnamed models are worth adding by EAN; which Awin programmes to apply

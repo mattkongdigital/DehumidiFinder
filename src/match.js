@@ -43,6 +43,13 @@ const BRAND_ALIASES = {
   'electrolux': 'electrolux',
   'beldray': 'beldray',
   'sealey': 'sealey',
+  // Trade makers, for the industrial hub (December 2026).
+  'broughton': 'broughton',
+  'trotec': 'trotec',
+  'master': 'master',
+  'dri eaz': 'dri-eaz', 'drieaz': 'dri-eaz',
+  'heylo': 'heylo',
+  'xpower': 'xpower',
   // SmartAir and Drew&Cole are both High Street TV's brands; B&Q lists the
   // SmartAir Dry Zone as a Drew&Cole.
   'smartair': 'smartair', 'smart air': 'smartair', 'drew cole': 'smartair',

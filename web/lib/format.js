@@ -32,6 +32,9 @@ const FEATURE_NAMES = {
   continuousDrain: 'Continuous drain',
   wifi: 'Wi-Fi app',
   airPurifier: 'Air purifier',
+  // Trade units only (industrial: true in specs.json).
+  pump: 'Condensate pump',
+  volts110: '110 V version',
 };
 
 // The features the maker says it has.
