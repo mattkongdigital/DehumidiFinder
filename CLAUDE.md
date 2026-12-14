@@ -70,7 +70,7 @@ Environment variables the pipeline reads:
 | `DF_MIN_MODELS` | Floor on models with offers below which the build fails (default 0; the workflow sets 75, against 81 models on 14 December 2026, up from 45 against 65 at launch; raise it as the catalogue grows) |
 | `DF_ALLOW_EMPTY_SHOPS` | Comma-separated retailer names allowed to contribute nothing, for a shop on its way out of `SOURCES` |
 | `DF_STATE_DIR` | Where the state branch is checked out (default `./state`) |
-| `SOVRN_SITE_KEY` | Sovrn's site key (`22e90613…`, public: it is in Sovrn's link script). Unset, the Sovrn source is skipped and the other shops still build. The workflow reads the repository variable of that name |
+| `SOVRN_SITE_KEY` | Sovrn's site key (`22e90613…`, public: it is in Sovrn's link script). Unset, the Sovrn source is skipped and the other shops still build, though in the workflow their 65 models now fall under the floor of 75, so the build fails. The workflow reads the repository variable of that name |
 | `SOVRN_SECRET_KEY` | Sovrn's secret key, sent as `authorization: secret <key>`. The workflow reads the repository secret of that name. In a Claude Code cloud session leave it unset: the "dehumidifinder" environment holds it as a network secret for `comparisons.sovrn.com`, and the proxy replaces the placeholder the adapter sends |
 | `NEXT_PUBLIC_GTM_ID` | Overrides `GTM_ID` in `web/lib/config.js` at build time (empty turns GTM off) |
 | `NEXT_PUBLIC_GA_ID` | Overrides `GA_ID` in `web/lib/config.js` at build time |
