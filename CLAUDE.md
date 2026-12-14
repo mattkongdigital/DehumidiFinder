@@ -374,6 +374,22 @@ went from 13 to 34.
   the response only gives encoded inside the tracked `deeplink`.
 - **Never request a `deeplink`** from a build or a test: it is Sovrn's
   click redirect, and following it records a click.
+- **No Sovrn JavaScript, on purpose.** dehumidifinder.co.uk shows as
+  Approved under Settings in Sovrn's platform (checked 15 December 2026).
+  Its "Install JavaScript" check says "Code was not found on page", and
+  always will: Sovrn's getting-started guide accepts any one of the
+  JavaScript, hand-made links or an API integration as the installation,
+  and ours is the API (every Sovrn offer's `/go/` page forwards to
+  `redirect.viglink.com?key=<site key>&prodOvrd=PCR…`). The guide that asks
+  for the script is for Sovrn's embeddable price comparison widget, which
+  the site doesn't use. Don't add the script: it rewrites the same links
+  Skimlinks does, and as given it loads before the cookie banner is
+  accepted. Clicks only earn at merchants on the site's Approved Merchant
+  Report (the analytics dashboard's Report button), so a merchant added to
+  `merchants` should be on it. Checking approval or the merchant list
+  through the API (`rest.viglink.com`, `viglink.io`) needs the secret key
+  for those hosts too; the cloud environment only holds it for
+  `comparisons.sovrn.com`.
 - **Left out on purpose:** Back Market (refurbished), and Meaco, Duux, DLUX
   or Air Con Centre as merchants (the Awin rule under "Specs"). A new
   merchant shows in the log as "results from merchants not in its list";
