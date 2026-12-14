@@ -307,7 +307,8 @@ B&Q (25), Currys (12), Very, Machine Mart, Hughes, John Lewis (3 each), Dunelm
 went from 13 to 34.
 
 - **EAN lookups only.** Keyword search returns unrelated products
-  (cosmetics, golf, cycling), so a model with no EAN gets no Sovrn offer.
+  (cosmetics, golf, cycling), so a model with no EAN gets no Sovrn offer (the discovery tool below
+  uses keyword search, but only to find candidates).
   Adding EANs to `models.json` is the way to grow its coverage. The EAN
   search is loose too: B&Q's Arete One 20L comes back under three Arete
   EANs, so one Sovrn hit is not proof of an EAN.
@@ -326,6 +327,16 @@ went from 13 to 34.
   lists). Still without one, for want of any source: Brolin (3), EcoAir
   DC14 MK2 (gone from the maker's site), Prem-I-Air EH1932 (…846802 fits
   its range and B&Q lists a 12L unit under it, but nothing names it).
+- **Finding new models:** `tools/sovrn-discover.js` (run as the build is,
+  with `NODE_USE_ENV_PROXY=1` and `SOVRN_SITE_KEY`) searches Sovrn by
+  keyword for "<brand> dehumidifier", keeps dehumidifiers at allowlisted
+  merchants that `src/match.js` doesn't already match, groups them by the
+  model code in the title, prints a shortlist with flags (no model code,
+  mini, under £30, Awin brand) and writes `data/discover.json`
+  (gitignored). It is research only: keyword results never reach the
+  build, and a pick still needs its EAN from two sources and its maker's
+  figures before it goes into `models.json`. First run (14 December 2026):
+  90 listings, 11 already listed, 74 candidates.
 - **No stock.** The API has no availability field and Sovrn's docs don't say
   results are in stock only, so every offer has `inStock: null`. Offers rank
   with the in-stock ones by price (a confirmed one first on a tie), can be
