@@ -92,22 +92,22 @@
       }
     },
     "brolin-br10c-mk3": {
-      "type": null,
+      "type": "compressor",
       "litresPerDay": [
         {
           "value": 10,
-          "tempC": null,
-          "rhPercent": null
+          "tempC": 30,
+          "rhPercent": 80
         }
       ],
-      "tankLitres": 2.8,
-      "noiseDb": null,
-      "powerWatts": null,
+      "tankLitres": 2,
+      "noiseDb": 38,
+      "powerWatts": 195,
       "roomSize": {
         "maxM2": null,
         "bedrooms": null
       },
-      "weightKg": null,
+      "weightKg": 10,
       "features": {
         "laundryMode": null,
         "humidistat": true,
@@ -115,53 +115,42 @@
         "wifi": null,
         "airPurifier": null
       },
-      "source": null,
-      "retailerSource": {
-        "retailer": "Aircare Appliances",
-        "url": "https://aircareappliances.co.uk/products/brolin-br10c-mk3-10l-compact-portable-home-dehumidifier",
-        "fields": [
-          "litresPerDay",
-          "tankLitres",
-          "humidistat",
-          "continuousDrain"
-        ]
-      }
+      "source": "https://www.nationalheatershops.co.uk/s3/product/6045/documents/65b39c2483ba55.41933890.pdf",
+      "notes": "From the BR10C instruction manual (factory model OL10-BD031B, hosted by National Heater Shops); it may predate the Mk3. Noise is given as 38 dB(A) or less. Type from its R290 refrigerant."
     },
     "brolin-br20c-mk2": {
       "type": "compressor",
       "litresPerDay": [
         {
           "value": 20,
-          "tempC": null,
-          "rhPercent": null
+          "tempC": 30,
+          "rhPercent": 80
         }
       ],
-      "tankLitres": null,
-      "noiseDb": null,
-      "powerWatts": null,
+      "tankLitres": 4.5,
+      "noiseDb": 41,
+      "powerWatts": 330,
       "roomSize": {
         "maxM2": 50,
         "bedrooms": null
       },
-      "weightKg": null,
+      "weightKg": 13.5,
       "features": {
         "laundryMode": null,
-        "humidistat": null,
+        "humidistat": true,
         "continuousDrain": true,
         "wifi": null,
         "airPurifier": null
       },
-      "source": null,
+      "source": "https://www.nationalheatershops.co.uk/s3/product/6692/documents/65b3adde63c3e6.70590446.pdf",
       "retailerSource": {
         "retailer": "Aircare Appliances",
         "url": "https://aircareappliances.co.uk/products/brolin-br20c-mk2-20l-dehumidifier-with-a-4-5l-capture-tank",
         "fields": [
-          "type",
-          "litresPerDay",
-          "roomSize.maxM2",
-          "continuousDrain"
+          "roomSize.maxM2"
         ]
-      }
+      },
+      "notes": "From the BR20C instruction manual (factory model OL20-BD068B, hosted by National Heater Shops). Noise is given as 41 dB(A) or less. Type from its R290 refrigerant."
     },
     "brolin-br7dd": {
       "type": "desiccant",
@@ -169,7 +158,7 @@
         {
           "value": 7,
           "tempC": 20,
-          "rhPercent": null
+          "rhPercent": 60
         }
       ],
       "tankLitres": 2.4,
@@ -179,27 +168,16 @@
         "maxM2": null,
         "bedrooms": null
       },
-      "weightKg": null,
+      "weightKg": 6,
       "features": {
-        "laundryMode": null,
+        "laundryMode": true,
         "humidistat": true,
         "continuousDrain": true,
         "wifi": null,
         "airPurifier": null
       },
-      "source": null,
-      "retailerSource": {
-        "retailer": "Aircare Appliances",
-        "url": "https://aircareappliances.co.uk/products/brolin-br7dd-7l-eco-desiccant-clean-air-laundry-drying-dehumidifier",
-        "fields": [
-          "type",
-          "litresPerDay",
-          "tankLitres",
-          "powerWatts",
-          "humidistat",
-          "continuousDrain"
-        ]
-      }
+      "source": "https://aircareappliances.co.uk/cdn/shop/files/5b6c8c9c-4951-47fa-9c5c-2dfbe26452dd.pdf",
+      "notes": "From Brolin’s BR7DD instruction manual (hosted by Aircare Appliances). Brolin is a Sunbelt Rentals brand. Power is the high setting. No noise figure."
     },
     "clarke-dh10l": {
       "type": "compressor",
@@ -210,32 +188,23 @@
           "rhPercent": null
         }
       ],
-      "tankLitres": null,
+      "tankLitres": 2,
       "noiseDb": null,
-      "powerWatts": null,
+      "powerWatts": 175,
       "roomSize": {
         "maxM2": null,
         "bedrooms": null
       },
-      "weightKg": null,
+      "weightKg": 9.88,
       "features": {
-        "laundryMode": null,
+        "laundryMode": true,
         "humidistat": true,
         "continuousDrain": true,
         "wifi": null,
         "airPurifier": null
       },
-      "source": null,
-      "retailerSource": {
-        "retailer": "Aircare Appliances",
-        "url": "https://aircareappliances.co.uk/products/clarke-10l-portable-dehumidifier",
-        "fields": [
-          "type",
-          "litresPerDay",
-          "humidistat",
-          "continuousDrain"
-        ]
-      }
+      "source": "https://www.anglianpumping.com/app/uploads/2023/03/DH10L-Dehumidifier-R290_Rev-1.pdf",
+      "notes": "From Clarke’s DH10L operation and maintenance instructions (hosted by Anglian Pumping). No test conditions are given for its 10 litres a day, and no noise figure. It has a drying clothes mode."
     },
     "clarke-dh20l": {
       "type": "compressor",
@@ -1778,16 +1747,11 @@
           "value": 7.97,
           "tempC": 20,
           "rhPercent": 60
-        },
-        {
-          "value": 6.89,
-          "tempC": 10,
-          "rhPercent": 60
         }
       ],
       "tankLitres": 2,
       "noiseDb": 40,
-      "powerWatts": 630,
+      "powerWatts": 623,
       "roomSize": {
         "maxM2": null,
         "bedrooms": null
@@ -1800,23 +1764,8 @@
         "wifi": true,
         "airPurifier": null
       },
-      "source": null,
-      "retailerSource": {
-        "retailer": "Stuart Westmoreland",
-        "url": "https://stuartwestmoreland.co.uk/products/meaco-dd8l-pro-desiccant-dehumidifier-charcoal-dd8lpro",
-        "fields": [
-          "type",
-          "litresPerDay",
-          "tankLitres",
-          "noiseDb",
-          "powerWatts",
-          "weightKg",
-          "laundryMode",
-          "humidistat",
-          "continuousDrain",
-          "wifi"
-        ]
-      }
+      "source": "https://www.costco.co.uk/mediapermalink/668210_Manual",
+      "notes": "From Meaco’s DD8L Pro instruction manual (hosted by Costco). Litres a day is the highest fan speed at 20°C/60%, the only condition it gives. WiFi through the Meaco app."
     },
     "meaco-dd8l-zambezi": {
       "type": "desiccant",
@@ -2008,14 +1957,14 @@
           "rhPercent": null
         }
       ],
-      "tankLitres": null,
+      "tankLitres": 2,
       "noiseDb": 38,
-      "powerWatts": null,
+      "powerWatts": 195,
       "roomSize": {
         "maxM2": 20,
         "bedrooms": null
       },
-      "weightKg": null,
+      "weightKg": 10,
       "features": {
         "laundryMode": true,
         "humidistat": true,
@@ -2023,20 +1972,17 @@
         "wifi": null,
         "airPurifier": null
       },
-      "source": null,
+      "source": "https://www.tlc-direct.co.uk/Technical/DataSheets/Premiair/HE1930_Instructions.pdf",
       "retailerSource": {
         "retailer": "Aircare Appliances",
         "url": "https://aircareappliances.co.uk/products/prem-i-air-10l-compact-compressor-dehumidifier-eh1930",
         "fields": [
-          "type",
-          "litresPerDay",
           "noiseDb",
           "roomSize.maxM2",
-          "laundryMode",
-          "humidistat",
-          "continuousDrain"
+          "laundryMode"
         ]
-      }
+      },
+      "notes": "From Prem-I-Air’s EH1930 instruction manual (hosted by TLC Direct). No test conditions are given for its 10 litres a day, and no noise figure. Type from its R290 refrigerant."
     },
     "prem-i-air-eh1932": {
       "type": "compressor",
@@ -2049,12 +1995,12 @@
       ],
       "tankLitres": 2,
       "noiseDb": 38,
-      "powerWatts": null,
+      "powerWatts": 185,
       "roomSize": {
         "maxM2": 25,
         "bedrooms": null
       },
-      "weightKg": null,
+      "weightKg": 11,
       "features": {
         "laundryMode": null,
         "humidistat": true,
@@ -2062,20 +2008,16 @@
         "wifi": null,
         "airPurifier": null
       },
-      "source": null,
+      "source": "https://www.tlc-direct.co.uk/Technical/DataSheets/Premiair/HE1932_Instructions.pdf",
       "retailerSource": {
         "retailer": "Aircare Appliances",
         "url": "https://aircareappliances.co.uk/products/prem-i-air-12l-compact-compressor-dehumidifier-eh1932",
         "fields": [
-          "type",
-          "litresPerDay",
-          "tankLitres",
           "noiseDb",
-          "roomSize.maxM2",
-          "humidistat",
-          "continuousDrain"
+          "roomSize.maxM2"
         ]
-      }
+      },
+      "notes": "From Prem-I-Air’s EH1932 instruction manual (hosted by TLC Direct). No test conditions are given for its 12 litres a day, and no noise figure. Type from its R290 refrigerant."
     },
     "prem-i-air-eh1934": {
       "type": "compressor",
@@ -2088,12 +2030,12 @@
       ],
       "tankLitres": 4,
       "noiseDb": 45,
-      "powerWatts": null,
+      "powerWatts": 330,
       "roomSize": {
         "maxM2": 30,
         "bedrooms": null
       },
-      "weightKg": null,
+      "weightKg": 14.5,
       "features": {
         "laundryMode": true,
         "humidistat": true,
@@ -2101,39 +2043,35 @@
         "wifi": null,
         "airPurifier": null
       },
-      "source": null,
+      "source": "https://www.tlc-direct.co.uk/Technical/DataSheets/Premiair/HE1934_Instructions.pdf",
       "retailerSource": {
         "retailer": "Aircare Appliances",
         "url": "https://aircareappliances.co.uk/products/prem-i-air-20l-compact-compressor-dehumidifier-eh1934",
         "fields": [
-          "type",
-          "litresPerDay",
-          "tankLitres",
           "noiseDb",
           "roomSize.maxM2",
-          "laundryMode",
-          "humidistat",
-          "continuousDrain"
+          "laundryMode"
         ]
-      }
+      },
+      "notes": "From Prem-I-Air’s EH1934 instruction manual (hosted by TLC Direct). No test conditions are given for its 20 litres a day, and no noise figure. Type from its R290 refrigerant."
     },
     "prem-i-air-eh1936": {
       "type": "compressor",
       "litresPerDay": [
         {
           "value": 50,
-          "tempC": null,
-          "rhPercent": null
+          "tempC": 30,
+          "rhPercent": 80
         }
       ],
       "tankLitres": 5.5,
       "noiseDb": 52,
-      "powerWatts": 600,
+      "powerWatts": 650,
       "roomSize": {
         "maxM2": null,
         "bedrooms": null
       },
-      "weightKg": null,
+      "weightKg": 36,
       "features": {
         "laundryMode": null,
         "humidistat": true,
@@ -2141,20 +2079,15 @@
         "wifi": null,
         "airPurifier": null
       },
-      "source": null,
+      "source": "https://www.tlc-direct.co.uk/Technical/DataSheets/Premiair/HE1936_Instructions.pdf",
       "retailerSource": {
         "retailer": "Aircare Appliances",
         "url": "https://aircareappliances.co.uk/products/prem-i-air-50l-heavy-duty-electronic-commercial-dehumidifier-eh1936",
         "fields": [
-          "type",
-          "litresPerDay",
-          "tankLitres",
-          "noiseDb",
-          "powerWatts",
-          "humidistat",
-          "continuousDrain"
+          "noiseDb"
         ]
-      }
+      },
+      "notes": "From Prem-I-Air’s EH1936 instruction manual (hosted by TLC Direct). Power is the maximum. No noise figure. Type from its R290 refrigerant."
     },
     "woods-mrd20gw": {
       "type": "compressor",

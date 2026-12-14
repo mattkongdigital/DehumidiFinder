@@ -202,7 +202,7 @@ hand-written specs, and written to `site.json` at build time.
    with the maker's own as each maker is read; the Awin rule still applies
    to makers' sites, not to the shops.
 
-   Maker figures so far (50 of 65): EcoAir (ecoair.org; ecoair.co.uk does not
+   Maker figures so far (59 of 65): EcoAir (ecoair.org; ecoair.co.uk does not
    answer), Ebac (ebac.com/sku/<part code>, which redirects to the product
    page; `xmlsitemap.php?type=products` lists the part codes), Wood's
    MRD20GW (woods.se, the Swedish maker's English page), four Igenix models
@@ -227,23 +227,24 @@ hand-written specs, and written to `site.json` at build time.
    8378/3043/`), manuals.duux.com or airconcentre.co.uk. A figure a shop gave
    stays where the maker's document is silent (`retailerSource.fields`
    narrows to those fields).
+   Then (also 14 December 2026) the Meaco DD8L Pro (Costco's copy of its
+   manual), all four Prem-I-Air models (TLC Direct's copies, filed as
+   `HE19xx_Instructions.pdf`), the three Brolin models (Brolin is a Sunbelt
+   Rentals brand: the BR7DD manual on Aircare's CDN, the BR10C and BR20C
+   manuals, under their factory models OL10-BD031B and OL20-BD068B, on
+   National Heater Shops, which keeps each listing's documents under
+   `/s3/product/<id>/documents/`) and the Clarke DH10L (Anglian Pumping).
    Still null, and why:
-   - Meaco DD8L Pro: only non-English manuals, on Meaco's own CDN.
    - Duux (both): the manual is on manuals.duux.com (Duux's own); the copies
-     elsewhere sit behind bot checks.
+     elsewhere sit behind bot checks or don't name the DXDH20 or DXDH30.
    - EcoAir DC14 MK2: no current product page or MK2 manual found. The DC14
      and DC18 manual on Appliances Direct is the older model.
-   - Clarke DH10L and DH30L: clarkeinternational.com answers 403 to
-     automated requests, and their manuals are only on manual sites with bot
-     checks.
-   - Prem-I-Air: prem-i-air.co.uk redirects to electrovision.co.uk (its
-     owner, no Awin programme found), which answers every automated
-     request with a Cloudflare challenge (403). National Heater Shops'
-     EH1934 manual link now answers 404.
-   - Black+Decker: blackanddecker.co.uk covers tools only; the dehumidifiers
-     come from a licensee whose site is not known yet, and the BXEH60016GB
-     manual is only on manuals.plus, behind a bot check.
-   - Brolin: no maker site or manual found.
+   - Clarke DH30L: clarkeinternational.com answers 403 to automated
+     requests, clarkeservice.co.uk did not answer, and Anglian Pumping has
+     no copy.
+   - Black+Decker: blackanddecker.co.uk covers tools only; the BXEH60016GB
+     manual is only on manuals.plus, behind a bot check, and Amazon's "user
+     guide" for it is the BXEH60002GB's.
 
    Manual sites with a bot check (manualshive.com, which used to answer,
    manuals.plus, manualslib.com, notice-facile.com) are not to be worked
@@ -683,10 +684,10 @@ One step per Claude Code session.
    with its review file, and an empty `data/specs.json`.~~ Done.
 3. **Specs:** fill `data/specs.json` for those models from the makers' spec
    sheets, starting with the models stocked at two or more shops. EcoAir,
-   Ebac, Wood's, Igenix and Olimpia Splendid (features only) done; Meaco
-   (but the DD8L Pro), DLUX and Clarke DH20L done from copies of their
-   documents hosted by others; Duux, Prem-I-Air, Black+Decker, Brolin and the
-   rest are left (see "Specs" above). Every live model's gaps are
+   Ebac, Wood's, Igenix and Olimpia Splendid (features only) done; Meaco,
+   DLUX, Prem-I-Air, Brolin and Clarke DH10L and DH20L done from copies of
+   their documents hosted by others; Duux, Black+Decker, Clarke DH30L and
+   EcoAir DC14 MK2 are left (see "Specs" above). Every live model's gaps are
    filled from the approved shops' listings for now (`retailerSource`).
 4. ~~**Pages:** product, type hub, use-case hub, brand hub and stores pages,
    the `/go/` redirects, plus the brand styling. URLs per `web/lib/urls.js`.~~
