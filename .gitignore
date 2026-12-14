@@ -9,6 +9,7 @@ web/out/
 # generated data (rebuilt by the pipeline / GitHub Action)
 data/products/
 data/review.json
+data/discover.json
 web/data/site.json
 web/data/search-index.json
 web/data/meta.json

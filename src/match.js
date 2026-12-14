@@ -34,6 +34,18 @@ const BRAND_ALIASES = {
   'clarke': 'clarke',
   'homcom': 'homcom',
   'pro breeze': 'pro-breeze', 'probreeze': 'pro-breeze',
+  'delonghi': 'delonghi', 'de longhi': 'delonghi',
+  'russell hobbs': 'russell-hobbs',
+  'morphy richards': 'morphy-richards',
+  'bosch': 'bosch',
+  'midea': 'midea',
+  'daewoo': 'daewoo',
+  'electrolux': 'electrolux',
+  'beldray': 'beldray',
+  'sealey': 'sealey',
+  // SmartAir and Drew&Cole are both High Street TV's brands; B&Q lists the
+  // SmartAir Dry Zone as a Drew&Cole.
+  'smartair': 'smartair', 'smart air': 'smartair', 'drew cole': 'smartair',
 };
 
 // Lowercase words and numbers only. Joins the spellings shops vary on:

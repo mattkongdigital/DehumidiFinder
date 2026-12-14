@@ -1,5 +1,16 @@
 [
   {
+    "slug": "beldray-eh3785",
+    "brand": "Beldray",
+    "model": "EH3785",
+    "eans": [
+      "5054061629309"
+    ],
+    "codes": [
+      "eh3785"
+    ]
+  },
+  {
     "slug": "black-decker-bxeh60008gb",
     "brand": "Black+Decker",
     "model": "BXEH60008GB 30L",
@@ -11,6 +22,17 @@
     ]
   },
   {
+    "slug": "black-decker-bxeh60014gb",
+    "brand": "Black+Decker",
+    "model": "BXEH60014GB",
+    "eans": [
+      "5056462355849"
+    ],
+    "codes": [
+      "bxeh60014gb"
+    ]
+  },
+  {
     "slug": "black-decker-bxeh60016gb",
     "brand": "Black+Decker",
     "model": "BXEH60016GB 12L",
@@ -19,6 +41,17 @@
     ],
     "codes": [
       "bxeh60016gb"
+    ]
+  },
+  {
+    "slug": "bosch-dry-6000i",
+    "brand": "Bosch",
+    "model": "Dry 6000i",
+    "eans": [
+      "4069143619940"
+    ],
+    "codes": [
+      "dry 6000i"
     ]
   },
   {
@@ -79,6 +112,50 @@
     ],
     "codes": [
       "dh30l"
+    ]
+  },
+  {
+    "slug": "daewoo-col1612ge",
+    "brand": "Daewoo",
+    "model": "COL1612GE",
+    "eans": [
+      "5024996978308"
+    ],
+    "codes": [
+      "col1612ge"
+    ]
+  },
+  {
+    "slug": "delonghi-dep216",
+    "brand": "De'Longhi",
+    "model": "DEP216",
+    "eans": [
+      "8004399036932"
+    ],
+    "codes": [
+      "dep216"
+    ]
+  },
+  {
+    "slug": "delonghi-dex216f",
+    "brand": "De'Longhi",
+    "model": "DEX216F",
+    "eans": [
+      "8004399481169"
+    ],
+    "codes": [
+      "dex216f"
+    ]
+  },
+  {
+    "slug": "delonghi-dexd214rf",
+    "brand": "De'Longhi",
+    "model": "DEXD214RF",
+    "eans": [
+      "8004399027787"
+    ],
+    "codes": [
+      "dexd214rf"
     ]
   },
   {
@@ -398,6 +475,17 @@
     ]
   },
   {
+    "slug": "electrolux-col1661el",
+    "brand": "Electrolux",
+    "model": "COL1661EL",
+    "eans": [
+      "5024996993431"
+    ],
+    "codes": [
+      "col1661el"
+    ]
+  },
+  {
     "slug": "igenix-ig9813",
     "brand": "Igenix",
     "model": "IG9813",
@@ -645,6 +733,29 @@
     ]
   },
   {
+    "slug": "midea-mddq-12den7-qa3",
+    "brand": "Midea",
+    "model": "MDDQ-12DEN7-QA3",
+    "eans": [
+      "4048164120697"
+    ],
+    "codes": [
+      "mddq 12den7 qa3"
+    ]
+  },
+  {
+    "slug": "morphy-richards-purefresh-25l",
+    "brand": "Morphy Richards",
+    "model": "PureFresh 25L",
+    "eans": [
+      "5056765401816"
+    ],
+    "codes": [
+      "purefresh 25l",
+      "822626"
+    ]
+  },
+  {
     "slug": "olimpia-splendid-aquaria-s1-10-p",
     "brand": "Olimpia Splendid",
     "model": "Aquaria S1 10 P",
@@ -709,6 +820,64 @@
     ]
   },
   {
+    "slug": "russell-hobbs-rhdh1001b",
+    "brand": "Russell Hobbs",
+    "model": "RHDH1001B",
+    "eans": [
+      "5056233831022",
+      "5056233831596"
+    ],
+    "codes": [
+      "rhdh1001b"
+    ]
+  },
+  {
+    "slug": "russell-hobbs-rhdh1002b",
+    "brand": "Russell Hobbs",
+    "model": "RHDH1002B",
+    "eans": [
+      "5056233840772"
+    ],
+    "codes": [
+      "rhdh1002b"
+    ]
+  },
+  {
+    "slug": "russell-hobbs-rhdh2002b",
+    "brand": "Russell Hobbs",
+    "model": "RHDH2002B",
+    "eans": [
+      "5056233831039",
+      "5056233831602"
+    ],
+    "codes": [
+      "rhdh2002b"
+    ]
+  },
+  {
+    "slug": "sealey-sdh20",
+    "brand": "Sealey",
+    "model": "SDH20",
+    "eans": [
+      "5054630023194"
+    ],
+    "codes": [
+      "sdh20"
+    ]
+  },
+  {
+    "slug": "smartair-dry-zone",
+    "brand": "SmartAir",
+    "model": "Dry Zone",
+    "eans": [
+      "5060784679682"
+    ],
+    "codes": [
+      "02587",
+      "dry zone"
+    ]
+  },
+  {
     "slug": "woods-mrd20gw",
     "brand": "Woods",
     "model": "MRD20GW",
@@ -717,6 +886,17 @@
     ],
     "codes": [
       "mrd20gw"
+    ]
+  },
+  {
+    "slug": "woods-mrd25gw",
+    "brand": "Woods",
+    "model": "MRD25GW",
+    "eans": [
+      "7332857502264"
+    ],
+    "codes": [
+      "mrd25gw"
     ]
   }
 ]

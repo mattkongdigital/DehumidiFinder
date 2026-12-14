@@ -99,7 +99,7 @@ export function resultsToOffers(raw, merchants) {
 // One lookup, retried on a 5xx, a 429 or a dropped connection, like the
 // Shopify adapter's fetchPage(). Sovrn answers a bad or missing secret key
 // with a 500 whose message is "authorization error", which no retry fixes.
-async function fetchJson(fetchImpl, url, secretKey, retries = [2000, 8000, 30000]) {
+export async function fetchJson(fetchImpl, url, secretKey, retries = [2000, 8000, 30000]) {
   // Without a key in the environment the request goes out with a placeholder,
   // which a Claude Code cloud session's proxy replaces with the saved network
   // secret. In CI the workflow passes SOVRN_SECRET_KEY.

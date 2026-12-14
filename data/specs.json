@@ -16,6 +16,38 @@
     "retailerSource": "{ retailer, url, fields, also? }: the approved shop listing that filled the named fields; also = a second listing read alongside it"
   },
   "models": {
+    "beldray-eh3785": {
+      "type": "compressor",
+      "litresPerDay": [
+        {
+          "value": 10,
+          "tempC": 30,
+          "rhPercent": 80
+        },
+        {
+          "value": 5,
+          "tempC": 27,
+          "rhPercent": 60
+        }
+      ],
+      "tankLitres": 2,
+      "noiseDb": 36,
+      "powerWatts": 280,
+      "roomSize": {
+        "maxM2": null,
+        "bedrooms": null
+      },
+      "weightKg": 9,
+      "features": {
+        "laundryMode": true,
+        "humidistat": true,
+        "continuousDrain": true,
+        "wifi": null,
+        "airPurifier": null
+      },
+      "source": "https://images.salsify.com/image/upload/s--9A_HAmpO--/yxgsffrwkqtahcshghho.pdf",
+      "notes": "From the Beldray EH3785 user guide, linked from beldray.com. Humidity can be set from 30% to 80%."
+    },
     "black-decker-bxeh60008gb": {
       "type": "compressor",
       "litresPerDay": [
@@ -52,6 +84,27 @@
           "humidistat"
         ]
       }
+    },
+    "black-decker-bxeh60014gb": {
+      "type": null,
+      "litresPerDay": [],
+      "tankLitres": null,
+      "noiseDb": null,
+      "powerWatts": null,
+      "roomSize": {
+        "maxM2": null,
+        "bedrooms": null
+      },
+      "weightKg": null,
+      "features": {
+        "laundryMode": null,
+        "humidistat": null,
+        "continuousDrain": null,
+        "wifi": null,
+        "airPurifier": null
+      },
+      "source": null,
+      "notes": "No Black+Decker spec sheet or manual for the BXEH60014GB found yet (the manual is only on manual sites behind a bot check)."
     },
     "black-decker-bxeh60016gb": {
       "type": "compressor",
@@ -90,6 +143,33 @@
           "wifi"
         ]
       }
+    },
+    "bosch-dry-6000i": {
+      "type": "compressor",
+      "litresPerDay": [
+        {
+          "value": 20,
+          "tempC": null,
+          "rhPercent": null
+        }
+      ],
+      "tankLitres": 4.5,
+      "noiseDb": 37,
+      "powerWatts": null,
+      "roomSize": {
+        "maxM2": 42,
+        "bedrooms": null
+      },
+      "weightKg": 12.3,
+      "features": {
+        "laundryMode": true,
+        "humidistat": true,
+        "continuousDrain": true,
+        "wifi": true,
+        "airPurifier": null
+      },
+      "source": "https://www.bosch-homecomfort.com/hr/hr/ocs/stambeni/dry-6000i-22358492-p/",
+      "notes": "From Bosch Home Comfort’s own product page for the Dry 6000i (the Croatian one, as the UK site has no page for it). No test conditions are given for its 20 litres a day, and no power figure. Its laundry drying mode is one of three automatic modes. App control over WiFi."
     },
     "brolin-br10c-mk3": {
       "type": "compressor",
@@ -270,6 +350,114 @@
           "continuousDrain"
         ]
       }
+    },
+    "daewoo-col1612ge": {
+      "type": null,
+      "litresPerDay": [
+        {
+          "value": 16,
+          "tempC": null,
+          "rhPercent": null
+        }
+      ],
+      "tankLitres": 2.5,
+      "noiseDb": null,
+      "powerWatts": null,
+      "roomSize": {
+        "maxM2": 30,
+        "bedrooms": null
+      },
+      "weightKg": 10.6,
+      "features": {
+        "laundryMode": true,
+        "humidistat": true,
+        "continuousDrain": true,
+        "wifi": null,
+        "airPurifier": null
+      },
+      "source": "https://www.daewooelectricals.com/products/daewoo-16l-dehumidifier",
+      "notes": "From Daewoo’s own shop. No test conditions are given for its 16 litres a day, and no noise or power figure. It calls its continuous mode a laundry mode. Humidity can be set from 30% to 90%."
+    },
+    "delonghi-dep216": {
+      "type": "compressor",
+      "litresPerDay": [
+        {
+          "value": 16,
+          "tempC": 30,
+          "rhPercent": 80
+        }
+      ],
+      "tankLitres": 4,
+      "noiseDb": 38,
+      "powerWatts": 205,
+      "roomSize": {
+        "maxM2": null,
+        "bedrooms": null
+      },
+      "weightKg": 10.1,
+      "features": {
+        "laundryMode": true,
+        "humidistat": true,
+        "continuousDrain": true,
+        "wifi": false,
+        "airPurifier": null
+      },
+      "source": "https://www.delonghi.com/en-gb/p/ariadry-evo-tasciugo-ariaddry-evo-dehumidifier-dep216/DEP216.html",
+      "notes": "From De’Longhi’s UK product page (Tasciugo AriaDry Evo). Its footnote gives 30°C/80% for the 16 litres a day. Filters are carbon and anti-allergen, not HEPA. No WiFi."
+    },
+    "delonghi-dex216f": {
+      "type": "compressor",
+      "litresPerDay": [
+        {
+          "value": 16,
+          "tempC": null,
+          "rhPercent": null
+        }
+      ],
+      "tankLitres": 2.1,
+      "noiseDb": 40,
+      "powerWatts": 300,
+      "roomSize": {
+        "maxM2": null,
+        "bedrooms": null
+      },
+      "weightKg": 10.74,
+      "features": {
+        "laundryMode": true,
+        "humidistat": true,
+        "continuousDrain": true,
+        "wifi": null,
+        "airPurifier": null
+      },
+      "source": "https://www.appliancesdirect.co.uk/files/pdf/DEX%20Series.pdf",
+      "notes": "Tank from De’Longhi’s DEX series instruction manual (hosted by Appliances Direct); litres a day, noise, power, weight and laundry mode from De’Longhi’s own product page for the DEX216F in another market (Egypt), as its UK page is gone. That page’s data names 32°C/80% for the 16 litres, without a footnote, so the conditions are left blank. Dust filter only."
+    },
+    "delonghi-dexd214rf": {
+      "type": "compressor",
+      "litresPerDay": [
+        {
+          "value": 14,
+          "tempC": 30,
+          "rhPercent": 80
+        }
+      ],
+      "tankLitres": null,
+      "noiseDb": 40,
+      "powerWatts": 300,
+      "roomSize": {
+        "maxM2": null,
+        "bedrooms": null
+      },
+      "weightKg": 10.3,
+      "features": {
+        "laundryMode": null,
+        "humidistat": null,
+        "continuousDrain": true,
+        "wifi": false,
+        "airPurifier": null
+      },
+      "source": "https://www.delonghi.com/en-gb/p/tasciugo-ariadry-multi-tasciugo-ariadry-multi-dehumidifier-dex214rf/DEXD214RF.html",
+      "notes": "From De’Longhi’s UK product page (Tasciugo AriaDry Multi). Its footnote gives 30°C/80% for the 14 litres a day. Power is the input power. The page gives no tank size, and does not list a humidistat or laundry mode, so those stay unchecked. No WiFi. Compressor with R290 refrigerant."
     },
     "dlux-12": {
       "type": "compressor",
@@ -1109,6 +1297,33 @@
       "source": "https://ecoair.org/products/vesto",
       "notes": "Peltier unit with a photocatalyst purifier filter. No test conditions given."
     },
+    "electrolux-col1661el": {
+      "type": null,
+      "litresPerDay": [
+        {
+          "value": 12,
+          "tempC": null,
+          "rhPercent": null
+        }
+      ],
+      "tankLitres": 2,
+      "noiseDb": null,
+      "powerWatts": null,
+      "roomSize": {
+        "maxM2": 25,
+        "bedrooms": null
+      },
+      "weightKg": null,
+      "features": {
+        "laundryMode": true,
+        "humidistat": true,
+        "continuousDrain": true,
+        "wifi": null,
+        "airPurifier": true
+      },
+      "source": "https://electroluxsmalldomesticappliance.co.uk/products/electrolux-12l-dehumidifier",
+      "notes": "From Electrolux’s UK small appliance shop. No test conditions are given for its 12 litres a day, and no noise, power or weight. Its continuous mode is offered for drying laundry. Target humidity is 40%, 50% or 60%. HEPA 13 filter."
+    },
     "igenix-ig9813": {
       "type": "compressor",
       "litresPerDay": [
@@ -1873,6 +2088,59 @@
       },
       "notes": "From Meaco’s Platinum range (12L and 20L Low Energy) instruction manual, hosted by a distributor. Noise is the maximum, the only figure it gives. The HEPA filter is optional."
     },
+    "midea-mddq-12den7-qa3": {
+      "type": null,
+      "litresPerDay": [],
+      "tankLitres": null,
+      "noiseDb": null,
+      "powerWatts": null,
+      "roomSize": {
+        "maxM2": null,
+        "bedrooms": null
+      },
+      "weightKg": null,
+      "features": {
+        "laundryMode": null,
+        "humidistat": null,
+        "continuousDrain": null,
+        "wifi": null,
+        "airPurifier": null
+      },
+      "source": null,
+      "notes": "No Midea spec sheet for the MDDQ-12DEN7-QA3 found yet outside Air Con Centre’s site, which is not used."
+    },
+    "morphy-richards-purefresh-25l": {
+      "type": "compressor",
+      "litresPerDay": [
+        {
+          "value": 25,
+          "tempC": 30,
+          "rhPercent": 80
+        },
+        {
+          "value": 14,
+          "tempC": 26.7,
+          "rhPercent": 60
+        }
+      ],
+      "tankLitres": 5,
+      "noiseDb": 42,
+      "powerWatts": 400,
+      "roomSize": {
+        "maxM2": 50,
+        "bedrooms": null
+      },
+      "weightKg": 15.2,
+      "features": {
+        "laundryMode": true,
+        "humidistat": true,
+        "continuousDrain": true,
+        "wifi": null,
+        "airPurifier": true
+      },
+      "source": "https://www.morphyrichards.co.uk/cdn/shop/files/AT822626MUK_Rev1_IM_HR_39L.pdf",
+      "notes": "From Morphy Richards’s 25 and 30 litre user manual (model 822626). Power is the maximum input (295 W rated). Humidity can be set from 35% to 80%. HEPA filter with a purifier mode. Morphy Richards’s own product page describes the 30 litre model in its text, so it is not used."
+    },
     "olimpia-splendid-aquaria-s1-10-p": {
       "type": "compressor",
       "litresPerDay": [
@@ -2089,6 +2357,135 @@
       },
       "notes": "From Prem-I-Air’s EH1936 instruction manual (hosted by TLC Direct). Power is the maximum. No noise figure. Type from its R290 refrigerant."
     },
+    "russell-hobbs-rhdh1001b": {
+      "type": "compressor",
+      "litresPerDay": [
+        {
+          "value": 10,
+          "tempC": 30,
+          "rhPercent": 80
+        }
+      ],
+      "tankLitres": null,
+      "noiseDb": null,
+      "powerWatts": 340,
+      "roomSize": {
+        "maxM2": null,
+        "bedrooms": null
+      },
+      "weightKg": 11.4,
+      "features": {
+        "laundryMode": null,
+        "humidistat": true,
+        "continuousDrain": true,
+        "wifi": null,
+        "airPurifier": null
+      },
+      "source": "https://www.appliancesdirect.co.uk/files/pdf/RHDH1001.pdf",
+      "notes": "From the RHDH1001 instruction manual (hosted by Appliances Direct); the RHDH1001B is the same unit in black. The manual gives no tank size or noise figure and no laundry mode. Humidity can be set from 35% to 85%. Compressor with R290 refrigerant."
+    },
+    "russell-hobbs-rhdh1002b": {
+      "type": null,
+      "litresPerDay": [],
+      "tankLitres": null,
+      "noiseDb": null,
+      "powerWatts": null,
+      "roomSize": {
+        "maxM2": null,
+        "bedrooms": null
+      },
+      "weightKg": null,
+      "features": {
+        "laundryMode": null,
+        "humidistat": null,
+        "continuousDrain": null,
+        "wifi": null,
+        "airPurifier": null
+      },
+      "source": null,
+      "notes": "No Russell Hobbs spec sheet or manual for the RHDH1002B found yet."
+    },
+    "russell-hobbs-rhdh2002b": {
+      "type": "compressor",
+      "litresPerDay": [
+        {
+          "value": 20,
+          "tempC": 30,
+          "rhPercent": 80
+        }
+      ],
+      "tankLitres": null,
+      "noiseDb": null,
+      "powerWatts": 440,
+      "roomSize": {
+        "maxM2": null,
+        "bedrooms": null
+      },
+      "weightKg": 15,
+      "features": {
+        "laundryMode": true,
+        "humidistat": true,
+        "continuousDrain": true,
+        "wifi": null,
+        "airPurifier": null
+      },
+      "source": "https://www.appliancesdirect.co.uk/files/pdf/RHDH2002.pdf",
+      "notes": "From the RHDH2002 instruction manual (hosted by Appliances Direct); the RHDH2002B is the same unit in black. The manual gives no tank size or noise figure. Its dryer mode is for drying clothes. Compressor with R290 refrigerant."
+    },
+    "sealey-sdh20": {
+      "type": "compressor",
+      "litresPerDay": [
+        {
+          "value": 20,
+          "tempC": 30,
+          "rhPercent": 80
+        }
+      ],
+      "tankLitres": 6.5,
+      "noiseDb": null,
+      "powerWatts": 420,
+      "roomSize": {
+        "maxM2": 30,
+        "bedrooms": null
+      },
+      "weightKg": null,
+      "features": {
+        "laundryMode": true,
+        "humidistat": true,
+        "continuousDrain": true,
+        "wifi": null,
+        "airPurifier": null
+      },
+      "source": "https://www.sealey.co.uk/content/pdfs/instructions/SDH20.V5%20Instructions%2020260205%20Issue%202_DFC2018100.pdf",
+      "notes": "From Sealey’s SDH20.V5 instructions. Power is the maximum (320 W rated). No noise figure or weight. It has a drying clothes mode. Compressor with R290 refrigerant."
+    },
+    "smartair-dry-zone": {
+      "type": null,
+      "litresPerDay": [
+        {
+          "value": 20,
+          "tempC": null,
+          "rhPercent": null
+        }
+      ],
+      "tankLitres": 5.5,
+      "noiseDb": null,
+      "powerWatts": null,
+      "roomSize": {
+        "maxM2": null,
+        "bedrooms": null
+      },
+      "weightKg": null,
+      "features": {
+        "laundryMode": true,
+        "humidistat": true,
+        "continuousDrain": true,
+        "wifi": null,
+        "airPurifier": null
+      },
+      "source": "https://www.highstreettv.com/products/smartair-dehumidifier",
+      "notes": "From High Street TV’s own shop, which sells SmartAir (model 02587; B&Q lists it under Drew&Cole, the same company’s brand). No test conditions are given for its 20 litres a day, and no noise, power or weight. It does not say which type it is."
+    },
     "woods-mrd20gw": {
       "type": "compressor",
       "litresPerDay": [
@@ -2115,6 +2512,33 @@
       },
       "source": "https://woods.se/en/products/dehumidifiers/woods-mrd20gw/",
       "notes": "From Wood's own (Swedish) site, English page. Power is at 30°C/80%. Washable dust filter only. Wood's gives a maximum work area of 100 m²."
+    },
+    "woods-mrd25gw": {
+      "type": "compressor",
+      "litresPerDay": [
+        {
+          "value": 25,
+          "tempC": 30,
+          "rhPercent": 80
+        }
+      ],
+      "tankLitres": 3.8,
+      "noiseDb": 48,
+      "powerWatts": 380,
+      "roomSize": {
+        "maxM2": 120,
+        "bedrooms": null
+      },
+      "weightKg": 16,
+      "features": {
+        "laundryMode": true,
+        "humidistat": true,
+        "continuousDrain": true,
+        "wifi": true,
+        "airPurifier": false
+      },
+      "source": "https://woods.se/en/products/dehumidifiers/woods-mrd25gw/",
+      "notes": "From Wood’s own (Swedish) site, English page. Power is at 30°C/80%. Washable dust filter only. Wood’s gives a maximum work area of 120 m²."
     }
   }
 }
