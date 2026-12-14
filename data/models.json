@@ -308,7 +308,9 @@
     "slug": "ecoair-dd2-simple",
     "brand": "EcoAir",
     "model": "DD2 Simple",
-    "eans": [],
+    "eans": [
+      "5051462013539"
+    ],
     "codes": [
       "dd2 simple"
     ]
@@ -317,7 +319,9 @@
     "slug": "ecoair-dd3-classic-mk3",
     "brand": "EcoAir",
     "model": "DD3 Classic MK3",
-    "eans": [],
+    "eans": [
+      "5051462013416"
+    ],
     "codes": [
       "dd3 classic mk3"
     ]
@@ -338,7 +342,9 @@
     "slug": "ecoair-dd3-simple",
     "brand": "EcoAir",
     "model": "DD3 Simple",
-    "eans": [],
+    "eans": [
+      "5051462008405"
+    ],
     "codes": [
       "dd3 simple"
     ]
@@ -358,7 +364,9 @@
     "slug": "ecoair-piccola",
     "brand": "EcoAir",
     "model": "Piccola",
-    "eans": [],
+    "eans": [
+      "5051462013102"
+    ],
     "codes": [
       "piccola"
     ]
@@ -367,7 +375,9 @@
     "slug": "ecoair-summit-s",
     "brand": "EcoAir",
     "model": "Summit S",
-    "eans": [],
+    "eans": [
+      "5051462013447"
+    ],
     "codes": [
       "summit s"
     ]
@@ -440,7 +450,9 @@
     "slug": "meaco-abc-10l",
     "brand": "Meaco",
     "model": "MeacoDry ABC 10L",
-    "eans": [],
+    "eans": [
+      "5060409600381"
+    ],
     "codes": [
       "abc 10l"
     ]
@@ -449,7 +461,11 @@
     "slug": "meaco-abc-12l",
     "brand": "Meaco",
     "model": "MeacoDry ABC 12L",
-    "eans": [],
+    "eans": [
+      "5060409600435",
+      "5060409600442",
+      "5060409600459"
+    ],
     "codes": [
       "abc 12l"
     ]
@@ -502,7 +518,10 @@
     "slug": "meaco-arete-one-6l",
     "brand": "Meaco",
     "model": "MeacoDry Arete One 6L",
-    "eans": [],
+    "eans": [
+      "5060409605744",
+      "5060409605751"
+    ],
     "codes": [
       "arete one 6l"
     ]
@@ -511,7 +530,9 @@
     "slug": "meaco-arete-two-10l",
     "brand": "Meaco",
     "model": "MeacoDry Arete Two 10L",
-    "eans": [],
+    "eans": [
+      "5060409604235"
+    ],
     "codes": [
       "arete two 10l"
     ]
@@ -520,7 +541,9 @@
     "slug": "meaco-arete-two-12l",
     "brand": "Meaco",
     "model": "MeacoDry Arete Two 12L",
-    "eans": [],
+    "eans": [
+      "5060409604242"
+    ],
     "codes": [
       "arete two 12l"
     ]
@@ -530,7 +553,7 @@
     "brand": "Meaco",
     "model": "MeacoDry Arete Two 20L",
     "eans": [
-      "5060409604266"
+      "5060409604259"
     ],
     "codes": [
       "arete two 20l"
@@ -540,7 +563,9 @@
     "slug": "meaco-arete-two-25l",
     "brand": "Meaco",
     "model": "MeacoDry Arete Two 25L",
-    "eans": [],
+    "eans": [
+      "5060409604266"
+    ],
     "codes": [
       "arete two 25l"
     ]
@@ -558,7 +583,9 @@
     "slug": "meaco-dd8l-junior",
     "brand": "Meaco",
     "model": "DD8L Junior",
-    "eans": [],
+    "eans": [
+      "5060216550084"
+    ],
     "codes": [
       "dd8l junior"
     ]
@@ -587,18 +614,24 @@
     "slug": "meaco-platinum-12l",
     "brand": "Meaco",
     "model": "Platinum 12L",
-    "eans": [],
+    "eans": [
+      "5060216550114"
+    ],
     "codes": [
-      "platinum 12l"
+      "platinum 12l",
+      "12l low energy"
     ]
   },
   {
     "slug": "meaco-platinum-20l",
     "brand": "Meaco",
     "model": "Platinum 20L",
-    "eans": [],
+    "eans": [
+      "5060216550121"
+    ],
     "codes": [
-      "platinum 20l"
+      "platinum 20l",
+      "20l low energy"
     ]
   },
   {
@@ -623,7 +656,9 @@
     "slug": "prem-i-air-eh1930",
     "brand": "Prem-I-Air",
     "model": "EH1930",
-    "eans": [],
+    "eans": [
+      "5021196846796"
+    ],
     "codes": [
       "eh1930"
     ]
@@ -641,7 +676,9 @@
     "slug": "prem-i-air-eh1934",
     "brand": "Prem-I-Air",
     "model": "EH1934",
-    "eans": [],
+    "eans": [
+      "5021196846819"
+    ],
     "codes": [
       "eh1934"
     ]
