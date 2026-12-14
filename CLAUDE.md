@@ -279,7 +279,20 @@ went from 13 to 34.
 
 - **EAN lookups only.** Keyword search returns unrelated products
   (cosmetics, golf, cycling), so a model with no EAN gets no Sovrn offer.
-  Adding EANs to `models.json` is the way to grow its coverage.
+  Adding EANs to `models.json` is the way to grow its coverage. The EAN
+  search is loose too: B&Q's Arete One 20L comes back under three Arete
+  EANs, so one Sovrn hit is not proof of an EAN.
+- **Adding EANs** (17 models on 14 December 2026, taking Sovrn from 32 to 44
+  models and 53 to 70 offers): from a maker's own catalogue where the Awin
+  rule allows (EcoAir's Shopify `/products/<handle>.json`), otherwise from
+  two independent public listings, or one plus a big shop's listing that
+  Sovrn returns under it and whose title names the model. Meaco numbers its
+  EANs in sequence (Arete Two 10L …604235, 12L …604242, 20L …604259, 25L
+  …604266), which settled the Arete Two 20L/25L clash. Still without one,
+  for want of a second source: Brolin (3), DLUX 12 and 20, EcoAir DC14 MK2,
+  Igenix IG9821, Meaco DD8L and DD8L Zambezi, both Olimpia Splendid
+  Aquarias, Prem-I-Air EH1932 (…846802 fits its range and B&Q lists a
+  12L unit under it, but nothing names it).
 - **No stock.** The API has no availability field and Sovrn's docs don't say
   results are in stock only, so every offer has `inStock: null`. Offers rank
   with the in-stock ones by price (a confirmed one first on a tie), can be
@@ -321,8 +334,7 @@ list) and `codes` (the model code as titles spell it, e.g. `dd1 classic mk6`,
 
 1. **On EAN** first: the variant barcode from the detail endpoint, trusted
    only when it is 13 digits. A model lists every EAN it sells under (makers
-   re-issue them; Atlantic and Stuart Westmoreland sell the DC12 MK3 as
-   …013430, Aircare as …013447).
+   re-issue them, and give each colour its own: the Meaco ABC 12L has three).
 2. **On the model code in the title** otherwise. Titles are normalised
    (`normalise()`: lowercase, punctuation to spaces, "MK 6" to "mk6", "12
    Litres" or "12L/Day" to "12l") and a code must appear as whole words, with
@@ -330,10 +342,12 @@ list) and `codes` (the model code as titles spell it, e.g. `dd1 classic mk6`,
    so on to one key). The longest matching code wins, so "DD8L Pro" beats
    "DD8L"; two models tied on length is ambiguous and goes to review.
 3. **A title overrules an EAN** when it names a different model on its own.
-   Aircare copies barcodes between listings (its Summit S carries the DC12
-   MK3's EAN, its DD3 Simple the DD3 Slimline's, and three unrelated EcoAir
-   products share …001321), so the offer goes to the model the title names,
-   and the clash is listed under `conflicts` in `review.json`.
+   Aircare copies barcodes between listings (its DC12 MK3 carries the Summit
+   S's EAN …013447, which EcoAir's own catalogue confirms, its DD3 Simple the
+   DD3 Slimline's, its EH1932 the EH1930's, and three unrelated EcoAir
+   products share …001321; Stuart Westmoreland's Arete Two 20L carries the
+   25L's …604266), so the offer goes to the model the title names, and the
+   clash is listed under `conflicts` in `review.json`.
 4. **A title naming another capacity blocks an EAN** when the model's code
    names litres as a word of its own (`arete one 20l`) and the title names
    only other figures (Sovrn gave John Lewis's "Arete One … 25L" under the
