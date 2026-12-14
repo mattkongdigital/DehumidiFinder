@@ -67,7 +67,7 @@ Environment variables the pipeline reads:
 | --- | --- |
 | `DF_OFFLINE=1` | No network; sample-backed sources only, state left alone |
 | `DF_APPROVED_ONLY` | `1` drops every source with `approved: false`. The workflow sets it, and any GitHub Actions run defaults to it; locally the default is every source |
-| `DF_MIN_MODELS` | Floor on models with offers below which the build fails (default 0; the workflow sets 45, against 65 at launch; raise it as the catalogue grows) |
+| `DF_MIN_MODELS` | Floor on models with offers below which the build fails (default 0; the workflow sets 75, against 81 models on 14 December 2026, up from 45 against 65 at launch; raise it as the catalogue grows) |
 | `DF_ALLOW_EMPTY_SHOPS` | Comma-separated retailer names allowed to contribute nothing, for a shop on its way out of `SOURCES` |
 | `DF_STATE_DIR` | Where the state branch is checked out (default `./state`) |
 | `SOVRN_SITE_KEY` | Sovrn's site key (`22e90613…`, public: it is in Sovrn's link script). Unset, the Sovrn source is skipped and the other shops still build. The workflow reads the repository variable of that name |
@@ -110,7 +110,7 @@ list on claude.ai); a manual refresh is the workflow's "Run workflow" button.
 The workflow's jobs, in order:
 
 1. **build**: extract the `catalogue-state` branch into `./state`, run
-   `node build-site-data.js` with `DF_APPROVED_ONLY=1` and `DF_MIN_MODELS=45`, upload `./state` as an artifact, `npm install`
+   `node build-site-data.js` with `DF_APPROVED_ONLY=1` and `DF_MIN_MODELS=75`, upload `./state` as an artifact, `npm install`
    and `npm run build` in `web/`, write `web/out/CNAME`
    (`dehumidifinder.co.uk`) and `web/out/.nojekyll`, upload the Pages artifact.
 2. **deploy**: `actions/deploy-pages`.
