@@ -57,9 +57,25 @@ function productSchema(m) {
   return ld;
 }
 
+// A manual or a spec sheet, from the source's address or the first sentence
+// of the notes ("From Meaco’s ABC instruction manual …").
 function sourceLabel(m) {
   const src = m.specs?.source || '';
-  return /manualshive\.com/.test(src) ? `${m.brand}’s own manual` : `${m.brand}’s own spec sheet`;
+  const lead = (m.specs?.notes || '').split('. ')[0];
+  return /manual|instructions/i.test(`${src} ${lead}`) ? `${m.brand}’s own manual` : `${m.brand}’s own spec sheet`;
+}
+
+// Sources are linked only when they are UK sites: a .uk address, or a UK
+// business on another domain. Anything else is named without a link.
+const UK_HOSTS = ['ecoair.org', 'ebac.com', 'farnell.com', 'anglianpumping.com'];
+
+function ukSite(href) {
+  try {
+    const host = new URL(href).hostname.replace(/^www\./, '');
+    return host.endsWith('.uk') || UK_HOSTS.includes(host);
+  } catch {
+    return false;
+  }
 }
 
 // The names the spec table uses, for "Power and weight from …".
@@ -77,7 +93,7 @@ function listWords(words) {
 function SpecSource({ m }) {
   const s = m.specs;
   const r = s.retailerSource;
-  const link = (href, text) => <a href={href} rel="nofollow noopener" target="_blank">{text}</a>;
+  const link = (href, text) => (ukSite(href) ? <a href={href} rel="nofollow noopener" target="_blank">{text}</a> : text);
   const shop = r && (r.also ? (
     <>the {link(r.url, r.retailer)} and {link(r.also.url, r.also.retailer)} listings</>
   ) : (

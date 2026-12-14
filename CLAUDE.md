@@ -202,7 +202,7 @@ hand-written specs, and written to `site.json` at build time.
    with the maker's own as each maker is read; the Awin rule still applies
    to makers' sites, not to the shops.
 
-   Maker figures so far (30 of 65): EcoAir (ecoair.org; ecoair.co.uk does not
+   Maker figures so far (50 of 65): EcoAir (ecoair.org; ecoair.co.uk does not
    answer), Ebac (ebac.com/sku/<part code>, which redirects to the product
    page; `xmlsitemap.php?type=products` lists the part codes), Wood's
    MRD20GW (woods.se, the Swedish maker's English page), four Igenix models
@@ -210,21 +210,49 @@ hand-written specs, and written to `site.json` at build time.
    room size but no type, noise or power, so `type` stays null for them), the
    Igenix IG9821 (its manual) and Olimpia Splendid's Aquaria S1 10 P and 14 P
    (their manual gives type and features but no figures, which it leaves to
-   the rating plate). Still null, and why:
-   - Meaco (all 15), Duux and DLUX: each runs an Awin affiliate programme
-     (DLUX through its owner, Air Con Centre). The owner wants no use of an
-     Awin advertiser's site before approaching them for a partnership, so
-     their specs wait until then.
-   - EcoAir DC14 MK2: no current product page on the maker's site. EcoAir
-     DC18 MK2 has only a refurbished listing on ecoair.org.
-   - Clarke: clarkeinternational.com answers 403 to automated requests.
+   the rating plate).
+
+   **Maker documents hosted elsewhere** (added 14 December 2026): a maker's
+   own manual or spec sheet counts as the maker's figures wherever it is
+   hosted, so the Awin brands get maker figures without touching their sites.
+   Meaco (14 of 15: Farnell's copy of the Arete One brochure, Appliances
+   Direct's ABC, DD8L and DD8L Zambezi manuals, Argos's Arete One 6L manual,
+   Costco's Arete Two 20L/25L manual, the Swiss distributor's Arete Two
+   10L/12L manual, a distributor's Platinum manual and Farnell's DD8L Junior
+   sheet), DLUX 12 and 20 (Farnell's data sheets, whose tables are pictures:
+   render them with `pdftoppm` and read the image), Clarke DH20L (Anglian
+   Pumping's copy of Clarke's instructions) and EcoAir DC18 MK2 (features
+   only, from Mark's Electrical's copy). Never use a copy on the advertiser's
+   own site or CDN: Meaco's Shopify files (`cdn.shopify.com/s/files/1/0371/
+   8378/3043/`), manuals.duux.com or airconcentre.co.uk. A figure a shop gave
+   stays where the maker's document is silent (`retailerSource.fields`
+   narrows to those fields).
+   Still null, and why:
+   - Meaco DD8L Pro: only non-English manuals, on Meaco's own CDN.
+   - Duux (both): the manual is on manuals.duux.com (Duux's own); the copies
+     elsewhere sit behind bot checks.
+   - EcoAir DC14 MK2: no current product page or MK2 manual found. The DC14
+     and DC18 manual on Appliances Direct is the older model.
+   - Clarke DH10L and DH30L: clarkeinternational.com answers 403 to
+     automated requests, and their manuals are only on manual sites with bot
+     checks.
    - Prem-I-Air: prem-i-air.co.uk redirects to electrovision.co.uk (its
      owner, no Awin programme found), which answers every automated
-     request with a Cloudflare challenge (403).
+     request with a Cloudflare challenge (403). National Heater Shops'
+     EH1934 manual link now answers 404.
    - Black+Decker: blackanddecker.co.uk covers tools only; the dehumidifiers
-     come from a licensee whose site is not known yet, and manualshive.com
-     has no manual for the BXEH60008GB or BXEH60016GB.
+     come from a licensee whose site is not known yet, and the BXEH60016GB
+     manual is only on manuals.plus, behind a bot check.
    - Brolin: no maker site or manual found.
+
+   Manual sites with a bot check (manualshive.com, which used to answer,
+   manuals.plus, manualslib.com, notice-facile.com) are not to be worked
+   around.
+
+   **Source links:** a product page links a spec source only when it is a UK
+   site (`ukSite()` in `app/product/[slug]/page.js`: a `.uk` address, or a
+   UK business on another domain, listed in `UK_HOSTS`); any other source is
+   named without a link. Add a host to `UK_HOSTS` only for a UK business.
 8. **Build**: `build-site-data.js` writes `web/data/site.json`, an array of
    models with offers: `slug`, `path` (`/product/<slug>/`), `brand`,
    `brandSlug`, `model`, `display`, `eans`, `image`, `specs`, `offers` (one
@@ -655,8 +683,10 @@ One step per Claude Code session.
    with its review file, and an empty `data/specs.json`.~~ Done.
 3. **Specs:** fill `data/specs.json` for those models from the makers' spec
    sheets, starting with the models stocked at two or more shops. EcoAir,
-   Ebac, Wood's, Igenix and Olimpia Splendid (features only) done; Meaco, Duux and DLUX wait on Awin approaches, and the
-   smaller brands are left (see "Specs" above). Every live model's gaps are
+   Ebac, Wood's, Igenix and Olimpia Splendid (features only) done; Meaco
+   (but the DD8L Pro), DLUX and Clarke DH20L done from copies of their
+   documents hosted by others; Duux, Prem-I-Air, Black+Decker, Brolin and the
+   rest are left (see "Specs" above). Every live model's gaps are
    filled from the approved shops' listings for now (`retailerSource`).
 4. ~~**Pages:** product, type hub, use-case hub, brand hub and stores pages,
    the `/go/` redirects, plus the brand styling. URLs per `web/lib/urls.js`.~~
