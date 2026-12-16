@@ -3463,6 +3463,33 @@
       "source": "https://monmouthshire.benthyg.cymru/file/monmouthshirecountycouncil/6a146d53bfefb-tcpsmart-dehumidifier.pdf",
       "notes": "From TCP Smart’s instruction manual (a copy kept by a library of things in Monmouthshire). It gives up to 12 litres a day with no test conditions, and no power or weight. Noise is given as below 36 dB. Humidity can be set from 30% to 80%. HEPA filter. App control over WiFi. Compressor with R290 refrigerant."
     },
+    "tower-t674004": {
+      "type": "compressor",
+      "litresPerDay": [
+        {
+          "value": 20,
+          "tempC": null,
+          "rhPercent": null
+        }
+      ],
+      "tankLitres": 5.5,
+      "noiseDb": 42,
+      "powerWatts": null,
+      "roomSize": {
+        "maxM2": null,
+        "bedrooms": null
+      },
+      "weightKg": null,
+      "features": {
+        "laundryMode": true,
+        "humidistat": true,
+        "continuousDrain": null,
+        "wifi": null,
+        "airPurifier": null
+      },
+      "source": "https://www.towerhousewares.co.uk/dehumidifiers/tower-20-litre-dehumidifier-with-24-hour-timer",
+      "notes": "From Tower’s own product page, which gives no test conditions for its 20 litres a day, and no power, weight or room size (it says medium sized rooms). Humidity can be set from 30% to 80%. Its \"continuous\" mode runs nonstop; the page does not mention a drain hose. Shops disagree on its tank (5.5 L and 6.5 L): Tower says 5.5 L."
+    },
     "vonhaus-12l-low-energy": {
       "type": "compressor",
       "litresPerDay": [

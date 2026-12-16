@@ -315,6 +315,18 @@ hand-written specs, and written to `site.json` at build time.
    UPC). That run's other finds were mostly listed models under titles
    with no model code, unbranded listings, industrial units and minis.
 
+   **The fourth discovery run** (also 16 December 2026) added one model,
+   taking `models.json` to 118: the Tower T674004 (Dunelm), from Tower's
+   own product page (towerhousewares.co.uk, whose JSON-LD has the EAN).
+   It also gave the Pro Breeze 20L Premium an older EAN (…024922, which
+   Pro Breeze's own refurbished listing and B&Q's both carry; Wallis UK,
+   not allowlisted, calls it the smart version). B&Q's "Drew&Cole
+   Dehumidifier 20L" is the SmartAir Dry Zone under High Street TV's other
+   brand, already matched by EAN. Not added: Dimplex's EverDri20EL
+   (…071071, only at shops outside the allowlist), and B&Q's Devola 20L
+   Low Energy (…427797 or …400127, not identifiable as a model, and
+   devola.co.uk no longer lists a 20L).
+
    Manual sites with a bot check (manualshive.com, which used to answer,
    manuals.plus, manualslib.com, notice-facile.com) are not to be worked
    around.
@@ -403,7 +415,12 @@ went from 13 to 34.
   merchants that `src/match.js` doesn't already match, groups them by the
   model code in the title, prints a shortlist with flags (no model code,
   mini, under £30, Awin brand) and writes `data/discover.json`
-  (gitignored). It is research only: keyword results never reach the
+  (gitignored). It leaves out listings the build's own EAN lookups
+  return (from the build's Sovrn cache, so run a live build first): a
+  keyword result is often a listed model under a title with no model
+  code. A keyword result spells the same listing's title differently, so
+  it counts as found when one normalised title contains the other at the
+  same shop, and the prices are within 10% unless the titles are equal. It is research only: keyword results never reach the
   build, and a pick still needs its EAN from two sources and its maker's
   figures before it goes into `models.json`. First run (14 December 2026):
   90 listings, 11 already listed, 74 candidates, of which the owner took

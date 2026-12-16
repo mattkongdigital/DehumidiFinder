@@ -1043,7 +1043,8 @@
     "brand": "Pro Breeze",
     "model": "20L Premium",
     "eans": [
-      "5060596028760"
+      "5060596028760",
+      "5060596024922"
     ],
     "codes": [
       "pb d 23"
@@ -1279,6 +1280,17 @@
     ],
     "codes": [
       "smawdehum12lbd023af"
+    ]
+  },
+  {
+    "slug": "tower-t674004",
+    "brand": "Tower",
+    "model": "T674004",
+    "eans": [
+      "5056462363066"
+    ],
+    "codes": [
+      "t674004"
     ]
   },
   {
