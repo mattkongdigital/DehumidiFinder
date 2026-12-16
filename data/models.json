@@ -894,6 +894,189 @@
     ]
   },
   {
+    "slug": "pro-breeze-12l-compact",
+    "brand": "Pro Breeze",
+    "model": "12L Compact",
+    "eans": [
+      "5060596026247"
+    ],
+    "codes": [
+      "12l compact",
+      "pb d 27"
+    ]
+  },
+  {
+    "slug": "pro-breeze-12l-humidistat",
+    "brand": "Pro Breeze",
+    "model": "12L Humidistat",
+    "eans": [
+      "5060596028807",
+      "5060596028791"
+    ],
+    "codes": [
+      "pb d 06"
+    ]
+  },
+  {
+    "slug": "pro-breeze-12l-humidistat-smart",
+    "brand": "Pro Breeze",
+    "model": "12L Humidistat Smart",
+    "eans": [
+      "5060596028135"
+    ],
+    "codes": [
+      "pb d 06w w"
+    ]
+  },
+  {
+    "slug": "pro-breeze-12l-quiet",
+    "brand": "Pro Breeze",
+    "model": "12L Quiet",
+    "eans": [
+      "5060596026193"
+    ],
+    "codes": [
+      "pb d 29"
+    ]
+  },
+  {
+    "slug": "pro-breeze-20l-max-extraction",
+    "brand": "Pro Breeze",
+    "model": "20L Max Extraction",
+    "eans": [
+      "5060596028814"
+    ],
+    "codes": [
+      "pb d 08"
+    ]
+  },
+  {
+    "slug": "pro-breeze-20l-max-extraction-smart",
+    "brand": "Pro Breeze",
+    "model": "20L Max Extraction Smart",
+    "eans": [
+      "5060596028128"
+    ],
+    "codes": [
+      "pb d 08w w"
+    ]
+  },
+  {
+    "slug": "pro-breeze-20l-premium",
+    "brand": "Pro Breeze",
+    "model": "20L Premium",
+    "eans": [
+      "5060596028760"
+    ],
+    "codes": [
+      "pb d 23"
+    ]
+  },
+  {
+    "slug": "pro-breeze-20l-premium-smart",
+    "brand": "Pro Breeze",
+    "model": "20L Premium Smart",
+    "eans": [
+      "5060596028142"
+    ],
+    "codes": [
+      "pb d 23w w"
+    ]
+  },
+  {
+    "slug": "pro-breeze-25l",
+    "brand": "Pro Breeze",
+    "model": "25L",
+    "eans": [
+      "5060596026209"
+    ],
+    "codes": [
+      "pb d 30"
+    ]
+  },
+  {
+    "slug": "pro-breeze-25l-max-extraction",
+    "brand": "Pro Breeze",
+    "model": "25L Max Extraction",
+    "eans": [
+      "5060596028166"
+    ],
+    "codes": [
+      "pb d 37"
+    ]
+  },
+  {
+    "slug": "pro-breeze-25l-premium",
+    "brand": "Pro Breeze",
+    "model": "25L Premium",
+    "eans": [
+      "5060596028159"
+    ],
+    "codes": [
+      "pb d 38"
+    ]
+  },
+  {
+    "slug": "pro-breeze-30l-max-extraction",
+    "brand": "Pro Breeze",
+    "model": "30L Max Extraction",
+    "eans": [
+      "5060596024472"
+    ],
+    "codes": [
+      "pb 20",
+      "pb d 20"
+    ]
+  },
+  {
+    "slug": "pro-breeze-30l-smart",
+    "brand": "Pro Breeze",
+    "model": "30L Smart",
+    "eans": [
+      "5060596023123"
+    ],
+    "codes": [
+      "pb 15",
+      "pb d 15"
+    ]
+  },
+  {
+    "slug": "pro-breeze-6l-compact",
+    "brand": "Pro Breeze",
+    "model": "6L Compact",
+    "eans": [
+      "5060596026223"
+    ],
+    "codes": [
+      "6l compact",
+      "pb d 26"
+    ]
+  },
+  {
+    "slug": "pro-breeze-aeradry-25l",
+    "brand": "Pro Breeze",
+    "model": "AeraDry 25L",
+    "eans": [
+      "5060596029316"
+    ],
+    "codes": [
+      "aeradry 25l",
+      "pb d 33"
+    ]
+  },
+  {
+    "slug": "pro-breeze-omnidry-10l",
+    "brand": "Pro Breeze",
+    "model": "OmniDry 10L",
+    "eans": [
+      "5060596029156"
+    ],
+    "codes": [
+      "omnidry 10l",
+      "pb d 40"
+    ]
+  },
+  {
     "slug": "pro-breeze-omnidry-12l",
     "brand": "Pro Breeze",
     "model": "OmniDry 12L",
@@ -902,8 +1085,31 @@
       "5060596026810"
     ],
     "codes": [
-      "omnidry 12l",
       "pb d 18"
+    ]
+  },
+  {
+    "slug": "pro-breeze-omnidry-12l-smart",
+    "brand": "Pro Breeze",
+    "model": "OmniDry 12L Smart",
+    "eans": [
+      "5060596026254"
+    ],
+    "codes": [
+      "pb d 18 wf"
+    ]
+  },
+  {
+    "slug": "pro-breeze-omnidry-20l",
+    "brand": "Pro Breeze",
+    "model": "OmniDry 20L",
+    "eans": [
+      "5060596028784",
+      "5060596028777"
+    ],
+    "codes": [
+      "omnidry 20l",
+      "pb d 24"
     ]
   },
   {

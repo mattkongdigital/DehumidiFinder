@@ -119,12 +119,15 @@ export function buildMatcher(models) {
     return byCode;
   };
 
-  // The litres a model's codes name as a word of their own ("arete one 20l",
-  // not "dd8l" or "dh10l"), against those in the title. Returns the title's
-  // figures when the model names one and the title names only others.
+  // The litres a model's codes or name give as a word of their own ("arete
+  // one 20l", not "dd8l" or "dh10l"), against those in the title. Returns the
+  // title's figures when the model names one and the title names only others.
+  // The name counts for models matched on EAN alone (most Pro Breeze, whose
+  // smart and plain versions share every title word, so their codes are part
+  // numbers that titles never carry).
   function sizeClash(m, title) {
     const litres = (s) => normalise(s).split(' ').filter((w) => /^\d+(\.\d+)?l$/.test(w));
-    const own = new Set((m.codes || []).flatMap(litres));
+    const own = new Set([...(m.codes || []), m.model || ''].flatMap(litres));
     if (!own.size) return null;
     const said = litres(title);
     return said.length && !said.some((w) => own.has(w)) ? said.join(', ') : null;
