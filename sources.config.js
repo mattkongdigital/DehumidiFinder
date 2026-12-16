@@ -92,6 +92,10 @@ export const SOURCES = [
       'Argos': { name: 'Argos', home: 'https://www.argos.co.uk' },
       'AO.com': { name: 'AO.com', home: 'https://ao.com' },
       'Appliances Direct (BID)': { name: 'Appliances Direct', home: 'https://www.appliancesdirect.co.uk' },
+      // The makers' own shops (added 16 December 2026; neither has an Awin
+      // programme we're waiting on).
+      'Pro Breeze': { name: 'Pro Breeze', home: 'https://probreeze.com' },
+      'VonHaus': { name: 'VonHaus', home: 'https://www.vonhaus.com' },
     },
   },
 ];

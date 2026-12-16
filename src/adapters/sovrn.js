@@ -32,6 +32,7 @@
 // merchant is counted in the log and dropped.
 
 import { sleep } from './shopify.js';
+import { isSellableUnit } from '../filter.js';
 
 const API = 'https://comparisons.sovrn.com/api/affiliate/v3.5/sites';
 const MARKET = 'gbp_en';
@@ -75,6 +76,10 @@ export function resultsToOffers(raw, merchants) {
       if (p.currency !== 'GBP') throw new Error(`Sovrn: ${name} answered in ${p.currency} for EAN ${ean}`);
       const price = Number(p.salePrice);
       if (!(price > 0) || !p.deeplink) continue;
+      // The shared rules the shops' pulls get: a maker's own shop (Pro Breeze)
+      // lists refurbished units under the new unit's EAN, and the cheaper one
+      // would win as the shop's price.
+      if (!isSellableUnit({ title: p.name })) continue;
       offers.push({
         retailer: shop.name,
         retailerSku: String(p.id),

@@ -37,10 +37,12 @@
     "brand": "Black+Decker",
     "model": "BXEH60016GB 12L",
     "eans": [
-      "5056462362311"
+      "5056462362311",
+      "5056462398921"
     ],
     "codes": [
-      "bxeh60016gb"
+      "bxeh60016gb",
+      "bxeh60016gbg"
     ]
   },
   {
@@ -126,6 +128,28 @@
     ]
   },
   {
+    "slug": "daewoo-col1613ge",
+    "brand": "Daewoo",
+    "model": "COL1613GE",
+    "eans": [
+      "5024996978315"
+    ],
+    "codes": [
+      "col1613ge"
+    ]
+  },
+  {
+    "slug": "daewoo-col1614ge",
+    "brand": "Daewoo",
+    "model": "COL1614GE",
+    "eans": [
+      "5024996978322"
+    ],
+    "codes": [
+      "col1614ge"
+    ]
+  },
+  {
     "slug": "delonghi-dep216",
     "brand": "De'Longhi",
     "model": "DEP216",
@@ -156,6 +180,18 @@
     ],
     "codes": [
       "dexd214rf"
+    ]
+  },
+  {
+    "slug": "dimplex-everdri10e",
+    "brand": "Dimplex",
+    "model": "EverDri10E",
+    "eans": [
+      "5011139071125"
+    ],
+    "codes": [
+      "everdri10e",
+      "everdri 10e"
     ]
   },
   {
@@ -744,6 +780,20 @@
     ]
   },
   {
+    "slug": "morphy-richards-purefresh-12l",
+    "brand": "Morphy Richards",
+    "model": "PureFresh 12L",
+    "eans": [
+      "5056765401779",
+      "5056765401786"
+    ],
+    "codes": [
+      "purefresh 12l",
+      "822250",
+      "822251"
+    ]
+  },
+  {
     "slug": "morphy-richards-purefresh-25l",
     "brand": "Morphy Richards",
     "model": "PureFresh 25L",
@@ -753,6 +803,18 @@
     "codes": [
       "purefresh 25l",
       "822626"
+    ]
+  },
+  {
+    "slug": "morphy-richards-purefresh-30l",
+    "brand": "Morphy Richards",
+    "model": "PureFresh 30L",
+    "eans": [
+      "5056765401823"
+    ],
+    "codes": [
+      "purefresh 30l",
+      "822751"
     ]
   },
   {
@@ -820,6 +882,43 @@
     ]
   },
   {
+    "slug": "pro-breeze-10l-desiccant",
+    "brand": "Pro Breeze",
+    "model": "10L Desiccant",
+    "eans": [
+      "5060596020290"
+    ],
+    "codes": [
+      "10l desiccant",
+      "pb 10"
+    ]
+  },
+  {
+    "slug": "pro-breeze-omnidry-12l",
+    "brand": "Pro Breeze",
+    "model": "OmniDry 12L",
+    "eans": [
+      "5060596028876",
+      "5060596026810"
+    ],
+    "codes": [
+      "omnidry 12l",
+      "pb d 18"
+    ]
+  },
+  {
+    "slug": "pro-breeze-omnidry-40l",
+    "brand": "Pro Breeze",
+    "model": "OmniDry 40L",
+    "eans": [
+      "5060596028173"
+    ],
+    "codes": [
+      "omnidry 40l",
+      "pb d 32"
+    ]
+  },
+  {
     "slug": "russell-hobbs-rhdh1001b",
     "brand": "Russell Hobbs",
     "model": "RHDH1001B",
@@ -875,6 +974,40 @@
     "codes": [
       "02587",
       "dry zone"
+    ]
+  },
+  {
+    "slug": "swan-sh16810n",
+    "brand": "Swan",
+    "model": "SH16810N",
+    "eans": [
+      "5055322541552"
+    ],
+    "codes": [
+      "sh16810n"
+    ]
+  },
+  {
+    "slug": "tcp-smart-smawdehum12lbd023af",
+    "brand": "TCP Smart",
+    "model": "SMAWDEHUM12LBD023AF 12L",
+    "eans": [
+      "8720039609686"
+    ],
+    "codes": [
+      "smawdehum12lbd023af"
+    ]
+  },
+  {
+    "slug": "vonhaus-12l-low-energy",
+    "brand": "VonHaus",
+    "model": "12L Low Energy",
+    "eans": [
+      "5056115707124"
+    ],
+    "codes": [
+      "12l low energy",
+      "2000273"
     ]
   },
   {
