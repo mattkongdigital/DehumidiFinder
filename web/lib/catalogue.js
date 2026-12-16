@@ -138,6 +138,11 @@ export function usesSovrn() {
   return getModels().some((m) => m.offers.some((o) => o.network === 'sovrn'));
 }
 
+// True once any offer links through Awin (AWIN_PUBLISHER_ID set at build).
+export function usesAwin() {
+  return getModels().some((m) => m.offers.some((o) => o.network === 'awin'));
+}
+
 // A model with at least one offer confirmed in stock.
 export const confirmedInStock = (m) => m.offers.some((o) => o.inStock === true);
 

@@ -78,7 +78,7 @@ Environment variables the pipeline reads:
 | `NEXT_PUBLIC_AMAZON_TAG` | Overrides `AMAZON_TAG` in `web/lib/config.js` (the Associates tracking ID; empty means no Amazon links). The workflow fills it from the repository variable `AMAZON_TAG` |
 | `NEXT_PUBLIC_SKIMLINKS_ID` | Overrides `SKIMLINKS_ID` in `web/lib/config.js` (the Skimlinks publisher ID, `314529X1803335`; its tag sits at the end of every page's `<body>` as `type="text/plain"`, so it never runs until the visitor accepts the cookie banner, which covers analytics and Skimlinks together; empty turns it off) |
 | `NEXT_PUBLIC_CONTACT_EMAIL` | Overrides `CONTACT_EMAIL` in `web/lib/config.js` (the address the legal pages publish; empty turns it off) |
-| `AWIN_PUBLISHER_ID` | The owner's Awin publisher ID. Set, every source with `awin: { mid }` in `sources.config.js` (Pro Breeze, merchant 19716) links through an Awin deep link to the same product page (`src/affiliate.js`); unset, its links go straight to the shop and earn nothing. The workflow reads the repository variable of that name. Set it only once that programme has approved the site, and then add Awin to `/privacy/` beside Sovrn and Skimlinks |
+| `AWIN_PUBLISHER_ID` | The owner's Awin publisher ID. Set, every source with `awin: { mid }` in `sources.config.js` (Pro Breeze, merchant 19716) links through an Awin deep link to the same product page (`src/affiliate.js`); unset, its links go straight to the shop and earn nothing. The workflow reads the repository variable of that name. Set it only once that programme has approved the site. Once any offer links through Awin, `/privacy/` and `/disclosure/` describe it on their own (`usesAwin()` in `lib/catalogue.js`); move their `updated` dates to that day |
 
 ## Deploy
 

@@ -12,7 +12,7 @@ export default function Terms() {
     <LegalPage
       title="Terms of use"
       lead="By using DehumidiFinder you agree to these terms. They’re short, and mostly about how far you can rely on what we show."
-      updated="2026-12-07"
+      updated="2026-12-16"
     >
       <h2>What the site is</h2>
       <p>
@@ -23,15 +23,18 @@ export default function Terms() {
       <p>
         We check prices and stock once a day, and each product page says when. Retailers can change a price or sell out at any time, so the price on the retailer’s site when you buy is the one that counts. We can’t promise that a price or a deal shown here is still available.
       </p>
+      <p>
+        Some prices reach us through an affiliate network that doesn’t tell us whether the store has the model in stock. Those are marked “Stock not confirmed”, so check with the store before you count on one. Price history charts and “lowest price since” labels come from our own daily checks, so they only cover the stores we compare and the days we recorded a price.
+      </p>
 
       <h2>Specs and advice</h2>
       <p>
         Specs come from each maker’s own spec sheet or manual, or, where we can’t read that yet, from a retailer’s own listing, which the product page names. We leave a figure blank rather than guess it. Makers make mistakes and change products, so check anything that matters to you with the maker or retailer before you buy. Our guides and calculators are general information, not professional advice: for serious damp or mould, speak to a surveyor or a damp specialist.
       </p>
 
-      <h2>Running cost estimates</h2>
+      <h2>Calculators and the size finder</h2>
       <p>
-        Running costs are estimates from the stated power and an electricity price we set from the energy price cap. What you pay depends on your tariff and how you use the dehumidifier.
+        Running costs are estimates from the maker’s stated power and an electricity price we take from Ofgem’s energy price cap, and the clothes drying cost calculator adds a gas price from the same cap and typical figures for each drying method. What you pay depends on your tariff, your home and how you use the appliance. The size finder’s suggestions are a rule of thumb, not a survey of your home. All of them are a guide to help you compare, not a promise of what something will cost or do.
       </p>
 
       <h2>Links to other sites</h2>

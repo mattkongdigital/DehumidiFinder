@@ -1,7 +1,7 @@
 import { ANALYTICS_ON, AMAZON_TAG, SKIMLINKS_ID } from '../../lib/config';
 import { PRIVACY_PATH, DISCLOSURE_PATH } from '../../lib/urls';
 import { LegalPage, Contact } from '../../components/legal';
-import { usesSovrn } from '../../lib/catalogue';
+import { usesSovrn, usesAwin } from '../../lib/catalogue';
 import { CookieSettingsLink } from '../../components/cookie-consent';
 
 export const metadata = {
@@ -12,11 +12,12 @@ export const metadata = {
 
 export default function Privacy() {
   const sovrn = usesSovrn();
+  const awin = usesAwin();
   return (
     <LegalPage
       title="Privacy and cookies"
       lead="We collect as little as we can. There are no accounts or forms, and we set no cookies unless you agree to them."
-      updated="2026-12-13"
+      updated="2026-12-16"
     >
       <h2>Who we are</h2>
       <p>
@@ -25,14 +26,17 @@ export default function Privacy() {
 
       <h2>What you tell us</h2>
       <p>
-        Nothing. The site has no accounts, sign-ups or forms. The search box, filters and calculators work entirely in your browser, and what you type in them is never sent to us.
+        Nothing. The site has no accounts, sign-ups, newsletters or forms, and we never ask for your name, email address or anything else that identifies you. The search box, filters, calculators and size finder work entirely in your browser.
+      </p>
+      <p>
+        Some of them keep your choices in the page’s address so that a result can be shared or bookmarked, for example the size finder’s answers or the model a calculator is filled in for. Like any address, it goes to our host when the page loads and, if you accept analytics, to Google Analytics as the page you viewed. None of these choices identifies you.
       </p>
 
       {ANALYTICS_ON && (
         <>
           <h2>Analytics cookies, only if you agree</h2>
           <p>
-            We use Google Analytics 4, loaded through Google Tag Manager, to see which pages are read and how people find the site, so we can make it better. When you first visit, we ask whether you agree. Until you choose, and if you reject, no analytics cookies are set.
+            We use Google Analytics 4, together with Google Tag Manager, to see which pages are read and how people find the site, so we can make it better. When you first visit, we ask whether you agree. Until you choose, and if you reject, no analytics cookies are set.
           </p>
           <p>If you accept, Google Analytics sets two cookies:</p>
           <ul>
@@ -54,7 +58,7 @@ export default function Privacy() {
 
       <h2>Hosting</h2>
       <p>
-        The site is hosted by GitHub Pages. Like any web host, GitHub receives your IP address when your browser asks for a page, and uses it to deliver the site and keep it secure, under GitHub’s own privacy statement.
+        The site is hosted by GitHub Pages. Like any web host, GitHub receives your IP address when your browser asks for a page, and uses it to deliver the site and keep it secure, under GitHub’s own privacy statement. We rely on our legitimate interest in running a secure website for this. We don’t see or keep these records ourselves. Our fonts are served from our own site, not from a font service.
       </p>
 
       <h2>Product images</h2>
@@ -72,6 +76,12 @@ export default function Privacy() {
           <a href="https://www.sovrn.com/legal/privacy-policy/" rel="noopener" target="_blank">Sovrn’s privacy policy</a>. This only happens when you choose to follow a link to one of those stores. Sovrn tells us which links earned a commission, but never who bought anything.
         </p>
       )}
+      {awin && (
+        <p>
+          Links to some stores go through Awin, an affiliate network, on their way to the store (they pass through awin1.com). Following one sends Awin your IP address and the page you came from, so that a purchase can be credited to us, and Awin may set cookies to do this, under{' '}
+          <a href="https://www.awin.com/gb/privacy" rel="noopener" target="_blank">Awin’s privacy policy</a>. This only happens when you choose to follow a link to one of those stores. Awin tells us which links earned a commission, but never who bought anything.
+        </p>
+      )}
       {SKIMLINKS_ID && (
         <p>
           We use Skimlinks, an affiliate service, to turn some links to retailers into affiliate links. It loads only if you accept cookies in our banner, the same choice as analytics. It then loads from Skimlinks’ servers, which receive your IP address and the page you are on, and records when you follow a link to a shop so that a purchase can be credited to us. Skimlinks, and the retailers and networks it works with, may set cookies to do this, under{' '}
@@ -87,11 +97,11 @@ export default function Privacy() {
 
       <h2>Your rights</h2>
       <p>
-        Under UK data protection law you can ask for a copy of personal data we hold about you, and ask us to correct or delete it, or to stop using it. You can withdraw your consent to analytics at any time. To use any of these rights, <Contact />. If you’re unhappy with how we handle your data, you can complain to the Information Commissioner’s Office at <a href="https://ico.org.uk" rel="noopener" target="_blank">ico.org.uk</a>.
+        Under UK data protection law you can ask for a copy of personal data we hold about you, and ask us to correct or delete it, or to stop using it. You can withdraw your consent to analytics at any time. To use any of these rights, <Contact />. If you’re unhappy with how we handle your data, please tell us first, at the same address, and we’ll acknowledge your complaint within 30 days and tell you what we’ve done about it. You can also complain to the Information Commissioner’s Office at <a href="https://ico.org.uk" rel="noopener" target="_blank">ico.org.uk</a>.
       </p>
 
       <h2>Changes</h2>
-      <p>If we change what we collect, we’ll update this page and the date at the top.</p>
+      <p>If we change what we collect, or add a new service that does, we’ll update this page and the date at the top.</p>
     </LegalPage>
   );
 }

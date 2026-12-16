@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { AMAZON_TAG, SKIMLINKS_ID } from '../../lib/config';
 import { DISCLOSURE_PATH, STORES_PATH } from '../../lib/urls';
 import { getModels } from '../../lib/data';
-import { usesSovrn } from '../../lib/catalogue';
+import { usesSovrn, usesAwin } from '../../lib/catalogue';
 import { LegalPage, Contact } from '../../components/legal';
 
 export const metadata = {
@@ -14,7 +14,8 @@ export const metadata = {
 export default function Disclosure() {
   const live = getModels().length > 0;
   const sovrn = usesSovrn();
-  const payers = [AMAZON_TAG && 'Amazon', sovrn && 'the stores whose prices come through Sovrn'].filter(Boolean);
+  const awin = usesAwin();
+  const payers = [AMAZON_TAG && 'Amazon', sovrn && 'the stores whose prices come through Sovrn', awin && 'the stores we link to through Awin'].filter(Boolean);
   return (
     <LegalPage
       title="How we make money"
@@ -30,6 +31,11 @@ export default function Disclosure() {
           Prices from some stores, marked on our <Link href={STORES_PATH}>stores page</Link>, come through Sovrn, an affiliate network. Our links to those stores are Sovrn affiliate links: if you buy through one, the store pays Sovrn a commission and Sovrn shares it with us.
         </p>
       ) : null}
+      {awin ? (
+        <p>
+          Some stores we read directly run their affiliate programme through Awin, another affiliate network. Our links to those stores are Awin affiliate links: if you buy through one, the store pays a commission through Awin.
+        </p>
+      ) : null}
       {SKIMLINKS_ID ? (
         <p>
           We also use Skimlinks, a service that can turn a link to a retailer into an affiliate link when that retailer works with it. Skimlinks then shares any commission with us.
@@ -42,7 +48,7 @@ export default function Disclosure() {
       ) : null}
       <p>
         {payers.length
-          ? `Apart from ${payers.join(' and ')}, none of the retailers we list pays us yet. `
+          ? `Apart from ${payers.length < 2 ? payers[0] : `${payers.slice(0, -1).join(', ')} and ${payers[payers.length - 1]}`}, none of the retailers we list pays us yet. `
           : 'At the moment, none of the retailers we list pays us. '}
         If a retailer asks us to stop listing it, we will, and we’ll update this page as any of this changes.
       </p>
