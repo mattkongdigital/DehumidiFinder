@@ -656,8 +656,50 @@
     "pro-breeze-10l-desiccant": {
       "2026-12-16": 199.99
     },
+    "pro-breeze-12l-compact": {
+      "2026-12-16": 99.99
+    },
+    "pro-breeze-12l-humidistat": {
+      "2026-12-16": 99.99
+    },
+    "pro-breeze-12l-humidistat-smart": {
+      "2026-12-16": 104.99
+    },
+    "pro-breeze-20l-max-extraction": {
+      "2026-12-16": 179.99
+    },
+    "pro-breeze-20l-max-extraction-smart": {
+      "2026-12-16": 189.99
+    },
+    "pro-breeze-20l-premium": {
+      "2026-12-16": 127.29
+    },
+    "pro-breeze-20l-premium-smart": {
+      "2026-12-16": 199.99
+    },
+    "pro-breeze-30l-max-extraction": {
+      "2026-12-16": 259.99
+    },
+    "pro-breeze-30l-smart": {
+      "2026-12-16": 160.79
+    },
+    "pro-breeze-6l-compact": {
+      "2026-12-16": 66.99
+    },
+    "pro-breeze-aeradry-25l": {
+      "2026-12-16": 299.99
+    },
+    "pro-breeze-omnidry-10l": {
+      "2026-12-16": 119.99
+    },
     "pro-breeze-omnidry-12l": {
-      "2026-12-16": 139.99
+      "2026-12-16": 118.99
+    },
+    "pro-breeze-omnidry-12l-smart": {
+      "2026-12-16": 159.99
+    },
+    "pro-breeze-omnidry-20l": {
+      "2026-12-16": 199.99
     },
     "pro-breeze-omnidry-40l": {
       "2026-12-16": 269.99
