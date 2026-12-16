@@ -67,7 +67,7 @@ Environment variables the pipeline reads:
 | --- | --- |
 | `DF_OFFLINE=1` | No network; sample-backed sources only, state left alone |
 | `DF_APPROVED_ONLY` | `1` drops every source with `approved: false`. The workflow sets it, and any GitHub Actions run defaults to it; locally the default is every source |
-| `DF_MIN_MODELS` | Floor on models with offers below which the build fails (default 0; the workflow sets 75, against 81 models on 14 December 2026, up from 45 against 65 at launch; raise it as the catalogue grows) |
+| `DF_MIN_MODELS` | Floor on models with offers below which the build fails (default 0; the workflow sets 75, against 92 models on 16 December 2026, up from 45 against 65 at launch; raise it as the catalogue grows) |
 | `DF_ALLOW_EMPTY_SHOPS` | Comma-separated retailer names allowed to contribute nothing, for a shop on its way out of `SOURCES` |
 | `DF_STATE_DIR` | Where the state branch is checked out (default `./state`) |
 | `SOVRN_SITE_KEY` | Sovrn's site key (`22e90613…`, public: it is in Sovrn's link script). Unset, the Sovrn source is skipped and the other shops still build, though in the workflow their 65 models now fall under the floor of 75, so the build fails. The workflow reads the repository variable of that name |
@@ -266,6 +266,27 @@ hand-written specs, and written to `site.json` at build time.
    renders manuals as HTML with no bot check. 15 of the 16 have maker
    figures; the BXEH60014GB is the one left.
 
+   **The second discovery run** (16 December 2026) added 11 more, taking
+   the catalogue to 92, all with maker figures: Pro Breeze's OmniDry 12L,
+   OmniDry 40L and 10L Desiccant (Pro Breeze's own Shopify shop at
+   probreeze.com, whose pages carry a spec table, plus its manuals on that
+   shop's CDN for test conditions), Swan's SH16810N (Swan's own shop,
+   shop.swan-brand.co.uk, not Shopify: its page's JSON-LD has the EAN),
+   Daewoo's COL1613GE and COL1614GE, Morphy Richards's PureFresh 12L
+   (product page) and 30L (the 25L's manual covers it), Dimplex's
+   EverDri10E (its manual on shopdimplex.com, Dimplex's own Shopify shop;
+   dimplex.co.uk itself is not Shopify), the TCP Smart 12L (its manual, as
+   kept by a council's library of things) and the VonHaus 12L Low Energy
+   (its manual on B&Q's media server; vonhaus.com sits behind a Cloudflare
+   challenge). Morphy Richards's own shop puts one barcode on several
+   models, so its EANs were confirmed on Sovrn instead. The grey
+   Black+Decker BXEH60016GBG joined the BXEH60016GB as a second EAN.
+   Dropped for want of a second EAN source (B&Q's alone was not enough):
+   Honeywell TP-FIT 12L (B&Q and another shop give different EANs),
+   Princess 30L Smart, Tristar 10L and 16L Smart, VonHaus 30L; Status 12L
+   has no EAN anywhere. The Daewoo COL1382 and Morphy Richards PureFresh
+   3L turned out to be minis and were left out.
+
    Manual sites with a bot check (manualshive.com, which used to answer,
    manuals.plus, manualslib.com, notice-facile.com) are not to be worked
    around.
@@ -365,6 +386,14 @@ went from 13 to 34.
   barcode: a big shop's listing that comes back naming the model confirms
   it. Russell Hobbs gives the RHDH1001B and RHDH2002B two EANs each (one
   at Euronics, one at B&Q), and Sovrn returns each model under both.
+  Second run (16 December 2026): 11 picks went in (see "Specs"), and two
+  makers' own shops joined the allowlist (below).
+- **Makers' own shops as merchants:** Pro Breeze and VonHaus (added 16
+  December 2026; neither is an Awin brand we're waiting on, and both are
+  `affiliatable`). Pro Breeze lists refurbished units under the new
+  unit's EAN, so the adapter runs every result through `isSellableUnit()`
+  from `src/filter.js`, the shared rule the shops' pulls get, before the
+  cheaper refurbished unit can become the shop's price.
 - **No stock.** The API has no availability field and Sovrn's docs don't say
   results are in stock only, so every offer has `inStock: null`. Offers rank
   with the in-stock ones by price (a confirmed one first on a tie), can be

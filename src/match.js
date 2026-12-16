@@ -42,6 +42,10 @@ const BRAND_ALIASES = {
   'daewoo': 'daewoo',
   'electrolux': 'electrolux',
   'beldray': 'beldray',
+  'swan': 'swan',
+  'dimplex': 'dimplex',
+  'tcp': 'tcp', 'tcp smart': 'tcp',
+  'vonhaus': 'vonhaus', 'von haus': 'vonhaus',
   'sealey': 'sealey',
   // SmartAir and Drew&Cole are both High Street TV's brands; B&Q lists the
   // SmartAir Dry Zone as a Drew&Cole.
