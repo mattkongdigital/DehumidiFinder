@@ -382,7 +382,8 @@ went from 13 to 34.
   and ours is the API (every Sovrn offer's `/go/` page forwards to
   `redirect.viglink.com?key=<site key>&prodOvrd=PCR…`). The guide that asks
   for the script is for Sovrn's embeddable price comparison widget, which
-  the site doesn't use. Don't add the script: it rewrites the same links
+  the site doesn't use. Clicks on the API links showed in Sovrn's dashboard
+  on 16 December 2026, so they track without the script. Don't add it: it rewrites the same links
   Skimlinks does, and as given it loads before the cookie banner is
   accepted. Clicks only earn at merchants on the site's Approved Merchant
   Report (the analytics dashboard's Report button), so a merchant added to
