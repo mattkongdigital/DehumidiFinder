@@ -65,6 +65,10 @@ jobs:
           # Sovrn source is skipped and the other shops still build.
           SOVRN_SITE_KEY: ${{ vars.SOVRN_SITE_KEY }}
           SOVRN_SECRET_KEY: ${{ secrets.SOVRN_SECRET_KEY }}
+          # The owner's Awin publisher ID (a repository variable). Set, the
+          # shops with an Awin programme in sources.config.js (Pro Breeze)
+          # link through Awin; unset, their links go straight to the shop.
+          AWIN_PUBLISHER_ID: ${{ vars.AWIN_PUBLISHER_ID }}
         run: node build-site-data.js
 
       # Handed to save-state, which commits it only once the deploy succeeds.
