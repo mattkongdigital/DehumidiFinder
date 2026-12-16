@@ -183,6 +183,83 @@
     ]
   },
   {
+    "slug": "devola-dv12l",
+    "brand": "Devola",
+    "model": "DV12L",
+    "eans": [
+      "5056471413066"
+    ],
+    "codes": [
+      "dv12l"
+    ]
+  },
+  {
+    "slug": "devola-dv25l",
+    "brand": "Devola",
+    "model": "DV25L",
+    "eans": [
+      "5056471413936"
+    ],
+    "codes": [
+      "dv25l"
+    ]
+  },
+  {
+    "slug": "devola-dv8l",
+    "brand": "Devola",
+    "model": "DV8L",
+    "eans": [
+      "5056471430063"
+    ],
+    "codes": [
+      "dv8l"
+    ]
+  },
+  {
+    "slug": "devola-dvh12l",
+    "brand": "Devola",
+    "model": "DVH12L Platinum",
+    "eans": [
+      "5056471428718"
+    ],
+    "codes": [
+      "dvh12l"
+    ]
+  },
+  {
+    "slug": "devola-dvh12lcf",
+    "brand": "Devola",
+    "model": "DVH12LCF",
+    "eans": [
+      "5056471428855"
+    ],
+    "codes": [
+      "dvh12lcf"
+    ]
+  },
+  {
+    "slug": "devola-dvh20lcf",
+    "brand": "Devola",
+    "model": "DVH20LCF",
+    "eans": [
+      "5056471428848"
+    ],
+    "codes": [
+      "dvh20lcf"
+    ]
+  },
+  {
+    "slug": "devola-dvha20l",
+    "brand": "Devola",
+    "model": "DVHA20L Platinum Hybrid",
+    "eans": [
+      "5056471428763"
+    ],
+    "codes": [
+      "dvha20l"
+    ]
+  },
+  {
     "slug": "dimplex-everdri10e",
     "brand": "Dimplex",
     "model": "EverDri10E",

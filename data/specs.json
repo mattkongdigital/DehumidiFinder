@@ -513,6 +513,195 @@
       "source": "https://www.delonghi.com/en-gb/p/tasciugo-ariadry-multi-tasciugo-ariadry-multi-dehumidifier-dex214rf/DEXD214RF.html",
       "notes": "From De’Longhi’s UK product page (Tasciugo AriaDry Multi). Its footnote gives 30°C/80% for the 14 litres a day. Power is the input power. The page gives no tank size, and does not list a humidistat or laundry mode, so those stay unchecked. No WiFi. Compressor with R290 refrigerant."
     },
+    "devola-dv12l": {
+      "type": "compressor",
+      "litresPerDay": [
+        {
+          "value": 12,
+          "tempC": null,
+          "rhPercent": null
+        }
+      ],
+      "tankLitres": 2,
+      "noiseDb": 36,
+      "powerWatts": 185,
+      "roomSize": {
+        "maxM2": null,
+        "bedrooms": null
+      },
+      "weightKg": 10.5,
+      "features": {
+        "laundryMode": true,
+        "humidistat": true,
+        "continuousDrain": true,
+        "wifi": null,
+        "airPurifier": null
+      },
+      "source": "https://devola.co.uk/products/devola-12l-compressor-dehumidifier-with-dust-proof-filter-dv12l",
+      "notes": "From Devola’s own product page. No test conditions are given for its 12 litres a day. Humidity can be set from 30% to 80%; its continuous mode is the laundry mode. Dust filter only."
+    },
+    "devola-dv25l": {
+      "type": "compressor",
+      "litresPerDay": [
+        {
+          "value": 25,
+          "tempC": null,
+          "rhPercent": null
+        }
+      ],
+      "tankLitres": 4,
+      "noiseDb": 43,
+      "powerWatts": 378,
+      "roomSize": {
+        "maxM2": null,
+        "bedrooms": null
+      },
+      "weightKg": 16,
+      "features": {
+        "laundryMode": true,
+        "humidistat": true,
+        "continuousDrain": true,
+        "wifi": null,
+        "airPurifier": true
+      },
+      "source": "https://devola.co.uk/products/devola-25l-compressor-dehumidifier-with-hepa-filter-dv25l",
+      "notes": "From Devola’s own product page. No test conditions are given for its 25 litres a day. Power is the text’s 378 W (its specification table says 315 W). Humidity can be set from 30% to 80%. HEPA filter. The drainage hose is not supplied. Compressor with R290 refrigerant."
+    },
+    "devola-dv8l": {
+      "type": "compressor",
+      "litresPerDay": [
+        {
+          "value": 8,
+          "tempC": null,
+          "rhPercent": null
+        }
+      ],
+      "tankLitres": 1.7,
+      "noiseDb": 37,
+      "powerWatts": 120,
+      "roomSize": {
+        "maxM2": 25,
+        "bedrooms": null
+      },
+      "weightKg": 7,
+      "features": {
+        "laundryMode": true,
+        "humidistat": true,
+        "continuousDrain": true,
+        "wifi": null,
+        "airPurifier": null
+      },
+      "source": "https://devola.co.uk/products/devola-8l-compressor-dehumidifier-with-dust-proof-filter-dv8l",
+      "notes": "From Devola’s own product page. No test conditions are given for its 8 litres a day. Power is the page’s “uses just 120W”, which it also words as “from just 120W”. Humidity can be set from 30% to 80%. Compressor with R290 refrigerant."
+    },
+    "devola-dvh12l": {
+      "type": "compressor",
+      "litresPerDay": [
+        {
+          "value": 12,
+          "tempC": null,
+          "rhPercent": null
+        }
+      ],
+      "tankLitres": 2.7,
+      "noiseDb": 37,
+      "powerWatts": 235,
+      "roomSize": {
+        "maxM2": null,
+        "bedrooms": null
+      },
+      "weightKg": 10.2,
+      "features": {
+        "laundryMode": true,
+        "humidistat": true,
+        "continuousDrain": null,
+        "wifi": null,
+        "airPurifier": true
+      },
+      "source": "https://devola.co.uk/products/devola-12l-platinum-compressor-dehumidifier-with-hepa-filter-white-dvh12l",
+      "notes": "From Devola’s own product page. No test conditions are given for its 12 litres a day. Power is the specification table’s figure; the text gives 180 W under standard conditions. Humidity can be set from 30% to 80%. HEPA filter with an air purifying mode. Compressor with R290 refrigerant."
+    },
+    "devola-dvh12lcf": {
+      "type": "compressor",
+      "litresPerDay": [
+        {
+          "value": 12,
+          "tempC": null,
+          "rhPercent": null
+        }
+      ],
+      "tankLitres": 2.9,
+      "noiseDb": 42,
+      "powerWatts": 167,
+      "roomSize": {
+        "maxM2": null,
+        "bedrooms": null
+      },
+      "weightKg": 11,
+      "features": {
+        "laundryMode": true,
+        "humidistat": true,
+        "continuousDrain": true,
+        "wifi": null,
+        "airPurifier": null
+      },
+      "source": "https://devola.co.uk/products/devola-12l-carbon-filter-dehumidifier-air-cleaner-white-dvh12lcf",
+      "notes": "From Devola’s own product page. No test conditions are given for its 12 litres a day. Humidity can be set from 40% to 70%. Carbon filter for odours, not HEPA. Compressor with auto defrost."
+    },
+    "devola-dvh20lcf": {
+      "type": "compressor",
+      "litresPerDay": [
+        {
+          "value": 20,
+          "tempC": null,
+          "rhPercent": null
+        }
+      ],
+      "tankLitres": 2.9,
+      "noiseDb": 42,
+      "powerWatts": 285,
+      "roomSize": {
+        "maxM2": null,
+        "bedrooms": null
+      },
+      "weightKg": 14,
+      "features": {
+        "laundryMode": true,
+        "humidistat": true,
+        "continuousDrain": true,
+        "wifi": null,
+        "airPurifier": null
+      },
+      "source": "https://devola.co.uk/products/devola-20l-carbon-filter-dehumidifier-air-cleaner-white-dvh20lcf",
+      "notes": "From Devola’s own product page. No test conditions are given for its 20 litres a day. Humidity can be set from 40% to 70%. Carbon filter for odours, not HEPA. Compressor with auto defrost."
+    },
+    "devola-dvha20l": {
+      "type": "compressor",
+      "litresPerDay": [
+        {
+          "value": 20,
+          "tempC": null,
+          "rhPercent": null
+        }
+      ],
+      "tankLitres": 2.9,
+      "noiseDb": 49,
+      "powerWatts": 330,
+      "roomSize": {
+        "maxM2": null,
+        "bedrooms": null
+      },
+      "weightKg": 14.5,
+      "features": {
+        "laundryMode": true,
+        "humidistat": null,
+        "continuousDrain": true,
+        "wifi": null,
+        "airPurifier": true
+      },
+      "source": "https://devola.co.uk/products/devola-20l-platinum-hybrid-dehumidifier-and-air-purifier-white-with-hepa-filter-dvha20l",
+      "notes": "From Devola’s own product page. No test conditions are given for its 20 litres a day. A dehumidifier and air purifier in one: HEPA filter, ioniser and UV lamp. Its auto mode works to the room’s humidity, but the page gives no setting range. The drainage hose is not supplied. Rotary compressor with R290 refrigerant."
+    },
     "dimplex-everdri10e": {
       "type": "compressor",
       "litresPerDay": [
