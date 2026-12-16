@@ -2540,6 +2540,443 @@
       "source": "https://probreeze.com/products/10l-dessicant-dehumidifier-with-built-in-humidistat",
       "notes": "From Pro Breeze’s own product page (model PB-10), with the test conditions from its instruction manual. Power is the high setting (370 W on low). Works from 1°C to 40°C."
     },
+    "pro-breeze-12l-compact": {
+      "type": "compressor",
+      "litresPerDay": [
+        {
+          "value": 12,
+          "tempC": null,
+          "rhPercent": null
+        }
+      ],
+      "tankLitres": 2,
+      "noiseDb": 42,
+      "powerWatts": 190,
+      "roomSize": {
+        "maxM2": 20,
+        "bedrooms": null
+      },
+      "weightKg": 7.6,
+      "features": {
+        "laundryMode": true,
+        "humidistat": true,
+        "continuousDrain": true,
+        "wifi": false,
+        "airPurifier": null
+      },
+      "source": "https://probreeze.com/products/12l-compact-dehumidifier",
+      "notes": "From Pro Breeze’s own product page and instruction manual (model PB-D-27). No test conditions are given for its 12 litres a day. Humidity can be set from 30% to 90%; its continuous mode is for drying laundry. No app or WiFi. Compressor with R290 refrigerant."
+    },
+    "pro-breeze-12l-humidistat": {
+      "type": "compressor",
+      "litresPerDay": [
+        {
+          "value": 12,
+          "tempC": null,
+          "rhPercent": null
+        }
+      ],
+      "tankLitres": 1.8,
+      "noiseDb": 38,
+      "powerWatts": 200,
+      "roomSize": {
+        "maxM2": 20,
+        "bedrooms": null
+      },
+      "weightKg": 9.55,
+      "features": {
+        "laundryMode": null,
+        "humidistat": true,
+        "continuousDrain": true,
+        "wifi": false,
+        "airPurifier": null
+      },
+      "source": "https://probreeze.com/products/12l-dehumidifier-with-built-in-humidistat",
+      "notes": "From Pro Breeze’s own product page (model PB-D-06, white and black), sold as the 12L Dehumidifier with Built-in Humidistat. No test conditions are given for its 12 litres a day. Power is worked out from its stated 0.2 kWh an hour. No app or WiFi."
+    },
+    "pro-breeze-12l-humidistat-smart": {
+      "type": "compressor",
+      "litresPerDay": [
+        {
+          "value": 12,
+          "tempC": null,
+          "rhPercent": null
+        }
+      ],
+      "tankLitres": 1.8,
+      "noiseDb": 38,
+      "powerWatts": 230,
+      "roomSize": {
+        "maxM2": 20,
+        "bedrooms": null
+      },
+      "weightKg": 9.55,
+      "features": {
+        "laundryMode": null,
+        "humidistat": true,
+        "continuousDrain": true,
+        "wifi": true,
+        "airPurifier": null
+      },
+      "source": "https://probreeze.com/products/12l-dehumidifier-with-built-in-humidistat-with-smart-app-control",
+      "notes": "From Pro Breeze’s own product page (model PB-D-06W-W), the 12L Dehumidifier with Built-in Humidistat with app control over WiFi, and Alexa. No test conditions are given for its 12 litres a day. Power is worked out from its stated 0.23 kWh an hour."
+    },
+    "pro-breeze-12l-quiet": {
+      "type": "compressor",
+      "litresPerDay": [
+        {
+          "value": 12,
+          "tempC": null,
+          "rhPercent": null
+        }
+      ],
+      "tankLitres": 2.5,
+      "noiseDb": 39,
+      "powerWatts": 185,
+      "roomSize": {
+        "maxM2": 20,
+        "bedrooms": null
+      },
+      "weightKg": 7.8,
+      "features": {
+        "laundryMode": null,
+        "humidistat": null,
+        "continuousDrain": true,
+        "wifi": null,
+        "airPurifier": null
+      },
+      "source": "https://probreeze.com/products/12l-quiet-dehumidifier-with-2-5l-water-tank",
+      "notes": "From Pro Breeze’s own product page (model PB-D-29), sold as the 12L Quiet Dehumidifier with 2.5L Water Tank. No test conditions are given for its 12 litres a day. Noise is given as under 39 dB. Power is worked out from its stated 0.185 kWh an hour. Its page says it helps dry laundry but names no laundry mode. Compressor with R290 refrigerant."
+    },
+    "pro-breeze-20l-max-extraction": {
+      "type": "compressor",
+      "litresPerDay": [
+        {
+          "value": 20,
+          "tempC": 30,
+          "rhPercent": 80
+        }
+      ],
+      "tankLitres": 5.5,
+      "noiseDb": 38,
+      "powerWatts": 420,
+      "roomSize": {
+        "maxM2": 30,
+        "bedrooms": null
+      },
+      "weightKg": 12.2,
+      "features": {
+        "laundryMode": true,
+        "humidistat": true,
+        "continuousDrain": true,
+        "wifi": false,
+        "airPurifier": null
+      },
+      "source": "https://probreeze.com/products/20l-dehumidifier-with-max-extraction-and-laundry-mode",
+      "notes": "From Pro Breeze’s own product page (model PB-D-08), with the test conditions and power from its instruction manual (PB-08), which gives 13.5 kg against the page’s 12.2 kg. Humidity can be set from 30% to 80%. No app or WiFi. Compressor with R290 refrigerant."
+    },
+    "pro-breeze-20l-max-extraction-smart": {
+      "type": "compressor",
+      "litresPerDay": [
+        {
+          "value": 20,
+          "tempC": 30,
+          "rhPercent": 80
+        }
+      ],
+      "tankLitres": 5.5,
+      "noiseDb": 38,
+      "powerWatts": 420,
+      "roomSize": {
+        "maxM2": 30,
+        "bedrooms": null
+      },
+      "weightKg": 12.2,
+      "features": {
+        "laundryMode": true,
+        "humidistat": true,
+        "continuousDrain": true,
+        "wifi": true,
+        "airPurifier": null
+      },
+      "source": "https://cdn.shopify.com/s/files/1/0668/4075/6504/files/PB-D-08W-W-UK-Manual-bbcf4f9763.pdf",
+      "notes": "From Pro Breeze’s instruction manual for the PB-D-08W-W, the 20L Max Extraction with app control over WiFi, and Alexa; noise and room size from its product page, whose specification table wrongly says no WiFi. Humidity can be set from 30% to 80%. Compressor with R290 refrigerant."
+    },
+    "pro-breeze-20l-premium": {
+      "type": "compressor",
+      "litresPerDay": [
+        {
+          "value": 20,
+          "tempC": null,
+          "rhPercent": null
+        }
+      ],
+      "tankLitres": 5.5,
+      "noiseDb": 39,
+      "powerWatts": 440,
+      "roomSize": {
+        "maxM2": 30,
+        "bedrooms": null
+      },
+      "weightKg": 13,
+      "features": {
+        "laundryMode": true,
+        "humidistat": true,
+        "continuousDrain": true,
+        "wifi": false,
+        "airPurifier": null
+      },
+      "source": "https://probreeze.com/products/20l-premium-dehumidifier-with-special-one-click-laundry-mode",
+      "notes": "From Pro Breeze’s own product page and instruction manual (model PB-D-23). No test conditions are given for its 20 litres a day. One-click laundry mode; humidity can be set from 30%. No app or WiFi. Compressor with R290 refrigerant."
+    },
+    "pro-breeze-20l-premium-smart": {
+      "type": "compressor",
+      "litresPerDay": [
+        {
+          "value": 20,
+          "tempC": null,
+          "rhPercent": null
+        }
+      ],
+      "tankLitres": 5.5,
+      "noiseDb": 39,
+      "powerWatts": 440,
+      "roomSize": {
+        "maxM2": 30,
+        "bedrooms": null
+      },
+      "weightKg": 13,
+      "features": {
+        "laundryMode": true,
+        "humidistat": true,
+        "continuousDrain": true,
+        "wifi": true,
+        "airPurifier": null
+      },
+      "source": "https://probreeze.com/products/20l-premium-dehumidifier-with-special-one-click-laundry-mode-and-smart-app-control",
+      "notes": "From Pro Breeze’s own product page and instruction manual (model PB-D-23W-W), the 20L Premium with app and voice control over WiFi. No test conditions are given for its 20 litres a day. One-click laundry mode; humidity can be set from 30%. Compressor with R290 refrigerant."
+    },
+    "pro-breeze-25l": {
+      "type": "compressor",
+      "litresPerDay": [
+        {
+          "value": 25,
+          "tempC": null,
+          "rhPercent": null
+        }
+      ],
+      "tankLitres": 6.5,
+      "noiseDb": 43,
+      "powerWatts": 430,
+      "roomSize": {
+        "maxM2": 60,
+        "bedrooms": null
+      },
+      "weightKg": 13.2,
+      "features": {
+        "laundryMode": null,
+        "humidistat": null,
+        "continuousDrain": true,
+        "wifi": null,
+        "airPurifier": null
+      },
+      "source": "https://probreeze.com/products/25l-dehumidifier",
+      "notes": "From Pro Breeze’s own product page and instruction manual (model PB-D-30), sold as the 25L Dehumidifier with 6.5L Water Tank. No test conditions are given for its 25 litres a day. Noise is given as 43 dB or less. The manual gives 12.5 kg against the page’s 13.2 kg. Its page says it helps dry laundry but names no laundry mode. Compressor with R290 refrigerant."
+    },
+    "pro-breeze-25l-max-extraction": {
+      "type": "compressor",
+      "litresPerDay": [
+        {
+          "value": 25,
+          "tempC": 30,
+          "rhPercent": 80
+        }
+      ],
+      "tankLitres": 5.5,
+      "noiseDb": 48,
+      "powerWatts": 420,
+      "roomSize": {
+        "maxM2": 30,
+        "bedrooms": null
+      },
+      "weightKg": 14.1,
+      "features": {
+        "laundryMode": true,
+        "humidistat": true,
+        "continuousDrain": true,
+        "wifi": true,
+        "airPurifier": null
+      },
+      "source": "https://probreeze.com/products/25l-dehumidifier-max-extraction-with-laundry-mode-and-smart-app-control",
+      "notes": "From Pro Breeze’s own product page (model PB-D-37), with the test conditions and power from its instruction manual, which gives the 20 litre model’s 12.2 kg against the page’s 14.1 kg. Humidity can be set from 30% to 80%. App control over WiFi, with Alexa. Compressor with R290 refrigerant."
+    },
+    "pro-breeze-25l-premium": {
+      "type": "compressor",
+      "litresPerDay": [
+        {
+          "value": 25,
+          "tempC": null,
+          "rhPercent": null
+        }
+      ],
+      "tankLitres": 5.5,
+      "noiseDb": 39,
+      "powerWatts": 440,
+      "roomSize": {
+        "maxM2": 30,
+        "bedrooms": null
+      },
+      "weightKg": 13.85,
+      "features": {
+        "laundryMode": true,
+        "humidistat": true,
+        "continuousDrain": true,
+        "wifi": true,
+        "airPurifier": null
+      },
+      "source": "https://probreeze.com/products/25l-premium-dehumidifier-with-special-one-click-laundry-mode-and-smart-app-control",
+      "notes": "From Pro Breeze’s own product page (model PB-D-38). No test conditions are given for its 25 litres a day. Power is worked out from its stated 0.44 kWh an hour. One-click laundry mode and a target humidity, set from the app over WiFi or the unit. Washable and carbon filters, not HEPA."
+    },
+    "pro-breeze-30l-max-extraction": {
+      "type": "compressor",
+      "litresPerDay": [
+        {
+          "value": 30,
+          "tempC": null,
+          "rhPercent": null
+        }
+      ],
+      "tankLitres": 4,
+      "noiseDb": 42,
+      "powerWatts": 600,
+      "roomSize": {
+        "maxM2": 50,
+        "bedrooms": null
+      },
+      "weightKg": 16.5,
+      "features": {
+        "laundryMode": true,
+        "humidistat": true,
+        "continuousDrain": true,
+        "wifi": true,
+        "airPurifier": null
+      },
+      "source": "https://probreeze.com/products/30l-dehumidifier-with-max-extraction-and-smart-app-control",
+      "notes": "From Pro Breeze’s own product page and instruction manual (model PB-20). No test conditions are given for its 30 litres a day. Humidity can be set from 30% to 80%. It calls its continuous mode the one for drying laundry. App control over WiFi, with Google Home. Compressor with R290 refrigerant."
+    },
+    "pro-breeze-30l-smart": {
+      "type": "compressor",
+      "litresPerDay": [
+        {
+          "value": 30,
+          "tempC": null,
+          "rhPercent": null
+        }
+      ],
+      "tankLitres": 4,
+      "noiseDb": 52,
+      "powerWatts": 715,
+      "roomSize": {
+        "maxM2": 72,
+        "bedrooms": null
+      },
+      "weightKg": 17,
+      "features": {
+        "laundryMode": true,
+        "humidistat": true,
+        "continuousDrain": true,
+        "wifi": true,
+        "airPurifier": null
+      },
+      "source": "https://probreeze.com/products/30l-dehumidifier-with-smart-app-control",
+      "notes": "From Pro Breeze’s own product page and instruction manual (model PB-15). No test conditions are given for its 30 litres a day. It calls its continuous mode the one for drying laundry. App control over WiFi (the NetHome Plus app), with Alexa and Google Home. Compressor with R290 refrigerant."
+    },
+    "pro-breeze-6l-compact": {
+      "type": "compressor",
+      "litresPerDay": [
+        {
+          "value": 6,
+          "tempC": null,
+          "rhPercent": null
+        }
+      ],
+      "tankLitres": 2,
+      "noiseDb": 40,
+      "powerWatts": 150,
+      "roomSize": {
+        "maxM2": 15,
+        "bedrooms": null
+      },
+      "weightKg": 6.2,
+      "features": {
+        "laundryMode": true,
+        "humidistat": true,
+        "continuousDrain": true,
+        "wifi": false,
+        "airPurifier": null
+      },
+      "source": "https://probreeze.com/products/6l-compact-dehumidifier",
+      "notes": "From Pro Breeze’s own product page and instruction manual (model PB-D-26). No test conditions are given for its 6 litres a day. Weight is the manual’s net weight (the page says 6.4 kg). Humidity can be set from 30% to 90%; its continuous mode is for drying laundry. No app or WiFi. Compressor with R290 refrigerant."
+    },
+    "pro-breeze-aeradry-25l": {
+      "type": "compressor",
+      "litresPerDay": [
+        {
+          "value": 25,
+          "tempC": 30,
+          "rhPercent": 80
+        },
+        {
+          "value": 14.5,
+          "tempC": 27,
+          "rhPercent": 60
+        }
+      ],
+      "tankLitres": 4,
+      "noiseDb": 47,
+      "powerWatts": 420,
+      "roomSize": {
+        "maxM2": 63,
+        "bedrooms": null
+      },
+      "weightKg": 15.9,
+      "features": {
+        "laundryMode": true,
+        "humidistat": null,
+        "continuousDrain": true,
+        "wifi": true,
+        "airPurifier": true
+      },
+      "source": "https://cdn.shopify.com/s/files/1/0668/4075/6504/files/PB-D-33W-K-UK-Manual-978f3c786e.pdf",
+      "notes": "From Pro Breeze’s instruction manual for the AeraDry 25L (model PB-D-33); noise, tank and room size from its product page. Power is the rated figure at 35°C/80% (370 W at 30°C/80%). Noise is in dehumidifying; it is 60 dB purifying. A dehumidifier and HEPA air purifier in one, with an air quality sensor. App control over WiFi. Compressor with R290 refrigerant."
+    },
+    "pro-breeze-omnidry-10l": {
+      "type": "compressor",
+      "litresPerDay": [
+        {
+          "value": 10,
+          "tempC": null,
+          "rhPercent": null
+        }
+      ],
+      "tankLitres": 1.7,
+      "noiseDb": 38,
+      "powerWatts": 160,
+      "roomSize": {
+        "maxM2": 12,
+        "bedrooms": null
+      },
+      "weightKg": 6.95,
+      "features": {
+        "laundryMode": true,
+        "humidistat": true,
+        "continuousDrain": true,
+        "wifi": false,
+        "airPurifier": null
+      },
+      "source": "https://probreeze.com/products/omnidry-10l-quiet-low-energy-dehumidifier-white",
+      "notes": "From Pro Breeze’s own product page (model PB-D-40). No test conditions are given for its 10 litres a day. Power is worked out from its stated 0.16 kWh an hour. It holds the room between 40% and 60% humidity. No app or WiFi."
+    },
     "pro-breeze-omnidry-12l": {
       "type": "compressor",
       "litresPerDay": [
@@ -2566,6 +3003,60 @@
       },
       "source": "https://probreeze.com/products/omnidry-12l-quiet-dehumidifier-with-max-extraction",
       "notes": "From Pro Breeze’s own product page (model PB-D-18), with the test conditions from its instruction manual. The manual gives the net weight as 10 kg. No app or WiFi. White and black versions."
+    },
+    "pro-breeze-omnidry-12l-smart": {
+      "type": "compressor",
+      "litresPerDay": [
+        {
+          "value": 12,
+          "tempC": null,
+          "rhPercent": null
+        }
+      ],
+      "tankLitres": 2,
+      "noiseDb": 36,
+      "powerWatts": 200,
+      "roomSize": {
+        "maxM2": 20,
+        "bedrooms": null
+      },
+      "weightKg": 10.2,
+      "features": {
+        "laundryMode": true,
+        "humidistat": true,
+        "continuousDrain": true,
+        "wifi": true,
+        "airPurifier": null
+      },
+      "source": "https://probreeze.com/products/omnidry-12l-quiet-dehumidifier-with-max-extraction-and-smart-app-control",
+      "notes": "From Pro Breeze’s own product page (model PB-D-18-WF), the OmniDry 12L with WiFi. Its specification table is the plain OmniDry 12L’s (it says no WiFi), but the page and its manual describe app control over WiFi, with Alexa. No test conditions are given for its 12 litres a day. Power is worked out from its stated 0.2 kWh an hour."
+    },
+    "pro-breeze-omnidry-20l": {
+      "type": "compressor",
+      "litresPerDay": [
+        {
+          "value": 20,
+          "tempC": null,
+          "rhPercent": null
+        }
+      ],
+      "tankLitres": 4,
+      "noiseDb": 36,
+      "powerWatts": 330,
+      "roomSize": {
+        "maxM2": 30,
+        "bedrooms": null
+      },
+      "weightKg": 12.5,
+      "features": {
+        "laundryMode": true,
+        "humidistat": null,
+        "continuousDrain": true,
+        "wifi": true,
+        "airPurifier": null
+      },
+      "source": "https://probreeze.com/products/omnidry-20l-quiet-dehumidifier-with-laundry-mode-and-smart-app-control",
+      "notes": "From Pro Breeze’s own product page (model PB-D-24, white and black). No test conditions are given for its 20 litres a day. Power is worked out from its stated 0.33 kWh an hour. App control over WiFi, with Alexa."
     },
     "pro-breeze-omnidry-40l": {
       "type": "compressor",

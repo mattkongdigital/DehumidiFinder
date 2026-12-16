@@ -67,7 +67,7 @@ Environment variables the pipeline reads:
 | --- | --- |
 | `DF_OFFLINE=1` | No network; sample-backed sources only, state left alone |
 | `DF_APPROVED_ONLY` | `1` drops every source with `approved: false`. The workflow sets it, and any GitHub Actions run defaults to it; locally the default is every source |
-| `DF_MIN_MODELS` | Floor on models with offers below which the build fails (default 0; the workflow sets 75, against 92 models on 16 December 2026, up from 45 against 65 at launch; raise it as the catalogue grows) |
+| `DF_MIN_MODELS` | Floor on models with offers below which the build fails (default 0; the workflow sets 75, against 106 models on 16 December 2026, up from 45 against 65 at launch; raise it as the catalogue grows) |
 | `DF_ALLOW_EMPTY_SHOPS` | Comma-separated retailer names allowed to contribute nothing, for a shop on its way out of `SOURCES` |
 | `DF_STATE_DIR` | Where the state branch is checked out (default `./state`) |
 | `SOVRN_SITE_KEY` | Sovrn's site key (`22e90613…`, public: it is in Sovrn's link script). Unset, the Sovrn source is skipped and the other shops still build, though in the workflow their 65 models now fall under the floor of 75, so the build fails. The workflow reads the repository variable of that name |
@@ -287,6 +287,22 @@ hand-written specs, and written to `site.json` at build time.
    has no EAN anywhere. The Daewoo COL1382 and Morphy Richards PureFresh
    3L turned out to be minis and were left out.
 
+   **The rest of Pro Breeze's range** (18 more, the same day, taking
+   `models.json` to 110, of which 106 had offers): every domestic model on
+   probreeze.com, from its product pages' specification tables and the
+   manuals they link (`cdn.shopify.com/s/files/1/0668/4075/6504/`), EANs
+   from its `/products/<handle>.json`. Pro Breeze sells several models in a
+   plain and a "smart" (WiFi) version under separate EANs and near
+   identical titles, so those are separate models whose codes are the part
+   numbers (`pb d 06`, `pb d 06w w`), which shop titles never carry: they
+   match on EAN alone. Some pages' tables are copied from a sibling (two
+   smart pages say no WiFi; a manual gives the 20 litre's weight for the
+   25 litre); the notes say which figure was taken. The 25L Max
+   Extraction, 25L Premium, 25L and 12L Quiet had no new-unit offer on
+   Sovrn at the time. Left out: the 50L Industrial, the minis and the air
+   conditioners. Wallis UK and Dorothy Perkins (fashion shops) list much
+   of the range on Sovrn and are not in the allowlist.
+
    Manual sites with a bot check (manualshive.com, which used to answer,
    manuals.plus, manualslib.com, notice-facile.com) are not to be worked
    around.
@@ -467,8 +483,8 @@ list) and `codes` (the model code as titles spell it, e.g. `dd1 classic mk6`,
    25L's …604266), so the offer goes to the model the title names, and the
    clash is listed under `conflicts` in `review.json`.
 4. **A title naming another capacity blocks an EAN** when the model's code
-   names litres as a word of its own (`arete one 20l`) and the title names
-   only other figures (Sovrn gave John Lewis's "Arete One … 25L" under the
+   or name gives litres as a word of its own (`arete one 20l`, Pro Breeze's
+   "12L Humidistat") and the title names only other figures (Sovrn gave John Lewis's "Arete One … 25L" under the
    20L's EAN). The offer goes to review.
 
 Rules for keeping `models.json` honest:
