@@ -692,7 +692,9 @@ plain text, so naming a thin hub never links to a 404. Byline: the
 DehumidiFinder team (Article schema with an Organization author).
 
 The first three are the taxonomy's cornerstones: which type, what size, and
-running costs. The plan's next ones: compressor vs desiccant in more depth,
+running costs. "How to choose a dehumidifier" (December 2026, `order: 0`, so
+it leads the list) is the overview above them, written for that key phrase:
+six steps that each hand on to the deeper guide or hub. The plan's next ones: compressor vs desiccant in more depth,
 the use-case guides (drying clothes, bedroom, cold garage, flat with mould,
 caravan), cheapest to run, condensation and ideal humidity.
 
