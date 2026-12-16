@@ -56,8 +56,10 @@ jobs:
           DF_APPROVED_ONLY: '1'
           # Fail rather than deploy a shrunken catalogue: 65 models had offers
           # when the shops went live (December 2026), 81 after the models
-          # Sovrn found (14 December 2026). Raise as it grows.
-          DF_MIN_MODELS: '75'
+          # Sovrn found (14 December 2026), 106 after the second discovery
+          # run and the rest of Pro Breeze (16 December 2026). Raise as it
+          # grows.
+          DF_MIN_MODELS: '90'
           # Sovrn Commerce (sources.config.js). The site key is a repository
           # variable, the secret key a repository secret. With no site key the
           # Sovrn source is skipped and the other shops still build.
