@@ -43,6 +43,7 @@ const BRAND_ALIASES = {
   'electrolux': 'electrolux',
   'beldray': 'beldray',
   'swan': 'swan',
+  'devola': 'devola',
   'dimplex': 'dimplex',
   'tcp': 'tcp', 'tcp smart': 'tcp',
   'vonhaus': 'vonhaus', 'von haus': 'vonhaus',
@@ -112,6 +113,14 @@ export function buildMatcher(models) {
       // Dehumidifier & Air Purifier, 25L" under the 20L's EAN.
       const wrongSize = sizeClash(m, offer.title);
       if (!byCode.model && wrongSize) {
+        // The EAN still names the brand. When that brand has exactly one
+        // model of the size the title gives, the offer is that model under a
+        // sibling's barcode (Very lists Morphy Richards's only 30L under the
+        // 25L's EAN). More than one, or none, and it goes to review.
+        const sibling = sizeSibling(m, offer.title);
+        if (sibling) {
+          return { model: sibling, via: 'size', conflict: `EAN ${offer.barcode} is ${m.slug}, title gives the size of ${sibling.slug}` };
+        }
         return { model: null, reason: `EAN ${offer.barcode} is ${m.slug}, but the title says ${wrongSize}` };
       }
       return { model: m, via: 'ean' };
@@ -131,6 +140,20 @@ export function buildMatcher(models) {
     if (!own.size) return null;
     const said = litres(title);
     return said.length && !said.some((w) => own.has(w)) ? said.join(', ') : null;
+  }
+
+  // The one other model of the same brand whose codes or name give every
+  // litres figure the title gives, or null.
+  function sizeSibling(m, title) {
+    const litres = (s) => normalise(s).split(' ').filter((w) => /^\d+(\.\d+)?l$/.test(w));
+    const said = litres(title);
+    const brand = brandKey(m.brand);
+    const fits = coded.filter(({ m: o, brand: ob }) => {
+      if (o === m || ob !== brand) return false;
+      const own = new Set([...(o.codes || []), o.model || ''].flatMap(litres));
+      return said.every((w) => own.has(w));
+    });
+    return fits.length === 1 ? fits[0].m : null;
   }
 
   function matchCode(offer) {
