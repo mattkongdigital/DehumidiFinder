@@ -30,7 +30,7 @@ Two halves share one repo:
 | Build and refresh | `.github/workflows/refresh.yml`, started daily by a Claude scheduled task; pushes to `main` also rebuild |
 | Site | Next.js 14, static export, React 18 |
 | Data store | JSON files in the repo; state and price history on the `catalogue-state` branch |
-| Launch data | Shopify `/products.json` adapter: Aircare Appliances, Atlantic Electrics, Stuart Westmoreland, Fyfe & McGrouther |
+| Launch data | Shopify `/products.json` adapter: Aircare Appliances, Atlantic Electrics, Stuart Westmoreland, Fyfe & McGrouther, and Pro Breeze (the maker's own shop) |
 | Network data | Sovrn Commerce Price Comparisons API, by EAN: B&Q, Currys, John Lewis and other big shops (December 2026) |
 | Later data | Awin product feed adapter, Amazon links |
 | Matching | Hand-curated `data/models.json`, keyed on EAN then the model code in the title; never SKU |
@@ -78,6 +78,7 @@ Environment variables the pipeline reads:
 | `NEXT_PUBLIC_AMAZON_TAG` | Overrides `AMAZON_TAG` in `web/lib/config.js` (the Associates tracking ID; empty means no Amazon links). The workflow fills it from the repository variable `AMAZON_TAG` |
 | `NEXT_PUBLIC_SKIMLINKS_ID` | Overrides `SKIMLINKS_ID` in `web/lib/config.js` (the Skimlinks publisher ID, `314529X1803335`; its tag sits at the end of every page's `<body>` as `type="text/plain"`, so it never runs until the visitor accepts the cookie banner, which covers analytics and Skimlinks together; empty turns it off) |
 | `NEXT_PUBLIC_CONTACT_EMAIL` | Overrides `CONTACT_EMAIL` in `web/lib/config.js` (the address the legal pages publish; empty turns it off) |
+| `AWIN_PUBLISHER_ID` | The owner's Awin publisher ID. Set, every source with `awin: { mid }` in `sources.config.js` (Pro Breeze, merchant 19716) links through an Awin deep link to the same product page (`src/affiliate.js`); unset, its links go straight to the shop and earn nothing. The workflow reads the repository variable of that name. Set it only once that programme has approved the site, and then add Awin to `/privacy/` beside Sovrn and Skimlinks |
 
 ## Deploy
 
@@ -351,8 +352,9 @@ hand-written specs, and written to `site.json` at build time.
 | Atlantic Electrics | https://www.atlanticelectrics.co.uk | `product_type` is empty, so the "Dehumidifiers" tag. Air conditioners with a dehumidify mode carry other tags and stay out | yes |
 | Stuart Westmoreland | https://stuartwestmoreland.co.uk | `product_type` "Dehumidifiers" (which includes replacement filters; the shared filter drops them) | yes |
 | Fyfe & McGrouther | https://www.fyfeandmcgrouther.co.uk | `product_type` "Dehumidifier" (a tool and hardware shop; nothing else uses the type) | yes |
+| Pro Breeze | https://probreeze.com | The title says "dehumidifier", but not "air conditioner" or "protection plan" (its "Dehumidifiers" tag misses half the range; product type is empty) | yes |
 
-All four are Shopify. Fyfe & McGrouther was added and put live on 7
+All five are Shopify. Pro Breeze, the maker's own shop, was added and put live on 16 December 2026, before asking its permission (the owner's call); its programme is on Awin (`awin: { mid: 19716 }`, see `AWIN_PUBLISHER_ID`), and its minis and 50L Industrial sit in `review.json`. Fyfe & McGrouther was added and put live on 7
 December 2026, also before its permission email; at its first build it had 3 dehumidifiers (Ebac
 2250e, 2650e and 3850e), all matched on EAN. The owner put the first three live on 7 December 2026
 (`approved: true`), before asking their permission; the permission emails
@@ -415,12 +417,17 @@ went from 13 to 34.
   at Euronics, one at B&Q), and Sovrn returns each model under both.
   Second run (16 December 2026): 11 picks went in (see "Specs"), and two
   makers' own shops joined the allowlist (below).
-- **Makers' own shops as merchants:** Pro Breeze and VonHaus (added 16
-  December 2026; neither is an Awin brand we're waiting on, and both are
-  `affiliatable`). Pro Breeze lists refurbished units under the new
-  unit's EAN, so the adapter runs every result through `isSellableUnit()`
-  from `src/filter.js`, the shared rule the shops' pulls get, before the
-  cheaper refurbished unit can become the shop's price.
+- **Makers' own shops as merchants: tried and taken out.** Pro Breeze and
+  VonHaus were allowlisted on 16 December 2026 and removed the same day.
+  Sovrn has no direct deal with them: it passes the click on to another
+  network's redirect (`r.linksprf.com`, which ESET blocks as unwanted
+  content), and the link lands on the shop's home page, not the product.
+  Pro Breeze is now read directly as a Shopify shop (see "Stores"); VonHaus
+  sells its one listed model at B&Q too. Before allowlisting a maker's own
+  shop, have the owner click one of its offers and check where it lands.
+  The adapter still runs every result through `isSellableUnit()` from
+  `src/filter.js` (Pro Breeze listed refurbished units under the new
+  unit's EAN).
 - **No stock.** The API has no availability field and Sovrn's docs don't say
   results are in stock only, so every offer has `inStock: null`. Offers rank
   with the in-stock ones by price (a confirmed one first on a tie), can be
