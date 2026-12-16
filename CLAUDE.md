@@ -67,7 +67,7 @@ Environment variables the pipeline reads:
 | --- | --- |
 | `DF_OFFLINE=1` | No network; sample-backed sources only, state left alone |
 | `DF_APPROVED_ONLY` | `1` drops every source with `approved: false`. The workflow sets it, and any GitHub Actions run defaults to it; locally the default is every source |
-| `DF_MIN_MODELS` | Floor on models with offers below which the build fails (default 0; the workflow sets 90, against 106 models on 16 December 2026, up from 75 against 81 on 14 December and 45 against 65 at launch; raise it as the catalogue grows) |
+| `DF_MIN_MODELS` | Floor on models with offers below which the build fails (default 0; the workflow sets 90, against 113 models on 16 December 2026, up from 75 against 81 on 14 December and 45 against 65 at launch; raise it as the catalogue grows) |
 | `DF_ALLOW_EMPTY_SHOPS` | Comma-separated retailer names allowed to contribute nothing, for a shop on its way out of `SOURCES` |
 | `DF_STATE_DIR` | Where the state branch is checked out (default `./state`) |
 | `SOVRN_SITE_KEY` | Sovrn's site key (`22e90613…`, public: it is in Sovrn's link script). Unset, the Sovrn source is skipped and the other shops still build, though in the workflow their 65 models now fall under the floor of 90, so the build fails. The workflow reads the repository variable of that name |
@@ -303,6 +303,17 @@ hand-written specs, and written to `site.json` at build time.
    conditioners. Wallis UK and Dorothy Perkins (fashion shops) list much
    of the range on Sovrn and are not in the allowlist.
 
+   **Devola** (the third discovery run, also 16 December 2026): the seven
+   models B&Q lists on Sovrn (DV8L, DV12L, DVH12L, DVH12LCF, DVH20LCF,
+   DVHA20L, DV25L), taking `models.json` to 117 and the models with offers
+   to 113. Specs from devola.co.uk (Shopify; EANs from its
+   `/products/<handle>.json`), whose specification tables disagree with
+   their own text here and there (the DV25L's table says 8 litres and
+   315 W); the notes say which was taken. The DV12LWF, DV20L and DV20LWF
+   had no Sovrn offer and are not added (the DV20L's barcode is a 12 digit
+   UPC). That run's other finds were mostly listed models under titles
+   with no model code, unbranded listings, industrial units and minis.
+
    Manual sites with a bot check (manualshive.com, which used to answer,
    manuals.plus, manualslib.com, notice-facile.com) are not to be worked
    around.
@@ -484,8 +495,13 @@ list) and `codes` (the model code as titles spell it, e.g. `dd1 classic mk6`,
    clash is listed under `conflicts` in `review.json`.
 4. **A title naming another capacity blocks an EAN** when the model's code
    or name gives litres as a word of its own (`arete one 20l`, Pro Breeze's
-   "12L Humidistat") and the title names only other figures (Sovrn gave John Lewis's "Arete One … 25L" under the
-   20L's EAN). The offer goes to review.
+   "12L Humidistat") and the title names only other figures (Sovrn gave
+   John Lewis's "Arete One … 25L" under the 20L's EAN). The offer goes to
+   review, unless the EAN's brand has exactly one model whose codes or
+   name give the title's litres: then it matches that model and the clash
+   is listed under `conflicts` (Very lists Morphy Richards's only 30L, the
+   PureFresh 30L, under the 25L's EAN; Pro Breeze's six 12L models keep
+   its 12L under the desiccant's EAN in review).
 
 Rules for keeping `models.json` honest:
 
