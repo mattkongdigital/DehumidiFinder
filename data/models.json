@@ -1203,6 +1203,17 @@
     ]
   },
   {
+    "slug": "russell-hobbs-rhdh1001",
+    "brand": "Russell Hobbs",
+    "model": "RHDH1001",
+    "eans": [
+      "5060440047978"
+    ],
+    "codes": [
+      "rhdh1001"
+    ]
+  },
+  {
     "slug": "russell-hobbs-rhdh1001b",
     "brand": "Russell Hobbs",
     "model": "RHDH1001B",
@@ -1223,6 +1234,17 @@
     ],
     "codes": [
       "rhdh1002b"
+    ]
+  },
+  {
+    "slug": "russell-hobbs-rhdh2002",
+    "brand": "Russell Hobbs",
+    "model": "RHDH2002",
+    "eans": [
+      "5060440047985"
+    ],
+    "codes": [
+      "rhdh2002"
     ]
   },
   {

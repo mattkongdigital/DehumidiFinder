@@ -3274,6 +3274,33 @@
       "source": "https://probreeze.com/products/omnidry-40l-quiet-low-energy-dehumidifier-with-laundry-mode-and-smart-app-control",
       "notes": "From Pro Breeze’s own product page (model PB-D-32). No test conditions are given for its 40 litres a day. Power is worked out from its stated 0.55 kWh an hour. The specification table gives a 5.3 litre tank, the description 5.5 litres. App control over WiFi, with Alexa and Google Home."
     },
+    "russell-hobbs-rhdh1001": {
+      "type": "compressor",
+      "litresPerDay": [
+        {
+          "value": 10,
+          "tempC": 30,
+          "rhPercent": 80
+        }
+      ],
+      "tankLitres": null,
+      "noiseDb": null,
+      "powerWatts": 340,
+      "roomSize": {
+        "maxM2": null,
+        "bedrooms": null
+      },
+      "weightKg": 11.4,
+      "features": {
+        "laundryMode": null,
+        "humidistat": true,
+        "continuousDrain": true,
+        "wifi": null,
+        "airPurifier": null
+      },
+      "source": "https://www.appliancesdirect.co.uk/files/pdf/RHDH1001.pdf",
+      "notes": "From the RHDH1001 instruction manual (hosted by Appliances Direct); it is the white model, sold in black as the RHDH1001B. The manual gives no tank size or noise figure and no laundry mode. Humidity can be set from 35% to 85%. Compressor with R290 refrigerant."
+    },
     "russell-hobbs-rhdh1001b": {
       "type": "compressor",
       "litresPerDay": [
@@ -3327,6 +3354,33 @@
       },
       "source": "https://media.diy.com/is/content/KingfisherDigital/Marketplace/5056233840772_MNL_MP",
       "notes": "From the RHDH1002/B operating manual (B&Q’s copy). It gives no tank size or noise figure. Humidity can be set from 35% to 85%; refrigerant R290."
+    },
+    "russell-hobbs-rhdh2002": {
+      "type": "compressor",
+      "litresPerDay": [
+        {
+          "value": 20,
+          "tempC": 30,
+          "rhPercent": 80
+        }
+      ],
+      "tankLitres": null,
+      "noiseDb": null,
+      "powerWatts": 440,
+      "roomSize": {
+        "maxM2": null,
+        "bedrooms": null
+      },
+      "weightKg": 15,
+      "features": {
+        "laundryMode": true,
+        "humidistat": true,
+        "continuousDrain": true,
+        "wifi": null,
+        "airPurifier": null
+      },
+      "source": "https://www.appliancesdirect.co.uk/files/pdf/RHDH2002.pdf",
+      "notes": "From the RHDH2002 instruction manual (hosted by Appliances Direct); it is the white model, sold in black as the RHDH2002B. The manual gives no tank size or noise figure. Its dryer mode is for drying clothes. Compressor with R290 refrigerant."
     },
     "russell-hobbs-rhdh2002b": {
       "type": "compressor",
