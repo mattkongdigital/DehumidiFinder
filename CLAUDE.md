@@ -78,7 +78,7 @@ Environment variables the pipeline reads:
 | `NEXT_PUBLIC_AMAZON_TAG` | Overrides `AMAZON_TAG` in `web/lib/config.js` (the Associates tracking ID; empty means no Amazon links). The workflow fills it from the repository variable `AMAZON_TAG` |
 | `NEXT_PUBLIC_SKIMLINKS_ID` | Overrides `SKIMLINKS_ID` in `web/lib/config.js` (the Skimlinks publisher ID, `314529X1803335`; its tag sits at the end of every page's `<body>` as `type="text/plain"`, so it never runs until the visitor accepts the cookie banner, which covers analytics and Skimlinks together; empty turns it off) |
 | `NEXT_PUBLIC_CONTACT_EMAIL` | Overrides `CONTACT_EMAIL` in `web/lib/config.js` (the address the legal pages publish; empty turns it off) |
-| `AWIN_PUBLISHER_ID` | The owner's Awin publisher ID. Set, every source with `awin: { mid }` in `sources.config.js` (Pro Breeze, merchant 19716) links through an Awin deep link to the same product page (`src/affiliate.js`); unset, its links go straight to the shop and earn nothing. The workflow reads the repository variable of that name. Set it only once that programme has approved the site, and then add Awin to `/privacy/` beside Sovrn and Skimlinks |
+| `AWIN_PUBLISHER_ID` | The owner's Awin publisher ID. Set, every source with `awin: { mid }` in `sources.config.js` (Pro Breeze, merchant 19716) links through an Awin deep link to the same product page (`src/affiliate.js`); unset, its links go straight to the shop and earn nothing. The workflow reads the repository variable of that name. Set it only once that programme has approved the site. Once any offer links through Awin, `/privacy/` and `/disclosure/` describe it on their own (`usesAwin()` in `lib/catalogue.js`); move their `updated` dates to that day |
 
 ## Deploy
 
@@ -691,8 +691,10 @@ Rules carried over from Filmproof:
   earns nothing. When the tag goes in, move the `updated` date on the
   privacy and disclosure pages to that day.
 - **Contact** (`CONTACT_EMAIL`): the legal pages' address,
-  hello@dehumidifinder.co.uk (a role address, so no personal name is
-  published). Set to empty, the pages say contact details are coming soon.
+  hello@dehumidifinder.co.uk. Set to empty, the pages say contact details are
+  coming soon. The privacy and terms pages also name who runs the site and
+  its postal address (`OPERATOR` in `lib/config.js`: Matthew Kong, trading as
+  Kong Digital, published at the owner's request in December 2026).
 - **Client components get lean data.** A client component's props are
   serialised into the page, so lists pass `leanModel()` from
   `lib/catalogue.js`, and client code imports `lib/format.js` (pure), never
@@ -755,7 +757,7 @@ Files in `web/`:
 - `lib/size-finder.js`: the size finder's rule of thumb (`SIZE_TABLE`, litres a day at 30°C/80% by space and damp level, matching the "What size" guide; change both together), the desiccant factor and `fits()`. Pure, like `lib/format.js`.
 - `lib/drying-costs.js`: the clothes drying calculator's assumptions (moisture by spin speed, tumble dryer kWh a litre of water, heat to evaporate a litre, heating efficiencies) and `dryingCosts()`. Pure, like `lib/format.js`.
 - `lib/config.js`: `GTM_ID`, `GA_ID`, `ANALYTICS_ON`, `PRICE_CAPS`, `UNIT_RATE`, `GAS_RATE`,
-  `AMAZON_TAG`, `CONTACT_EMAIL`.
+  `AMAZON_TAG`, `CONTACT_EMAIL`, `OPERATOR`.
 - `lib/guides.js`: reads `content/guides/`, renders a guide, and
   `publishedPaths()`, the one list of published routes (the sitemap uses it).
 - `content/guides/*.md`: the guides. Each `##` heading gets an id and a line in
