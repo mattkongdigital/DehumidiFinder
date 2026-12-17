@@ -1283,6 +1283,18 @@
     ]
   },
   {
+    "slug": "status-16l",
+    "brand": "Status",
+    "model": "16L",
+    "eans": [
+      "5022822225190"
+    ],
+    "codes": [
+      "dehumid 16l1pkb",
+      "std 16l"
+    ]
+  },
+  {
     "slug": "swan-sh16810n",
     "brand": "Swan",
     "model": "SH16810N",

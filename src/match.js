@@ -43,6 +43,7 @@ const BRAND_ALIASES = {
   'electrolux': 'electrolux',
   'beldray': 'beldray',
   'swan': 'swan',
+  'status': 'status',
   'tower': 'tower',
   'devola': 'devola',
   'dimplex': 'dimplex',
