@@ -3463,6 +3463,27 @@
       "source": "https://www.highstreettv.com/products/smartair-dehumidifier",
       "notes": "From High Street TV’s own shop, which sells SmartAir (model 02587; B&Q lists it under Drew&Cole, the same company’s brand). No test conditions are given for its 20 litres a day, and no noise, power or weight. It does not say which type it is."
     },
+    "status-16l": {
+      "type": null,
+      "litresPerDay": [],
+      "tankLitres": null,
+      "noiseDb": null,
+      "powerWatts": null,
+      "roomSize": {
+        "maxM2": null,
+        "bedrooms": null
+      },
+      "weightKg": null,
+      "features": {
+        "laundryMode": null,
+        "humidistat": null,
+        "continuousDrain": null,
+        "wifi": null,
+        "airPurifier": null
+      },
+      "source": null,
+      "notes": "No Status spec sheet or manual found yet: Status International (UK), of Bradford, has no website that answers. Shops sell it under two model codes (STD-16L at Argos, DEHUMID-16L1PKB at Plumbnation) and disagree on its tank (2 L or 5.5 L), and none of the shops we list sells it directly, so no shop figures either."
+    },
     "swan-sh16810n": {
       "type": "compressor",
       "litresPerDay": [

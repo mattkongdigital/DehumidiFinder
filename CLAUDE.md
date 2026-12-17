@@ -243,6 +243,7 @@ hand-written specs, and written to `site.json` at build time.
    - Clarke DH30L: clarkeinternational.com answers 403 to automated
      requests, clarkeservice.co.uk did not answer, and Anglian Pumping has
      no copy.
+   - Status 16L: no maker site or manual found (see "The sixth run").
    - Black+Decker: blackanddecker.co.uk covers tools only; the BXEH60016GB
      manual is only on manuals.plus, behind a bot check, and Amazon's "user
      guide" for it is the BXEH60002GB's. The BXEH60014GB (added later)
@@ -336,6 +337,16 @@ hand-written specs, and written to `site.json` at build time.
    separate model codes at different prices, and one model can show
    only one listing per shop. Their codes (`rhdh2002`, `rhdh1001`) are
    whole words, so a black title's `rhdh2002b` never matches them.
+
+   The sixth run (also 17 December 2026), with DMD Collective, Air Pro,
+   Status, Pegdev and Senelux added to the tool's brands, added the
+   Status 16L (…225190, from Plumbnation's listing, which Sovrn returns
+   at Currys and B&Q under titles naming the 16L), taking `models.json`
+   to 121. Its specs are empty: Status International (UK), of Bradford,
+   has no website that answers (status-international.com is an unrelated
+   business), shops sell it as STD-16L or DEHUMID-16L1PKB and disagree on
+   its tank, and no approved shop lists it. The run's other new finds
+   were minis (Daewoo's COL1657GE is 3.2 L, by Daewoo's own shop).
 
    Manual sites with a bot check (manualshive.com, which used to answer,
    manuals.plus, manualslib.com, notice-facile.com) are not to be worked
