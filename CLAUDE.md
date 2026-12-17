@@ -327,6 +327,16 @@ hand-written specs, and written to `site.json` at build time.
    Low Energy (…427797 or …400127, not identifiable as a model, and
    devola.co.uk no longer lists a 20L).
 
+   **The fifth discovery run** (17 December 2026) added the white
+   Russell Hobbs RHDH2002 and RHDH1001 (…047985 and …047978, each listed
+   by Euronics, Mark's Electrical and Very's Irish site), taking
+   `models.json` to 120. They are the black RHDH2002B and RHDH1001B in
+   white, with the same specs from the same manuals, but are separate
+   models at the owner's choice: Russell Hobbs sells the colours under
+   separate model codes at different prices, and one model can show
+   only one listing per shop. Their codes (`rhdh2002`, `rhdh1001`) are
+   whole words, so a black title's `rhdh2002b` never matches them.
+
    Manual sites with a bot check (manualshive.com, which used to answer,
    manuals.plus, manualslib.com, notice-facile.com) are not to be worked
    around.
