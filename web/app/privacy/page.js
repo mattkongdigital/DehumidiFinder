@@ -1,4 +1,4 @@
-import { ANALYTICS_ON, AMAZON_TAG, SKIMLINKS_ID } from '../../lib/config';
+import { ANALYTICS_ON, AMAZON_TAG, SKIMLINKS_ID, OPERATOR } from '../../lib/config';
 import { PRIVACY_PATH, DISCLOSURE_PATH } from '../../lib/urls';
 import { LegalPage, Contact } from '../../components/legal';
 import { usesSovrn, usesAwin } from '../../lib/catalogue';
@@ -17,11 +17,11 @@ export default function Privacy() {
     <LegalPage
       title="Privacy and cookies"
       lead="We collect as little as we can. There are no accounts or forms, and we set no cookies unless you agree to them."
-      updated="2026-12-16"
+      updated="2026-12-17"
     >
       <h2>Who we are</h2>
       <p>
-        DehumidiFinder (dehumidifinder.co.uk) is an independent price comparison site for dehumidifiers in the UK. We are responsible for the personal data described here. For any question about it, or to use your rights, <Contact />.
+        DehumidiFinder (dehumidifinder.co.uk) is an independent price comparison site for dehumidifiers in the UK, run by {OPERATOR.name}, {OPERATOR.address}. We are responsible for the personal data described here. For any question about it, or to use your rights, <Contact />.
       </p>
 
       <h2>What you tell us</h2>

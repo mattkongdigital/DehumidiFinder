@@ -1,5 +1,6 @@
 import { TERMS_PATH, PRIVACY_PATH, DISCLOSURE_PATH } from '../../lib/urls';
 import { LegalPage, Contact } from '../../components/legal';
+import { OPERATOR } from '../../lib/config';
 
 export const metadata = {
   title: 'Terms of use',
@@ -12,11 +13,11 @@ export default function Terms() {
     <LegalPage
       title="Terms of use"
       lead="By using DehumidiFinder you agree to these terms. They’re short, and mostly about how far you can rely on what we show."
-      updated="2026-12-16"
+      updated="2026-12-17"
     >
       <h2>What the site is</h2>
       <p>
-        DehumidiFinder compares dehumidifier prices from UK retailers and shows each model’s specs. We don’t sell anything. When you buy, you buy from the retailer, on its terms, and any question about an order, delivery, a return or a fault is for that retailer.
+        DehumidiFinder compares dehumidifier prices from UK retailers and shows each model’s specs. It is run by {OPERATOR.name}, {OPERATOR.address}, and “we” in these terms means us. We don’t sell anything. When you buy, you buy from the retailer, on its terms, and any question about an order, delivery, a return or a fault is for that retailer.
       </p>
 
       <h2>Prices and stock</h2>
