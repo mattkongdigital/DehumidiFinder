@@ -34,6 +34,7 @@ const BRANDS = [
   'VonHaus', 'Homcom', 'Woods', 'Trotec', 'Olimpia Splendid', 'Prem-I-Air',
   'Clarke', 'Sealey', 'Draper', 'Hisense', 'Philips', 'Dyson', 'Breville',
   'Salter', 'Tower', 'Bionaire', 'Challenge', 'Devola', 'Lakeland', 'Kenwood',
+  'DMD Collective', 'Air Pro', 'Status', 'Pegdev', 'Senelux',
 ];
 // Makers whose own sites wait on the owner's Awin approach (CLAUDE.md, Specs).
 const AWIN_BRANDS = /\b(meaco|duux|dlux)\b/i;
