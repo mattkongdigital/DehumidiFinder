@@ -59,9 +59,9 @@ jobs:
           # Sovrn found (14 December 2026), 106 after the second discovery
           # run and the rest of Pro Breeze, 113 with Devola, 118 with Pro
           # Breeze read directly and the Tower T674004 (16 December 2026),
-          # 120 with the white Russell Hobbs RHDH2002 and RHDH1001 (17
-          # December 2026). Raise as it grows.
-          DF_MIN_MODELS: '115'
+          # 120 with the white Russell Hobbs RHDH2002 and RHDH1001, 121 with
+          # the Status 16L (17 December 2026). Raise as it grows.
+          DF_MIN_MODELS: '118'
           # Sovrn Commerce (sources.config.js). The site key is a repository
           # variable, the secret key a repository secret. With no site key the
           # Sovrn source is skipped and the other shops still build.
