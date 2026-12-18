@@ -650,26 +650,26 @@ URLs follow the site taxonomy. Paths are built in `web/lib/urls.js` only.
 
 | Page | URL | Content |
 | --- | --- | --- |
-| Home | `/` | Holding page while the catalogue is empty; otherwise problem and type tiles, the models stocked at the most shops, brands. Later price drops |
+| Home | `/` | Holding page while the catalogue is empty; otherwise problem and type tiles, the models stocked at the most shops, brands. Later price drops. WebSite schema with the meta description as its `description` (on the holding page too) |
 | All dehumidifiers | `/dehumidifiers/` | Problem and type tiles, then every model. CollectionPage schema, as the hubs |
-| Type hub | `/dehumidifiers/{type}/`: `compressor`, `desiccant`, `mini`, `whole-house` | Filterable model list (cheapest in stock first), buying advice and links to its guides; FAQs later. CollectionPage schema with the meta description as its `description` (every hub, type, use case or size) |
+| Type hub | `/dehumidifiers/{type}/`: `compressor`, `desiccant`, `mini`, `whole-house` | Filterable model list (cheapest in stock first), buying advice and links to its guides; FAQs later. CollectionPage schema with the meta description as its `description`, its `url` and `inLanguage: en-GB` (every hub, type, use case or size) |
 | Use-case hub | `/dehumidifiers/{use-case}/`: launch with `drying-clothes`, `mould-and-condensation`, `bedroom`, `caravan-boat`, then `industrial` | As a type hub |
 | Size hub | `/dehumidifiers/{size}/`: `under-10l`, `10l`, `12l`, `15l-to-18l`, `20l`, `25l-plus` | As a type hub, with the other sizes as chips and a link to the size finder. A model sits in the band its highest published litres a day falls in (`SIZE_HUBS` in `web/lib/urls.js`, `sizeOf()` in `lib/catalogue.js`); minis sit in none. Bands chosen December 2026 from the taxonomy's Under 10L, 10 to 12L, 20L, 25L+ plus a 15 to 18 L band for the Ebac range. Every size link, breadcrumb and chip reads "10 L dehumidifiers" (`short`), never a bare "10 L", for the anchor text |
 | Feature or price landing | `/dehumidifiers/quiet/`, `/dehumidifiers/under-100/` | Later, only with proven search demand |
 | Product | `/product/{brand}-{model}/` (e.g. `/product/ecoair-dd1-classic-mk6/`) | Price table across shops (cheapest in-stock offer first), running cost an hour, specs block, price history chart, Product schema, breadcrumbs |
-| Brands | `/brands/` | Brands with a hub, the smaller ones named |
+| Brands | `/brands/` | Brands with a hub, the smaller ones named. CollectionPage schema, as the hubs |
 | Brand hub | `/brands/{brand}/` | That maker's models; only once the brand has 3 or more. CollectionPage schema (about the Brand) with the meta description as its `description`, like the hubs |
 | Comparison | `/compare/{a}-vs-{b}/` | Later; slugs in alphabetical order |
-| Guides | `/guides/` | The guides, in their `order` |
+| Guides | `/guides/` | The guides, in their `order`. CollectionPage schema, as the hubs |
 | Guide | `/guides/{slug}/` | Markdown buyer's guides from `web/content/guides/` (see "Guides" below) |
 | Deals | `/deals/` | Later |
 | Outbound | `/go/{retailer}/{product}/` | Redirect to the shop; blocked in robots.txt |
-| Calculator | `/running-cost-calculator/` | Watts × hours × unit rate, pre-filled per model (`?model=<slug>`, linked from each product page with a wattage) |
-| Clothes drying costs | `/clothes-drying-cost-calculator/` | One load of washing dried with a dehumidifier, a vented, condenser or heat pump tumble dryer, or the radiators (gas boiler, electric heaters or heat pump), a load and a year, from load size, spin speed and the cap's electricity and gas rates (`lib/drying-costs.js`). `?model=<slug>` fills in a dehumidifier's wattage; product pages with a laundry mode and the drying clothes hub link here |
-| Size finder | `/size-finder/` | Space (cupboard, room by m², home by bedrooms), how damp, drying washing, cold space, then litres a day and the models that fit. Answers sit in URL parameters so a result can be shared |
-| Stores | `/stores/` | Retailers and how prices are sourced |
-| About | `/about/` | Who we are, why the site exists, how prices and specs are collected, how shortlists are chosen, how we're paid, privacy in brief and contact. Always published; the catalogue figures and links to tools, stores and guides appear once those pages exist |
-| Legal | `/disclosure/`, `/privacy/`, `/terms/` | How we make money, privacy and cookies, terms of use. Written fresh (Filmproof's are in another repo). Always published, even on the holding page, since the cookie banner links to the privacy page |
+| Calculator | `/running-cost-calculator/` | Watts × hours × unit rate, pre-filled per model (`?model=<slug>`, linked from each product page with a wattage). WebApplication schema, as the size finder |
+| Clothes drying costs | `/clothes-drying-cost-calculator/` | One load of washing dried with a dehumidifier, a vented, condenser or heat pump tumble dryer, or the radiators (gas boiler, electric heaters or heat pump), a load and a year, from load size, spin speed and the cap's electricity and gas rates (`lib/drying-costs.js`). `?model=<slug>` fills in a dehumidifier's wattage; product pages with a laundry mode and the drying clothes hub link here. WebApplication schema, as the size finder |
+| Size finder | `/size-finder/` | Space (cupboard, room by m², home by bedrooms), how damp, drying washing, cold space, then litres a day and the models that fit. Answers sit in URL parameters so a result can be shared. WebApplication schema (a free browser tool) with the meta description as its `description` |
+| Stores | `/stores/` | Retailers and how prices are sourced. CollectionPage schema, as the hubs |
+| About | `/about/` | Who we are, why the site exists, how prices and specs are collected, how shortlists are chosen, how we're paid, privacy in brief and contact. Always published; the catalogue figures and links to tools, stores and guides appear once those pages exist. AboutPage schema (the Organization as its `mainEntity`) with the meta description as its `description` |
+| Legal | `/disclosure/`, `/privacy/`, `/terms/` | How we make money, privacy and cookies, terms of use. Written fresh (Filmproof's are in another repo). Always published, even on the holding page, since the cookie banner links to the privacy page. WebPage schema (from `LegalPage` in `components/legal.js`) with the meta description as its `description` and the updated date as `dateModified` |
 
 Taxonomy rules:
 
@@ -803,7 +803,8 @@ Files in `web/`:
   two-column grid with taller links; it pads its foot by `--cookie-space`, which
   `cookie-consent.js` sets to the banner's height while the banner shows, so the
   last links scroll clear of it), `search-box.js`,
-  `collection-schema.js` (CollectionPage JSON-LD for the hubs and brand hubs),
+  `collection-schema.js` (CollectionPage JSON-LD for the hubs, brands index, brand hubs, guides index and stores page),
+  `web-app-schema.js` (WebApplication JSON-LD for the size finder and both cost calculators),
   `breadcrumbs.js` (with BreadcrumbList JSON-LD; `trim` hides the last item on
   phones, where it would repeat the page's heading), `analytics.js`,
   `cookie-consent.js`, `model-row.js` (a model in a list; on phones a compact
@@ -854,7 +855,8 @@ one's cheapest models, and each hub lists the guide) and an optional `table`
 `{{kwh:K}}` fill in from `UNIT_RATE`, so worked prices follow the cap. Link
 to internal pages by path; a link to a page that isn't published renders as
 plain text, so naming a thin hub never links to a 404. Byline: the
-DehumidiFinder team (Article schema with an Organization author).
+DehumidiFinder team (Article schema with an Organization author, the front
+matter's `description`, `url` and `inLanguage: en-GB`).
 
 The first three are the taxonomy's cornerstones: which type, what size, and
 running costs. "How to choose a dehumidifier" (December 2026, `order: 0`, so

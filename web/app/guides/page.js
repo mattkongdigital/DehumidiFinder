@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getGuides } from '../../lib/guides';
 import { GUIDES_PATH } from '../../lib/urls';
+import { CollectionSchema } from '../../components/collection-schema';
 import { Breadcrumbs } from '../../components/breadcrumbs';
 
 export const metadata = {
@@ -15,6 +16,7 @@ export default function Guides() {
   if (!guides.length) notFound();
   return (
     <>
+      <CollectionSchema name={metadata.title} description={metadata.description} path={GUIDES_PATH} />
       <section className="band">
         <div className="wrap band-inner">
           <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'Guides' }]} />

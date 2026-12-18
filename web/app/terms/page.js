@@ -11,6 +11,8 @@ export const metadata = {
 export default function Terms() {
   return (
     <LegalPage
+      description={metadata.description}
+      path={TERMS_PATH}
       title="Terms of use"
       lead="By using DehumidiFinder you agree to these terms. They’re short, and mostly about how far you can rely on what we show."
       updated="2026-12-17"

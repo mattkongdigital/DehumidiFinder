@@ -5,6 +5,7 @@ import { getHubs, leanModel, isIndustrial } from '../../lib/catalogue';
 import { SIZE_FINDER_PATH, CALCULATOR_PATH, guidePath } from '../../lib/urls';
 import { HUB_COPY } from '../../lib/hub-copy';
 import { SIZE_TABLE, TIER_NAMES, DESICCANT_FACTOR, rangeText } from '../../lib/size-finder';
+import { WebAppSchema } from '../../components/web-app-schema';
 import { Breadcrumbs } from '../../components/breadcrumbs';
 import { SizeFinder } from '../../components/size-finder';
 
@@ -29,6 +30,7 @@ export default function SizeFinderPage() {
 
   return (
     <>
+      <WebAppSchema name="Dehumidifier size finder" description={metadata.description} path={SIZE_FINDER_PATH} />
       <section className="band">
         <div className="wrap band-inner">
           <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'Size finder' }]} />

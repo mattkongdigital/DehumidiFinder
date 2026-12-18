@@ -3,6 +3,7 @@ import { getModels } from '../../lib/data';
 import { UNIT_RATE } from '../../lib/config';
 import { CALCULATOR_PATH } from '../../lib/urls';
 import { dayDate } from '../../lib/format';
+import { WebAppSchema } from '../../components/web-app-schema';
 import { Breadcrumbs } from '../../components/breadcrumbs';
 import { CostCalculator } from '../../components/cost-calculator';
 
@@ -25,6 +26,7 @@ export default function Calculator() {
 
   return (
     <>
+      <WebAppSchema name={metadata.title} description={metadata.description} path={CALCULATOR_PATH} />
       <section className="band">
         <div className="wrap band-inner">
           <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'Running cost calculator' }]} />

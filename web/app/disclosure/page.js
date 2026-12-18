@@ -18,6 +18,8 @@ export default function Disclosure() {
   const payers = [AMAZON_TAG && 'Amazon', sovrn && 'the stores whose prices come through Sovrn', awin && 'the stores we link to through Awin'].filter(Boolean);
   return (
     <LegalPage
+      description={metadata.description}
+      path={DISCLOSURE_PATH}
       title="How we make money"
       lead="DehumidiFinder is free to use. Some links to retailers may earn us a commission. Here’s how that works, and what it never changes."
       updated="2026-12-13"

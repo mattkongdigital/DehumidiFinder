@@ -35,6 +35,7 @@ export default function About() {
     '@type': 'AboutPage',
     url: `${SITE_URL}${ABOUT_PATH}`,
     name: 'About DehumidiFinder',
+    description: metadata.description,
     mainEntity: {
       '@type': 'Organization',
       name: 'DehumidiFinder',

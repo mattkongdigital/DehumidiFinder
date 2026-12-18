@@ -6,6 +6,7 @@ import { UNIT_RATE, GAS_RATE } from '../../lib/config';
 import { DRYING_COST_PATH, CALCULATOR_PATH, SIZE_FINDER_PATH, guidePath } from '../../lib/urls';
 import { SPINS, DRYERS, HEATING, EVAPORATE_KWH, DEFAULTS } from '../../lib/drying-costs';
 import { dayDate, plural } from '../../lib/format';
+import { WebAppSchema } from '../../components/web-app-schema';
 import { Breadcrumbs } from '../../components/breadcrumbs';
 import { ModelRow } from '../../components/model-row';
 import { DryingCostCalculator } from '../../components/drying-cost-calculator';
@@ -39,6 +40,7 @@ export default function DryingCostPage() {
 
   return (
     <>
+      <WebAppSchema name="Clothes drying cost calculator" description={metadata.description} path={DRYING_COST_PATH} />
       <section className="band">
         <div className="wrap band-inner">
           <Breadcrumbs trim items={[{ name: 'Home', href: '/' }, { name: 'Clothes drying cost calculator' }]} />

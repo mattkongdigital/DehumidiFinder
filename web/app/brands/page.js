@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { getPublishedBrands, getBrands } from '../../lib/catalogue';
 import { BRANDS_PATH, MIN_HUB_PRODUCTS } from '../../lib/urls';
 import { plural } from '../../lib/format';
+import { CollectionSchema } from '../../components/collection-schema';
 import { Breadcrumbs } from '../../components/breadcrumbs';
 
 export const metadata = {
@@ -20,6 +21,7 @@ export default function Brands() {
 
   return (
     <>
+      <CollectionSchema name={metadata.title} description={metadata.description} path={BRANDS_PATH} />
       <section className="band">
         <div className="wrap band-inner">
           <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'Brands' }]} />
