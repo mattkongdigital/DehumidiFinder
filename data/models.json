@@ -1405,5 +1405,158 @@
     "codes": [
       "mrd25gw"
     ]
+  },
+  {
+    "slug": "clarke-idh50l",
+    "brand": "Clarke",
+    "model": "IDH50L",
+    "eans": [],
+    "codes": [
+      "idh50l"
+    ]
+  },
+  {
+    "slug": "clarke-idh70l",
+    "brand": "Clarke",
+    "model": "IDH70L",
+    "eans": [],
+    "codes": [
+      "idh70l"
+    ]
+  },
+  {
+    "slug": "broughton-mighty-dry-30",
+    "brand": "Broughton",
+    "model": "Mighty Dry 30",
+    "eans": [],
+    "codes": [
+      "mighty dry 30l",
+      "mde30",
+      "md30"
+    ]
+  },
+  {
+    "slug": "broughton-mighty-dry-50",
+    "brand": "Broughton",
+    "model": "Mighty Dry 50",
+    "eans": [],
+    "codes": [
+      "mighty dry 50l",
+      "mde50",
+      "md50"
+    ]
+  },
+  {
+    "slug": "broughton-mighty-dry-70",
+    "brand": "Broughton",
+    "model": "Mighty Dry 70",
+    "eans": [],
+    "codes": [
+      "mighty dry 70l",
+      "mde70",
+      "md70"
+    ]
+  },
+  {
+    "slug": "trotec-ttk-165-eco",
+    "brand": "Trotec",
+    "model": "TTK 165 ECO",
+    "eans": [],
+    "codes": [
+      "ttk165eco",
+      "ttk 165 eco",
+      "ttk165 eco"
+    ]
+  },
+  {
+    "slug": "master-dh732",
+    "brand": "Master",
+    "model": "DH732",
+    "eans": [],
+    "codes": [
+      "dh732",
+      "dh732p"
+    ]
+  },
+  {
+    "slug": "master-dh752",
+    "brand": "Master",
+    "model": "DH752",
+    "eans": [],
+    "codes": [
+      "dh752"
+    ]
+  },
+  {
+    "slug": "ebac-bd70",
+    "brand": "Ebac",
+    "model": "BD70",
+    "eans": [],
+    "codes": [
+      "bd70"
+    ]
+  },
+  {
+    "slug": "ebac-bd150",
+    "brand": "Ebac",
+    "model": "BD150",
+    "eans": [],
+    "codes": [
+      "bd150"
+    ]
+  },
+  {
+    "slug": "dri-eaz-bd1000",
+    "brand": "Dri-Eaz",
+    "model": "BD1000",
+    "eans": [],
+    "codes": [
+      "bd1000"
+    ]
+  },
+  {
+    "slug": "dri-eaz-drizair-1200",
+    "brand": "Dri-Eaz",
+    "model": "DrizAir 1200",
+    "eans": [],
+    "codes": [
+      "drizair 1200"
+    ]
+  },
+  {
+    "slug": "brolin-br55c",
+    "brand": "Brolin",
+    "model": "BR55C",
+    "eans": [],
+    "codes": [
+      "br55c"
+    ]
+  },
+  {
+    "slug": "brolin-br85c",
+    "brand": "Brolin",
+    "model": "BR85C",
+    "eans": [],
+    "codes": [
+      "br85c"
+    ]
+  },
+  {
+    "slug": "heylo-kt45",
+    "brand": "Heylo",
+    "model": "KT45",
+    "eans": [],
+    "codes": [
+      "kt45"
+    ]
+  },
+  {
+    "slug": "xpower-xd-85lh",
+    "brand": "XPOWER",
+    "model": "XD-85LH",
+    "eans": [],
+    "codes": [
+      "xd 85lh"
+    ]
   }
 ]

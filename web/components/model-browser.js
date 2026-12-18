@@ -19,6 +19,9 @@ const FEATURES = {
   humidistat: { key: 'humidistat', label: 'Humidistat' },
   drain: { key: 'continuousDrain', label: 'Continuous drain' },
   wifi: { key: 'wifi', label: 'Wi-Fi app' },
+  // Only trade units list these, so they show on the industrial hub only.
+  pump: { key: 'pump', label: 'Condensate pump' },
+  volts110: { key: 'volts110', label: '110 V version' },
 };
 const SORTS = {
   price: 'Cheapest first',
@@ -105,7 +108,9 @@ function Chip({ on, onClick, children }) {
   );
 }
 
-export function ModelBrowser({ models, noun, hideType = false, hideQuiet = false, hideLitres = false }) {
+// `prices` and `litres` are the steps offered; a hub of trade units passes
+// larger ones.
+export function ModelBrowser({ models, noun, hideType = false, hideQuiet = false, hideLitres = false, prices = PRICES, litres = LITRES }) {
   const [s, setS] = useState(EMPTY);
   const [ready, setReady] = useState(false);
   // Phones only: the filters fold behind a button in the list's toolbar and
@@ -153,12 +158,12 @@ export function ModelBrowser({ models, noun, hideType = false, hideQuiet = false
   };
   const facets = useMemo(() => ({
     types: hideType ? [] : Object.keys(TYPE_HUBS).filter((t) => splits((m) => tests.type(m, t))),
-    prices: PRICES.filter((p) => splits((m) => tests.max(m, p))),
-    litres: hideLitres ? [] : LITRES.filter((l) => splits((m) => tests.min(m, l))),
+    prices: prices.filter((p) => splits((m) => tests.max(m, p))),
+    litres: hideLitres ? [] : litres.filter((l) => splits((m) => tests.min(m, l))),
     features: Object.keys(FEATURES).filter((k) => splits((m) => tests.feature(m, k))),
     quiet: !hideQuiet && splits((m) => tests.quiet(m)),
     stock: splits((m) => tests.stock(m)),
-  }), [models, hideType, hideQuiet, hideLitres]); // eslint-disable-line react-hooks/exhaustive-deps
+  }), [models, hideType, hideQuiet, hideLitres, prices, litres]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const results = models.map((m) => ({ m, r: check(m, s) }));
   const shown = results.filter((x) => x.r === 'yes').map((x) => x.m).sort(SORT_FNS[s.sort]);

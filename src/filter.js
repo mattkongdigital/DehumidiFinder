@@ -15,8 +15,14 @@ const PART = /\b(replacement|spare|spares)\b|\bfilters?\b.*\b(pack|set) of\b|\b(
 // gets at the listed price elsewhere, so never a comparable offer.
 const NOT_NEW = /\b(graded|grade [abc]|b[- ]grade|returned|refurb(ished)?|ex[- ]display|open[- ]box|pre[- ]owned)\b/i;
 
+// Hire listings: a week's rent, not a price to buy (Aircare lists a Welsch
+// LGR for hire at £120, which the under-£30 price guard wouldn't catch). Its
+// title doesn't always say so, so the handle counts too.
+const HIRE = /\bhire\b/i;
+
 export function isSellableUnit(p) {
   const title = p.title || '';
+  if (HIRE.test(title) || /(^|-)hire(-|$)/i.test(p.handle || '')) return false;
   const tags = p.tags || [];
   if (tags.some((t) => /discontinued/i.test(t))) return false;
   if (tags.some((t) => NOT_NEW.test(t))) return false;

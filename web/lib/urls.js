@@ -15,13 +15,17 @@ export const TYPE_HUBS = {
   'whole-house': { label: 'Whole-house dehumidifiers', short: 'Whole-house' },
 };
 
-// Use-case hubs: /dehumidifiers/{use-case}/. The launch four; basement and
-// cellar, garage, flat and small home, and large home follow.
+// Use-case hubs: /dehumidifiers/{use-case}/. The launch four and industrial;
+// basement and cellar, garage, flat and small home, and large home follow.
 export const USE_CASE_HUBS = {
   'drying-clothes': { label: 'Dehumidifiers for drying clothes', short: 'Drying clothes' },
   'mould-and-condensation': { label: 'Dehumidifiers for mould and condensation', short: 'Mould and condensation' },
   bedroom: { label: 'Quiet dehumidifiers for bedrooms', short: 'Bedroom' },
   'caravan-boat': { label: 'Dehumidifiers for caravans and boats', short: 'Caravan and boat' },
+  // Trade units for building sites, flood drying and workshops (December
+  // 2026). Last, so a home model that also qualifies keeps its home hub as
+  // its breadcrumb.
+  industrial: { label: 'Industrial and commercial dehumidifiers', short: 'Industrial and commercial' },
 };
 
 // Size hubs: /dehumidifiers/{n}l/, the taxonomy's capacity hubs. A model sits

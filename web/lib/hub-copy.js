@@ -49,6 +49,19 @@ export const HUB_COPY = {
       'A continuous drain hose lets it run unattended.',
     ],
   },
+  industrial: {
+    tagline: 'Building dryers and site units',
+    intro:
+      'Drying out a new build, a flood or a damp workshop takes more than a home dehumidifier. These are the units builders, restorers and hire shops use: bigger, tougher and made to run for days, most with a pump or a hose so there’s no tank to empty.',
+    rule: 'Every model here is from a shop’s commercial or industrial range, or takes out 45 litres a day or more, by its published specs.',
+    tips: [
+      'On a UK building site, check for a 110 V version. Many sites only allow 110 V tools.',
+      'Litres a day is quoted at a test temperature and humidity, and trade units are often rated hotter and wetter than home ones. Compare models at the same conditions where you can.',
+      'LGR (low grain refrigerant) units keep drying when the air is already fairly dry, which is what you need to finish drying a flooded room.',
+      'A condensate pump sends the water up and out through a hose, so it can run unattended. Without one, it needs a drain lower than the unit.',
+      'For a job of a week or two, hiring may cost less than buying.',
+    ],
+  },
   compressor: {
     tagline: 'For heated rooms, and cheapest to run',
     intro:

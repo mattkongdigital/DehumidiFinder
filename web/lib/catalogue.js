@@ -22,24 +22,35 @@ const USE_CASE_RULES = {
   bedroom: (s) => s.noiseDb != null && s.noiseDb <= 40,
   // Desiccants keep working in the cold, and minis fit small spaces.
   'caravan-boat': (s) => s.type === 'desiccant' || s.type === 'mini',
+  // Trade units (industrial: true in specs.json), and home models big enough
+  // for a building site: 45 litres a day or more.
+  industrial: (s) => s.industrial === true || (s.type !== 'mini' && (maxLitres(s) ?? 0) >= 45),
 };
+
+// A trade unit: a building dryer or site dehumidifier from a shop's
+// commercial range. It sits in the industrial hub only, never in the home
+// hubs, the size finder or the guides' tables, which are about homes.
+export const isIndustrial = (model) => model.specs?.industrial === true;
 
 export function useCasesOf(model) {
   const s = model.specs;
   if (!s) return [];
+  if (s.industrial === true) return ['industrial'];
   return Object.keys(USE_CASE_HUBS).filter((slug) => USE_CASE_RULES[slug](s));
 }
 
 export function typeOf(model) {
+  if (isIndustrial(model)) return null;
   const t = model.specs?.type;
   return t && TYPE_HUBS[t] ? t : null;
 }
 
 // The size hub a model's headline litres a day puts it in. Minis are for
-// cupboards and have their own hub, so they sit in no size band.
+// cupboards and have their own hub, so they sit in no size band; nor do
+// trade units.
 export function sizeOf(model) {
   const s = model.specs;
-  if (!s || s.type === 'mini') return null;
+  if (!s || s.type === 'mini' || s.industrial === true) return null;
   return sizeHubOf(maxLitres(s));
 }
 

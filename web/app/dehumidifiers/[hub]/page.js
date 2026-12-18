@@ -13,6 +13,9 @@ import { staticParams } from '../../../lib/static-params';
 export const dynamicParams = false;
 
 const EYEBROW = { 'use-case': 'By problem', type: 'By type', size: 'By size' };
+// Trade units cost and take out more, so their hub's filters step higher.
+const TRADE_FILTERS = { prices: [600, 800, 1000, 1500], litres: [30, 50] };
+const eyebrow = (h) => (h.slug === 'industrial' ? 'For trade and site work' : EYEBROW[h.kind]);
 
 export function generateStaticParams() {
   return staticParams(getHubs().map((h) => ({ hub: h.slug })), 'hub');
@@ -49,7 +52,7 @@ export default function HubPage({ params }) {
       <section className="band">
         <div className="wrap band-inner">
           <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'Dehumidifiers', href: HUBS_PATH }, { name: h.short }]} />
-          <p className="eyebrow">{EYEBROW[h.kind]}</p>
+          <p className="eyebrow">{eyebrow(h)}</p>
           <h1>{h.label}</h1>
           <p className="lead">{copy.intro} {copy.rule}</p>
           {h.slug === 'drying-clothes' && (
@@ -73,6 +76,7 @@ export default function HubPage({ params }) {
           hideType={h.kind === 'type'}
           hideQuiet={h.slug === 'bedroom'}
           hideLitres={isSize}
+          {...(h.slug === 'industrial' ? TRADE_FILTERS : {})}
         />
       </section>
 

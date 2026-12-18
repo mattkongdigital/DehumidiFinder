@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getModels } from '../../lib/data';
-import { getHubs, leanModel } from '../../lib/catalogue';
+import { getHubs, leanModel, isIndustrial } from '../../lib/catalogue';
 import { SIZE_FINDER_PATH, CALCULATOR_PATH, guidePath } from '../../lib/urls';
 import { HUB_COPY } from '../../lib/hub-copy';
 import { SIZE_TABLE, TIER_NAMES, DESICCANT_FACTOR, rangeText } from '../../lib/size-finder';
@@ -21,7 +21,8 @@ export default function SizeFinderPage() {
   // Published with the catalogue, like the running cost calculator.
   const all = getModels();
   if (!all.length) notFound();
-  const models = all.map(leanModel);
+  // Home models only: the size table is for rooms and homes, not sites.
+  const models = all.filter((m) => !isIndustrial(m)).map(leanModel);
   // Only published hubs, so the tool never links to a page that isn't there.
   const published = getHubs();
   const hubs = Object.fromEntries(published.map((h) => [h.slug, { slug: h.slug, path: h.path, label: h.label }]));

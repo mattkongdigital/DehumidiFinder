@@ -115,6 +115,7 @@ const FIELD_NAMES = {
   type: 'type', litresPerDay: 'litres a day', tankLitres: 'tank', noiseDb: 'noise', powerWatts: 'power',
   weightKg: 'weight', 'roomSize.maxM2': 'room size', 'roomSize.bedrooms': 'room size',
   laundryMode: 'features', humidistat: 'features', continuousDrain: 'features', wifi: 'features', airPurifier: 'features',
+  pump: 'features', volts110: 'features',
 };
 
 function listWords(words) {
