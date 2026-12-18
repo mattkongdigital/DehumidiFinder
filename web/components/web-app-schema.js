@@ -10,6 +10,7 @@ export function WebAppSchema({ name, description, path }) {
     name,
     description,
     url: `${SITE_URL}${path}`,
+    inLanguage: 'en-GB',
     applicationCategory: 'UtilitiesApplication',
     operatingSystem: 'Any',
     browserRequirements: 'Requires JavaScript',
