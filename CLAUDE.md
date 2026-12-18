@@ -520,7 +520,11 @@ Homcom's listings, which carry no model codes.
 
 `data/models.json` is one row per model: `slug`, `brand`, `model`, `eans` (a
 list) and `codes` (the model code as titles spell it, e.g. `dd1 classic mk6`,
-`arete one 20l`). An offer matches:
+`arete one 20l`), plus an optional `mpn`: the maker's model number, for the
+Product schema only, set where the model name is itself that code
+(`RHDH2002B`, `MDDQ-12DEN7-QA3`). Names such as "Arete One 20L" or Pro
+Breeze's "12L Humidistat" have none until the maker's part number is
+checked. An offer matches:
 
 1. **On EAN** first: the variant barcode from the detail endpoint, trusted
    only when it is 13 digits. A model lists every EAN it sells under (makers
@@ -656,10 +660,14 @@ Taxonomy rules:
   checked yet and says how many. The server renders the full list.
 - **Outbound links** go through `/go/` with `rel="sponsored nofollow"`
   (`goPath()`, `GO_REL`); `/go/` is disallowed in `web/app/robots.js`.
-- **Product schema:** Product with brand, gtin and an AggregateOffer
-  (lowPrice, highPrice, offerCount, GBP) that matches the visible price
-  table: every offer with a link (in stock or stock not confirmed), with
-  `availability: InStock` only when all of them are confirmed.
+- **Product schema:** Product with brand, gtin, mpn (where `models.json`
+  gives one) and an AggregateOffer (lowPrice, highPrice, offerCount, GBP)
+  that matches the visible price table: every offer with a link (in stock
+  or stock not confirmed), with `availability: InStock` only when all of
+  them are confirmed. With every offer out of stock, the AggregateOffer
+  spans the out-of-stock prices with `availability: OutOfStock`, so a
+  Product never goes without offers (Google flags one with no offers,
+  review or rating).
 
 Rules carried over from Filmproof:
 

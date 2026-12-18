@@ -254,6 +254,7 @@ async function run() {
       brand: m.brand,
       brandSlug: slugify(m.brand),
       model: m.model,
+      mpn: m.mpn || null,
       display: `${m.brand} ${m.model}`,
       eans: m.eans || [],
       asin: m.asin || null,

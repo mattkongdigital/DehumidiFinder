@@ -41,18 +41,24 @@ function productSchema(m) {
   };
   if (m.image) ld.image = m.image;
   if (m.eans?.length) ld.gtin13 = m.eans[0];
+  if (m.mpn) ld.mpn = m.mpn;
   // Matches the price table: the offers with a link (in stock, or stock not
-  // confirmed) set the range. InStock only when every one of them is
-  // confirmed.
-  if (inStock.length) {
+  // confirmed) set the range, and InStock only when every one of them is
+  // confirmed. With none of those, the out-of-stock offers still give a range
+  // marked OutOfStock, so the Product always carries offers (Google flags a
+  // Product with no offers, review or rating).
+  const priced = inStock.length ? inStock : m.offers;
+  if (priced.length) {
+    const prices = priced.map((o) => o.price);
     ld.offers = {
       '@type': 'AggregateOffer',
       priceCurrency: 'GBP',
-      lowPrice: inStock[0].price.toFixed(2),
-      highPrice: inStock[inStock.length - 1].price.toFixed(2),
-      offerCount: inStock.length,
+      lowPrice: Math.min(...prices).toFixed(2),
+      highPrice: Math.max(...prices).toFixed(2),
+      offerCount: priced.length,
     };
-    if (inStock.every((o) => o.inStock === true)) ld.offers.availability = 'https://schema.org/InStock';
+    if (!inStock.length) ld.offers.availability = 'https://schema.org/OutOfStock';
+    else if (inStock.every((o) => o.inStock === true)) ld.offers.availability = 'https://schema.org/InStock';
   }
   return ld;
 }
