@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { getModels, getUpdatedAt, SITE_URL } from '../../lib/data';
-import { getBrands, getRetailers, usesSovrn } from '../../lib/catalogue';
+import { getBrands, getRetailers, usesSovrn, sovrnLinkedShops } from '../../lib/catalogue';
 import {
   ABOUT_PATH, DISCLOSURE_PATH, PRIVACY_PATH, STORES_PATH, GUIDES_PATH, HUBS_PATH,
   SIZE_FINDER_PATH, CALCULATOR_PATH, DRYING_COST_PATH,
@@ -29,6 +29,7 @@ export default function About() {
   const updated = getUpdatedAt();
   const withMakerSpecs = models.filter((m) => m.specs?.source).length;
   const sovrn = usesSovrn();
+  const sovrnLinked = sovrnLinkedShops();
 
   const ld = {
     '@context': 'https://schema.org',
@@ -155,6 +156,7 @@ export default function About() {
           DehumidiFinder is free to use and isn’t owned by, or affiliated with, any retailer or manufacturer. To pay for the site, some links to retailers may become affiliate links: if you follow one and buy something, the retailer may pay us a small commission, at no extra cost to you.
           {AMAZON_TAG ? ' As an Amazon Associate we earn from qualifying purchases.' : ''}
           {sovrn ? ' Links to the stores whose prices come through Sovrn are Sovrn affiliate links.' : ''}
+          {sovrnLinked.length > 0 ? ` Our links to ${sovrnLinked.join(' and ')} are Sovrn affiliate links${sovrn ? ' too' : ''}.` : ''}
           {SKIMLINKS_ID ? ' We also use Skimlinks, which can turn a link to a retailer into an affiliate link where that retailer works with it.' : ''}
         </p>
         <p>

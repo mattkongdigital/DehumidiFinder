@@ -78,7 +78,7 @@ Environment variables the pipeline reads:
 | `NEXT_PUBLIC_AMAZON_TAG` | Overrides `AMAZON_TAG` in `web/lib/config.js` (the Associates tracking ID; empty means no Amazon links). The workflow fills it from the repository variable `AMAZON_TAG` |
 | `NEXT_PUBLIC_SKIMLINKS_ID` | Overrides `SKIMLINKS_ID` in `web/lib/config.js` (the Skimlinks publisher ID, `314529X1803335`; its tag sits at the end of every page's `<body>` as `type="text/plain"`, so it never runs until the visitor accepts the cookie banner, which covers analytics and Skimlinks together; empty turns it off) |
 | `NEXT_PUBLIC_CONTACT_EMAIL` | Overrides `CONTACT_EMAIL` in `web/lib/config.js` (the address the legal pages publish; empty turns it off) |
-| `AWIN_PUBLISHER_ID` | The owner's Awin publisher ID. Set, every source with `awin: { mid }` in `sources.config.js` (Pro Breeze, merchant 19716) links through an Awin deep link to the same product page (`src/affiliate.js`); unset, its links go straight to the shop and earn nothing. The workflow reads the repository variable of that name. Set it only once that programme has approved the site. Once any offer links through Awin, `/privacy/` and `/disclosure/` describe it on their own (`usesAwin()` in `lib/catalogue.js`); move their `updated` dates to that day |
+| `AWIN_PUBLISHER_ID` | The owner's Awin publisher ID. Set, every source with `awin: { mid }` in `sources.config.js` (Pro Breeze, merchant 19716) links through an Awin deep link to the same product page (`src/affiliate.js`); unset, its links go through Sovrn where the source has `sovrn: true` (Pro Breeze does, with `SOVRN_SITE_KEY` set), otherwise straight to the shop, earning nothing. The workflow reads the repository variable of that name. Set it only once that programme has approved the site. Once any offer links through Awin, `/privacy/` and `/disclosure/` describe it on their own (`usesAwin()` in `lib/catalogue.js`); move their `updated` dates to that day |
 
 ## Deploy
 
@@ -387,7 +387,7 @@ hand-written specs, and written to `site.json` at build time.
 | Fyfe & McGrouther | https://www.fyfeandmcgrouther.co.uk | `product_type` "Dehumidifier" (a tool and hardware shop; nothing else uses the type) | yes |
 | Pro Breeze | https://probreeze.com | The title says "dehumidifier", but not "air conditioner" or "protection plan" (its "Dehumidifiers" tag misses half the range; product type is empty) | yes |
 
-All five are Shopify. Pro Breeze, the maker's own shop, was added and put live on 16 December 2026, before asking its permission (the owner's call); its programme is on Awin (`awin: { mid: 19716 }`, see `AWIN_PUBLISHER_ID`), and its minis and 50L Industrial sit in `review.json`. Fyfe & McGrouther was added and put live on 7
+All five are Shopify. Pro Breeze, the maker's own shop, was added and put live on 16 December 2026, before asking its permission (the owner's call); its programme is on Awin (`awin: { mid: 19716 }`, see `AWIN_PUBLISHER_ID`), its links go through Sovrn until then (see "Sovrn"), and its minis and 50L Industrial sit in `review.json`. Fyfe & McGrouther was added and put live on 7
 December 2026, also before its permission email; at its first build it had 3 dehumidifiers (Ebac
 2250e, 2650e and 3850e), all matched on EAN. The owner put the first three live on 7 December 2026
 (`approved: true`), before asking their permission; the permission emails
@@ -461,7 +461,16 @@ went from 13 to 34.
   network's redirect (`r.linksprf.com`, which ESET blocks as unwanted
   content), and the link lands on the shop's home page, not the product.
   Pro Breeze is now read directly as a Shopify shop (see "Stores"); VonHaus
-  sells its one listed model at B&Q too. Before allowlisting a maker's own
+  sells its one listed model at B&Q too. On 18 December 2026 the owner
+  asked for Pro Breeze's Sovrn links back, so its direct offers now link
+  through Sovrn (`sovrn: true` on its source, `src/affiliate.js`): a
+  hand-made link, `redirect.viglink.com?key=<site key>&u=<product URL>`,
+  while price and stock still come from its own shop. Such offers carry
+  `network: 'sovrn'` and `linkOnly: true`; `usesSovrn()` and the stores
+  page leave them out (their prices don't come through Sovrn), and
+  `sovrnLinkedShops()` names them on `/disclosure/`, `/about/` and
+  `/privacy/`. Awin takes over once `AWIN_PUBLISHER_ID` is set. The
+  onward redirect through `r.linksprf.com` may still be blocked by ESET. Before allowlisting a maker's own
   shop, have the owner click one of its offers and check where it lands.
   The adapter still runs every result through `isSellableUnit()` from
   `src/filter.js` (Pro Breeze listed refurbished units under the new

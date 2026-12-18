@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { AMAZON_TAG, SKIMLINKS_ID } from '../../lib/config';
 import { DISCLOSURE_PATH, STORES_PATH } from '../../lib/urls';
 import { getModels } from '../../lib/data';
-import { usesSovrn, usesAwin } from '../../lib/catalogue';
+import { usesSovrn, usesAwin, sovrnLinkedShops } from '../../lib/catalogue';
 import { LegalPage, Contact } from '../../components/legal';
 
 export const metadata = {
@@ -11,18 +11,21 @@ export const metadata = {
   alternates: { canonical: DISCLOSURE_PATH },
 };
 
+const listWords = (w) => (w.length < 2 ? w.join('') : `${w.slice(0, -1).join(', ')} and ${w[w.length - 1]}`);
+
 export default function Disclosure() {
   const live = getModels().length > 0;
   const sovrn = usesSovrn();
   const awin = usesAwin();
-  const payers = [AMAZON_TAG && 'Amazon', sovrn && 'the stores whose prices come through Sovrn', awin && 'the stores we link to through Awin'].filter(Boolean);
+  const sovrnLinked = sovrnLinkedShops();
+  const payers = [AMAZON_TAG && 'Amazon', (sovrn || sovrnLinked.length > 0) && 'the stores we link to through Sovrn', awin && 'the stores we link to through Awin'].filter(Boolean);
   return (
     <LegalPage
       description={metadata.description}
       path={DISCLOSURE_PATH}
       title="How we make money"
       lead="DehumidiFinder is free to use. Some links to retailers may earn us a commission. Here’s how that works, and what it never changes."
-      updated="2026-12-13"
+      updated="2026-12-18"
     >
       <h2>Affiliate links</h2>
       <p>
@@ -31,6 +34,11 @@ export default function Disclosure() {
       {sovrn ? (
         <p>
           Prices from some stores, marked on our <Link href={STORES_PATH}>stores page</Link>, come through Sovrn, an affiliate network. Our links to those stores are Sovrn affiliate links: if you buy through one, the store pays Sovrn a commission and Sovrn shares it with us.
+        </p>
+      ) : null}
+      {sovrnLinked.length > 0 ? (
+        <p>
+          {sovrn ? `Our links to ${listWords(sovrnLinked)} go through Sovrn too, though we read ${sovrnLinked.length === 1 ? 'its' : 'their'} prices from ${sovrnLinked.length === 1 ? 'its' : 'their'} own catalogue.` : `Our links to ${listWords(sovrnLinked)} go through Sovrn, an affiliate network, though we read ${sovrnLinked.length === 1 ? 'its' : 'their'} prices from ${sovrnLinked.length === 1 ? 'its' : 'their'} own catalogue.`} If you buy through one, the store pays Sovrn a commission and Sovrn shares it with us.
         </p>
       ) : null}
       {awin ? (
