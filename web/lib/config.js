@@ -46,6 +46,13 @@ export const AMAZON_TAG = (process.env.NEXT_PUBLIC_AMAZON_TAG || '').trim();
 // coming soon" instead.
 export const CONTACT_EMAIL = (process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? 'hello@dehumidifinder.co.uk').trim();
 
+// Who runs the site, as the privacy and terms pages name it (UK data
+// protection law asks a controller to give its identity and contact details).
+export const OPERATOR = {
+  name: 'Matthew Kong, trading as Kong Digital',
+  address: '1 Churchgate Plaza, 185 Holliday Street, Birmingham, B1 1PW',
+};
+
 // Skimlinks publisher ID (the part of the snippet's file name before
 // ".skimlinks.js"). Set, every page carries Skimlinks' script tag at the end of
 // <body>, inert until the visitor accepts cookies (the same Accept as

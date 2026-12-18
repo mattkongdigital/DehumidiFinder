@@ -3,6 +3,7 @@
     "slug": "beldray-eh3785",
     "brand": "Beldray",
     "model": "EH3785",
+    "mpn": "EH3785",
     "eans": [
       "5054061629309"
     ],
@@ -14,6 +15,7 @@
     "slug": "black-decker-bxeh60008gb",
     "brand": "Black+Decker",
     "model": "BXEH60008GB 30L",
+    "mpn": "BXEH60008GB",
     "eans": [
       "5056462319322"
     ],
@@ -25,6 +27,7 @@
     "slug": "black-decker-bxeh60014gb",
     "brand": "Black+Decker",
     "model": "BXEH60014GB",
+    "mpn": "BXEH60014GB",
     "eans": [
       "5056462355849"
     ],
@@ -36,11 +39,14 @@
     "slug": "black-decker-bxeh60016gb",
     "brand": "Black+Decker",
     "model": "BXEH60016GB 12L",
+    "mpn": "BXEH60016GB",
     "eans": [
-      "5056462362311"
+      "5056462362311",
+      "5056462398921"
     ],
     "codes": [
-      "bxeh60016gb"
+      "bxeh60016gb",
+      "bxeh60016gbg"
     ]
   },
   {
@@ -76,6 +82,7 @@
     "slug": "brolin-br7dd",
     "brand": "Brolin",
     "model": "BR7DD",
+    "mpn": "BR7DD",
     "eans": [],
     "codes": [
       "br7dd"
@@ -85,6 +92,7 @@
     "slug": "clarke-dh10l",
     "brand": "Clarke",
     "model": "DH10L",
+    "mpn": "DH10L",
     "eans": [
       "5016086252870"
     ],
@@ -96,6 +104,7 @@
     "slug": "clarke-dh20l",
     "brand": "Clarke",
     "model": "DH20L",
+    "mpn": "DH20L",
     "eans": [
       "5016086252863"
     ],
@@ -107,6 +116,7 @@
     "slug": "clarke-dh30l",
     "brand": "Clarke",
     "model": "DH30L",
+    "mpn": "DH30L",
     "eans": [
       "5016086253723"
     ],
@@ -118,6 +128,7 @@
     "slug": "daewoo-col1612ge",
     "brand": "Daewoo",
     "model": "COL1612GE",
+    "mpn": "COL1612GE",
     "eans": [
       "5024996978308"
     ],
@@ -126,9 +137,34 @@
     ]
   },
   {
+    "slug": "daewoo-col1613ge",
+    "brand": "Daewoo",
+    "model": "COL1613GE",
+    "mpn": "COL1613GE",
+    "eans": [
+      "5024996978315"
+    ],
+    "codes": [
+      "col1613ge"
+    ]
+  },
+  {
+    "slug": "daewoo-col1614ge",
+    "brand": "Daewoo",
+    "model": "COL1614GE",
+    "mpn": "COL1614GE",
+    "eans": [
+      "5024996978322"
+    ],
+    "codes": [
+      "col1614ge"
+    ]
+  },
+  {
     "slug": "delonghi-dep216",
     "brand": "De'Longhi",
     "model": "DEP216",
+    "mpn": "DEP216",
     "eans": [
       "8004399036932"
     ],
@@ -140,6 +176,7 @@
     "slug": "delonghi-dex216f",
     "brand": "De'Longhi",
     "model": "DEX216F",
+    "mpn": "DEX216F",
     "eans": [
       "8004399481169"
     ],
@@ -151,11 +188,107 @@
     "slug": "delonghi-dexd214rf",
     "brand": "De'Longhi",
     "model": "DEXD214RF",
+    "mpn": "DEXD214RF",
     "eans": [
       "8004399027787"
     ],
     "codes": [
       "dexd214rf"
+    ]
+  },
+  {
+    "slug": "devola-dv12l",
+    "brand": "Devola",
+    "model": "DV12L",
+    "mpn": "DV12L",
+    "eans": [
+      "5056471413066"
+    ],
+    "codes": [
+      "dv12l"
+    ]
+  },
+  {
+    "slug": "devola-dv25l",
+    "brand": "Devola",
+    "model": "DV25L",
+    "mpn": "DV25L",
+    "eans": [
+      "5056471413936"
+    ],
+    "codes": [
+      "dv25l"
+    ]
+  },
+  {
+    "slug": "devola-dv8l",
+    "brand": "Devola",
+    "model": "DV8L",
+    "mpn": "DV8L",
+    "eans": [
+      "5056471430063"
+    ],
+    "codes": [
+      "dv8l"
+    ]
+  },
+  {
+    "slug": "devola-dvh12l",
+    "brand": "Devola",
+    "model": "DVH12L Platinum",
+    "eans": [
+      "5056471428718"
+    ],
+    "codes": [
+      "dvh12l"
+    ]
+  },
+  {
+    "slug": "devola-dvh12lcf",
+    "brand": "Devola",
+    "model": "DVH12LCF",
+    "mpn": "DVH12LCF",
+    "eans": [
+      "5056471428855"
+    ],
+    "codes": [
+      "dvh12lcf"
+    ]
+  },
+  {
+    "slug": "devola-dvh20lcf",
+    "brand": "Devola",
+    "model": "DVH20LCF",
+    "mpn": "DVH20LCF",
+    "eans": [
+      "5056471428848"
+    ],
+    "codes": [
+      "dvh20lcf"
+    ]
+  },
+  {
+    "slug": "devola-dvha20l",
+    "brand": "Devola",
+    "model": "DVHA20L Platinum Hybrid",
+    "eans": [
+      "5056471428763"
+    ],
+    "codes": [
+      "dvha20l"
+    ]
+  },
+  {
+    "slug": "dimplex-everdri10e",
+    "brand": "Dimplex",
+    "model": "EverDri10E",
+    "mpn": "EverDri10E",
+    "eans": [
+      "5011139071125"
+    ],
+    "codes": [
+      "everdri10e",
+      "everdri 10e"
     ]
   },
   {
@@ -331,6 +464,7 @@
     "slug": "ecoair-dc26",
     "brand": "EcoAir",
     "model": "DC26",
+    "mpn": "DC26",
     "eans": [
       "5051462013492"
     ],
@@ -378,6 +512,7 @@
     "slug": "ecoair-dd128",
     "brand": "EcoAir",
     "model": "DD128",
+    "mpn": "DD128",
     "eans": [
       "5051462008498"
     ],
@@ -434,6 +569,7 @@
     "slug": "ecoair-ddwh10",
     "brand": "EcoAir",
     "model": "DDWH10",
+    "mpn": "DDWH10",
     "eans": [
       "5051462013157"
     ],
@@ -478,6 +614,7 @@
     "slug": "electrolux-col1661el",
     "brand": "Electrolux",
     "model": "COL1661EL",
+    "mpn": "COL1661EL",
     "eans": [
       "5024996993431"
     ],
@@ -489,6 +626,7 @@
     "slug": "igenix-ig9813",
     "brand": "Igenix",
     "model": "IG9813",
+    "mpn": "IG9813",
     "eans": [
       "5016368065426"
     ],
@@ -500,6 +638,7 @@
     "slug": "igenix-ig9821",
     "brand": "Igenix",
     "model": "IG9821",
+    "mpn": "IG9821",
     "eans": [
       "5016398065601"
     ],
@@ -511,6 +650,7 @@
     "slug": "igenix-ig9830",
     "brand": "Igenix",
     "model": "IG9830",
+    "mpn": "IG9830",
     "eans": [
       "5016368088708"
     ],
@@ -522,6 +662,7 @@
     "slug": "igenix-ig9851",
     "brand": "Igenix",
     "model": "IG9851",
+    "mpn": "IG9851",
     "eans": [
       "5016368065518"
     ],
@@ -533,6 +674,7 @@
     "slug": "igenix-igdh020w",
     "brand": "Igenix",
     "model": "IGDH020W",
+    "mpn": "IGDH020W",
     "eans": [
       "5016368000526"
     ],
@@ -736,11 +878,26 @@
     "slug": "midea-mddq-12den7-qa3",
     "brand": "Midea",
     "model": "MDDQ-12DEN7-QA3",
+    "mpn": "MDDQ-12DEN7-QA3",
     "eans": [
       "4048164120697"
     ],
     "codes": [
       "mddq 12den7 qa3"
+    ]
+  },
+  {
+    "slug": "morphy-richards-purefresh-12l",
+    "brand": "Morphy Richards",
+    "model": "PureFresh 12L",
+    "eans": [
+      "5056765401779",
+      "5056765401786"
+    ],
+    "codes": [
+      "purefresh 12l",
+      "822250",
+      "822251"
     ]
   },
   {
@@ -753,6 +910,18 @@
     "codes": [
       "purefresh 25l",
       "822626"
+    ]
+  },
+  {
+    "slug": "morphy-richards-purefresh-30l",
+    "brand": "Morphy Richards",
+    "model": "PureFresh 30L",
+    "eans": [
+      "5056765401823"
+    ],
+    "codes": [
+      "purefresh 30l",
+      "822751"
     ]
   },
   {
@@ -781,6 +950,7 @@
     "slug": "prem-i-air-eh1930",
     "brand": "Prem-I-Air",
     "model": "EH1930",
+    "mpn": "EH1930",
     "eans": [
       "5021196846796"
     ],
@@ -792,6 +962,7 @@
     "slug": "prem-i-air-eh1932",
     "brand": "Prem-I-Air",
     "model": "EH1932",
+    "mpn": "EH1932",
     "eans": [],
     "codes": [
       "eh1932"
@@ -801,6 +972,7 @@
     "slug": "prem-i-air-eh1934",
     "brand": "Prem-I-Air",
     "model": "EH1934",
+    "mpn": "EH1934",
     "eans": [
       "5021196846819"
     ],
@@ -812,6 +984,7 @@
     "slug": "prem-i-air-eh1936",
     "brand": "Prem-I-Air",
     "model": "EH1936",
+    "mpn": "EH1936",
     "eans": [
       "5021196846826"
     ],
@@ -820,9 +993,266 @@
     ]
   },
   {
+    "slug": "pro-breeze-10l-desiccant",
+    "brand": "Pro Breeze",
+    "model": "10L Desiccant",
+    "eans": [
+      "5060596020290"
+    ],
+    "codes": [
+      "10l desiccant",
+      "pb 10"
+    ]
+  },
+  {
+    "slug": "pro-breeze-12l-compact",
+    "brand": "Pro Breeze",
+    "model": "12L Compact",
+    "eans": [
+      "5060596026247"
+    ],
+    "codes": [
+      "12l compact",
+      "pb d 27"
+    ]
+  },
+  {
+    "slug": "pro-breeze-12l-humidistat",
+    "brand": "Pro Breeze",
+    "model": "12L Humidistat",
+    "eans": [
+      "5060596028807",
+      "5060596028791"
+    ],
+    "codes": [
+      "pb d 06"
+    ]
+  },
+  {
+    "slug": "pro-breeze-12l-humidistat-smart",
+    "brand": "Pro Breeze",
+    "model": "12L Humidistat Smart",
+    "eans": [
+      "5060596028135"
+    ],
+    "codes": [
+      "pb d 06w w"
+    ]
+  },
+  {
+    "slug": "pro-breeze-12l-quiet",
+    "brand": "Pro Breeze",
+    "model": "12L Quiet",
+    "eans": [
+      "5060596026193"
+    ],
+    "codes": [
+      "pb d 29"
+    ]
+  },
+  {
+    "slug": "pro-breeze-20l-max-extraction",
+    "brand": "Pro Breeze",
+    "model": "20L Max Extraction",
+    "eans": [
+      "5060596028814"
+    ],
+    "codes": [
+      "pb d 08"
+    ]
+  },
+  {
+    "slug": "pro-breeze-20l-max-extraction-smart",
+    "brand": "Pro Breeze",
+    "model": "20L Max Extraction Smart",
+    "eans": [
+      "5060596028128"
+    ],
+    "codes": [
+      "pb d 08w w"
+    ]
+  },
+  {
+    "slug": "pro-breeze-20l-premium",
+    "brand": "Pro Breeze",
+    "model": "20L Premium",
+    "eans": [
+      "5060596028760",
+      "5060596024922"
+    ],
+    "codes": [
+      "pb d 23"
+    ]
+  },
+  {
+    "slug": "pro-breeze-20l-premium-smart",
+    "brand": "Pro Breeze",
+    "model": "20L Premium Smart",
+    "eans": [
+      "5060596028142"
+    ],
+    "codes": [
+      "pb d 23w w"
+    ]
+  },
+  {
+    "slug": "pro-breeze-25l",
+    "brand": "Pro Breeze",
+    "model": "25L",
+    "eans": [
+      "5060596026209"
+    ],
+    "codes": [
+      "pb d 30"
+    ]
+  },
+  {
+    "slug": "pro-breeze-25l-max-extraction",
+    "brand": "Pro Breeze",
+    "model": "25L Max Extraction",
+    "eans": [
+      "5060596028166"
+    ],
+    "codes": [
+      "pb d 37"
+    ]
+  },
+  {
+    "slug": "pro-breeze-25l-premium",
+    "brand": "Pro Breeze",
+    "model": "25L Premium",
+    "eans": [
+      "5060596028159"
+    ],
+    "codes": [
+      "pb d 38"
+    ]
+  },
+  {
+    "slug": "pro-breeze-30l-max-extraction",
+    "brand": "Pro Breeze",
+    "model": "30L Max Extraction",
+    "eans": [
+      "5060596024472"
+    ],
+    "codes": [
+      "pb 20",
+      "pb d 20"
+    ]
+  },
+  {
+    "slug": "pro-breeze-30l-smart",
+    "brand": "Pro Breeze",
+    "model": "30L Smart",
+    "eans": [
+      "5060596023123"
+    ],
+    "codes": [
+      "pb 15",
+      "pb d 15"
+    ]
+  },
+  {
+    "slug": "pro-breeze-6l-compact",
+    "brand": "Pro Breeze",
+    "model": "6L Compact",
+    "eans": [
+      "5060596026223"
+    ],
+    "codes": [
+      "6l compact",
+      "pb d 26"
+    ]
+  },
+  {
+    "slug": "pro-breeze-aeradry-25l",
+    "brand": "Pro Breeze",
+    "model": "AeraDry 25L",
+    "eans": [
+      "5060596029316"
+    ],
+    "codes": [
+      "aeradry 25l",
+      "pb d 33"
+    ]
+  },
+  {
+    "slug": "pro-breeze-omnidry-10l",
+    "brand": "Pro Breeze",
+    "model": "OmniDry 10L",
+    "eans": [
+      "5060596029156"
+    ],
+    "codes": [
+      "omnidry 10l",
+      "pb d 40"
+    ]
+  },
+  {
+    "slug": "pro-breeze-omnidry-12l",
+    "brand": "Pro Breeze",
+    "model": "OmniDry 12L",
+    "eans": [
+      "5060596028876",
+      "5060596026810"
+    ],
+    "codes": [
+      "pb d 18"
+    ]
+  },
+  {
+    "slug": "pro-breeze-omnidry-12l-smart",
+    "brand": "Pro Breeze",
+    "model": "OmniDry 12L Smart",
+    "eans": [
+      "5060596026254"
+    ],
+    "codes": [
+      "pb d 18 wf"
+    ]
+  },
+  {
+    "slug": "pro-breeze-omnidry-20l",
+    "brand": "Pro Breeze",
+    "model": "OmniDry 20L",
+    "eans": [
+      "5060596028784",
+      "5060596028777"
+    ],
+    "codes": [
+      "omnidry 20l",
+      "pb d 24"
+    ]
+  },
+  {
+    "slug": "pro-breeze-omnidry-40l",
+    "brand": "Pro Breeze",
+    "model": "OmniDry 40L",
+    "eans": [
+      "5060596028173"
+    ],
+    "codes": [
+      "omnidry 40l",
+      "pb d 32"
+    ]
+  },
+  {
+    "slug": "russell-hobbs-rhdh1001",
+    "brand": "Russell Hobbs",
+    "model": "RHDH1001",
+    "mpn": "RHDH1001",
+    "eans": [
+      "5060440047978"
+    ],
+    "codes": [
+      "rhdh1001"
+    ]
+  },
+  {
     "slug": "russell-hobbs-rhdh1001b",
     "brand": "Russell Hobbs",
     "model": "RHDH1001B",
+    "mpn": "RHDH1001B",
     "eans": [
       "5056233831022",
       "5056233831596"
@@ -835,6 +1265,7 @@
     "slug": "russell-hobbs-rhdh1002b",
     "brand": "Russell Hobbs",
     "model": "RHDH1002B",
+    "mpn": "RHDH1002B",
     "eans": [
       "5056233840772"
     ],
@@ -843,9 +1274,22 @@
     ]
   },
   {
+    "slug": "russell-hobbs-rhdh2002",
+    "brand": "Russell Hobbs",
+    "model": "RHDH2002",
+    "mpn": "RHDH2002",
+    "eans": [
+      "5060440047985"
+    ],
+    "codes": [
+      "rhdh2002"
+    ]
+  },
+  {
     "slug": "russell-hobbs-rhdh2002b",
     "brand": "Russell Hobbs",
     "model": "RHDH2002B",
+    "mpn": "RHDH2002B",
     "eans": [
       "5056233831039",
       "5056233831602"
@@ -858,6 +1302,7 @@
     "slug": "sealey-sdh20",
     "brand": "Sealey",
     "model": "SDH20",
+    "mpn": "SDH20",
     "eans": [
       "5054630023194"
     ],
@@ -878,9 +1323,70 @@
     ]
   },
   {
+    "slug": "status-16l",
+    "brand": "Status",
+    "model": "16L",
+    "eans": [
+      "5022822225190"
+    ],
+    "codes": [
+      "dehumid 16l1pkb",
+      "std 16l"
+    ]
+  },
+  {
+    "slug": "swan-sh16810n",
+    "brand": "Swan",
+    "model": "SH16810N",
+    "mpn": "SH16810N",
+    "eans": [
+      "5055322541552"
+    ],
+    "codes": [
+      "sh16810n"
+    ]
+  },
+  {
+    "slug": "tcp-smart-smawdehum12lbd023af",
+    "brand": "TCP Smart",
+    "model": "SMAWDEHUM12LBD023AF 12L",
+    "mpn": "SMAWDEHUM12LBD023AF",
+    "eans": [
+      "8720039609686"
+    ],
+    "codes": [
+      "smawdehum12lbd023af"
+    ]
+  },
+  {
+    "slug": "tower-t674004",
+    "brand": "Tower",
+    "model": "T674004",
+    "mpn": "T674004",
+    "eans": [
+      "5056462363066"
+    ],
+    "codes": [
+      "t674004"
+    ]
+  },
+  {
+    "slug": "vonhaus-12l-low-energy",
+    "brand": "VonHaus",
+    "model": "12L Low Energy",
+    "eans": [
+      "5056115707124"
+    ],
+    "codes": [
+      "12l low energy",
+      "2000273"
+    ]
+  },
+  {
     "slug": "woods-mrd20gw",
     "brand": "Woods",
     "model": "MRD20GW",
+    "mpn": "MRD20GW",
     "eans": [
       "7332857501922"
     ],
@@ -892,6 +1398,7 @@
     "slug": "woods-mrd25gw",
     "brand": "Woods",
     "model": "MRD25GW",
+    "mpn": "MRD25GW",
     "eans": [
       "7332857502264"
     ],

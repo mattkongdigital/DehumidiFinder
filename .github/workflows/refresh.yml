@@ -56,13 +56,21 @@ jobs:
           DF_APPROVED_ONLY: '1'
           # Fail rather than deploy a shrunken catalogue: 65 models had offers
           # when the shops went live (December 2026), 81 after the models
-          # Sovrn found (14 December 2026). Raise as it grows.
-          DF_MIN_MODELS: '75'
+          # Sovrn found (14 December 2026), 106 after the second discovery
+          # run and the rest of Pro Breeze, 113 with Devola, 118 with Pro
+          # Breeze read directly and the Tower T674004 (16 December 2026),
+          # 120 with the white Russell Hobbs RHDH2002 and RHDH1001, 121 with
+          # the Status 16L (17 December 2026). Raise as it grows.
+          DF_MIN_MODELS: '118'
           # Sovrn Commerce (sources.config.js). The site key is a repository
           # variable, the secret key a repository secret. With no site key the
           # Sovrn source is skipped and the other shops still build.
           SOVRN_SITE_KEY: ${{ vars.SOVRN_SITE_KEY }}
           SOVRN_SECRET_KEY: ${{ secrets.SOVRN_SECRET_KEY }}
+          # The owner's Awin publisher ID (a repository variable). Set, the
+          # shops with an Awin programme in sources.config.js (Pro Breeze)
+          # link through Awin; unset, their links go straight to the shop.
+          AWIN_PUBLISHER_ID: ${{ vars.AWIN_PUBLISHER_ID }}
         run: node build-site-data.js
 
       # Handed to save-state, which commits it only once the deploy succeeds.

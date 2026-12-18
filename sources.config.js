@@ -69,6 +69,24 @@ export const SOURCES = [
     keep: (p) => /^dehumidifiers?$/i.test((p.product_type || '').trim()),
   },
   {
+    retailer: 'Pro Breeze',
+    kind: 'shopify',
+    baseUrl: 'https://probreeze.com',
+    // The maker's own shop, read directly from 16 December 2026 (it was a
+    // Sovrn merchant first; see the Sovrn entry). Put live the same day,
+    // before asking its permission, the owner's call as with the others.
+    approved: true,
+    // Its "Dehumidifiers" tag misses half the range and product_type is
+    // empty, so the title decides. Air conditioners "with dehumidification"
+    // and protection plans are left out; src/filter.js drops the
+    // refurbished units, and the minis and the 50L Industrial, which aren't
+    // in models.json, go to review.
+    keep: (p) => /\bdehumidifier\b/i.test(p.title || '') && !/air conditioner|protection plan/i.test(p.title || ''),
+    // Its affiliate programme is on Awin (merchant 19716). Links stay plain
+    // until AWIN_PUBLISHER_ID is set (src/affiliate.js).
+    awin: { mid: 19716 },
+  },
+  {
     // Not one shop: UK retailers reached through Sovrn Commerce, an affiliate
     // network, looked up by EAN (src/adapters/sovrn.js). Joined December 2026.
     // Runs only when SOVRN_SITE_KEY is set (the workflow reads the repository
@@ -94,6 +112,10 @@ export const SOURCES = [
       'Argos': { name: 'Argos', home: 'https://www.argos.co.uk' },
       'AO.com': { name: 'AO.com', home: 'https://ao.com' },
       'Appliances Direct (BID)': { name: 'Appliances Direct', home: 'https://www.appliancesdirect.co.uk' },
+      // Pro Breeze and VonHaus were here from 16 December 2026 and came out
+      // the same day: Sovrn passes their clicks on to another network
+      // (r.linksprf.com), which ESET blocks, and lands on the shop's home
+      // page. Pro Breeze is now read directly (above).
     },
   },
 ];

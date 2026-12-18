@@ -30,7 +30,7 @@ Two halves share one repo:
 | Build and refresh | `.github/workflows/refresh.yml`, started daily by a Claude scheduled task; pushes to `main` also rebuild |
 | Site | Next.js 14, static export, React 18 |
 | Data store | JSON files in the repo; state and price history on the `catalogue-state` branch |
-| Launch data | Shopify `/products.json` adapter: Aircare Appliances, Atlantic Electrics, Stuart Westmoreland, Fyfe & McGrouther |
+| Launch data | Shopify `/products.json` adapter: Aircare Appliances, Atlantic Electrics, Stuart Westmoreland, Fyfe & McGrouther, and Pro Breeze (the maker's own shop) |
 | Network data | Sovrn Commerce Price Comparisons API, by EAN: B&Q, Currys, John Lewis and other big shops (December 2026) |
 | Later data | Awin product feed adapter, Amazon links |
 | Matching | Hand-curated `data/models.json`, keyed on EAN then the model code in the title; never SKU |
@@ -67,10 +67,10 @@ Environment variables the pipeline reads:
 | --- | --- |
 | `DF_OFFLINE=1` | No network; sample-backed sources only, state left alone |
 | `DF_APPROVED_ONLY` | `1` drops every source with `approved: false`. The workflow sets it, and any GitHub Actions run defaults to it; locally the default is every source |
-| `DF_MIN_MODELS` | Floor on models with offers below which the build fails (default 0; the workflow sets 75, against 81 models on 14 December 2026, up from 45 against 65 at launch; raise it as the catalogue grows) |
+| `DF_MIN_MODELS` | Floor on models with offers below which the build fails (default 0; the workflow sets 118, against 121 models on 17 December 2026, up from 115 against 120 earlier that day, 110 against 118, 100 against 113 and 90 against 106 on 16 December, 75 against 81 on 14 December and 45 against 65 at launch; raise it as the catalogue grows) |
 | `DF_ALLOW_EMPTY_SHOPS` | Comma-separated retailer names allowed to contribute nothing, for a shop on its way out of `SOURCES` |
 | `DF_STATE_DIR` | Where the state branch is checked out (default `./state`) |
-| `SOVRN_SITE_KEY` | Sovrn's site key (`22e90613…`, public: it is in Sovrn's link script). Unset, the Sovrn source is skipped and the other shops still build, though in the workflow their 65 models now fall under the floor of 75, so the build fails. The workflow reads the repository variable of that name |
+| `SOVRN_SITE_KEY` | Sovrn's site key (`22e90613…`, public: it is in Sovrn's link script). Unset, the Sovrn source is skipped and the other shops still build, though in the workflow their 65 models now fall under the floor of 118, so the build fails. The workflow reads the repository variable of that name |
 | `SOVRN_SECRET_KEY` | Sovrn's secret key, sent as `authorization: secret <key>`. The workflow reads the repository secret of that name. In a Claude Code cloud session leave it unset: the "dehumidifinder" environment holds it as a network secret for `comparisons.sovrn.com`, and the proxy replaces the placeholder the adapter sends |
 | `NEXT_PUBLIC_GTM_ID` | Overrides `GTM_ID` in `web/lib/config.js` at build time (empty turns GTM off) |
 | `NEXT_PUBLIC_GA_ID` | Overrides `GA_ID` in `web/lib/config.js` at build time |
@@ -78,6 +78,7 @@ Environment variables the pipeline reads:
 | `NEXT_PUBLIC_AMAZON_TAG` | Overrides `AMAZON_TAG` in `web/lib/config.js` (the Associates tracking ID; empty means no Amazon links). The workflow fills it from the repository variable `AMAZON_TAG` |
 | `NEXT_PUBLIC_SKIMLINKS_ID` | Overrides `SKIMLINKS_ID` in `web/lib/config.js` (the Skimlinks publisher ID, `314529X1803335`; its tag sits at the end of every page's `<body>` as `type="text/plain"`, so it never runs until the visitor accepts the cookie banner, which covers analytics and Skimlinks together; empty turns it off) |
 | `NEXT_PUBLIC_CONTACT_EMAIL` | Overrides `CONTACT_EMAIL` in `web/lib/config.js` (the address the legal pages publish; empty turns it off) |
+| `AWIN_PUBLISHER_ID` | The owner's Awin publisher ID. Set, every source with `awin: { mid }` in `sources.config.js` (Pro Breeze, merchant 19716) links through an Awin deep link to the same product page (`src/affiliate.js`); unset, its links go straight to the shop and earn nothing. The workflow reads the repository variable of that name. Set it only once that programme has approved the site. Once any offer links through Awin, `/privacy/` and `/disclosure/` describe it on their own (`usesAwin()` in `lib/catalogue.js`); move their `updated` dates to that day |
 
 ## Deploy
 
@@ -110,7 +111,7 @@ list on claude.ai); a manual refresh is the workflow's "Run workflow" button.
 The workflow's jobs, in order:
 
 1. **build**: extract the `catalogue-state` branch into `./state`, run
-   `node build-site-data.js` with `DF_APPROVED_ONLY=1` and `DF_MIN_MODELS=75`, upload `./state` as an artifact, `npm install`
+   `node build-site-data.js` with `DF_APPROVED_ONLY=1` and `DF_MIN_MODELS=118`, upload `./state` as an artifact, `npm install`
    and `npm run build` in `web/`, write `web/out/CNAME`
    (`dehumidifinder.co.uk`) and `web/out/.nojekyll`, upload the Pages artifact.
 2. **deploy**: `actions/deploy-pages`.
@@ -242,6 +243,7 @@ hand-written specs, and written to `site.json` at build time.
    - Clarke DH30L: clarkeinternational.com answers 403 to automated
      requests, clarkeservice.co.uk did not answer, and Anglian Pumping has
      no copy.
+   - Status 16L: no maker site or manual found (see "The sixth run").
    - Black+Decker: blackanddecker.co.uk covers tools only; the BXEH60016GB
      manual is only on manuals.plus, behind a bot check, and Amazon's "user
      guide" for it is the BXEH60002GB's. The BXEH60014GB (added later)
@@ -265,6 +267,86 @@ hand-written specs, and written to `site.json` at build time.
    another product's address) plus its manual on manuals.co.uk, which
    renders manuals as HTML with no bot check. 15 of the 16 have maker
    figures; the BXEH60014GB is the one left.
+
+   **The second discovery run** (16 December 2026) added 11 more, taking
+   the catalogue to 92, all with maker figures: Pro Breeze's OmniDry 12L,
+   OmniDry 40L and 10L Desiccant (Pro Breeze's own Shopify shop at
+   probreeze.com, whose pages carry a spec table, plus its manuals on that
+   shop's CDN for test conditions), Swan's SH16810N (Swan's own shop,
+   shop.swan-brand.co.uk, not Shopify: its page's JSON-LD has the EAN),
+   Daewoo's COL1613GE and COL1614GE, Morphy Richards's PureFresh 12L
+   (product page) and 30L (the 25L's manual covers it), Dimplex's
+   EverDri10E (its manual on shopdimplex.com, Dimplex's own Shopify shop;
+   dimplex.co.uk itself is not Shopify), the TCP Smart 12L (its manual, as
+   kept by a council's library of things) and the VonHaus 12L Low Energy
+   (its manual on B&Q's media server; vonhaus.com sits behind a Cloudflare
+   challenge). Morphy Richards's own shop puts one barcode on several
+   models, so its EANs were confirmed on Sovrn instead. The grey
+   Black+Decker BXEH60016GBG joined the BXEH60016GB as a second EAN.
+   Dropped for want of a second EAN source (B&Q's alone was not enough):
+   Honeywell TP-FIT 12L (B&Q and another shop give different EANs),
+   Princess 30L Smart, Tristar 10L and 16L Smart, VonHaus 30L; Status 12L
+   has no EAN anywhere. The Daewoo COL1382 and Morphy Richards PureFresh
+   3L turned out to be minis and were left out.
+
+   **The rest of Pro Breeze's range** (18 more, the same day, taking
+   `models.json` to 110, of which 106 had offers): every domestic model on
+   probreeze.com, from its product pages' specification tables and the
+   manuals they link (`cdn.shopify.com/s/files/1/0668/4075/6504/`), EANs
+   from its `/products/<handle>.json`. Pro Breeze sells several models in a
+   plain and a "smart" (WiFi) version under separate EANs and near
+   identical titles, so those are separate models whose codes are the part
+   numbers (`pb d 06`, `pb d 06w w`), which shop titles never carry: they
+   match on EAN alone. Some pages' tables are copied from a sibling (two
+   smart pages say no WiFi; a manual gives the 20 litre's weight for the
+   25 litre); the notes say which figure was taken. The 25L Max
+   Extraction, 25L Premium, 25L and 12L Quiet had no new-unit offer on
+   Sovrn at the time. Left out: the 50L Industrial, the minis and the air
+   conditioners. Wallis UK and Dorothy Perkins (fashion shops) list much
+   of the range on Sovrn and are not in the allowlist.
+
+   **Devola** (the third discovery run, also 16 December 2026): the seven
+   models B&Q lists on Sovrn (DV8L, DV12L, DVH12L, DVH12LCF, DVH20LCF,
+   DVHA20L, DV25L), taking `models.json` to 117 and the models with offers
+   to 113. Specs from devola.co.uk (Shopify; EANs from its
+   `/products/<handle>.json`), whose specification tables disagree with
+   their own text here and there (the DV25L's table says 8 litres and
+   315 W); the notes say which was taken. The DV12LWF, DV20L and DV20LWF
+   had no Sovrn offer and are not added (the DV20L's barcode is a 12 digit
+   UPC). That run's other finds were mostly listed models under titles
+   with no model code, unbranded listings, industrial units and minis.
+
+   **The fourth discovery run** (also 16 December 2026) added one model,
+   taking `models.json` to 118: the Tower T674004 (Dunelm), from Tower's
+   own product page (towerhousewares.co.uk, whose JSON-LD has the EAN).
+   It also gave the Pro Breeze 20L Premium an older EAN (…024922, which
+   Pro Breeze's own refurbished listing and B&Q's both carry; Wallis UK,
+   not allowlisted, calls it the smart version). B&Q's "Drew&Cole
+   Dehumidifier 20L" is the SmartAir Dry Zone under High Street TV's other
+   brand, already matched by EAN. Not added: Dimplex's EverDri20EL
+   (…071071, only at shops outside the allowlist), and B&Q's Devola 20L
+   Low Energy (…427797 or …400127, not identifiable as a model, and
+   devola.co.uk no longer lists a 20L).
+
+   **The fifth discovery run** (17 December 2026) added the white
+   Russell Hobbs RHDH2002 and RHDH1001 (…047985 and …047978, each listed
+   by Euronics, Mark's Electrical and Very's Irish site), taking
+   `models.json` to 120. They are the black RHDH2002B and RHDH1001B in
+   white, with the same specs from the same manuals, but are separate
+   models at the owner's choice: Russell Hobbs sells the colours under
+   separate model codes at different prices, and one model can show
+   only one listing per shop. Their codes (`rhdh2002`, `rhdh1001`) are
+   whole words, so a black title's `rhdh2002b` never matches them.
+
+   The sixth run (also 17 December 2026), with DMD Collective, Air Pro,
+   Status, Pegdev and Senelux added to the tool's brands, added the
+   Status 16L (…225190, from Plumbnation's listing, which Sovrn returns
+   at Currys and B&Q under titles naming the 16L), taking `models.json`
+   to 121. Its specs are empty: Status International (UK), of Bradford,
+   has no website that answers (status-international.com is an unrelated
+   business), shops sell it as STD-16L or DEHUMID-16L1PKB and disagree on
+   its tank, and no approved shop lists it. The run's other new finds
+   were minis (Daewoo's COL1657GE is 3.2 L, by Daewoo's own shop).
 
    Manual sites with a bot check (manualshive.com, which used to answer,
    manuals.plus, manualslib.com, notice-facile.com) are not to be worked
@@ -303,8 +385,9 @@ hand-written specs, and written to `site.json` at build time.
 | Atlantic Electrics | https://www.atlanticelectrics.co.uk | `product_type` is empty, so the "Dehumidifiers" tag. Air conditioners with a dehumidify mode carry other tags and stay out | yes |
 | Stuart Westmoreland | https://stuartwestmoreland.co.uk | `product_type` "Dehumidifiers" (which includes replacement filters; the shared filter drops them) | yes |
 | Fyfe & McGrouther | https://www.fyfeandmcgrouther.co.uk | `product_type` "Dehumidifier" (a tool and hardware shop; nothing else uses the type) | yes |
+| Pro Breeze | https://probreeze.com | The title says "dehumidifier", but not "air conditioner" or "protection plan" (its "Dehumidifiers" tag misses half the range; product type is empty) | yes |
 
-All four are Shopify. Fyfe & McGrouther was added and put live on 7
+All five are Shopify. Pro Breeze, the maker's own shop, was added and put live on 16 December 2026, before asking its permission (the owner's call); its programme is on Awin (`awin: { mid: 19716 }`, see `AWIN_PUBLISHER_ID`), and its minis and 50L Industrial sit in `review.json`. Fyfe & McGrouther was added and put live on 7
 December 2026, also before its permission email; at its first build it had 3 dehumidifiers (Ebac
 2250e, 2650e and 3850e), all matched on EAN. The owner put the first three live on 7 December 2026
 (`approved: true`), before asking their permission; the permission emails
@@ -353,7 +436,12 @@ went from 13 to 34.
   merchants that `src/match.js` doesn't already match, groups them by the
   model code in the title, prints a shortlist with flags (no model code,
   mini, under £30, Awin brand) and writes `data/discover.json`
-  (gitignored). It is research only: keyword results never reach the
+  (gitignored). It leaves out listings the build's own EAN lookups
+  return (from the build's Sovrn cache, so run a live build first): a
+  keyword result is often a listed model under a title with no model
+  code. A keyword result spells the same listing's title differently, so
+  it counts as found when one normalised title contains the other at the
+  same shop, and the prices are within 10% unless the titles are equal. It is research only: keyword results never reach the
   build, and a pick still needs its EAN from two sources and its maker's
   figures before it goes into `models.json`. First run (14 December 2026):
   90 listings, 11 already listed, 74 candidates, of which the owner took
@@ -365,6 +453,19 @@ went from 13 to 34.
   barcode: a big shop's listing that comes back naming the model confirms
   it. Russell Hobbs gives the RHDH1001B and RHDH2002B two EANs each (one
   at Euronics, one at B&Q), and Sovrn returns each model under both.
+  Second run (16 December 2026): 11 picks went in (see "Specs"), and two
+  makers' own shops joined the allowlist (below).
+- **Makers' own shops as merchants: tried and taken out.** Pro Breeze and
+  VonHaus were allowlisted on 16 December 2026 and removed the same day.
+  Sovrn has no direct deal with them: it passes the click on to another
+  network's redirect (`r.linksprf.com`, which ESET blocks as unwanted
+  content), and the link lands on the shop's home page, not the product.
+  Pro Breeze is now read directly as a Shopify shop (see "Stores"); VonHaus
+  sells its one listed model at B&Q too. Before allowlisting a maker's own
+  shop, have the owner click one of its offers and check where it lands.
+  The adapter still runs every result through `isSellableUnit()` from
+  `src/filter.js` (Pro Breeze listed refurbished units under the new
+  unit's EAN).
 - **No stock.** The API has no availability field and Sovrn's docs don't say
   results are in stock only, so every offer has `inStock: null`. Offers rank
   with the in-stock ones by price (a confirmed one first on a tie), can be
@@ -382,7 +483,8 @@ went from 13 to 34.
   and ours is the API (every Sovrn offer's `/go/` page forwards to
   `redirect.viglink.com?key=<site key>&prodOvrd=PCR…`). The guide that asks
   for the script is for Sovrn's embeddable price comparison widget, which
-  the site doesn't use. Don't add the script: it rewrites the same links
+  the site doesn't use. Clicks on the API links showed in Sovrn's dashboard
+  on 16 December 2026, so they track without the script. Don't add it: it rewrites the same links
   Skimlinks does, and as given it loads before the cookie banner is
   accepted. Clicks only earn at merchants on the site's Approved Merchant
   Report (the analytics dashboard's Report button), so a merchant added to
@@ -418,7 +520,11 @@ Homcom's listings, which carry no model codes.
 
 `data/models.json` is one row per model: `slug`, `brand`, `model`, `eans` (a
 list) and `codes` (the model code as titles spell it, e.g. `dd1 classic mk6`,
-`arete one 20l`). An offer matches:
+`arete one 20l`), plus an optional `mpn`: the maker's model number, for the
+Product schema only, set where the model name is itself that code
+(`RHDH2002B`, `MDDQ-12DEN7-QA3`). Names such as "Arete One 20L" or Pro
+Breeze's "12L Humidistat" have none until the maker's part number is
+checked. An offer matches:
 
 1. **On EAN** first: the variant barcode from the detail endpoint, trusted
    only when it is 13 digits. A model lists every EAN it sells under (makers
@@ -437,9 +543,14 @@ list) and `codes` (the model code as titles spell it, e.g. `dd1 classic mk6`,
    25L's …604266), so the offer goes to the model the title names, and the
    clash is listed under `conflicts` in `review.json`.
 4. **A title naming another capacity blocks an EAN** when the model's code
-   names litres as a word of its own (`arete one 20l`) and the title names
-   only other figures (Sovrn gave John Lewis's "Arete One … 25L" under the
-   20L's EAN). The offer goes to review.
+   or name gives litres as a word of its own (`arete one 20l`, Pro Breeze's
+   "12L Humidistat") and the title names only other figures (Sovrn gave
+   John Lewis's "Arete One … 25L" under the 20L's EAN). The offer goes to
+   review, unless the EAN's brand has exactly one model whose codes or
+   name give the title's litres: then it matches that model and the clash
+   is listed under `conflicts` (Very lists Morphy Richards's only 30L, the
+   PureFresh 30L, under the 25L's EAN; Pro Breeze's six 12L models keep
+   its 12L under the desiccant's EAN in review).
 
 Rules for keeping `models.json` honest:
 
@@ -540,14 +651,14 @@ URLs follow the site taxonomy. Paths are built in `web/lib/urls.js` only.
 | Page | URL | Content |
 | --- | --- | --- |
 | Home | `/` | Holding page while the catalogue is empty; otherwise problem and type tiles, the models stocked at the most shops, brands. Later price drops |
-| All dehumidifiers | `/dehumidifiers/` | Problem and type tiles, then every model |
-| Type hub | `/dehumidifiers/{type}/`: `compressor`, `desiccant`, `mini`, `whole-house` | Filterable model list (cheapest in stock first), buying advice and links to its guides; FAQs later |
+| All dehumidifiers | `/dehumidifiers/` | Problem and type tiles, then every model. CollectionPage schema, as the hubs |
+| Type hub | `/dehumidifiers/{type}/`: `compressor`, `desiccant`, `mini`, `whole-house` | Filterable model list (cheapest in stock first), buying advice and links to its guides; FAQs later. CollectionPage schema with the meta description as its `description` (every hub, type, use case or size) |
 | Use-case hub | `/dehumidifiers/{use-case}/`: launch with `drying-clothes`, `mould-and-condensation`, `bedroom`, `caravan-boat`, then `industrial` | As a type hub |
 | Size hub | `/dehumidifiers/{size}/`: `under-10l`, `10l`, `12l`, `15l-to-18l`, `20l`, `25l-plus` | As a type hub, with the other sizes as chips and a link to the size finder. A model sits in the band its highest published litres a day falls in (`SIZE_HUBS` in `web/lib/urls.js`, `sizeOf()` in `lib/catalogue.js`); minis sit in none. Bands chosen December 2026 from the taxonomy's Under 10L, 10 to 12L, 20L, 25L+ plus a 15 to 18 L band for the Ebac range. Every size link, breadcrumb and chip reads "10 L dehumidifiers" (`short`), never a bare "10 L", for the anchor text |
 | Feature or price landing | `/dehumidifiers/quiet/`, `/dehumidifiers/under-100/` | Later, only with proven search demand |
 | Product | `/product/{brand}-{model}/` (e.g. `/product/ecoair-dd1-classic-mk6/`) | Price table across shops (cheapest in-stock offer first), running cost an hour, specs block, price history chart, Product schema, breadcrumbs |
 | Brands | `/brands/` | Brands with a hub, the smaller ones named |
-| Brand hub | `/brands/{brand}/` | That maker's models; only once the brand has 3 or more |
+| Brand hub | `/brands/{brand}/` | That maker's models; only once the brand has 3 or more. CollectionPage schema (about the Brand) with the meta description as its `description`, like the hubs |
 | Comparison | `/compare/{a}-vs-{b}/` | Later; slugs in alphabetical order |
 | Guides | `/guides/` | The guides, in their `order` |
 | Guide | `/guides/{slug}/` | Markdown buyer's guides from `web/content/guides/` (see "Guides" below) |
@@ -580,10 +691,17 @@ Taxonomy rules:
   checked yet and says how many. The server renders the full list.
 - **Outbound links** go through `/go/` with `rel="sponsored nofollow"`
   (`goPath()`, `GO_REL`); `/go/` is disallowed in `web/app/robots.js`.
-- **Product schema:** Product with brand, gtin and an AggregateOffer
-  (lowPrice, highPrice, offerCount, GBP) that matches the visible price
-  table: every offer with a link (in stock or stock not confirmed), with
-  `availability: InStock` only when all of them are confirmed.
+- **Product schema:** Product with brand, gtin13 (every EAN of the model:
+  one as text, several as a list), mpn (where `models.json`
+  gives one), a description written from the specs the page shows
+  (`productDescription()`: type, litres a day, tank, noise, power, features;
+  with no specs, just "The <model> is a dehumidifier.") and an AggregateOffer (lowPrice, highPrice, offerCount, GBP)
+  that matches the visible price table: every offer with a link (in stock
+  or stock not confirmed), with `availability: InStock` only when all of
+  them are confirmed. With every offer out of stock, the AggregateOffer
+  spans the out-of-stock prices with `availability: OutOfStock`, so a
+  Product never goes without offers (Google flags one with no offers,
+  review or rating).
 
 Rules carried over from Filmproof:
 
@@ -607,6 +725,18 @@ Rules carried over from Filmproof:
   added to the container would double-count every page view. Any tag added to
   the container must respect consent, or it sets cookies before the visitor
   accepts. With both IDs empty, no script and no banner.
+- **Affiliate clicks:** `components/click-tracking.js` (loaded with GA4)
+  sends a GA4 `affiliate_click` event when a `/go/` link is clicked, from the
+  page the link sits on: the `/go/` page forwards before gtag.js loads, so a
+  page view there misses most clicks. Parameters: `retailer`, `retailer_slug`,
+  `model`, `placement` (`offers`, `buy-bar`, `amazon`), `price`, `currency`,
+  `stock` (`confirmed`, `unconfirmed`, `out`), `network` (`sovrn` or
+  `direct`) and `page_type`, read from the link's `data-go-*` attributes
+  (`goData()` in `lib/urls.js`). A new `/go/` link should spread `goData()`
+  onto itself. In GA4, mark `affiliate_click` as a key event and register the
+  parameters as event-scoped custom dimensions to report on them. GA counts
+  fall below the networks' (Sovrn, Skimlinks, Awin, Amazon), which are the
+  record of clicks and commission.
 - **Unit rate:** the calculators' default electricity and gas prices are
   `UNIT_RATE` and `GAS_RATE` in `web/lib/config.js`, picked by build date
   (UK time) from `PRICE_CAPS`: one entry per quarter with the Ofgem cap's
@@ -636,8 +766,10 @@ Rules carried over from Filmproof:
   earns nothing. When the tag goes in, move the `updated` date on the
   privacy and disclosure pages to that day.
 - **Contact** (`CONTACT_EMAIL`): the legal pages' address,
-  hello@dehumidifinder.co.uk (a role address, so no personal name is
-  published). Set to empty, the pages say contact details are coming soon.
+  hello@dehumidifinder.co.uk. Set to empty, the pages say contact details are
+  coming soon. The privacy and terms pages also name who runs the site and
+  its postal address (`OPERATOR` in `lib/config.js`: Matthew Kong, trading as
+  Kong Digital, published at the owner's request in December 2026).
 - **Client components get lean data.** A client component's props are
   serialised into the page, so lists pass `leanModel()` from
   `lib/catalogue.js`, and client code imports `lib/format.js` (pure), never
@@ -671,10 +803,12 @@ Files in `web/`:
   two-column grid with taller links; it pads its foot by `--cookie-space`, which
   `cookie-consent.js` sets to the banner's height while the banner shows, so the
   last links scroll clear of it), `search-box.js`,
+  `collection-schema.js` (CollectionPage JSON-LD for the hubs and brand hubs),
   `breadcrumbs.js` (with BreadcrumbList JSON-LD; `trim` hides the last item on
   phones, where it would repeat the page's heading), `analytics.js`,
   `cookie-consent.js`, `model-row.js` (a model in a list; on phones a compact
   card whose whole area links to the model), `product-image.js`,
+  `click-tracking.js` (the `affiliate_click` event),
   and the client components `buy-bar.js` (on phones, a bar at the foot of a
   product page with the best price and its deal link, once the price table has
   scrolled out of view; it adds `--buy-space` under the footer while it shows),
@@ -700,7 +834,7 @@ Files in `web/`:
 - `lib/size-finder.js`: the size finder's rule of thumb (`SIZE_TABLE`, litres a day at 30°C/80% by space and damp level, matching the "What size" guide; change both together), the desiccant factor and `fits()`. Pure, like `lib/format.js`.
 - `lib/drying-costs.js`: the clothes drying calculator's assumptions (moisture by spin speed, tumble dryer kWh a litre of water, heat to evaporate a litre, heating efficiencies) and `dryingCosts()`. Pure, like `lib/format.js`.
 - `lib/config.js`: `GTM_ID`, `GA_ID`, `ANALYTICS_ON`, `PRICE_CAPS`, `UNIT_RATE`, `GAS_RATE`,
-  `AMAZON_TAG`, `CONTACT_EMAIL`.
+  `AMAZON_TAG`, `CONTACT_EMAIL`, `OPERATOR`.
 - `lib/guides.js`: reads `content/guides/`, renders a guide, and
   `publishedPaths()`, the one list of published routes (the sitemap uses it).
 - `content/guides/*.md`: the guides. Each `##` heading gets an id and a line in
@@ -723,7 +857,9 @@ plain text, so naming a thin hub never links to a 404. Byline: the
 DehumidiFinder team (Article schema with an Organization author).
 
 The first three are the taxonomy's cornerstones: which type, what size, and
-running costs. The plan's next ones: compressor vs desiccant in more depth,
+running costs. "How to choose a dehumidifier" (December 2026, `order: 0`, so
+it leads the list) is the overview above them, written for that key phrase:
+six steps that each hand on to the deeper guide or hub. The plan's next ones: compressor vs desiccant in more depth,
 the use-case guides (drying clothes, bedroom, cold garage, flat with mould,
 caravan), cheapest to run, condensation and ideal humidity.
 

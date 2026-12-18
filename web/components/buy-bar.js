@@ -6,7 +6,7 @@ import { useEffect, useState } from 'react';
 // of view, a bar at the foot of the screen keeps the best price and its deal
 // link in reach. It reserves its height under the footer (--buy-space) while
 // it shows, so it never hides the page's last links.
-export function BuyBar({ price, retailer, href, rel }) {
+export function BuyBar({ price, retailer, href, rel, track }) {
   const [show, setShow] = useState(false);
 
   useEffect(() => {
@@ -34,7 +34,7 @@ export function BuyBar({ price, retailer, href, rel }) {
         <strong className="price">{price}</strong>
         <span className="buy-bar-shop">at {retailer}</span>
       </div>
-      <a className="btn" href={href} rel={rel} tabIndex={show ? 0 : -1}>View deal</a>
+      <a className="btn" href={href} rel={rel} {...track} tabIndex={show ? 0 : -1}>View deal</a>
     </div>
   );
 }

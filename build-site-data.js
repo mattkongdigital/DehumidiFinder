@@ -15,6 +15,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { SOURCES } from './sources.config.js';
 import { fetchAllProducts, productsToOffers } from './src/adapters/shopify.js';
+import { affiliateOffers } from './src/affiliate.js';
 import { fetchAllProducts as fetchWooProducts } from './src/adapters/woocommerce.js';
 import { fetchSovrnOffers } from './src/adapters/sovrn.js';
 import { loadProducts, saveProducts } from './src/product-cache.js';
@@ -172,7 +173,9 @@ async function run() {
       console.log(`  ${src.retailer}: skipped, ${src.requiresEnv} is not set`);
       continue;
     }
-    const { offers: srcOffers, products } = await resolveOffers(src, catalogue);
+    const resolved = await resolveOffers(src, catalogue);
+    const srcOffers = affiliateOffers(src, resolved.offers);
+    const { products } = resolved;
     offers.push(...srcOffers);
     // A network's offers carry their merchant's name, so it is counted by the
     // names it brought in.
@@ -251,6 +254,7 @@ async function run() {
       brand: m.brand,
       brandSlug: slugify(m.brand),
       model: m.model,
+      mpn: m.mpn || null,
       display: `${m.brand} ${m.model}`,
       eans: m.eans || [],
       asin: m.asin || null,

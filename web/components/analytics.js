@@ -1,4 +1,5 @@
 import Script from 'next/script';
+import { ClickTracking } from './click-tracking';
 import { GTM_ID, GA_ID, ANALYTICS_ON } from '../lib/config';
 
 // Consent Mode v2. Every storage type defaults to DENIED before any Google
@@ -26,6 +27,7 @@ try{if(localStorage.getItem('dehumidifinder-consent')==='granted'){gtag('consent
           <Script id="ga-init" strategy="afterInteractive">
             {`gtag('js',new Date());gtag('config','${GA_ID}');`}
           </Script>
+          <ClickTracking />
         </>
       )}
     </>
