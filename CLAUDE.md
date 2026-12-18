@@ -629,7 +629,7 @@ URLs follow the site taxonomy. Paths are built in `web/lib/urls.js` only.
 | Brands | `/brands/` | Brands with a hub, the smaller ones named |
 | Brand hub | `/brands/{brand}/` | That maker's models; only once the brand has 3 or more. CollectionPage schema (about the Brand) with the meta description as its `description`, like the hubs |
 | Comparison | `/compare/{a}-vs-{b}/` | Later; slugs in alphabetical order |
-| Guides | `/guides/` | The guides, in their `order` |
+| Guides | `/guides/` | The guides, in their `order`. CollectionPage schema, as the hubs |
 | Guide | `/guides/{slug}/` | Markdown buyer's guides from `web/content/guides/` (see "Guides" below) |
 | Deals | `/deals/` | Later |
 | Outbound | `/go/{retailer}/{product}/` | Redirect to the shop; blocked in robots.txt |
@@ -772,7 +772,7 @@ Files in `web/`:
   two-column grid with taller links; it pads its foot by `--cookie-space`, which
   `cookie-consent.js` sets to the banner's height while the banner shows, so the
   last links scroll clear of it), `search-box.js`,
-  `collection-schema.js` (CollectionPage JSON-LD for the hubs and brand hubs),
+  `collection-schema.js` (CollectionPage JSON-LD for the hubs, brand hubs and guides index),
   `breadcrumbs.js` (with BreadcrumbList JSON-LD; `trim` hides the last item on
   phones, where it would repeat the page's heading), `analytics.js`,
   `cookie-consent.js`, `model-row.js` (a model in a list; on phones a compact
