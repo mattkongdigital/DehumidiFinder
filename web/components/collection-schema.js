@@ -9,6 +9,7 @@ export function CollectionSchema({ name, description, path, about }) {
     name,
     description,
     url: `${SITE_URL}${path}`,
+    inLanguage: 'en-GB',
   };
   if (about) ld.about = about;
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />;
