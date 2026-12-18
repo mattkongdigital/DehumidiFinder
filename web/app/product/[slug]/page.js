@@ -4,7 +4,7 @@ import { getModels, getModel, getUpdatedAt, gbp, SITE_URL } from '../../../lib/d
 import { hubsOf, primaryHub, alternativesTo } from '../../../lib/catalogue';
 import { HUBS_PATH, CALCULATOR_PATH, DRYING_COST_PATH, AMAZON_RETAILER, showAmazon, goPath, goData, GO_REL, productPath } from '../../../lib/urls';
 import { UNIT_RATE, AMAZON_TAG } from '../../../lib/config';
-import { specRows, specSummary, featureList, hasSpecs, plural, longDate, dayDate, penceAnHour, money, available, stockNote } from '../../../lib/format';
+import { specRows, specSummary, featureList, maxLitres, typeName, hasSpecs, plural, longDate, dayDate, penceAnHour, money, available, stockNote } from '../../../lib/format';
 import { PriceChart } from '../../../components/price-chart';
 import { Breadcrumbs } from '../../../components/breadcrumbs';
 import { ProductImage } from '../../../components/product-image';
@@ -30,6 +30,29 @@ export function generateMetadata({ params }) {
   };
 }
 
+// A plain description of the model for the Product schema, from the same
+// specs the page shows: "The Meaco DD8L is a desiccant dehumidifier from
+// Meaco, rated at up to 8 litres a day. It has a 2 litre water tank, …"
+const figure = (n) => (Number.isInteger(n) ? String(n) : String(Number(n.toFixed(1))));
+const listOf = (xs) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`);
+
+function productDescription(m) {
+  const s = m.specs || {};
+  const type = typeName(s);
+  const litres = maxLitres(s);
+  let text = `The ${m.display} is a ${type ? `${type.toLowerCase()} ` : ''}dehumidifier from ${m.brand}`;
+  if (litres != null) text += `, rated at up to ${figure(litres)} litres a day`;
+  text += '.';
+  const facts = [];
+  if (s.tankLitres != null) facts.push(`a ${figure(s.tankLitres)} litre water tank`);
+  if (s.noiseDb != null) facts.push(`a noise level from ${figure(s.noiseDb)} dB`);
+  if (s.powerWatts != null) facts.push(`a power draw of up to ${figure(s.powerWatts)} W`);
+  if (facts.length) text += ` It has ${listOf(facts)}.`;
+  const feats = featureList(s).map((f) => (f.startsWith('Wi-Fi') ? f : f.toLowerCase()));
+  if (feats.length) text += ` Features: ${listOf(feats)}.`;
+  return text;
+}
+
 function productSchema(m) {
   const inStock = m.offers.filter(available);
   const ld = {
@@ -37,6 +60,7 @@ function productSchema(m) {
     '@type': 'Product',
     name: m.display,
     brand: { '@type': 'Brand', name: m.brand },
+    description: productDescription(m),
     url: `${SITE_URL}${m.path}`,
   };
   if (m.image) ld.image = m.image;
