@@ -83,6 +83,19 @@ export const guidePath = (slug) => `/guides/${slug}/`;
 export const goPath = (retailerSlug, productSlug) => `/go/${retailerSlug}/${productSlug}/`;
 export const GO_REL = 'sponsored nofollow';
 
+// Data attributes for a /go/ link, read by components/click-tracking.js for
+// the GA4 affiliate_click event. `placement` names where the link sits
+// (offers, buy-bar, amazon); an offer adds its shop, price, stock and network.
+export const goData = (placement, o) => ({
+  'data-go-placement': placement,
+  ...(o && {
+    'data-go-retailer': o.retailer,
+    ...(o.price != null && { 'data-go-price': String(o.price) }),
+    ...('inStock' in o && { 'data-go-stock': o.inStock === true ? 'confirmed' : o.inStock === false ? 'out' : 'unconfirmed' }),
+    ...(o.network && { 'data-go-network': o.network }),
+  }),
+});
+
 // Amazon: the model's own page when models.json gives its ASIN, otherwise an
 // Amazon search for it. Both carry the Associates tag. No Amazon prices are
 // shown: without the Creators API they can't be kept current. A model with

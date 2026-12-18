@@ -683,6 +683,18 @@ Rules carried over from Filmproof:
   added to the container would double-count every page view. Any tag added to
   the container must respect consent, or it sets cookies before the visitor
   accepts. With both IDs empty, no script and no banner.
+- **Affiliate clicks:** `components/click-tracking.js` (loaded with GA4)
+  sends a GA4 `affiliate_click` event when a `/go/` link is clicked, from the
+  page the link sits on: the `/go/` page forwards before gtag.js loads, so a
+  page view there misses most clicks. Parameters: `retailer`, `retailer_slug`,
+  `model`, `placement` (`offers`, `buy-bar`, `amazon`), `price`, `currency`,
+  `stock` (`confirmed`, `unconfirmed`, `out`), `network` (`sovrn` or
+  `direct`) and `page_type`, read from the link's `data-go-*` attributes
+  (`goData()` in `lib/urls.js`). A new `/go/` link should spread `goData()`
+  onto itself. In GA4, mark `affiliate_click` as a key event and register the
+  parameters as event-scoped custom dimensions to report on them. GA counts
+  fall below the networks' (Sovrn, Skimlinks, Awin, Amazon), which are the
+  record of clicks and commission.
 - **Unit rate:** the calculators' default electricity and gas prices are
   `UNIT_RATE` and `GAS_RATE` in `web/lib/config.js`, picked by build date
   (UK time) from `PRICE_CAPS`: one entry per quarter with the Ofgem cap's
@@ -753,6 +765,7 @@ Files in `web/`:
   phones, where it would repeat the page's heading), `analytics.js`,
   `cookie-consent.js`, `model-row.js` (a model in a list; on phones a compact
   card whose whole area links to the model), `product-image.js`,
+  `click-tracking.js` (the `affiliate_click` event),
   and the client components `buy-bar.js` (on phones, a bar at the foot of a
   product page with the best price and its deal link, once the price table has
   scrolled out of view; it adds `--buy-space` under the footer while it shows),
