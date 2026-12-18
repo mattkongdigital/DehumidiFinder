@@ -824,7 +824,8 @@ one's cheapest models, and each hub lists the guide) and an optional `table`
 `{{kwh:K}}` fill in from `UNIT_RATE`, so worked prices follow the cap. Link
 to internal pages by path; a link to a page that isn't published renders as
 plain text, so naming a thin hub never links to a 404. Byline: the
-DehumidiFinder team (Article schema with an Organization author).
+DehumidiFinder team (Article schema with an Organization author, the front
+matter's `description`, `url` and `inLanguage: en-GB`).
 
 The first three are the taxonomy's cornerstones: which type, what size, and
 running costs. "How to choose a dehumidifier" (December 2026, `order: 0`, so

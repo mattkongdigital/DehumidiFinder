@@ -43,6 +43,8 @@ export default function GuidePage({ params }) {
     '@type': 'Article',
     headline: g.title,
     description: g.description,
+    url: `${SITE_URL}${g.path}`,
+    inLanguage: 'en-GB',
     dateModified: g.updated,
     author: { '@type': 'Organization', name: AUTHOR, url: SITE_URL },
     publisher: { '@type': 'Organization', name: 'DehumidiFinder', url: SITE_URL },
