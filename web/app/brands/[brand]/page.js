@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation';
 import { getPublishedBrands, getBrand } from '../../../lib/catalogue';
 import { BRANDS_PATH } from '../../../lib/urls';
+import { SITE_URL } from '../../../lib/data';
 import { plural } from '../../../lib/format';
 import { Breadcrumbs } from '../../../components/breadcrumbs';
 import { ModelRow } from '../../../components/model-row';
@@ -12,12 +13,28 @@ export function generateStaticParams() {
   return staticParams(getPublishedBrands().map((b) => ({ brand: b.slug })), 'brand');
 }
 
+// One sentence for the meta description and the schema alike.
+function brandDescription(b) {
+  return `Compare ${plural(b.models.length, `${b.name} dehumidifier`)} and their prices at UK retailers.`;
+}
+
+function brandSchema(b) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: `${b.name} dehumidifiers`,
+    description: brandDescription(b),
+    url: `${SITE_URL}${b.path}`,
+    about: { '@type': 'Brand', name: b.name },
+  };
+}
+
 export function generateMetadata({ params }) {
   const b = getBrand(params.brand);
   if (!b) return {};
   return {
     title: `${b.name} dehumidifiers`,
-    description: `Compare ${plural(b.models.length, `${b.name} dehumidifier`)} and their prices at UK retailers.`,
+    description: brandDescription(b),
     alternates: { canonical: b.path },
   };
 }
@@ -30,6 +47,7 @@ export default function BrandPage({ params }) {
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(brandSchema(b)) }} />
       <section className="band">
         <div className="wrap band-inner">
           <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'Brands', href: BRANDS_PATH }, { name: b.name }]} />

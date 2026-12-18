@@ -627,7 +627,7 @@ URLs follow the site taxonomy. Paths are built in `web/lib/urls.js` only.
 | Feature or price landing | `/dehumidifiers/quiet/`, `/dehumidifiers/under-100/` | Later, only with proven search demand |
 | Product | `/product/{brand}-{model}/` (e.g. `/product/ecoair-dd1-classic-mk6/`) | Price table across shops (cheapest in-stock offer first), running cost an hour, specs block, price history chart, Product schema, breadcrumbs |
 | Brands | `/brands/` | Brands with a hub, the smaller ones named |
-| Brand hub | `/brands/{brand}/` | That maker's models; only once the brand has 3 or more |
+| Brand hub | `/brands/{brand}/` | That maker's models; only once the brand has 3 or more. CollectionPage schema (about the Brand) with the meta description as its `description` |
 | Comparison | `/compare/{a}-vs-{b}/` | Later; slugs in alphabetical order |
 | Guides | `/guides/` | The guides, in their `order` |
 | Guide | `/guides/{slug}/` | Markdown buyer's guides from `web/content/guides/` (see "Guides" below) |
