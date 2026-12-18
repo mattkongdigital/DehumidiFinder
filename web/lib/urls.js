@@ -22,6 +22,7 @@ export const USE_CASE_HUBS = {
   'mould-and-condensation': { label: 'Dehumidifiers for mould and condensation', short: 'Mould and condensation' },
   bedroom: { label: 'Quiet dehumidifiers for bedrooms', short: 'Bedroom' },
   'caravan-boat': { label: 'Dehumidifiers for caravans and boats', short: 'Caravan and boat' },
+  commercial: { label: 'Commercial and industrial dehumidifiers', short: 'Commercial and industrial' },
 };
 
 // Size hubs: /dehumidifiers/{n}l/, the taxonomy's capacity hubs. A model sits

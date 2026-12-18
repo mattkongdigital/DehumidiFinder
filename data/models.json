@@ -1360,5 +1360,115 @@
     "codes": [
       "mrd25gw"
     ]
+  },
+  {
+    "slug": "pro-breeze-50l-industrial",
+    "brand": "Pro Breeze",
+    "model": "50L Industrial",
+    "eans": [
+      "5060596026797",
+      "5060596026803"
+    ],
+    "codes": [
+      "pb d 31"
+    ]
+  },
+  {
+    "slug": "clarke-idh50l",
+    "brand": "Clarke",
+    "model": "IDH50L",
+    "eans": [
+      "5016086255826"
+    ],
+    "codes": [
+      "idh50l"
+    ]
+  },
+  {
+    "slug": "clarke-idh70l",
+    "brand": "Clarke",
+    "model": "IDH70L",
+    "eans": [
+      "5016086255840"
+    ],
+    "codes": [
+      "idh70l"
+    ]
+  },
+  {
+    "slug": "draper-12498",
+    "brand": "Draper",
+    "model": "12498",
+    "eans": [
+      "5059482061592"
+    ],
+    "codes": [
+      "12498"
+    ]
+  },
+  {
+    "slug": "faithfull-powerplus-30l",
+    "brand": "Faithfull",
+    "model": "PowerPlus 30L",
+    "eans": [
+      "5023969008769"
+    ],
+    "codes": [
+      "fppdh240v30l",
+      "bgd2304 30 x"
+    ]
+  },
+  {
+    "slug": "sealey-sdh30",
+    "brand": "Sealey",
+    "model": "SDH30",
+    "eans": [
+      "5054630039928"
+    ],
+    "codes": [
+      "sdh30"
+    ]
+  },
+  {
+    "slug": "sealey-sdh70",
+    "brand": "Sealey",
+    "model": "SDH70",
+    "eans": [
+      "5054630504310",
+      "5054630179570"
+    ],
+    "codes": [
+      "sdh70"
+    ]
+  },
+  {
+    "slug": "broughton-mighty-dry-30l",
+    "brand": "Broughton",
+    "model": "Mighty Dry 30L",
+    "eans": [],
+    "codes": [
+      "mighty dry 30l",
+      "md30"
+    ]
+  },
+  {
+    "slug": "broughton-mighty-dry-50l",
+    "brand": "Broughton",
+    "model": "Mighty Dry 50L",
+    "eans": [],
+    "codes": [
+      "mighty dry 50l",
+      "md50"
+    ]
+  },
+  {
+    "slug": "broughton-mighty-dry-70l",
+    "brand": "Broughton",
+    "model": "Mighty Dry 70L",
+    "eans": [],
+    "codes": [
+      "mighty dry 70l",
+      "md70"
+    ]
   }
 ]

@@ -10,18 +10,23 @@ export { maxLitres };
 
 // Use cases come from the specs, so a model with an empty spec entry sits in
 // no use-case hub until its specs are filled. A rule only ever reads a value
-// the maker published: null never counts as yes.
+// the maker published: null never counts as yes. Commercial units (specs
+// `commercial: true`, sold by their maker as commercial, industrial or site
+// units) sit in the commercial hub alone among the use cases: the others are
+// for rooms in a home.
 const USE_CASE_RULES = {
   // Laundry mode, as the maker names it.
-  'drying-clothes': (s) => s.features?.laundryMode === true,
+  'drying-clothes': (s) => !s.commercial && s.features?.laundryMode === true,
   // Room dehumidifiers that hold a humidity level or take out 10 litres a day
   // or more. Minis are for cupboards, not damp rooms.
   'mould-and-condensation': (s) =>
-    s.type !== 'mini' && (s.features?.humidistat === true || (maxLitres(s) ?? 0) >= 10),
+    !s.commercial && s.type !== 'mini' && (s.features?.humidistat === true || (maxLitres(s) ?? 0) >= 10),
   // 40 dB or quieter at its quietest stated setting.
-  bedroom: (s) => s.noiseDb != null && s.noiseDb <= 40,
+  bedroom: (s) => !s.commercial && s.noiseDb != null && s.noiseDb <= 40,
   // Desiccants keep working in the cold, and minis fit small spaces.
-  'caravan-boat': (s) => s.type === 'desiccant' || s.type === 'mini',
+  'caravan-boat': (s) => !s.commercial && (s.type === 'desiccant' || s.type === 'mini'),
+  // Sold by the maker as a commercial, industrial or site unit.
+  commercial: (s) => s.commercial === true,
 };
 
 export function useCasesOf(model) {

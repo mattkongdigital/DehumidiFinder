@@ -15,9 +15,15 @@ const PART = /\b(replacement|spare|spares)\b|\bfilters?\b.*\b(pack|set) of\b|\b(
 // gets at the listed price elsewhere, so never a comparable offer.
 const NOT_NEW = /\b(graded|grade [abc]|b[- ]grade|returned|refurb(ished)?|ex[- ]display|open[- ]box|pre[- ]owned)\b/i;
 
+// A 110V site unit (for building sites, run from a transformer), named in its
+// title without 230V. The 230V version of the same model is the one listed.
+const SITE_VOLTAGE = /\b110 ?v\b/i;
+const MAINS_VOLTAGE = /\b230 ?v\b/i;
+
 export function isSellableUnit(p) {
   const title = p.title || '';
   const tags = p.tags || [];
+  if (SITE_VOLTAGE.test(title) && !MAINS_VOLTAGE.test(title)) return false;
   if (tags.some((t) => /discontinued/i.test(t))) return false;
   if (tags.some((t) => NOT_NEW.test(t))) return false;
   if (PART.test(title)) return false;

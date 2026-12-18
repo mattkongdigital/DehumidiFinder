@@ -29,11 +29,13 @@ export const SOURCES = [
     baseUrl: 'https://aircareappliances.co.uk',
     approved: true,
     // Product types are "Compressor Dehumidifier", "Desiccant Dehumidifier",
-    // "Peltier Dehumidifier" and so on. "Dehumidifier Accessory" and the
-    // "Commercial Dehumidifier" range (trade units at £1,000+) are left out.
+    // "Peltier Dehumidifier", "Commercial Dehumidifier" and so on.
+    // "Dehumidifier Accessory" is left out. Most of the commercial range
+    // (wall-mounted, three-phase, pool and trade units) is not in
+    // models.json, so it stays in review.json.
     keep: (p) => {
       const t = p.product_type || '';
-      return /dehumidifier/i.test(t) && !/accessory/i.test(t) && !/^commercial dehumidifier$/i.test(t.trim());
+      return /dehumidifier/i.test(t) && !/accessory/i.test(t);
     },
   },
   {
