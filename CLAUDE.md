@@ -620,14 +620,14 @@ URLs follow the site taxonomy. Paths are built in `web/lib/urls.js` only.
 | Page | URL | Content |
 | --- | --- | --- |
 | Home | `/` | Holding page while the catalogue is empty; otherwise problem and type tiles, the models stocked at the most shops, brands. Later price drops |
-| All dehumidifiers | `/dehumidifiers/` | Problem and type tiles, then every model |
-| Type hub | `/dehumidifiers/{type}/`: `compressor`, `desiccant`, `mini`, `whole-house` | Filterable model list (cheapest in stock first), buying advice and links to its guides; FAQs later |
+| All dehumidifiers | `/dehumidifiers/` | Problem and type tiles, then every model. CollectionPage schema, as the hubs |
+| Type hub | `/dehumidifiers/{type}/`: `compressor`, `desiccant`, `mini`, `whole-house` | Filterable model list (cheapest in stock first), buying advice and links to its guides; FAQs later. CollectionPage schema with the meta description as its `description` (every hub, type, use case or size) |
 | Use-case hub | `/dehumidifiers/{use-case}/`: launch with `drying-clothes`, `mould-and-condensation`, `bedroom`, `caravan-boat` | As a type hub |
 | Size hub | `/dehumidifiers/{size}/`: `under-10l`, `10l`, `12l`, `15l-to-18l`, `20l`, `25l-plus` | As a type hub, with the other sizes as chips and a link to the size finder. A model sits in the band its highest published litres a day falls in (`SIZE_HUBS` in `web/lib/urls.js`, `sizeOf()` in `lib/catalogue.js`); minis sit in none. Bands chosen December 2026 from the taxonomy's Under 10L, 10 to 12L, 20L, 25L+ plus a 15 to 18 L band for the Ebac range. Every size link, breadcrumb and chip reads "10 L dehumidifiers" (`short`), never a bare "10 L", for the anchor text |
 | Feature or price landing | `/dehumidifiers/quiet/`, `/dehumidifiers/under-100/` | Later, only with proven search demand |
 | Product | `/product/{brand}-{model}/` (e.g. `/product/ecoair-dd1-classic-mk6/`) | Price table across shops (cheapest in-stock offer first), running cost an hour, specs block, price history chart, Product schema, breadcrumbs |
 | Brands | `/brands/` | Brands with a hub, the smaller ones named |
-| Brand hub | `/brands/{brand}/` | That maker's models; only once the brand has 3 or more. CollectionPage schema (about the Brand) with the meta description as its `description` |
+| Brand hub | `/brands/{brand}/` | That maker's models; only once the brand has 3 or more. CollectionPage schema (about the Brand) with the meta description as its `description`, like the hubs |
 | Comparison | `/compare/{a}-vs-{b}/` | Later; slugs in alphabetical order |
 | Guides | `/guides/` | The guides, in their `order` |
 | Guide | `/guides/{slug}/` | Markdown buyer's guides from `web/content/guides/` (see "Guides" below) |
@@ -772,6 +772,7 @@ Files in `web/`:
   two-column grid with taller links; it pads its foot by `--cookie-space`, which
   `cookie-consent.js` sets to the banner's height while the banner shows, so the
   last links scroll clear of it), `search-box.js`,
+  `collection-schema.js` (CollectionPage JSON-LD for the hubs and brand hubs),
   `breadcrumbs.js` (with BreadcrumbList JSON-LD; `trim` hides the last item on
   phones, where it would repeat the page's heading), `analytics.js`,
   `cookie-consent.js`, `model-row.js` (a model in a list; on phones a compact
