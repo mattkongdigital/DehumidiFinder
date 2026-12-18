@@ -663,7 +663,7 @@ Taxonomy rules:
 - **Product schema:** Product with brand, gtin, mpn (where `models.json`
   gives one), a description written from the specs the page shows
   (`productDescription()`: type, litres a day, tank, noise, power, features;
-  with no specs, just the model, maker and "dehumidifier") and an AggregateOffer (lowPrice, highPrice, offerCount, GBP)
+  with no specs, just "The <model> is a dehumidifier.") and an AggregateOffer (lowPrice, highPrice, offerCount, GBP)
   that matches the visible price table: every offer with a link (in stock
   or stock not confirmed), with `availability: InStock` only when all of
   them are confirmed. With every offer out of stock, the AggregateOffer

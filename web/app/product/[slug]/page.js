@@ -31,8 +31,8 @@ export function generateMetadata({ params }) {
 }
 
 // A plain description of the model for the Product schema, from the same
-// specs the page shows: "The Meaco DD8L is a desiccant dehumidifier from
-// Meaco, rated at up to 8 litres a day. It has a 2 litre water tank, …"
+// specs the page shows: "The Meaco DD8L is a desiccant dehumidifier, rated
+// at up to 8 litres a day. It has a 2 litre water tank, …"
 const figure = (n) => (Number.isInteger(n) ? String(n) : String(Number(n.toFixed(1))));
 const listOf = (xs) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`);
 
@@ -40,7 +40,7 @@ function productDescription(m) {
   const s = m.specs || {};
   const type = typeName(s);
   const litres = maxLitres(s);
-  let text = `The ${m.display} is a ${type ? `${type.toLowerCase()} ` : ''}dehumidifier from ${m.brand}`;
+  let text = `The ${m.display} is a ${type ? `${type.toLowerCase()} ` : ''}dehumidifier`;
   if (litres != null) text += `, rated at up to ${figure(litres)} litres a day`;
   text += '.';
   const facts = [];
