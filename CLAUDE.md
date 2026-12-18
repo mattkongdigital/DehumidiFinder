@@ -638,7 +638,7 @@ URLs follow the site taxonomy. Paths are built in `web/lib/urls.js` only.
 | Size finder | `/size-finder/` | Space (cupboard, room by m², home by bedrooms), how damp, drying washing, cold space, then litres a day and the models that fit. Answers sit in URL parameters so a result can be shared. WebApplication schema (a free browser tool) with the meta description as its `description` |
 | Stores | `/stores/` | Retailers and how prices are sourced. CollectionPage schema, as the hubs |
 | About | `/about/` | Who we are, why the site exists, how prices and specs are collected, how shortlists are chosen, how we're paid, privacy in brief and contact. Always published; the catalogue figures and links to tools, stores and guides appear once those pages exist. AboutPage schema (the Organization as its `mainEntity`) with the meta description as its `description` |
-| Legal | `/disclosure/`, `/privacy/`, `/terms/` | How we make money, privacy and cookies, terms of use. Written fresh (Filmproof's are in another repo). Always published, even on the holding page, since the cookie banner links to the privacy page |
+| Legal | `/disclosure/`, `/privacy/`, `/terms/` | How we make money, privacy and cookies, terms of use. Written fresh (Filmproof's are in another repo). Always published, even on the holding page, since the cookie banner links to the privacy page. WebPage schema (from `LegalPage` in `components/legal.js`) with the meta description as its `description` and the updated date as `dateModified` |
 
 Taxonomy rules:
 

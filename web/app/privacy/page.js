@@ -15,6 +15,8 @@ export default function Privacy() {
   const awin = usesAwin();
   return (
     <LegalPage
+      description={metadata.description}
+      path={PRIVACY_PATH}
       title="Privacy and cookies"
       lead="We collect as little as we can. There are no accounts or forms, and we set no cookies unless you agree to them."
       updated="2026-12-17"
