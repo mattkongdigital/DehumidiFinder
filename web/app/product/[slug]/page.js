@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getModels, getModel, getUpdatedAt, gbp, SITE_URL } from '../../../lib/data';
 import { hubsOf, primaryHub, alternativesTo } from '../../../lib/catalogue';
-import { HUBS_PATH, CALCULATOR_PATH, DRYING_COST_PATH, AMAZON_RETAILER, showAmazon, goPath, GO_REL, productPath } from '../../../lib/urls';
+import { HUBS_PATH, CALCULATOR_PATH, DRYING_COST_PATH, AMAZON_RETAILER, showAmazon, goPath, goData, GO_REL, productPath } from '../../../lib/urls';
 import { UNIT_RATE, AMAZON_TAG } from '../../../lib/config';
 import { specRows, specSummary, featureList, hasSpecs, plural, longDate, dayDate, penceAnHour, money, available, stockNote } from '../../../lib/format';
 import { PriceChart } from '../../../components/price-chart';
@@ -181,7 +181,7 @@ export default function ProductPage({ params }) {
                   </div>
                   <strong className="price">{gbp(o.price)}</strong>
                   {available(o) && (
-                    <a className="btn" href={goPath(o.retailerSlug, m.slug)} rel={GO_REL}>View deal</a>
+                    <a className="btn" href={goPath(o.retailerSlug, m.slug)} rel={GO_REL} {...goData('offers', o)}>View deal</a>
                   )}
                 </div>
               );
@@ -192,7 +192,7 @@ export default function ProductPage({ params }) {
                   <strong>Amazon</strong>
                   <span className="offer-note">{m.asin ? 'Price and stock on Amazon' : 'Search Amazon for this model'}</span>
                 </div>
-                <a className="btn btn-ghost" href={goPath(AMAZON_RETAILER, m.slug)} rel={GO_REL}>
+                <a className="btn btn-ghost" href={goPath(AMAZON_RETAILER, m.slug)} rel={GO_REL} {...goData('amazon', { retailer: 'Amazon' })}>
                   {m.asin ? 'Check price on Amazon' : 'Search Amazon'}
                 </a>
               </div>
@@ -287,6 +287,7 @@ export default function ProductPage({ params }) {
           retailer={bestOffer.retailer}
           href={goPath(bestOffer.retailerSlug, m.slug)}
           rel={GO_REL}
+          track={goData('buy-bar', bestOffer)}
         />
       )}
 
