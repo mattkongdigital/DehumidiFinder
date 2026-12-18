@@ -64,7 +64,9 @@ function productSchema(m) {
     url: `${SITE_URL}${m.path}`,
   };
   if (m.image) ld.image = m.image;
-  if (m.eans?.length) ld.gtin13 = m.eans[0];
+  // Every EAN the model sells under (each colour or re-issue has its own);
+  // schema.org takes a list for any property.
+  if (m.eans?.length) ld.gtin13 = m.eans.length > 1 ? m.eans : m.eans[0];
   if (m.mpn) ld.mpn = m.mpn;
   // Matches the price table: the offers with a link (in stock, or stock not
   // confirmed) set the range, and InStock only when every one of them is

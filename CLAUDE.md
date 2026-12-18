@@ -660,7 +660,8 @@ Taxonomy rules:
   checked yet and says how many. The server renders the full list.
 - **Outbound links** go through `/go/` with `rel="sponsored nofollow"`
   (`goPath()`, `GO_REL`); `/go/` is disallowed in `web/app/robots.js`.
-- **Product schema:** Product with brand, gtin, mpn (where `models.json`
+- **Product schema:** Product with brand, gtin13 (every EAN of the model:
+  one as text, several as a list), mpn (where `models.json`
   gives one), a description written from the specs the page shows
   (`productDescription()`: type, litres a day, tank, noise, power, features;
   with no specs, just "The <model> is a dehumidifier.") and an AggregateOffer (lowPrice, highPrice, offerCount, GBP)
