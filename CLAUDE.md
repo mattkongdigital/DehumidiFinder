@@ -633,7 +633,7 @@ URLs follow the site taxonomy. Paths are built in `web/lib/urls.js` only.
 | Guide | `/guides/{slug}/` | Markdown buyer's guides from `web/content/guides/` (see "Guides" below) |
 | Deals | `/deals/` | Later |
 | Outbound | `/go/{retailer}/{product}/` | Redirect to the shop; blocked in robots.txt |
-| Calculator | `/running-cost-calculator/` | Watts × hours × unit rate, pre-filled per model (`?model=<slug>`, linked from each product page with a wattage) |
+| Calculator | `/running-cost-calculator/` | Watts × hours × unit rate, pre-filled per model (`?model=<slug>`, linked from each product page with a wattage). WebApplication schema, as the size finder |
 | Clothes drying costs | `/clothes-drying-cost-calculator/` | One load of washing dried with a dehumidifier, a vented, condenser or heat pump tumble dryer, or the radiators (gas boiler, electric heaters or heat pump), a load and a year, from load size, spin speed and the cap's electricity and gas rates (`lib/drying-costs.js`). `?model=<slug>` fills in a dehumidifier's wattage; product pages with a laundry mode and the drying clothes hub link here |
 | Size finder | `/size-finder/` | Space (cupboard, room by m², home by bedrooms), how damp, drying washing, cold space, then litres a day and the models that fit. Answers sit in URL parameters so a result can be shared. WebApplication schema (a free browser tool) with the meta description as its `description` |
 | Stores | `/stores/` | Retailers and how prices are sourced. CollectionPage schema, as the hubs |
@@ -773,7 +773,7 @@ Files in `web/`:
   `cookie-consent.js` sets to the banner's height while the banner shows, so the
   last links scroll clear of it), `search-box.js`,
   `collection-schema.js` (CollectionPage JSON-LD for the hubs, brands index, brand hubs, guides index and stores page),
-  `web-app-schema.js` (WebApplication JSON-LD for the size finder),
+  `web-app-schema.js` (WebApplication JSON-LD for the size finder and running cost calculator),
   `breadcrumbs.js` (with BreadcrumbList JSON-LD; `trim` hides the last item on
   phones, where it would repeat the page's heading), `analytics.js`,
   `cookie-consent.js`, `model-row.js` (a model in a list; on phones a compact
