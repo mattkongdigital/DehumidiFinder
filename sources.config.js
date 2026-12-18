@@ -80,13 +80,11 @@ export const SOURCES = [
     // refurbished units, and the minis and the 50L Industrial, which aren't
     // in models.json, go to review.
     keep: (p) => /\bdehumidifier\b/i.test(p.title || '') && !/air conditioner|protection plan/i.test(p.title || ''),
-    // Its affiliate programme is on Awin (merchant 19716), which takes over
-    // once AWIN_PUBLISHER_ID is set. Until then its links go through Sovrn
-    // (from 18 December 2026, at the owner's request): a hand-made Sovrn link
-    // to the same product page, while prices and stock still come from its
-    // own catalogue (src/affiliate.js).
+    // Its affiliate programme is on Awin (merchant 19716). Links stay plain
+    // until AWIN_PUBLISHER_ID is set (src/affiliate.js). Not `sovrn: true`:
+    // Sovrn hands its clicks to r.linksprf.com, which ESET blocks (tried
+    // again on 18 December 2026, see CLAUDE.md).
     awin: { mid: 19716 },
-    sovrn: true,
   },
   {
     // Not one shop: UK retailers reached through Sovrn Commerce, an affiliate
@@ -117,8 +115,7 @@ export const SOURCES = [
       // Pro Breeze and VonHaus were here from 16 December 2026 and came out
       // the same day: Sovrn passes their clicks on to another network
       // (r.linksprf.com), which ESET blocks, and lands on the shop's home
-      // page. Pro Breeze is now read directly (above), its links wrapped as
-      // Sovrn hand-made links to the product page (`sovrn: true`).
+      // page. Pro Breeze is now read directly (above), with plain links.
     },
   },
 ];
