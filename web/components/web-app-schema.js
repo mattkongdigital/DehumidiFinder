@@ -1,8 +1,8 @@
 import { SITE_URL } from '../lib/data';
 
 // WebApplication JSON-LD for a free tool that runs in the browser (the size
-// finder and the two cost calculators). Its description is the page's meta description, so the two
-// always match.
+// finder and the two cost calculators). Its description is the page's meta
+// description, so the two always match.
 export function WebAppSchema({ name, description, path }) {
   const ld = {
     '@context': 'https://schema.org',
