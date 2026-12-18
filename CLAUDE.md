@@ -619,7 +619,7 @@ URLs follow the site taxonomy. Paths are built in `web/lib/urls.js` only.
 
 | Page | URL | Content |
 | --- | --- | --- |
-| Home | `/` | Holding page while the catalogue is empty; otherwise problem and type tiles, the models stocked at the most shops, brands. Later price drops |
+| Home | `/` | Holding page while the catalogue is empty; otherwise problem and type tiles, the models stocked at the most shops, brands. Later price drops. WebSite schema with the meta description as its `description` (on the holding page too) |
 | All dehumidifiers | `/dehumidifiers/` | Problem and type tiles, then every model. CollectionPage schema, as the hubs |
 | Type hub | `/dehumidifiers/{type}/`: `compressor`, `desiccant`, `mini`, `whole-house` | Filterable model list (cheapest in stock first), buying advice and links to its guides; FAQs later. CollectionPage schema with the meta description as its `description` (every hub, type, use case or size) |
 | Use-case hub | `/dehumidifiers/{use-case}/`: launch with `drying-clothes`, `mould-and-condensation`, `bedroom`, `caravan-boat` | As a type hub |

@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { getModels } from '../lib/data';
+import { getModels, SITE_URL } from '../lib/data';
 import { getHubs, getPublishedBrands, byPrice } from '../lib/catalogue';
 import { HUB_COPY } from '../lib/hub-copy';
 import { HUBS_PATH, SIZE_FINDER_PATH } from '../lib/urls';
@@ -10,8 +10,22 @@ import { getGuides } from '../lib/guides';
 export const metadata = {
   // Absolute, so the layout's "| DehumidiFinder" template is not appended.
   title: { absolute: 'DehumidiFinder | Compare UK dehumidifier prices' },
+  description: 'Compare dehumidifier prices from UK retailers, and find the right one for your home.',
   alternates: { canonical: '/' },
 };
+
+// WebSite JSON-LD, on the holding page and the home page alike.
+function SiteSchema() {
+  const ld = {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'DehumidiFinder',
+    url: `${SITE_URL}/`,
+    description: metadata.description,
+    inLanguage: 'en-GB',
+  };
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />;
+}
 
 // The holding page stays up while the catalogue is empty (no shop approved);
 // the home page proper appears with the first prices.
@@ -40,7 +54,7 @@ function Holding() {
 
 export default function Home() {
   const models = getModels();
-  if (!models.length) return <Holding />;
+  if (!models.length) return <><SiteSchema /><Holding /></>;
 
   const hubs = getHubs();
   const useCases = hubs.filter((h) => h.kind === 'use-case');
@@ -68,6 +82,7 @@ export default function Home() {
 
   return (
     <>
+      <SiteSchema />
       <section className="hero">
         <div className="wrap hero-inner">
           <p className="eyebrow">Price comparison · UK retailers</p>
