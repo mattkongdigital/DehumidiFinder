@@ -151,8 +151,9 @@ hand-written specs, and written to `site.json` at build time.
    (`src/product-cache.js`, gitignored) so a local rebuild reuses one pull.
 3. **Filter** (`src/filter.js`): the shop's own `keep` rule, then the rules
    every shop shares. Accessories, spares, replacement filters, graded,
-   returned, refurbished or ex-display units, and anything with a
-   "Discontinued" tag are dropped. It runs on raw products, while tags and
+   returned, refurbished or ex-display units, 110V site units (a title
+   naming 110V but not 230V), and anything with a "Discontinued" tag are
+   dropped. It runs on raw products, while tags and
    product type are still there.
 4. **Barcodes** (`src/barcodes.js`): the bulk pull has no barcodes, but
    `/products/<handle>.json` does. Each kept product's detail is fetched and
@@ -179,7 +180,9 @@ hand-written specs, and written to `site.json` at build time.
    published rating such as 30°C/80% and 27°C/60%), `tankLitres`, `noiseDb`,
    `powerWatts`, `roomSize` (`{ maxM2, bedrooms }`), `weightKg`, `features`
    (`laundryMode`, `humidistat`, `continuousDrain`, `wifi`, `airPurifier`) and
-   `source` (the spec sheet URL), plus an optional `notes` caveat. `null`
+   `source` (the spec sheet URL), plus an optional `notes` caveat, and
+   `commercial: true` on a unit its maker sells as commercial, industrial
+   or for site use (the commercial hub). `null`
    means not yet checked; `false` means the maker says no, or its spec list
    covers that feature and does not have it. A rating with no published test
    conditions keeps `tempC` and `rhPercent` null (every Ebac, whose litres
@@ -302,7 +305,7 @@ hand-written specs, and written to `site.json` at build time.
    25 litre); the notes say which figure was taken. The 25L Max
    Extraction, 25L Premium, 25L and 12L Quiet had no new-unit offer on
    Sovrn at the time. Left out: the 50L Industrial, the minis and the air
-   conditioners. Wallis UK and Dorothy Perkins (fashion shops) list much
+   conditioners (the 50L came in later with the commercial units). Wallis UK and Dorothy Perkins (fashion shops) list much
    of the range on Sovrn and are not in the allowlist.
 
    **Devola** (the third discovery run, also 16 December 2026): the seven
@@ -348,6 +351,25 @@ hand-written specs, and written to `site.json` at build time.
    its tank, and no approved shop lists it. The run's other new finds
    were minis (Daewoo's COL1657GE is 3.2 L, by Daewoo's own shop).
 
+   **Commercial units** (18 December 2026, at the owner's request, taking
+   `models.json` to 131): portable 30 to 70 litre units that run from a
+   230V plug, for cellars, garages, workshops and flood drying. Ten went
+   in, all with maker figures: the Pro Breeze 50L Industrial (its PB-D-31
+   manual), Clarke IDH50L and IDH70L (manuals on Clarke's own CDN,
+   `cdn.clarkeinternational.com/documents/`, which answers where
+   clarkeinternational.com and Machine Mart answer 403; the IDH50L's
+   figures are from its 110V twin's manual), Draper 12498 (Draper's data
+   sheet), Faithfull PowerPlus 30L (faithfulltools.com), Sealey SDH30 and
+   SDH70 (sealey.co.uk, whose pages give the barcode) and Broughton's
+   Mighty Dry 30L, 50L and 70L (Broughton's spec sheets on Aircare's CDN;
+   no EANs, as only Aircare gives them, so they match on title). Many of
+   these are one OEM unit under different brands (R290, 300 m³/h,
+   480 × 450 × 655 mm). Left for later: Ebac's industrial range, Master,
+   Trotec, Dantherm, Alorair, Ecor Pro, the Prem-I-Air 50L (B&Q's EAN not
+   found; its two 50L models, EH1384 and EH1936, are hard to tell apart),
+   Broughton's newer MDe50 and MDe70 at Machine Mart (no EAN) and Maxvac.
+   Sealey gives the SDH70 several EANs; B&Q's is …179570.
+
    Manual sites with a bot check (manualshive.com, which used to answer,
    manuals.plus, manualslib.com, notice-facile.com) are not to be worked
    around.
@@ -381,13 +403,13 @@ hand-written specs, and written to `site.json` at build time.
 
 | Store | Base URL | Filter (`keep`) | Approved |
 | --- | --- | --- | --- |
-| Aircare Appliances | https://aircareappliances.co.uk | `product_type` contains "Dehumidifier" but not "Accessory", and is not "Commercial Dehumidifier" | yes |
+| Aircare Appliances | https://aircareappliances.co.uk | `product_type` contains "Dehumidifier" but not "Accessory" (its "Commercial Dehumidifier" range is in since 18 December 2026; what isn't in `models.json` stays in review) | yes |
 | Atlantic Electrics | https://www.atlanticelectrics.co.uk | `product_type` is empty, so the "Dehumidifiers" tag. Air conditioners with a dehumidify mode carry other tags and stay out | yes |
 | Stuart Westmoreland | https://stuartwestmoreland.co.uk | `product_type` "Dehumidifiers" (which includes replacement filters; the shared filter drops them) | yes |
 | Fyfe & McGrouther | https://www.fyfeandmcgrouther.co.uk | `product_type` "Dehumidifier" (a tool and hardware shop; nothing else uses the type) | yes |
 | Pro Breeze | https://probreeze.com | The title says "dehumidifier", but not "air conditioner" or "protection plan" (its "Dehumidifiers" tag misses half the range; product type is empty) | yes |
 
-All five are Shopify. Pro Breeze, the maker's own shop, was added and put live on 16 December 2026, before asking its permission (the owner's call); its programme is on Awin (`awin: { mid: 19716 }`, see `AWIN_PUBLISHER_ID`), its links are plain until then (Sovrn was tried, see "Sovrn"), and its minis and 50L Industrial sit in `review.json`. Fyfe & McGrouther was added and put live on 7
+All five are Shopify. Pro Breeze, the maker's own shop, was added and put live on 16 December 2026, before asking its permission (the owner's call); its programme is on Awin (`awin: { mid: 19716 }`, see `AWIN_PUBLISHER_ID`), its links are plain until then (Sovrn was tried, see "Sovrn"), and its minis sit in `review.json` (its 50L Industrial joined the commercial hub on 18 December 2026). Fyfe & McGrouther was added and put live on 7
 December 2026, also before its permission email; at its first build it had 3 dehumidifiers (Ebac
 2250e, 2650e and 3850e), all matched on EAN. The owner put the first three live on 7 December 2026
 (`approved: true`), before asking their permission; the permission emails
@@ -574,8 +596,9 @@ Rules for keeping `models.json` honest:
   (`ecoair-dd1-classic-mk6`, `meaco-arete-one-20l`). Where the model already
   starts with the brand, drop the repeat (`dlux-12`, not `dlux-dlux-12`). A
   slug is a URL: never change one once it is live.
-- Domestic models only for now: no LGR, swimming pool or industrial desiccant
-  units.
+- Domestic models, plus portable commercial units that run from a 230V plug
+  (the commercial hub, below). No LGR, swimming pool, wall-mounted,
+  three-phase or industrial desiccant units, and no 110V site versions.
 
 ### Guards
 
@@ -632,7 +655,7 @@ URLs follow the site taxonomy. Paths are built in `web/lib/urls.js` only.
 | Home | `/` | Holding page while the catalogue is empty; otherwise problem and type tiles, the models stocked at the most shops, brands. Later price drops. WebSite schema with the meta description as its `description` (on the holding page too) |
 | All dehumidifiers | `/dehumidifiers/` | Problem and type tiles, then every model. CollectionPage schema, as the hubs |
 | Type hub | `/dehumidifiers/{type}/`: `compressor`, `desiccant`, `mini`, `whole-house` | Filterable model list (cheapest in stock first), buying advice and links to its guides; FAQs later. CollectionPage schema with the meta description as its `description`, its `url` and `inLanguage: en-GB` (every hub, type, use case or size) |
-| Use-case hub | `/dehumidifiers/{use-case}/`: launch with `drying-clothes`, `mould-and-condensation`, `bedroom`, `caravan-boat` | As a type hub |
+| Use-case hub | `/dehumidifiers/{use-case}/`: launch with `drying-clothes`, `mould-and-condensation`, `bedroom`, `caravan-boat`, plus `commercial` (December 2026) | As a type hub |
 | Size hub | `/dehumidifiers/{size}/`: `under-10l`, `10l`, `12l`, `15l-to-18l`, `20l`, `25l-plus` | As a type hub, with the other sizes as chips and a link to the size finder. A model sits in the band its highest published litres a day falls in (`SIZE_HUBS` in `web/lib/urls.js`, `sizeOf()` in `lib/catalogue.js`); minis sit in none. Bands chosen December 2026 from the taxonomy's Under 10L, 10 to 12L, 20L, 25L+ plus a 15 to 18 L band for the Ebac range. Every size link, breadcrumb and chip reads "10 L dehumidifiers" (`short`), never a bare "10 L", for the anchor text |
 | Feature or price landing | `/dehumidifiers/quiet/`, `/dehumidifiers/under-100/` | Later, only with proven search demand |
 | Product | `/product/{brand}-{model}/` (e.g. `/product/ecoair-dd1-classic-mk6/`) | Price table across shops (cheapest in-stock offer first), running cost an hour, specs block, price history chart, Product schema, breadcrumbs |
@@ -911,7 +934,9 @@ ones, greyed and with no link, and the Product schema prices only in-stock
 ones (since Sovrn, offers whose stock isn't confirmed count with them). Use cases come from specs (`USE_CASE_RULES` in `web/lib/catalogue.js`):
 laundry mode puts a model in drying clothes; a humidistat or 10 L a day or
 more in mould and condensation (not minis); 40 dB or quieter in bedroom;
-desiccant or mini in caravan and boat. A model with no specs yet is in no hub.
+desiccant or mini in caravan and boat; `commercial: true` in commercial,
+and in none of the other use cases, which are for rooms in a home (it
+still sits in its type and size hubs). A model with no specs yet is in no hub.
 
 Open decisions: whether
 Homcom's unnamed models are worth adding by EAN; which Awin programmes to apply

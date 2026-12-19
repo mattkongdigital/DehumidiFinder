@@ -49,6 +49,19 @@ export const HUB_COPY = {
       'A continuous drain hose lets it run unattended.',
     ],
   },
+  commercial: {
+    tagline: 'For cellars, garages, workshops and drying out after a flood',
+    intro:
+      'Commercial and industrial dehumidifiers take out 30 to 70 litres a day, in a steel case on wheels. They are built for big or very wet spaces: a cellar or garage, a workshop or store, a new build or a home drying out after a leak or flood.',
+    rule: 'Every model here is sold by its maker as a commercial, industrial or site dehumidifier that runs from an ordinary 230V plug.',
+    tips: [
+      'They are louder than most home models, so they suit a space nobody sleeps or works in.',
+      'Run it with a drain hose. A big unit can fill its tank in a few hours.',
+      'Most hold a humidity you set and defrost themselves, so they keep working in a cold cellar or garage.',
+      'Check the weight and the size. Many weigh 25 to 40 kg, so look for wheels and a handle.',
+      'Site units also come in 110V versions for building sites. Those need a site transformer, so we list the 230V version only.',
+    ],
+  },
   compressor: {
     tagline: 'For heated rooms, and cheapest to run',
     intro:

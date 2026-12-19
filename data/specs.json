@@ -13,7 +13,8 @@
     "source": "URL of the spec sheet the figures came from",
     "notes": "optional: where a figure needs a caveat (conditions missing, naming, a page disagreeing with itself)",
     "_falseRule": "false = the maker says no, or its spec list covers that feature and does not have it",
-    "retailerSource": "{ retailer, url, fields, also? }: the approved shop listing that filled the named fields; also = a second listing read alongside it"
+    "retailerSource": "{ retailer, url, fields, also? }: the approved shop listing that filled the named fields; also = a second listing read alongside it",
+    "commercial": "true when the maker sells it as a commercial, industrial or site unit (the commercial hub); absent otherwise"
   },
   "models": {
     "beldray-eh3785": {
@@ -3645,6 +3646,311 @@
       },
       "source": "https://woods.se/en/products/dehumidifiers/woods-mrd25gw/",
       "notes": "From Wood’s own (Swedish) site, English page. Power is at 30°C/80%. Washable dust filter only. Wood’s gives a maximum work area of 120 m²."
+    },
+    "pro-breeze-50l-industrial": {
+      "type": "compressor",
+      "commercial": true,
+      "litresPerDay": [
+        {
+          "value": 50,
+          "tempC": 30,
+          "rhPercent": 80
+        },
+        {
+          "value": 28.7,
+          "tempC": 27,
+          "rhPercent": 60
+        }
+      ],
+      "tankLitres": 5.5,
+      "noiseDb": 48,
+      "powerWatts": 725,
+      "roomSize": {
+        "maxM2": null,
+        "bedrooms": null
+      },
+      "weightKg": 36,
+      "features": {
+        "laundryMode": null,
+        "humidistat": true,
+        "continuousDrain": true,
+        "wifi": null,
+        "airPurifier": null
+      },
+      "source": "https://cdn.shopify.com/s/files/1/0668/4075/6504/files/PB-D-31_Instruction_Manual__UK__FINAL_JUL_24_v2.pdf",
+      "notes": "From Pro Breeze’s PB-D-31 manual (the black and white versions); the noise figure is from its product page, which gives the weight as 34.7 kg against the manual’s 36 kg (the manual’s is taken). Power is the maximum rated input; it is 630 W rated. It uses R290 refrigerant."
+    },
+    "clarke-idh50l": {
+      "type": "compressor",
+      "commercial": true,
+      "litresPerDay": [
+        {
+          "value": 50,
+          "tempC": 30,
+          "rhPercent": 80
+        },
+        {
+          "value": 30,
+          "tempC": 27,
+          "rhPercent": 60
+        }
+      ],
+      "tankLitres": 5,
+      "noiseDb": null,
+      "powerWatts": 800,
+      "roomSize": {
+        "maxM2": null,
+        "bedrooms": null
+      },
+      "weightKg": 30,
+      "features": {
+        "laundryMode": null,
+        "humidistat": true,
+        "continuousDrain": true,
+        "wifi": null,
+        "airPurifier": null
+      },
+      "source": "https://cdn.clarkeinternational.com/documents/IDH50L110V%2050L%20110V%20Industrial%20Dehumidifier_Rev%201_(010410612)_(6470612).pdf",
+      "notes": "From Clarke’s manual for the 110V IDH50L, the same unit as this 230V one; the 230V manual was not found. Power is at 30°C/80% (600 W at 27°C/60%). The manual gives a 5 litre tank; Aircare’s listing says 7 litres with the alarm at 5. Its working space is given as 50 to 120 m³ in the manual and 50 to 120 m² by Clarke’s page, so no room size is shown. It uses R290 refrigerant."
+    },
+    "clarke-idh70l": {
+      "type": "compressor",
+      "commercial": true,
+      "litresPerDay": [
+        {
+          "value": 70,
+          "tempC": 30,
+          "rhPercent": 80
+        }
+      ],
+      "tankLitres": null,
+      "noiseDb": null,
+      "powerWatts": 1300,
+      "roomSize": {
+        "maxM2": 120,
+        "bedrooms": null
+      },
+      "weightKg": 40,
+      "features": {
+        "laundryMode": null,
+        "humidistat": true,
+        "continuousDrain": true,
+        "wifi": null,
+        "airPurifier": null
+      },
+      "source": "https://cdn.clarkeinternational.com/documents/IDH70L%2070L%20Industrial%20Dehumidifier_Rev%201_(010410613)_(6470613).pdf",
+      "notes": "From Clarke’s IDH70L operation and maintenance instructions. It has no water tank: it drains through its fitted 90 cm hose. Power is at 30°C/80% (950 W at 27°C/60%). It uses R290 refrigerant."
+    },
+    "draper-12498": {
+      "type": "compressor",
+      "commercial": true,
+      "litresPerDay": [
+        {
+          "value": 50,
+          "tempC": 30,
+          "rhPercent": 80
+        }
+      ],
+      "tankLitres": 7,
+      "noiseDb": null,
+      "powerWatts": 900,
+      "roomSize": {
+        "maxM2": 120,
+        "bedrooms": null
+      },
+      "weightKg": 30,
+      "features": {
+        "laundryMode": null,
+        "humidistat": true,
+        "continuousDrain": true,
+        "wifi": null,
+        "airPurifier": null
+      },
+      "source": "https://s3-eu-west-1.amazonaws.com/cdn.production.aws.eu-w1.pimberly.com/public/asset/raw/5c49d364cea10b002eb87a28/2a696760/67781677864288573d6e6051/PDS_EN_12498.pdf",
+      "notes": "From Draper’s product data sheet for stock number 12498 (target humidity 10 to 95%). It uses R290 refrigerant."
+    },
+    "faithfull-powerplus-30l": {
+      "type": "compressor",
+      "commercial": true,
+      "litresPerDay": [
+        {
+          "value": 30,
+          "tempC": 27,
+          "rhPercent": 60
+        }
+      ],
+      "tankLitres": 7,
+      "noiseDb": 56,
+      "powerWatts": 420,
+      "roomSize": {
+        "maxM2": null,
+        "bedrooms": null
+      },
+      "weightKg": 26,
+      "features": {
+        "laundryMode": null,
+        "humidistat": null,
+        "continuousDrain": true,
+        "wifi": null,
+        "airPurifier": null
+      },
+      "source": "https://www.faithfulltools.com/p/FPPDH240V30L/Industrial-Dehumidifier-30L-240V",
+      "notes": "From Faithfull’s product page for the FPPDH240V30L. Its 30 litres a day is at 27°C/60%, where most models here quote 30°C/80%, so it takes out more than its figure suggests beside them. Its working space is given as 50 to 100 m³, so no room size is shown. It uses R290 refrigerant."
+    },
+    "sealey-sdh30": {
+      "type": "compressor",
+      "commercial": true,
+      "litresPerDay": [
+        {
+          "value": 30,
+          "tempC": 30,
+          "rhPercent": 80
+        }
+      ],
+      "tankLitres": 7,
+      "noiseDb": null,
+      "powerWatts": 500,
+      "roomSize": {
+        "maxM2": null,
+        "bedrooms": null
+      },
+      "weightKg": 26,
+      "features": {
+        "laundryMode": null,
+        "humidistat": null,
+        "continuousDrain": true,
+        "wifi": null,
+        "airPurifier": null
+      },
+      "source": "https://www.sealey.co.uk/industrial-dehumidifier-30l-sdh30/",
+      "notes": "From Sealey’s product page. Power is at 30°C/80% (420 W at 27°C/60%). Its working space is given as 50 to 120 m³, so no room size is shown. It uses R290 refrigerant."
+    },
+    "sealey-sdh70": {
+      "type": "compressor",
+      "commercial": true,
+      "litresPerDay": [
+        {
+          "value": 70,
+          "tempC": 30,
+          "rhPercent": 80
+        }
+      ],
+      "tankLitres": 5.5,
+      "noiseDb": null,
+      "powerWatts": 923,
+      "roomSize": {
+        "maxM2": 160,
+        "bedrooms": null
+      },
+      "weightKg": 40,
+      "features": {
+        "laundryMode": null,
+        "humidistat": null,
+        "continuousDrain": true,
+        "wifi": null,
+        "airPurifier": null
+      },
+      "source": "https://www.sealey.co.uk/industrial-dehumidifier-70l-sdh70/",
+      "notes": "From Sealey’s product page. Power is the maximum, at 30°C/80% (759 W rated at 27°C/60%). Its display shows the room’s humidity, but the page does not say it holds a set level. It uses R290 refrigerant."
+    },
+    "broughton-mighty-dry-30l": {
+      "type": "compressor",
+      "commercial": true,
+      "litresPerDay": [
+        {
+          "value": 30,
+          "tempC": 30,
+          "rhPercent": 80
+        },
+        {
+          "value": 20,
+          "tempC": 27,
+          "rhPercent": 60
+        }
+      ],
+      "tankLitres": 7,
+      "noiseDb": null,
+      "powerWatts": null,
+      "roomSize": {
+        "maxM2": null,
+        "bedrooms": null
+      },
+      "weightKg": null,
+      "features": {
+        "laundryMode": null,
+        "humidistat": true,
+        "continuousDrain": true,
+        "wifi": null,
+        "airPurifier": null
+      },
+      "source": "https://aircareappliances.co.uk/cdn/shop/files/Mighty_Dry_MD30_Spec_Sheet_September_2022.pdf",
+      "notes": "From Broughton’s MD30 spec sheet (September 2022, hosted by Aircare). The sheet gives no power, noise or weight. It uses R290 refrigerant."
+    },
+    "broughton-mighty-dry-50l": {
+      "type": "compressor",
+      "commercial": true,
+      "litresPerDay": [
+        {
+          "value": 50,
+          "tempC": 30,
+          "rhPercent": 80
+        },
+        {
+          "value": 30,
+          "tempC": 27,
+          "rhPercent": 60
+        }
+      ],
+      "tankLitres": 7,
+      "noiseDb": null,
+      "powerWatts": null,
+      "roomSize": {
+        "maxM2": null,
+        "bedrooms": null
+      },
+      "weightKg": null,
+      "features": {
+        "laundryMode": null,
+        "humidistat": true,
+        "continuousDrain": true,
+        "wifi": null,
+        "airPurifier": null
+      },
+      "source": "https://aircareappliances.co.uk/cdn/shop/files/Mighty_Dry_MD50_Spec_Sheet_September_2022.pdf",
+      "notes": "From Broughton’s MD50 spec sheet (September 2022, hosted by Aircare), for the 230V version. The sheet gives no power, noise or weight. It uses R290 refrigerant."
+    },
+    "broughton-mighty-dry-70l": {
+      "type": "compressor",
+      "commercial": true,
+      "litresPerDay": [
+        {
+          "value": 70,
+          "tempC": 30,
+          "rhPercent": 80
+        },
+        {
+          "value": 40,
+          "tempC": 27,
+          "rhPercent": 60
+        }
+      ],
+      "tankLitres": null,
+      "noiseDb": null,
+      "powerWatts": null,
+      "roomSize": {
+        "maxM2": null,
+        "bedrooms": null
+      },
+      "weightKg": null,
+      "features": {
+        "laundryMode": null,
+        "humidistat": true,
+        "continuousDrain": true,
+        "wifi": null,
+        "airPurifier": null
+      },
+      "source": "https://aircareappliances.co.uk/cdn/shop/files/Mighty_Dry_MD70_Spec_Sheet_September_2022.pdf",
+      "notes": "From Broughton’s MD70 spec sheet (September 2022, hosted by Aircare). It has a condensate pump fitted, so it can run without emptying. The sheet gives no tank size, power, noise or weight."
     }
   }
 }
