@@ -305,7 +305,7 @@ hand-written specs, and written to `site.json` at build time.
    25 litre); the notes say which figure was taken. The 25L Max
    Extraction, 25L Premium, 25L and 12L Quiet had no new-unit offer on
    Sovrn at the time. Left out: the 50L Industrial, the minis and the air
-   conditioners. Wallis UK and Dorothy Perkins (fashion shops) list much
+   conditioners (the 50L came in later with the commercial units). Wallis UK and Dorothy Perkins (fashion shops) list much
    of the range on Sovrn and are not in the allowlist.
 
    **Devola** (the third discovery run, also 16 December 2026): the seven
@@ -409,7 +409,7 @@ hand-written specs, and written to `site.json` at build time.
 | Fyfe & McGrouther | https://www.fyfeandmcgrouther.co.uk | `product_type` "Dehumidifier" (a tool and hardware shop; nothing else uses the type) | yes |
 | Pro Breeze | https://probreeze.com | The title says "dehumidifier", but not "air conditioner" or "protection plan" (its "Dehumidifiers" tag misses half the range; product type is empty) | yes |
 
-All five are Shopify. Pro Breeze, the maker's own shop, was added and put live on 16 December 2026, before asking its permission (the owner's call); its programme is on Awin (`awin: { mid: 19716 }`, see `AWIN_PUBLISHER_ID`), and its minis and 50L Industrial sit in `review.json`. Fyfe & McGrouther was added and put live on 7
+All five are Shopify. Pro Breeze, the maker's own shop, was added and put live on 16 December 2026, before asking its permission (the owner's call); its programme is on Awin (`awin: { mid: 19716 }`, see `AWIN_PUBLISHER_ID`), and its minis sit in `review.json` (its 50L Industrial joined the commercial hub on 18 December 2026). Fyfe & McGrouther was added and put live on 7
 December 2026, also before its permission email; at its first build it had 3 dehumidifiers (Ebac
 2250e, 2650e and 3850e), all matched on EAN. The owner put the first three live on 7 December 2026
 (`approved: true`), before asking their permission; the permission emails
