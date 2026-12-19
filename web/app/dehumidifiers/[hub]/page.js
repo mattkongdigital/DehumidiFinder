@@ -5,6 +5,7 @@ import { guidesForHub } from '../../../lib/guides';
 import { HUB_COPY } from '../../../lib/hub-copy';
 import { HUBS_PATH, SIZE_FINDER_PATH, DRYING_COST_PATH } from '../../../lib/urls';
 import { plural } from '../../../lib/format';
+import { CollectionSchema } from '../../../components/collection-schema';
 import { Breadcrumbs } from '../../../components/breadcrumbs';
 import { ModelBrowser } from '../../../components/model-browser';
 import { staticParams } from '../../../lib/static-params';
@@ -17,12 +18,17 @@ export function generateStaticParams() {
   return staticParams(getHubs().map((h) => ({ hub: h.slug })), 'hub');
 }
 
+// One sentence for the meta description and the schema alike.
+function hubDescription(h) {
+  return `${h.label}: compare ${plural(h.models.length, 'model')} and their prices at UK retailers. ${HUB_COPY[h.slug].rule}`;
+}
+
 export function generateMetadata({ params }) {
   const h = getHub(params.hub);
   if (!h) return {};
   return {
     title: h.label,
-    description: `${h.label}: compare ${plural(h.models.length, 'model')} and their prices at UK retailers. ${HUB_COPY[h.slug].rule}`,
+    description: hubDescription(h),
     alternates: { canonical: h.path },
   };
 }
@@ -39,6 +45,7 @@ export default function HubPage({ params }) {
 
   return (
     <>
+      <CollectionSchema name={h.label} description={hubDescription(h)} path={h.path} />
       <section className="band">
         <div className="wrap band-inner">
           <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'Dehumidifiers', href: HUBS_PATH }, { name: h.short }]} />

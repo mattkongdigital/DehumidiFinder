@@ -78,7 +78,7 @@ Environment variables the pipeline reads:
 | `NEXT_PUBLIC_AMAZON_TAG` | Overrides `AMAZON_TAG` in `web/lib/config.js` (the Associates tracking ID; empty means no Amazon links). The workflow fills it from the repository variable `AMAZON_TAG` |
 | `NEXT_PUBLIC_SKIMLINKS_ID` | Overrides `SKIMLINKS_ID` in `web/lib/config.js` (the Skimlinks publisher ID, `314529X1803335`; its tag sits at the end of every page's `<body>` as `type="text/plain"`, so it never runs until the visitor accepts the cookie banner, which covers analytics and Skimlinks together; empty turns it off) |
 | `NEXT_PUBLIC_CONTACT_EMAIL` | Overrides `CONTACT_EMAIL` in `web/lib/config.js` (the address the legal pages publish; empty turns it off) |
-| `AWIN_PUBLISHER_ID` | The owner's Awin publisher ID. Set, every source with `awin: { mid }` in `sources.config.js` (Pro Breeze, merchant 19716) links through an Awin deep link to the same product page (`src/affiliate.js`); unset, its links go straight to the shop and earn nothing. The workflow reads the repository variable of that name. Set it only once that programme has approved the site. Once any offer links through Awin, `/privacy/` and `/disclosure/` describe it on their own (`usesAwin()` in `lib/catalogue.js`); move their `updated` dates to that day |
+| `AWIN_PUBLISHER_ID` | The owner's Awin publisher ID. Set, every source with `awin: { mid }` in `sources.config.js` (Pro Breeze, merchant 19716) links through an Awin deep link to the same product page (`src/affiliate.js`); unset, its links go straight to the shop and earn nothing (or through Sovrn for a source with `sovrn: true`, which none has). The workflow reads the repository variable of that name. Set it only once that programme has approved the site. Once any offer links through Awin, `/privacy/` and `/disclosure/` describe it on their own (`usesAwin()` in `lib/catalogue.js`); move their `updated` dates to that day |
 
 ## Deploy
 
@@ -409,7 +409,7 @@ hand-written specs, and written to `site.json` at build time.
 | Fyfe & McGrouther | https://www.fyfeandmcgrouther.co.uk | `product_type` "Dehumidifier" (a tool and hardware shop; nothing else uses the type) | yes |
 | Pro Breeze | https://probreeze.com | The title says "dehumidifier", but not "air conditioner" or "protection plan" (its "Dehumidifiers" tag misses half the range; product type is empty) | yes |
 
-All five are Shopify. Pro Breeze, the maker's own shop, was added and put live on 16 December 2026, before asking its permission (the owner's call); its programme is on Awin (`awin: { mid: 19716 }`, see `AWIN_PUBLISHER_ID`), and its minis sit in `review.json` (its 50L Industrial joined the commercial hub on 18 December 2026). Fyfe & McGrouther was added and put live on 7
+All five are Shopify. Pro Breeze, the maker's own shop, was added and put live on 16 December 2026, before asking its permission (the owner's call); its programme is on Awin (`awin: { mid: 19716 }`, see `AWIN_PUBLISHER_ID`), its links are plain until then (Sovrn was tried, see "Sovrn"), and its minis sit in `review.json` (its 50L Industrial joined the commercial hub on 18 December 2026). Fyfe & McGrouther was added and put live on 7
 December 2026, also before its permission email; at its first build it had 3 dehumidifiers (Ebac
 2250e, 2650e and 3850e), all matched on EAN. The owner put the first three live on 7 December 2026
 (`approved: true`), before asking their permission; the permission emails
@@ -483,7 +483,17 @@ went from 13 to 34.
   network's redirect (`r.linksprf.com`, which ESET blocks as unwanted
   content), and the link lands on the shop's home page, not the product.
   Pro Breeze is now read directly as a Shopify shop (see "Stores"); VonHaus
-  sells its one listed model at B&Q too. Before allowlisting a maker's own
+  sells its one listed model at B&Q too. On 18 December 2026 Pro Breeze's
+  direct offers were linked through Sovrn as hand-made links
+  (`redirect.viglink.com?key=<site key>&u=<product URL>`) and switched
+  back to plain links the same day: Pro Breeze was on the Approved
+  Merchant Report, but ESET still blocked the onward `r.linksprf.com`
+  redirect. Don't try Sovrn for Pro Breeze again; its earnings wait on
+  Awin. The code stays: a source with `sovrn: true` gets those links
+  (`src/affiliate.js`), its offers carry `network: 'sovrn'` and
+  `linkOnly: true`, `usesSovrn()` and the stores page leave them out, and
+  `sovrnLinkedShops()` names them on `/disclosure/`, `/about/` and
+  `/privacy/`. No source has it now. Before allowlisting a maker's own
   shop, have the owner click one of its offers and check where it lands.
   The adapter still runs every result through `isSellableUnit()` from
   `src/filter.js` (Pro Breeze listed refurbished units under the new
@@ -542,7 +552,11 @@ Homcom's listings, which carry no model codes.
 
 `data/models.json` is one row per model: `slug`, `brand`, `model`, `eans` (a
 list) and `codes` (the model code as titles spell it, e.g. `dd1 classic mk6`,
-`arete one 20l`). An offer matches:
+`arete one 20l`), plus an optional `mpn`: the maker's model number, for the
+Product schema only, set where the model name is itself that code
+(`RHDH2002B`, `MDDQ-12DEN7-QA3`). Names such as "Arete One 20L" or Pro
+Breeze's "12L Humidistat" have none until the maker's part number is
+checked. An offer matches:
 
 1. **On EAN** first: the variant barcode from the detail endpoint, trusted
    only when it is 13 digits. A model lists every EAN it sells under (makers
@@ -638,26 +652,26 @@ URLs follow the site taxonomy. Paths are built in `web/lib/urls.js` only.
 
 | Page | URL | Content |
 | --- | --- | --- |
-| Home | `/` | Holding page while the catalogue is empty; otherwise problem and type tiles, the models stocked at the most shops, brands. Later price drops |
-| All dehumidifiers | `/dehumidifiers/` | Problem and type tiles, then every model |
-| Type hub | `/dehumidifiers/{type}/`: `compressor`, `desiccant`, `mini`, `whole-house` | Filterable model list (cheapest in stock first), buying advice and links to its guides; FAQs later |
+| Home | `/` | Holding page while the catalogue is empty; otherwise problem and type tiles, the models stocked at the most shops, brands. Later price drops. WebSite schema with the meta description as its `description` (on the holding page too) |
+| All dehumidifiers | `/dehumidifiers/` | Problem and type tiles, then every model. CollectionPage schema, as the hubs |
+| Type hub | `/dehumidifiers/{type}/`: `compressor`, `desiccant`, `mini`, `whole-house` | Filterable model list (cheapest in stock first), buying advice and links to its guides; FAQs later. CollectionPage schema with the meta description as its `description`, its `url` and `inLanguage: en-GB` (every hub, type, use case or size) |
 | Use-case hub | `/dehumidifiers/{use-case}/`: launch with `drying-clothes`, `mould-and-condensation`, `bedroom`, `caravan-boat`, plus `commercial` (December 2026) | As a type hub |
 | Size hub | `/dehumidifiers/{size}/`: `under-10l`, `10l`, `12l`, `15l-to-18l`, `20l`, `25l-plus` | As a type hub, with the other sizes as chips and a link to the size finder. A model sits in the band its highest published litres a day falls in (`SIZE_HUBS` in `web/lib/urls.js`, `sizeOf()` in `lib/catalogue.js`); minis sit in none. Bands chosen December 2026 from the taxonomy's Under 10L, 10 to 12L, 20L, 25L+ plus a 15 to 18 L band for the Ebac range. Every size link, breadcrumb and chip reads "10 L dehumidifiers" (`short`), never a bare "10 L", for the anchor text |
 | Feature or price landing | `/dehumidifiers/quiet/`, `/dehumidifiers/under-100/` | Later, only with proven search demand |
 | Product | `/product/{brand}-{model}/` (e.g. `/product/ecoair-dd1-classic-mk6/`) | Price table across shops (cheapest in-stock offer first), running cost an hour, specs block, price history chart, Product schema, breadcrumbs |
-| Brands | `/brands/` | Brands with a hub, the smaller ones named |
-| Brand hub | `/brands/{brand}/` | That maker's models; only once the brand has 3 or more |
+| Brands | `/brands/` | Brands with a hub, the smaller ones named. CollectionPage schema, as the hubs |
+| Brand hub | `/brands/{brand}/` | That maker's models; only once the brand has 3 or more. CollectionPage schema (about the Brand) with the meta description as its `description`, like the hubs |
 | Comparison | `/compare/{a}-vs-{b}/` | Later; slugs in alphabetical order |
-| Guides | `/guides/` | The guides, in their `order` |
+| Guides | `/guides/` | The guides, in their `order`. CollectionPage schema, as the hubs |
 | Guide | `/guides/{slug}/` | Markdown buyer's guides from `web/content/guides/` (see "Guides" below) |
 | Deals | `/deals/` | Later |
 | Outbound | `/go/{retailer}/{product}/` | Redirect to the shop; blocked in robots.txt |
-| Calculator | `/running-cost-calculator/` | Watts × hours × unit rate, pre-filled per model (`?model=<slug>`, linked from each product page with a wattage) |
-| Clothes drying costs | `/clothes-drying-cost-calculator/` | One load of washing dried with a dehumidifier, a vented, condenser or heat pump tumble dryer, or the radiators (gas boiler, electric heaters or heat pump), a load and a year, from load size, spin speed and the cap's electricity and gas rates (`lib/drying-costs.js`). `?model=<slug>` fills in a dehumidifier's wattage; product pages with a laundry mode and the drying clothes hub link here |
-| Size finder | `/size-finder/` | Space (cupboard, room by m², home by bedrooms), how damp, drying washing, cold space, then litres a day and the models that fit. Answers sit in URL parameters so a result can be shared |
-| Stores | `/stores/` | Retailers and how prices are sourced |
-| About | `/about/` | Who we are, why the site exists, how prices and specs are collected, how shortlists are chosen, how we're paid, privacy in brief and contact. Always published; the catalogue figures and links to tools, stores and guides appear once those pages exist |
-| Legal | `/disclosure/`, `/privacy/`, `/terms/` | How we make money, privacy and cookies, terms of use. Written fresh (Filmproof's are in another repo). Always published, even on the holding page, since the cookie banner links to the privacy page |
+| Calculator | `/running-cost-calculator/` | Watts × hours × unit rate, pre-filled per model (`?model=<slug>`, linked from each product page with a wattage). WebApplication schema, as the size finder |
+| Clothes drying costs | `/clothes-drying-cost-calculator/` | One load of washing dried with a dehumidifier, a vented, condenser or heat pump tumble dryer, or the radiators (gas boiler, electric heaters or heat pump), a load and a year, from load size, spin speed and the cap's electricity and gas rates (`lib/drying-costs.js`). `?model=<slug>` fills in a dehumidifier's wattage; product pages with a laundry mode and the drying clothes hub link here. WebApplication schema, as the size finder |
+| Size finder | `/size-finder/` | Space (cupboard, room by m², home by bedrooms), how damp, drying washing, cold space, then litres a day and the models that fit. Answers sit in URL parameters so a result can be shared. WebApplication schema (a free browser tool) with the meta description as its `description`, its `url` and `inLanguage: en-GB` |
+| Stores | `/stores/` | Retailers and how prices are sourced. CollectionPage schema, as the hubs |
+| About | `/about/` | Who we are, why the site exists, how prices and specs are collected, how shortlists are chosen, how we're paid, privacy in brief and contact. Always published; the catalogue figures and links to tools, stores and guides appear once those pages exist. AboutPage schema (the Organization as its `mainEntity`) with the meta description as its `description`, its `url` and `inLanguage: en-GB` |
+| Legal | `/disclosure/`, `/privacy/`, `/terms/` | How we make money, privacy and cookies, terms of use. Written fresh (Filmproof's are in another repo). Always published, even on the holding page, since the cookie banner links to the privacy page. WebPage schema (from `LegalPage` in `components/legal.js`) with the meta description as its `description` and the updated date as `dateModified` |
 
 Taxonomy rules:
 
@@ -679,10 +693,17 @@ Taxonomy rules:
   checked yet and says how many. The server renders the full list.
 - **Outbound links** go through `/go/` with `rel="sponsored nofollow"`
   (`goPath()`, `GO_REL`); `/go/` is disallowed in `web/app/robots.js`.
-- **Product schema:** Product with brand, gtin and an AggregateOffer
-  (lowPrice, highPrice, offerCount, GBP) that matches the visible price
-  table: every offer with a link (in stock or stock not confirmed), with
-  `availability: InStock` only when all of them are confirmed.
+- **Product schema:** Product with brand, gtin13 (every EAN of the model:
+  one as text, several as a list), mpn (where `models.json`
+  gives one), a description written from the specs the page shows
+  (`productDescription()`: type, litres a day, tank, noise, power, features;
+  with no specs, just "The <model> is a dehumidifier.") and an AggregateOffer (lowPrice, highPrice, offerCount, GBP)
+  that matches the visible price table: every offer with a link (in stock
+  or stock not confirmed), with `availability: InStock` only when all of
+  them are confirmed. With every offer out of stock, the AggregateOffer
+  spans the out-of-stock prices with `availability: OutOfStock`, so a
+  Product never goes without offers (Google flags one with no offers,
+  review or rating).
 
 Rules carried over from Filmproof:
 
@@ -784,6 +805,8 @@ Files in `web/`:
   two-column grid with taller links; it pads its foot by `--cookie-space`, which
   `cookie-consent.js` sets to the banner's height while the banner shows, so the
   last links scroll clear of it), `search-box.js`,
+  `collection-schema.js` (CollectionPage JSON-LD for the hubs, brands index, brand hubs, guides index and stores page),
+  `web-app-schema.js` (WebApplication JSON-LD for the size finder and both cost calculators),
   `breadcrumbs.js` (with BreadcrumbList JSON-LD; `trim` hides the last item on
   phones, where it would repeat the page's heading), `analytics.js`,
   `cookie-consent.js`, `model-row.js` (a model in a list; on phones a compact
@@ -834,7 +857,8 @@ one's cheapest models, and each hub lists the guide) and an optional `table`
 `{{kwh:K}}` fill in from `UNIT_RATE`, so worked prices follow the cap. Link
 to internal pages by path; a link to a page that isn't published renders as
 plain text, so naming a thin hub never links to a 404. Byline: the
-DehumidiFinder team (Article schema with an Organization author).
+DehumidiFinder team (Article schema with an Organization author, the front
+matter's `description`, `url` and `inLanguage: en-GB`).
 
 The first three are the taxonomy's cornerstones: which type, what size, and
 running costs. "How to choose a dehumidifier" (December 2026, `order: 0`, so

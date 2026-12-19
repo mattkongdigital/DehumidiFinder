@@ -4,7 +4,7 @@ import { getModels, getModel, getUpdatedAt, gbp, SITE_URL } from '../../../lib/d
 import { hubsOf, primaryHub, alternativesTo } from '../../../lib/catalogue';
 import { HUBS_PATH, CALCULATOR_PATH, DRYING_COST_PATH, AMAZON_RETAILER, showAmazon, goPath, goData, GO_REL, productPath } from '../../../lib/urls';
 import { UNIT_RATE, AMAZON_TAG } from '../../../lib/config';
-import { specRows, specSummary, featureList, hasSpecs, plural, longDate, dayDate, penceAnHour, money, available, stockNote } from '../../../lib/format';
+import { specRows, specSummary, featureList, maxLitres, typeName, hasSpecs, plural, longDate, dayDate, penceAnHour, money, available, stockNote } from '../../../lib/format';
 import { PriceChart } from '../../../components/price-chart';
 import { Breadcrumbs } from '../../../components/breadcrumbs';
 import { ProductImage } from '../../../components/product-image';
@@ -30,6 +30,29 @@ export function generateMetadata({ params }) {
   };
 }
 
+// A plain description of the model for the Product schema, from the same
+// specs the page shows: "The Meaco DD8L is a desiccant dehumidifier, rated
+// at up to 8 litres a day. It has a 2 litre water tank, …"
+const figure = (n) => (Number.isInteger(n) ? String(n) : String(Number(n.toFixed(1))));
+const listOf = (xs) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`);
+
+function productDescription(m) {
+  const s = m.specs || {};
+  const type = typeName(s);
+  const litres = maxLitres(s);
+  let text = `The ${m.display} is a ${type ? `${type.toLowerCase()} ` : ''}dehumidifier`;
+  if (litres != null) text += `, rated at up to ${figure(litres)} litres a day`;
+  text += '.';
+  const facts = [];
+  if (s.tankLitres != null) facts.push(`a ${figure(s.tankLitres)} litre water tank`);
+  if (s.noiseDb != null) facts.push(`a noise level from ${figure(s.noiseDb)} dB`);
+  if (s.powerWatts != null) facts.push(`a power draw of up to ${figure(s.powerWatts)} W`);
+  if (facts.length) text += ` It has ${listOf(facts)}.`;
+  const feats = featureList(s).map((f) => (f.startsWith('Wi-Fi') ? f : f.toLowerCase()));
+  if (feats.length) text += ` Features: ${listOf(feats)}.`;
+  return text;
+}
+
 function productSchema(m) {
   const inStock = m.offers.filter(available);
   const ld = {
@@ -37,22 +60,31 @@ function productSchema(m) {
     '@type': 'Product',
     name: m.display,
     brand: { '@type': 'Brand', name: m.brand },
+    description: productDescription(m),
     url: `${SITE_URL}${m.path}`,
   };
   if (m.image) ld.image = m.image;
-  if (m.eans?.length) ld.gtin13 = m.eans[0];
+  // Every EAN the model sells under (each colour or re-issue has its own);
+  // schema.org takes a list for any property.
+  if (m.eans?.length) ld.gtin13 = m.eans.length > 1 ? m.eans : m.eans[0];
+  if (m.mpn) ld.mpn = m.mpn;
   // Matches the price table: the offers with a link (in stock, or stock not
-  // confirmed) set the range. InStock only when every one of them is
-  // confirmed.
-  if (inStock.length) {
+  // confirmed) set the range, and InStock only when every one of them is
+  // confirmed. With none of those, the out-of-stock offers still give a range
+  // marked OutOfStock, so the Product always carries offers (Google flags a
+  // Product with no offers, review or rating).
+  const priced = inStock.length ? inStock : m.offers;
+  if (priced.length) {
+    const prices = priced.map((o) => o.price);
     ld.offers = {
       '@type': 'AggregateOffer',
       priceCurrency: 'GBP',
-      lowPrice: inStock[0].price.toFixed(2),
-      highPrice: inStock[inStock.length - 1].price.toFixed(2),
-      offerCount: inStock.length,
+      lowPrice: Math.min(...prices).toFixed(2),
+      highPrice: Math.max(...prices).toFixed(2),
+      offerCount: priced.length,
     };
-    if (inStock.every((o) => o.inStock === true)) ld.offers.availability = 'https://schema.org/InStock';
+    if (!inStock.length) ld.offers.availability = 'https://schema.org/OutOfStock';
+    else if (inStock.every((o) => o.inStock === true)) ld.offers.availability = 'https://schema.org/InStock';
   }
   return ld;
 }

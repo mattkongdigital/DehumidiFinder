@@ -125,7 +125,10 @@ export function getRetailers() {
       if (!by.has(o.retailerSlug)) {
         by.set(o.retailerSlug, {
           slug: o.retailerSlug, name: o.retailer, models: 0, inStock: 0, unconfirmed: 0,
-          home: o.shopUrl || new URL(o.url).origin, network: o.network || null,
+          home: o.shopUrl || new URL(o.url).origin,
+          // `network` here says where the prices come from: a shop read
+          // directly whose links go through Sovrn still counts as direct.
+          network: o.linkOnly ? null : o.network || null,
         });
       }
       const r = by.get(o.retailerSlug);
@@ -140,7 +143,15 @@ export function getRetailers() {
 // Whether any price in this build came through Sovrn, for the pages that
 // say how prices are collected and how we're paid.
 export function usesSovrn() {
-  return getModels().some((m) => m.offers.some((o) => o.network === 'sovrn'));
+  return getModels().some((m) => m.offers.some((o) => o.network === 'sovrn' && !o.linkOnly));
+}
+
+// The shops read directly whose links go through Sovrn (Pro Breeze), by name,
+// for the pages that say how we're paid.
+export function sovrnLinkedShops() {
+  const names = new Set();
+  for (const m of getModels()) for (const o of m.offers) if (o.network === 'sovrn' && o.linkOnly) names.add(o.retailer);
+  return [...names].sort();
 }
 
 // True once any offer links through Awin (AWIN_PUBLISHER_ID set at build).

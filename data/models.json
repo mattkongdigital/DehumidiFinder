@@ -3,6 +3,7 @@
     "slug": "beldray-eh3785",
     "brand": "Beldray",
     "model": "EH3785",
+    "mpn": "EH3785",
     "eans": [
       "5054061629309"
     ],
@@ -14,6 +15,7 @@
     "slug": "black-decker-bxeh60008gb",
     "brand": "Black+Decker",
     "model": "BXEH60008GB 30L",
+    "mpn": "BXEH60008GB",
     "eans": [
       "5056462319322"
     ],
@@ -25,6 +27,7 @@
     "slug": "black-decker-bxeh60014gb",
     "brand": "Black+Decker",
     "model": "BXEH60014GB",
+    "mpn": "BXEH60014GB",
     "eans": [
       "5056462355849"
     ],
@@ -36,6 +39,7 @@
     "slug": "black-decker-bxeh60016gb",
     "brand": "Black+Decker",
     "model": "BXEH60016GB 12L",
+    "mpn": "BXEH60016GB",
     "eans": [
       "5056462362311",
       "5056462398921"
@@ -78,6 +82,7 @@
     "slug": "brolin-br7dd",
     "brand": "Brolin",
     "model": "BR7DD",
+    "mpn": "BR7DD",
     "eans": [],
     "codes": [
       "br7dd"
@@ -87,6 +92,7 @@
     "slug": "clarke-dh10l",
     "brand": "Clarke",
     "model": "DH10L",
+    "mpn": "DH10L",
     "eans": [
       "5016086252870"
     ],
@@ -98,6 +104,7 @@
     "slug": "clarke-dh20l",
     "brand": "Clarke",
     "model": "DH20L",
+    "mpn": "DH20L",
     "eans": [
       "5016086252863"
     ],
@@ -109,6 +116,7 @@
     "slug": "clarke-dh30l",
     "brand": "Clarke",
     "model": "DH30L",
+    "mpn": "DH30L",
     "eans": [
       "5016086253723"
     ],
@@ -120,6 +128,7 @@
     "slug": "daewoo-col1612ge",
     "brand": "Daewoo",
     "model": "COL1612GE",
+    "mpn": "COL1612GE",
     "eans": [
       "5024996978308"
     ],
@@ -131,6 +140,7 @@
     "slug": "daewoo-col1613ge",
     "brand": "Daewoo",
     "model": "COL1613GE",
+    "mpn": "COL1613GE",
     "eans": [
       "5024996978315"
     ],
@@ -142,6 +152,7 @@
     "slug": "daewoo-col1614ge",
     "brand": "Daewoo",
     "model": "COL1614GE",
+    "mpn": "COL1614GE",
     "eans": [
       "5024996978322"
     ],
@@ -153,6 +164,7 @@
     "slug": "delonghi-dep216",
     "brand": "De'Longhi",
     "model": "DEP216",
+    "mpn": "DEP216",
     "eans": [
       "8004399036932"
     ],
@@ -164,6 +176,7 @@
     "slug": "delonghi-dex216f",
     "brand": "De'Longhi",
     "model": "DEX216F",
+    "mpn": "DEX216F",
     "eans": [
       "8004399481169"
     ],
@@ -175,6 +188,7 @@
     "slug": "delonghi-dexd214rf",
     "brand": "De'Longhi",
     "model": "DEXD214RF",
+    "mpn": "DEXD214RF",
     "eans": [
       "8004399027787"
     ],
@@ -186,6 +200,7 @@
     "slug": "devola-dv12l",
     "brand": "Devola",
     "model": "DV12L",
+    "mpn": "DV12L",
     "eans": [
       "5056471413066"
     ],
@@ -197,6 +212,7 @@
     "slug": "devola-dv25l",
     "brand": "Devola",
     "model": "DV25L",
+    "mpn": "DV25L",
     "eans": [
       "5056471413936"
     ],
@@ -208,6 +224,7 @@
     "slug": "devola-dv8l",
     "brand": "Devola",
     "model": "DV8L",
+    "mpn": "DV8L",
     "eans": [
       "5056471430063"
     ],
@@ -230,6 +247,7 @@
     "slug": "devola-dvh12lcf",
     "brand": "Devola",
     "model": "DVH12LCF",
+    "mpn": "DVH12LCF",
     "eans": [
       "5056471428855"
     ],
@@ -241,6 +259,7 @@
     "slug": "devola-dvh20lcf",
     "brand": "Devola",
     "model": "DVH20LCF",
+    "mpn": "DVH20LCF",
     "eans": [
       "5056471428848"
     ],
@@ -263,6 +282,7 @@
     "slug": "dimplex-everdri10e",
     "brand": "Dimplex",
     "model": "EverDri10E",
+    "mpn": "EverDri10E",
     "eans": [
       "5011139071125"
     ],
@@ -444,6 +464,7 @@
     "slug": "ecoair-dc26",
     "brand": "EcoAir",
     "model": "DC26",
+    "mpn": "DC26",
     "eans": [
       "5051462013492"
     ],
@@ -491,6 +512,7 @@
     "slug": "ecoair-dd128",
     "brand": "EcoAir",
     "model": "DD128",
+    "mpn": "DD128",
     "eans": [
       "5051462008498"
     ],
@@ -547,6 +569,7 @@
     "slug": "ecoair-ddwh10",
     "brand": "EcoAir",
     "model": "DDWH10",
+    "mpn": "DDWH10",
     "eans": [
       "5051462013157"
     ],
@@ -591,6 +614,7 @@
     "slug": "electrolux-col1661el",
     "brand": "Electrolux",
     "model": "COL1661EL",
+    "mpn": "COL1661EL",
     "eans": [
       "5024996993431"
     ],
@@ -602,6 +626,7 @@
     "slug": "igenix-ig9813",
     "brand": "Igenix",
     "model": "IG9813",
+    "mpn": "IG9813",
     "eans": [
       "5016368065426"
     ],
@@ -613,6 +638,7 @@
     "slug": "igenix-ig9821",
     "brand": "Igenix",
     "model": "IG9821",
+    "mpn": "IG9821",
     "eans": [
       "5016398065601"
     ],
@@ -624,6 +650,7 @@
     "slug": "igenix-ig9830",
     "brand": "Igenix",
     "model": "IG9830",
+    "mpn": "IG9830",
     "eans": [
       "5016368088708"
     ],
@@ -635,6 +662,7 @@
     "slug": "igenix-ig9851",
     "brand": "Igenix",
     "model": "IG9851",
+    "mpn": "IG9851",
     "eans": [
       "5016368065518"
     ],
@@ -646,6 +674,7 @@
     "slug": "igenix-igdh020w",
     "brand": "Igenix",
     "model": "IGDH020W",
+    "mpn": "IGDH020W",
     "eans": [
       "5016368000526"
     ],
@@ -849,6 +878,7 @@
     "slug": "midea-mddq-12den7-qa3",
     "brand": "Midea",
     "model": "MDDQ-12DEN7-QA3",
+    "mpn": "MDDQ-12DEN7-QA3",
     "eans": [
       "4048164120697"
     ],
@@ -920,6 +950,7 @@
     "slug": "prem-i-air-eh1930",
     "brand": "Prem-I-Air",
     "model": "EH1930",
+    "mpn": "EH1930",
     "eans": [
       "5021196846796"
     ],
@@ -931,6 +962,7 @@
     "slug": "prem-i-air-eh1932",
     "brand": "Prem-I-Air",
     "model": "EH1932",
+    "mpn": "EH1932",
     "eans": [],
     "codes": [
       "eh1932"
@@ -940,6 +972,7 @@
     "slug": "prem-i-air-eh1934",
     "brand": "Prem-I-Air",
     "model": "EH1934",
+    "mpn": "EH1934",
     "eans": [
       "5021196846819"
     ],
@@ -951,6 +984,7 @@
     "slug": "prem-i-air-eh1936",
     "brand": "Prem-I-Air",
     "model": "EH1936",
+    "mpn": "EH1936",
     "eans": [
       "5021196846826"
     ],
@@ -1206,6 +1240,7 @@
     "slug": "russell-hobbs-rhdh1001",
     "brand": "Russell Hobbs",
     "model": "RHDH1001",
+    "mpn": "RHDH1001",
     "eans": [
       "5060440047978"
     ],
@@ -1217,6 +1252,7 @@
     "slug": "russell-hobbs-rhdh1001b",
     "brand": "Russell Hobbs",
     "model": "RHDH1001B",
+    "mpn": "RHDH1001B",
     "eans": [
       "5056233831022",
       "5056233831596"
@@ -1229,6 +1265,7 @@
     "slug": "russell-hobbs-rhdh1002b",
     "brand": "Russell Hobbs",
     "model": "RHDH1002B",
+    "mpn": "RHDH1002B",
     "eans": [
       "5056233840772"
     ],
@@ -1240,6 +1277,7 @@
     "slug": "russell-hobbs-rhdh2002",
     "brand": "Russell Hobbs",
     "model": "RHDH2002",
+    "mpn": "RHDH2002",
     "eans": [
       "5060440047985"
     ],
@@ -1251,6 +1289,7 @@
     "slug": "russell-hobbs-rhdh2002b",
     "brand": "Russell Hobbs",
     "model": "RHDH2002B",
+    "mpn": "RHDH2002B",
     "eans": [
       "5056233831039",
       "5056233831602"
@@ -1263,6 +1302,7 @@
     "slug": "sealey-sdh20",
     "brand": "Sealey",
     "model": "SDH20",
+    "mpn": "SDH20",
     "eans": [
       "5054630023194"
     ],
@@ -1298,6 +1338,7 @@
     "slug": "swan-sh16810n",
     "brand": "Swan",
     "model": "SH16810N",
+    "mpn": "SH16810N",
     "eans": [
       "5055322541552"
     ],
@@ -1309,6 +1350,7 @@
     "slug": "tcp-smart-smawdehum12lbd023af",
     "brand": "TCP Smart",
     "model": "SMAWDEHUM12LBD023AF 12L",
+    "mpn": "SMAWDEHUM12LBD023AF",
     "eans": [
       "8720039609686"
     ],
@@ -1320,6 +1362,7 @@
     "slug": "tower-t674004",
     "brand": "Tower",
     "model": "T674004",
+    "mpn": "T674004",
     "eans": [
       "5056462363066"
     ],
@@ -1343,6 +1386,7 @@
     "slug": "woods-mrd20gw",
     "brand": "Woods",
     "model": "MRD20GW",
+    "mpn": "MRD20GW",
     "eans": [
       "7332857501922"
     ],
@@ -1354,6 +1398,7 @@
     "slug": "woods-mrd25gw",
     "brand": "Woods",
     "model": "MRD25GW",
+    "mpn": "MRD25GW",
     "eans": [
       "7332857502264"
     ],

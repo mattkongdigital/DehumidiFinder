@@ -4,6 +4,7 @@ import { getModels } from '../../lib/data';
 import { getHubs, byPrice, leanModel } from '../../lib/catalogue';
 import { HUB_COPY } from '../../lib/hub-copy';
 import { HUBS_PATH } from '../../lib/urls';
+import { CollectionSchema } from '../../components/collection-schema';
 import { Breadcrumbs } from '../../components/breadcrumbs';
 import { ModelBrowser } from '../../components/model-browser';
 
@@ -36,6 +37,7 @@ export default function AllDehumidifiers() {
 
   return (
     <>
+      <CollectionSchema name={metadata.title} description={metadata.description} path={HUBS_PATH} />
       <section className="band">
         <div className="wrap band-inner">
           <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'Dehumidifiers' }]} />

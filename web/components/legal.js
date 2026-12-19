@@ -1,11 +1,23 @@
 import { CONTACT_EMAIL } from '../lib/config';
+import { SITE_URL } from '../lib/data';
 import { dayDate } from '../lib/format';
 import { Breadcrumbs } from './breadcrumbs';
 
-// The shell the disclosure, privacy and terms pages share.
-export function LegalPage({ title, lead, updated, children }) {
+// The shell the disclosure, privacy and terms pages share, with WebPage
+// JSON-LD whose description is the page's meta description.
+export function LegalPage({ title, lead, updated, description, path, children }) {
+  const ld = {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: title,
+    description,
+    url: `${SITE_URL}${path}`,
+    dateModified: updated,
+    inLanguage: 'en-GB',
+  };
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
       <section className="band">
         <div className="wrap band-inner">
           <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: title }]} />

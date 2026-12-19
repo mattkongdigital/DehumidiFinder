@@ -1,7 +1,7 @@
 import { ANALYTICS_ON, AMAZON_TAG, SKIMLINKS_ID, OPERATOR } from '../../lib/config';
 import { PRIVACY_PATH, DISCLOSURE_PATH } from '../../lib/urls';
 import { LegalPage, Contact } from '../../components/legal';
-import { usesSovrn, usesAwin } from '../../lib/catalogue';
+import { usesSovrn, usesAwin, sovrnLinkedShops } from '../../lib/catalogue';
 import { CookieSettingsLink } from '../../components/cookie-consent';
 
 export const metadata = {
@@ -11,13 +11,15 @@ export const metadata = {
 };
 
 export default function Privacy() {
-  const sovrn = usesSovrn();
+  const sovrn = usesSovrn() || sovrnLinkedShops().length > 0;
   const awin = usesAwin();
   return (
     <LegalPage
+      description={metadata.description}
+      path={PRIVACY_PATH}
       title="Privacy and cookies"
       lead="We collect as little as we can. There are no accounts or forms, and we set no cookies unless you agree to them."
-      updated="2026-12-17"
+      updated="2026-12-18"
     >
       <h2>Who we are</h2>
       <p>

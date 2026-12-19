@@ -243,6 +243,8 @@ async function run() {
       // The shop's home page, where the offer's url is a network's redirect.
       ...(o.shopUrl ? { shopUrl: o.shopUrl } : {}),
       ...(o.network ? { network: o.network } : {}),
+      // A shop read directly whose link alone goes through the network.
+      ...(o.linkOnly ? { linkOnly: true } : {}),
       barcode: o.barcode,
       image: o.image,
       matchedVia: o.matchedVia,
@@ -254,6 +256,7 @@ async function run() {
       brand: m.brand,
       brandSlug: slugify(m.brand),
       model: m.model,
+      mpn: m.mpn || null,
       display: `${m.brand} ${m.model}`,
       eans: m.eans || [],
       asin: m.asin || null,

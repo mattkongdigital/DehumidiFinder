@@ -83,7 +83,9 @@ export const SOURCES = [
     // in models.json, go to review.
     keep: (p) => /\bdehumidifier\b/i.test(p.title || '') && !/air conditioner|protection plan/i.test(p.title || ''),
     // Its affiliate programme is on Awin (merchant 19716). Links stay plain
-    // until AWIN_PUBLISHER_ID is set (src/affiliate.js).
+    // until AWIN_PUBLISHER_ID is set (src/affiliate.js). Not `sovrn: true`:
+    // Sovrn hands its clicks to r.linksprf.com, which ESET blocks (tried
+    // again on 18 December 2026, see CLAUDE.md).
     awin: { mid: 19716 },
   },
   {
@@ -115,7 +117,7 @@ export const SOURCES = [
       // Pro Breeze and VonHaus were here from 16 December 2026 and came out
       // the same day: Sovrn passes their clicks on to another network
       // (r.linksprf.com), which ESET blocks, and lands on the shop's home
-      // page. Pro Breeze is now read directly (above).
+      // page. Pro Breeze is now read directly (above), with plain links.
     },
   },
 ];

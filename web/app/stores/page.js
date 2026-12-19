@@ -3,6 +3,7 @@ import { getUpdatedAt } from '../../lib/data';
 import { getRetailers } from '../../lib/catalogue';
 import { STORES_PATH } from '../../lib/urls';
 import { plural, longDate, shopLine } from '../../lib/format';
+import { CollectionSchema } from '../../components/collection-schema';
 import { Breadcrumbs } from '../../components/breadcrumbs';
 
 export const metadata = {
@@ -22,6 +23,7 @@ export default function Stores() {
 
   return (
     <>
+      <CollectionSchema name={metadata.title} description={metadata.description} path={STORES_PATH} />
       <section className="band">
         <div className="wrap band-inner">
           <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'Stores' }]} />
