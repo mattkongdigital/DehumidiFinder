@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getModels, getModel, getUpdatedAt, gbp, SITE_URL } from '../../../lib/data';
-import { hubsOf, primaryHub, alternativesTo } from '../../../lib/catalogue';
+import { hubsOf, primaryHub, alternativesTo, getBrand } from '../../../lib/catalogue';
 import { HUBS_PATH, CALCULATOR_PATH, DRYING_COST_PATH, AMAZON_RETAILER, showAmazon, goPath, goData, GO_REL, productPath } from '../../../lib/urls';
 import { UNIT_RATE, AMAZON_TAG } from '../../../lib/config';
 import { specRows, specSummary, featureList, maxLitres, typeName, hasSpecs, plural, longDate, dayDate, penceAnHour, money, available, stockNote } from '../../../lib/format';
@@ -53,13 +53,19 @@ function productDescription(m) {
   return text;
 }
 
+// The Brand, with its hub's address once the brand has one.
+function brandSchema(m) {
+  const hub = getBrand(m.brandSlug);
+  return hub ? { '@type': 'Brand', name: m.brand, url: `${SITE_URL}${hub.path}` } : { '@type': 'Brand', name: m.brand };
+}
+
 function productSchema(m) {
   const inStock = m.offers.filter(available);
   const ld = {
     '@context': 'https://schema.org',
     '@type': 'Product',
     name: m.display,
-    brand: { '@type': 'Brand', name: m.brand },
+    brand: brandSchema(m),
     description: productDescription(m),
     url: `${SITE_URL}${m.path}`,
   };
@@ -156,6 +162,7 @@ export default function ProductPage({ params }) {
 
   const primary = primaryHub(m);
   const hubs = hubsOf(m);
+  const brandHub = getBrand(m.brandSlug);
   const alts = alternativesTo(m);
   const summary = specSummary(m.specs);
   const badges = featureList(m.specs).filter((f) => f === 'Laundry mode' || f === 'Humidistat');
@@ -254,6 +261,10 @@ export default function ProductPage({ params }) {
           <h2>Specs</h2>
           <table className="specs">
             <tbody>
+              <tr>
+                <th scope="row">Brand</th>
+                <td>{brandHub ? <Link href={brandHub.path}>{m.brand}</Link> : m.brand}</td>
+              </tr>
               {specRows(m.specs).map(([label, value]) => (
                 <tr key={label}>
                   <th scope="row">{label}</th>
