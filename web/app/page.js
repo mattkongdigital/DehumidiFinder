@@ -58,7 +58,7 @@ export default function Home() {
 
   const hubs = getHubs();
   const useCases = hubs.filter((h) => h.kind === 'use-case');
-  const types = hubs.filter((h) => h.kind === 'type');
+  const types = hubs.filter((h) => h.kind === 'type' || h.kind === 'feature');
   const sizes = hubs.filter((h) => h.kind === 'size');
   const brands = getPublishedBrands();
   const guides = getGuides();
@@ -108,7 +108,7 @@ export default function Home() {
 
       {types.length > 0 && (
         <section className="wrap section">
-          <h2>Or shop dehumidifiers by type</h2>
+          <h2>Or shop dehumidifiers by type or feature</h2>
           {tiles(types)}
         </section>
       )}

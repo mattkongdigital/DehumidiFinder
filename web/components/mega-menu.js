@@ -70,7 +70,7 @@ export function DehumidifiersPanel() {
     <div className="mega-inner">
       <Group title="Start with the problem" hubs={hubs.filter((h) => h.kind === 'use-case')} line />
       <div className="mega-col">
-        <Group title="Shop by type" hubs={hubs.filter((h) => h.kind === 'type')} />
+        <Group title="Shop by type and feature" hubs={hubs.filter((h) => h.kind === 'type' || h.kind === 'feature')} />
         <SizeGroup hubs={hubs.filter((h) => h.kind === 'size')} />
       </div>
       {brands.length > 0 && (
@@ -260,7 +260,7 @@ export function MobileMenuSections() {
   const shops = getRetailers();
   const tools = models.length ? TOOLS : [];
   const useCases = hubs.filter((h) => h.kind === 'use-case');
-  const types = hubs.filter((h) => h.kind === 'type');
+  const types = hubs.filter((h) => h.kind === 'type' || h.kind === 'feature');
   const sizes = hubs.filter((h) => h.kind === 'size');
 
   const hubList = (title, list) =>
@@ -287,7 +287,7 @@ export function MobileMenuSections() {
           <summary>Dehumidifiers</summary>
           <div className="drawer-sec-body">
             {hubList('Start with the problem', useCases)}
-            {hubList('Shop by type', types)}
+            {hubList('Shop by type and feature', types)}
             {sizes.length > 0 && (
               <>
                 <p className="eyebrow">Shop by size</p>

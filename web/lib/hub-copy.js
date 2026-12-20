@@ -97,6 +97,20 @@ export const HUB_COPY = {
     tips: ['Most need fitting, so check what installation involves before you buy.'],
   },
 
+  // Feature hubs.
+  smart: {
+    tagline: 'Control it from your phone with an app',
+    intro:
+      'A smart dehumidifier connects to your home Wi-Fi, so you can switch it on, set the humidity and check the tank from an app on your phone, wherever you are.',
+    rule: 'Every model here has a Wi-Fi app, as its maker or a retailer’s listing gives it.',
+    tips: [
+      'Check the app before you buy. Each maker has its own, and some also work with Alexa or Google Home.',
+      'Most connect on 2.4 GHz Wi-Fi only, so make sure your router offers it where the dehumidifier will sit.',
+      'A smart model is most useful with a humidistat, so it can hold a level you set and tell you when the tank is full.',
+      'Some makers sell the same model with and without Wi-Fi. Check the model code if you want the app.',
+    ],
+  },
+
   // Size hubs. Which homes each size suits follows the "What size" guide and
   // SIZE_TABLE in lib/size-finder.js (figures at 30°C and 80% RH for a
   // compressor model); change them together.
