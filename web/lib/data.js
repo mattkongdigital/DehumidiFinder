@@ -18,6 +18,17 @@ export function getUpdatedAt() {
   return meta.updatedAt;
 }
 
+// The affiliate link to a shop's home page, by retailer slug, for the Stores
+// menu: { home, url, network }, or null for a shop with no programme (its
+// home page is linked directly).
+export function getShopLink(slug) {
+  return meta.shops?.[slug] || null;
+}
+
+export function getShopLinks() {
+  return meta.shops || {};
+}
+
 export { gbp } from './format';
 
 // Used for canonicals, the sitemap and robots.txt.

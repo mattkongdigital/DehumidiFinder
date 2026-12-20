@@ -2,7 +2,7 @@
 // model belongs to, which hubs and brand pages are published, and the order
 // models are listed in. Pages read the catalogue through here and data.js only.
 
-import { getModels } from './data';
+import { getModels, getShopLink } from './data';
 import { TYPE_HUBS, USE_CASE_HUBS, SIZE_HUBS, FEATURE_HUBS, MIN_HUB_PRODUCTS, hubPath, productPath, brandPath, sizeHubOf } from './urls';
 import { maxLitres } from './format';
 
@@ -143,6 +143,8 @@ export function getRetailers() {
           // `network` here says where the prices come from: a shop read
           // directly whose links go through Sovrn still counts as direct.
           network: o.linkOnly ? null : o.network || null,
+          // An affiliate link to its home page, where it has a programme.
+          link: getShopLink(o.retailerSlug),
         });
       }
       const r = by.get(o.retailerSlug);

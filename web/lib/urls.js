@@ -89,6 +89,8 @@ export const guidePath = (slug) => `/guides/${slug}/`;
 // them with rel="sponsored nofollow".
 export const goPath = (retailerSlug, productSlug) => `/go/${retailerSlug}/${productSlug}/`;
 export const GO_REL = 'sponsored nofollow';
+// A shop's home page, through its affiliate link (the Stores menu).
+export const shopGoPath = (retailerSlug) => `/go/${retailerSlug}/`;
 
 // Data attributes for a /go/ link, read by components/click-tracking.js for
 // the GA4 affiliate_click event. `placement` names where the link sits

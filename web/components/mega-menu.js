@@ -3,7 +3,7 @@ import { getModels, getUpdatedAt } from '../lib/data';
 import { getHubs, getBrands, getPublishedBrands, getRetailers, byPrice } from '../lib/catalogue';
 import {
   HUBS_PATH, BRANDS_PATH, STORES_PATH, GUIDES_PATH, CALCULATOR_PATH, SIZE_FINDER_PATH, DRYING_COST_PATH,
-  TYPE_HUBS, MIN_HUB_PRODUCTS,
+  TYPE_HUBS, MIN_HUB_PRODUCTS, GO_REL, goData, shopGoPath,
 } from '../lib/urls';
 import { getGuides } from '../lib/guides';
 import { HUB_COPY } from '../lib/hub-copy';
@@ -136,6 +136,23 @@ export function GuidesPanel() {
   );
 }
 
+const bareHost = (url) => url.replace(/^https?:\/\/(www\.)?/, '');
+
+// A link to a shop's home page: through /go/{shop}/ to its affiliate link
+// where it has a programme (Sovrn's merchants, or Awin once the publisher ID
+// is set), otherwise straight to the shop.
+function ShopLink({ shop, className, children }) {
+  if (shop.link) {
+    return (
+      <a href={shopGoPath(shop.slug)} rel={GO_REL} className={className}
+        {...goData('menu', { retailer: shop.name, network: shop.link.network })}>
+        {children}
+      </a>
+    );
+  }
+  return <a href={shop.home} rel="nofollow noopener" target="_blank" className={className}>{children}</a>;
+}
+
 // Stores: a card for each shop (models listed, in stock or stock not
 // confirmed, and how many it is
 // cheapest for), its own site linked as on the stores page, then how the
@@ -161,7 +178,7 @@ export function StoresPanel() {
                 <strong>{s.name}</strong>
                 <span>{shopLine(s)}</span>
                 {n > 0 && <span>Cheapest for {plural(n, 'model')}</span>}
-                <a href={s.home} rel="nofollow noopener" target="_blank">{s.home.replace(/^https?:\/\/(www\.)?/, '')}</a>
+                <ShopLink shop={s}>{bareHost(s.home)}</ShopLink>
               </li>
             );
           })}
@@ -367,9 +384,11 @@ export function MobileMenuSections() {
           <div className="drawer-sec-body">
             <ul className="drawer-list">
               {shops.map((s) => (
-                <li key={s.slug} className="drawer-plain">
-                  <strong>{s.name}</strong>
-                  <span>{shopLine(s)}</span>
+                <li key={s.slug}>
+                  <ShopLink shop={s}>
+                    <strong>{s.name}</strong>
+                    <span>{shopLine(s)}</span>
+                  </ShopLink>
                 </li>
               ))}
             </ul>

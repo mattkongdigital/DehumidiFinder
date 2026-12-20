@@ -383,7 +383,7 @@ hand-written specs, and written to `site.json` at build time.
    `brandSlug`, `model`, `display`, `eans`, `image`, `specs`, `offers` (one
    per shop, in-stock first, each half cheapest first), `best` (cheapest
    in-stock offer, or null), `priceRange` and `history` (step 9, or null). Also `web/data/search-index.json`
-   and `web/data/meta.json` (when prices were pulled). The log ends with a
+   and `web/data/meta.json` (when prices were pulled, and `shops`: the affiliate links to shops' home pages). The log ends with a
    per-shop count, the models stocked at two or more shops, and any EAN
    conflicts.
 9. **Price history** (`src/history.js`): each live run records each model's
@@ -666,7 +666,7 @@ URLs follow the site taxonomy. Paths are built in `web/lib/urls.js` only.
 | Guides | `/guides/` | The guides, in their `order`. CollectionPage schema, as the hubs |
 | Guide | `/guides/{slug}/` | Markdown buyer's guides from `web/content/guides/` (see "Guides" below) |
 | Deals | `/deals/` | Later |
-| Outbound | `/go/{retailer}/{product}/` | Redirect to the shop; blocked in robots.txt |
+| Outbound | `/go/{retailer}/{product}/`, `/go/{retailer}/` | Redirect to the shop; blocked in robots.txt. The second is the shop's home page through its affiliate link, for the Stores menu (desktop panel and phone drawer): built for Sovrn's merchants (`redirect.viglink.com?key=<site key>&u=<home page>`) and for a source with `awin` once `AWIN_PUBLISHER_ID` is set, from `shops` in `meta.json` (`shopHomeLinks()` in `src/affiliate.js`). Shops with no programme link their home page directly (December 2026) |
 | Calculator | `/running-cost-calculator/` | Watts × hours × unit rate, pre-filled per model (`?model=<slug>`, linked from each product page with a wattage). WebApplication schema, as the size finder |
 | Clothes drying costs | `/clothes-drying-cost-calculator/` | One load of washing dried with a dehumidifier, a vented, condenser or heat pump tumble dryer, or the radiators (gas boiler, electric heaters or heat pump), a load and a year, from load size, spin speed and the cap's electricity and gas rates (`lib/drying-costs.js`). `?model=<slug>` fills in a dehumidifier's wattage; product pages with a laundry mode and the drying clothes hub link here. WebApplication schema, as the size finder |
 | Size finder | `/size-finder/` | Space (cupboard, room by m², home by bedrooms), how damp, drying washing, cold space, then litres a day and the models that fit. Answers sit in URL parameters so a result can be shared. WebApplication schema (a free browser tool) with the meta description as its `description`, its `url` and `inLanguage: en-GB` |

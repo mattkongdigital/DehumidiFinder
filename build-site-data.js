@@ -15,7 +15,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { SOURCES } from './sources.config.js';
 import { fetchAllProducts, productsToOffers } from './src/adapters/shopify.js';
-import { affiliateOffers } from './src/affiliate.js';
+import { affiliateOffers, shopHomeLinks } from './src/affiliate.js';
 import { fetchAllProducts as fetchWooProducts } from './src/adapters/woocommerce.js';
 import { fetchSovrnOffers } from './src/adapters/sovrn.js';
 import { loadProducts, saveProducts } from './src/product-cache.js';
@@ -295,7 +295,12 @@ async function run() {
   writeFileSync('./web/data/site.json', JSON.stringify(models, null, 2) + '\n');
   // When these prices were pulled, for a "prices checked" line. Stamped here
   // rather than at `next build` so it dates the data, not the deploy.
-  writeFileSync('./web/data/meta.json', JSON.stringify({ updatedAt: new Date().toISOString() }) + '\n');
+  // `shops`: affiliate links to the home page of each shop that has a
+  // programme, for the Stores menu (src/affiliate.js).
+  writeFileSync('./web/data/meta.json', JSON.stringify({
+    updatedAt: new Date().toISOString(),
+    shops: shopHomeLinks(sources, process.env, slugify),
+  }) + '\n');
   // Lean index for client-side search (no offers, keeps it small).
   const searchIndex = models.map((m) => ({ slug: m.slug, path: m.path, display: m.display, brand: m.brand, best: m.best }));
   writeFileSync('./web/data/search-index.json', JSON.stringify(searchIndex) + '\n');
