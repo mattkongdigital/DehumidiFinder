@@ -20,7 +20,7 @@ export function ClickTracking() {
       window.gtag('event', 'affiliate_click', {
         retailer: d.goRetailer || retailer,
         retailer_slug: retailer,
-        model,
+        model: model || undefined,
         placement: d.goPlacement || 'other',
         price: d.goPrice ? Number(d.goPrice) : undefined,
         currency: d.goPrice ? 'GBP' : undefined,
