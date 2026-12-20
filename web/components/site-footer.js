@@ -15,7 +15,7 @@ export function SiteFooter() {
   const year = new Date().getFullYear();
   const hubs = getHubs();
   const useCases = hubs.filter((h) => h.kind === 'use-case');
-  const types = hubs.filter((h) => h.kind === 'type');
+  const types = hubs.filter((h) => h.kind === 'type' || h.kind === 'feature');
   const sizes = hubs.filter((h) => h.kind === 'size');
   const hasModels = getModels().length > 0;
   const guides = getGuides();
@@ -34,8 +34,8 @@ export function SiteFooter() {
           </nav>
         )}
         {types.length > 0 && (
-          <nav className="foot-col" aria-label="By type">
-            <strong>By type</strong>
+          <nav className="foot-col" aria-label="By type and feature">
+            <strong>By type and feature</strong>
             {types.map((h) => <Link key={h.slug} href={h.path}>{h.short}</Link>)}
           </nav>
         )}

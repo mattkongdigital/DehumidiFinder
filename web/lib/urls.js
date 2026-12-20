@@ -25,6 +25,12 @@ export const USE_CASE_HUBS = {
   commercial: { label: 'Commercial and industrial dehumidifiers', short: 'Commercial and industrial' },
 };
 
+// Feature hubs: /dehumidifiers/{feature}/, for a feature people shop by.
+// `smart` lists the models with a Wi-Fi app (features.wifi in specs.json).
+export const FEATURE_HUBS = {
+  smart: { label: 'Smart dehumidifiers', short: 'Smart (Wi-Fi)' },
+};
+
 // Size hubs: /dehumidifiers/{n}l/, the taxonomy's capacity hubs. A model sits
 // in the band its headline litres a day falls in (the highest rating its
 // maker gives, the figure shops sell it by), with `min` inclusive and `max`

@@ -12,7 +12,7 @@ import { staticParams } from '../../../lib/static-params';
 
 export const dynamicParams = false;
 
-const EYEBROW = { 'use-case': 'By problem', type: 'By type', size: 'By size' };
+const EYEBROW = { 'use-case': 'By problem', type: 'By type', size: 'By size', feature: 'By feature' };
 
 export function generateStaticParams() {
   return staticParams(getHubs().map((h) => ({ hub: h.slug })), 'hub');
