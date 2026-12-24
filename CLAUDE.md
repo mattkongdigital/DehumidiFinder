@@ -364,8 +364,14 @@ hand-written specs, and written to `site.json` at build time.
    Mighty Dry 30L, 50L and 70L (Broughton's spec sheets on Aircare's CDN;
    no EANs, as only Aircare gives them, so they match on title). Many of
    these are one OEM unit under different brands (R290, 300 m³/h,
-   480 × 450 × 655 mm). Left for later: Ebac's industrial range, Master,
-   Trotec, Dantherm, Alorair, Ecor Pro, the Prem-I-Air 50L (B&Q's EAN not
+   480 × 450 × 655 mm). Eleven more on 20 December 2026, taking
+   `models.json` to 142: Trotec TTK 165 ECO, Master DH732 and DH752, Ebac
+   BD70 and BD150, Dri-Eaz BD1000 and DrizAir 1200, Brolin BR55C and BR85C,
+   Heylo KT45 and XPOWER XD-85LH, all from Aircare's listings
+   (`retailerSource`; no maker figures or EANs yet, so they match on title),
+   with figures that can't be right left null and noted (the BD150's noise
+   of "69" and weight of 80 g). Left for later: the rest of Ebac's
+   industrial range, Dantherm, Alorair, Ecor Pro, the Prem-I-Air 50L (B&Q's EAN not
    found; its two 50L models, EH1384 and EH1936, are hard to tell apart),
    Broughton's newer MDe50 and MDe70 at Machine Mart (no EAN) and Maxvac.
    Sealey gives the SDH70 several EANs; B&Q's is …179570.
