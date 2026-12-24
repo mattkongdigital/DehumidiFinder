@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { getModels, SITE_URL } from '../lib/data';
-import { getHubs, getPublishedBrands, byPrice } from '../lib/catalogue';
+import { getHubs, getPublishedBrands, byPrice, electricModels } from '../lib/catalogue';
 import { HUB_COPY } from '../lib/hub-copy';
 import { HUBS_PATH, SIZE_FINDER_PATH } from '../lib/urls';
 import { plural } from '../lib/format';
@@ -64,7 +64,8 @@ export default function Home() {
   const guides = getGuides();
   const shops = new Set(models.flatMap((m) => m.offers.map((o) => o.retailer)));
   // Models stocked at the most shops, where comparing saves the most legwork.
-  const compared = models
+  const electric = electricModels();
+  const compared = electric
     .filter((m) => m.best && m.offers.length > 1)
     .sort((a, b) => b.offers.filter((o) => o.inStock !== false).length - a.offers.filter((o) => o.inStock !== false).length || byPrice(a, b))
     .slice(0, 5);
@@ -91,7 +92,7 @@ export default function Home() {
             Start with the problem, and we’ll show you the models that fit, with prices from {plural(shops.size, 'UK retailer')} side by side and their key specs.
           </p>
           <p style={{ marginTop: 'var(--space-6)' }}>
-            <Link href={HUBS_PATH} className="btn">See all {models.length} dehumidifiers</Link>{' '}
+            <Link href={HUBS_PATH} className="btn">See all {electric.length} dehumidifiers</Link>{' '}
             <Link href={SIZE_FINDER_PATH} className="btn btn-ghost">What size do I need?</Link>
           </p>
         </div>

@@ -107,6 +107,26 @@ export function buildMatcher(models) {
   // then goes to the model its title names, and `conflict` records the clash
   // for data/review.json.
   return function match(offer) {
+    const r = matchAny(offer);
+    const why = r.model && titleRule(r.model, offer.title);
+    return why ? { model: null, reason: `${r.model.slug}: ${why}` } : r;
+  };
+
+  // A model's optional `title: { needs, not }` in models.json, for products
+  // whose refills and bigger packs are sold under near identical titles (the
+  // disposable moisture traps): the title must hold one of `needs` and none
+  // of `not`, as whole words. Sovrn's EAN search is loose, so without it a
+  // pack of refills could be priced as the trap itself.
+  function titleRule(m, offerTitle) {
+    if (!m.title) return null;
+    const title = normalise(offerTitle);
+    const has = (w) => hasWords(title, normalise(w));
+    if (m.title.needs?.length && !m.title.needs.some(has)) return `the title has none of "${m.title.needs.join('", "')}"`;
+    const bad = (m.title.not || []).find(has);
+    return bad ? `the title says "${bad}"` : null;
+  }
+
+  function matchAny(offer) {
     const byCode = matchCode(offer);
     if (isEan(offer.barcode) && byEan.has(offer.barcode)) {
       const m = byEan.get(offer.barcode);
@@ -131,7 +151,7 @@ export function buildMatcher(models) {
       return { model: m, via: 'ean' };
     }
     return byCode;
-  };
+  }
 
   // The litres a model's codes or name give as a word of their own ("arete
   // one 20l", not "dd8l" or "dh10l"), against those in the title. Returns the

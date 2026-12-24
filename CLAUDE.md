@@ -175,7 +175,7 @@ hand-written specs, and written to `site.json` at build time.
    manualshive.com; manualslib.com and notice-facile.com sit behind a
    Cloudflare challenge). Where the maker's figure can't be read yet, an
    approved shop's own listing fills the gap (`retailerSource`, below). Fields (documented in the file's
-   `fields` key): `type` (compressor, desiccant, mini, whole-house: the type
+   `fields` key): `type` (compressor, desiccant, mini, disposable, whole-house: the type
    hub keys), `litresPerDay` (a list of `{ value, tempC, rhPercent }`, one per
    published rating such as 30°C/80% and 27°C/60%), `tankLitres`, `noiseDb`,
    `powerWatts`, `roomSize` (`{ maxM2, bedrooms }`), `weightKg`, `features`
@@ -369,6 +369,23 @@ hand-written specs, and written to `site.json` at build time.
    found; its two 50L models, EH1384 and EH1936, are hard to tell apart),
    Broughton's newer MDe50 and MDe70 at Machine Mart (no EAN) and Maxvac.
    Sealey gives the SDH70 several EANs; B&Q's is …179570.
+
+   **Disposable** (24 December 2026, at the owner's request): moisture traps
+   with no electricity, `type: "disposable"`, refillable ones (UniBond Aero
+   360) included, as B&Q files them. Eight models, all reached through
+   Sovrn by EAN, each EAN from two listings, or the maker's or B&Q's own.
+   They have their own spec fields (`packSize`, `absorbsMl`, `crystalsG`,
+   `lasts`, `refillable`, with `tankLitres` for what a tub holds) and no
+   litres a day, power or features, and `isTrap()` in `lib/format.js` picks
+   their spec table. Each pack size is a model of its own (its own EAN);
+   scents of one pack are one model. They have no `codes`, so they match on
+   EAN alone, and a `title` rule (`needs`, `not`) in `models.json` keeps
+   refills and other pack sizes out (see "Matching"). They stay out of the
+   "every model" list, the home page's count and its most compared list
+   (`electricModels()`), where they would top every cheapest-first list, and
+   out of the use-case hubs. The size finder offers them for a cupboard.
+   Not added, for want of a second EAN source: Harbour Housewares's 20 and
+   50 packs, and B&Q's Hardys, Cuqoo, Haltons and Dampex tubs.
 
    Manual sites with a bot check (manualshive.com, which used to answer,
    manuals.plus, manualslib.com, notice-facile.com) are not to be worked
@@ -574,6 +591,10 @@ checked. An offer matches:
    products share …001321; Stuart Westmoreland's Arete Two 20L carries the
    25L's …604266), so the offer goes to the model the title names, and the
    clash is listed under `conflicts` in `review.json`.
+   A model may carry `title: { needs, not }`: its offer must have one of
+   `needs` and none of `not` in the title, or it goes to review, whatever
+   the EAN says (used by the disposables, whose refills have near identical
+   titles).
 4. **A title naming another capacity blocks an EAN** when the model's code
    or name gives litres as a word of its own (`arete one 20l`, Pro Breeze's
    "12L Humidistat") and the title names only other figures (Sovrn gave
@@ -614,7 +635,7 @@ catalogue while every page still rendered:
 - A shop answering in another currency stops the build rather than mispricing
   (`country=GB` on Shopify pulls; the WooCommerce adapter checks `GBP`; the
   Sovrn adapter checks each allowlisted merchant's `currency`).
-- **Prices that can't be right** (under £30, or under half the median of
+- **Prices that can't be right** (under £30, or £1 for a disposable, or under half the median of
   three or more other offers for the model) go to review, not the page.
 
 ### State branch
@@ -654,7 +675,7 @@ URLs follow the site taxonomy. Paths are built in `web/lib/urls.js` only.
 | --- | --- | --- |
 | Home | `/` | Holding page while the catalogue is empty; otherwise problem and type tiles, the models stocked at the most shops, brands. Later price drops. WebSite schema with the meta description as its `description` (on the holding page too) |
 | All dehumidifiers | `/dehumidifiers/` | Problem and type tiles, then every model. CollectionPage schema, as the hubs |
-| Type hub | `/dehumidifiers/{type}/`: `compressor`, `desiccant`, `mini`, `whole-house` | Filterable model list (cheapest in stock first), buying advice and links to its guides; FAQs later. CollectionPage schema with the meta description as its `description`, its `url` and `inLanguage: en-GB` (every hub, type, use case or size) |
+| Type hub | `/dehumidifiers/{type}/`: `compressor`, `desiccant`, `mini`, `disposable` (December 2026, see "Disposable" under Specs), `whole-house` | Filterable model list (cheapest in stock first), buying advice and links to its guides; FAQs later. CollectionPage schema with the meta description as its `description`, its `url` and `inLanguage: en-GB` (every hub, type, use case or size) |
 | Use-case hub | `/dehumidifiers/{use-case}/`: launch with `drying-clothes`, `mould-and-condensation`, `bedroom`, `caravan-boat`, plus `commercial` (December 2026) | As a type hub |
 | Size hub | `/dehumidifiers/{size}/`: `under-10l`, `10l`, `12l`, `15l-to-18l`, `20l`, `25l-plus` | As a type hub, with the other sizes as chips and a link to the size finder. A model sits in the band its highest published litres a day falls in (`SIZE_HUBS` in `web/lib/urls.js`, `sizeOf()` in `lib/catalogue.js`); minis sit in none. Bands chosen December 2026 from the taxonomy's Under 10L, 10 to 12L, 20L, 25L+ plus a 15 to 18 L band for the Ebac range. Every size link, breadcrumb and chip reads "10 L dehumidifiers" (`short`), never a bare "10 L", for the anchor text |
 | Feature hub | `/dehumidifiers/smart/` | As a type hub: models with a Wi-Fi app (`features.wifi` true; `FEATURE_HUBS` in `web/lib/urls.js`, `featuresOf()` in `lib/catalogue.js`). Listed with the types under "type and feature" in the menus, footer and home page; never a product's primary hub while it has a type (December 2026) |

@@ -90,6 +90,19 @@ export const HUB_COPY = {
     rule: 'Every model here is a mini, by its published specs.',
     tips: ['Check the capacity: most take out well under a litre a day.'],
   },
+  disposable: {
+    tagline: 'No electricity, for cupboards, caravans and windowsills',
+    intro:
+      'Disposable dehumidifiers, also sold as moisture traps or moisture absorbers, are tubs of crystals or a tab that soak up water from the air. They need no electricity and cost a few pounds, so they suit a cupboard, a wardrobe, or a caravan or boat laid up for the winter.',
+    rule: 'Every model here is a moisture trap that needs no electricity: some you throw away when they are full, others take a refill.',
+    tips: [
+      'They are for small, closed spaces. They take out far less water than an electric dehumidifier, so they won’t dry a damp room or a load of washing.',
+      'Compare the pack size as well as the price. Some are sold singly and some in packs.',
+      'A trap that takes refills costs more to start with. Check what the refills cost, as you’ll need one every few weeks or months.',
+      'How long one lasts depends on how damp the air is. Makers’ figures are for the longest it should last.',
+      'Keep them upright and away from children and pets. The crystals irritate skin and eyes, and the liquid they make can mark floors, fabric and metal.',
+    ],
+  },
   'whole-house': {
     tagline: 'For damp across a whole home',
     intro: 'Whole-house dehumidifiers are high-capacity or ducted units for damp across a whole home.',

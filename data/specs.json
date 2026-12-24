@@ -2,7 +2,7 @@
   "version": 1,
   "fields": {
     "_note": "Maker spec sheet or manual first (source). A figure the maker does not publish, or that we cannot read yet, may come from an approved shop’s own listing (retailerSource: retailer, url, and the fields it filled); it never overwrites a maker figure. null = not yet checked. Keyed by model slug from data/models.json.",
-    "type": "compressor | desiccant | mini | whole-house (the type hubs; mini = Peltier/thermo-electric)",
+    "type": "compressor | desiccant | mini | disposable | whole-house (the type hubs; mini = Peltier/thermo-electric; disposable = a moisture trap with no electricity)",
     "litresPerDay": "[{ value, tempC, rhPercent }] one entry per rating the maker publishes, e.g. 30°C/80% RH and 27°C/60% RH",
     "tankLitres": "water tank capacity, litres",
     "noiseDb": "quietest stated noise level, dB(A)",
@@ -14,7 +14,12 @@
     "notes": "optional: where a figure needs a caveat (conditions missing, naming, a page disagreeing with itself)",
     "_falseRule": "false = the maker says no, or its spec list covers that feature and does not have it",
     "retailerSource": "{ retailer, url, fields, also? }: the approved shop listing that filled the named fields; also = a second listing read alongside it",
-    "commercial": "true when the maker sells it as a commercial, industrial or site unit (the commercial hub); absent otherwise"
+    "commercial": "true when the maker sells it as a commercial, industrial or site unit (the commercial hub); absent otherwise",
+    "packSize": "disposable only: how many traps the listing’s EAN covers",
+    "absorbsMl": "disposable only: water one tab or tub takes out, ml, as the maker states it",
+    "crystalsG": "disposable only: weight of the crystals or tab in one trap, g",
+    "lasts": "disposable only: the longest one lasts, as the maker words it (\"3 months\"), shown after \"up to\"",
+    "refillable": "disposable only: true when it takes refills, false when it is thrown away full"
   },
   "models": {
     "beldray-eh3785": {
@@ -48,6 +53,151 @@
       },
       "source": "https://images.salsify.com/image/upload/s--9A_HAmpO--/yxgsffrwkqtahcshghho.pdf",
       "notes": "From the Beldray EH3785 user guide, linked from beldray.com. Humidity can be set from 30% to 80%."
+    },
+    "unibond-aero-360": {
+      "type": "disposable",
+      "packSize": 1,
+      "absorbsMl": 1000,
+      "tankLitres": null,
+      "crystalsG": 450,
+      "lasts": "3 months",
+      "refillable": true,
+      "roomSize": {
+        "maxM2": 20,
+        "bedrooms": null
+      },
+      "source": "https://www.unibond.co.uk/products/central-pdp.html/unibond-aero-360-moisture-absorber-with-refill-tab/SAP_0201LNU00EZ1.html",
+      "notes": "It comes with one 450 g refill tab, and the figures are for one tab."
+    },
+    "unibond-aero-360-compact": {
+      "type": "disposable",
+      "packSize": 1,
+      "absorbsMl": 1000,
+      "tankLitres": null,
+      "crystalsG": 450,
+      "lasts": "3 months",
+      "refillable": true,
+      "roomSize": {
+        "maxM2": 20,
+        "bedrooms": null
+      },
+      "source": "https://datasheets.tdx.henkel.com/UNIBOND-Aero-360-Compact-Device-en_GB.pdf",
+      "notes": "It comes with one 450 g refill tab, and the figures are for one tab, which lasts 1 to 3 months. Henkel makes UniBond."
+    },
+    "minky-damp-guard-4-refills": {
+      "type": "disposable",
+      "packSize": 1,
+      "absorbsMl": null,
+      "tankLitres": 0.5,
+      "crystalsG": 200,
+      "lasts": "3 months",
+      "refillable": true,
+      "roomSize": {
+        "maxM2": null,
+        "bedrooms": null
+      },
+      "source": "https://minky.com/products/minky-200g-damp-guard-set",
+      "retailerSource": {
+        "retailer": "Very",
+        "url": "https://www.very.co.uk/minky-moisture-absorber-damp-guards-with-refills/1600050314.prd",
+        "fields": [
+          "tankLitres"
+        ]
+      },
+      "notes": "It comes with four 200 g tablets. The time is for one tablet."
+    },
+    "kilrock-damp-clear-moisture-trap": {
+      "type": "disposable",
+      "packSize": 1,
+      "absorbsMl": null,
+      "tankLitres": null,
+      "crystalsG": 500,
+      "lasts": "12 weeks",
+      "refillable": true,
+      "roomSize": {
+        "maxM2": null,
+        "bedrooms": null
+      },
+      "source": null,
+      "retailerSource": {
+        "retailer": "B&Q",
+        "url": "https://www.diy.com/departments/kilrock-dampclear-moisture-trap/5014353093171_BQ.prd",
+        "fields": [
+          "type",
+          "crystalsG",
+          "lasts",
+          "refillable"
+        ]
+      },
+      "notes": "It comes with two 500 g sachets. The time is for one sachet."
+    },
+    "blyss-curve-moisture-trap": {
+      "type": "disposable",
+      "packSize": 1,
+      "absorbsMl": null,
+      "tankLitres": 0.9,
+      "crystalsG": 500,
+      "lasts": null,
+      "refillable": true,
+      "roomSize": {
+        "maxM2": null,
+        "bedrooms": null
+      },
+      "source": "https://www.diy.com/departments/blyss-curve-bright-white-translucent-moisture-trap/3663602564959_BQ.prd",
+      "notes": "Blyss is B&Q’s own brand."
+    },
+    "151-interior-dehumidifier-3-pack": {
+      "type": "disposable",
+      "packSize": 3,
+      "absorbsMl": null,
+      "tankLitres": 0.25,
+      "crystalsG": null,
+      "lasts": "6 weeks",
+      "refillable": null,
+      "roomSize": {
+        "maxM2": null,
+        "bedrooms": null
+      },
+      "source": null,
+      "retailerSource": {
+        "retailer": "B&Q",
+        "url": "https://www.diy.com/departments/151-green-unfragranced-compact-moisture-absorber-pack-of-3/5053249234939_BQ.prd",
+        "fields": [
+          "type",
+          "packSize",
+          "tankLitres",
+          "lasts"
+        ]
+      }
+    },
+    "harbour-housewares-500ml-10-pack": {
+      "type": "disposable",
+      "packSize": 10,
+      "absorbsMl": null,
+      "tankLitres": 0.5,
+      "crystalsG": null,
+      "lasts": null,
+      "refillable": false,
+      "roomSize": {
+        "maxM2": null,
+        "bedrooms": null
+      },
+      "source": "https://www.rinkit.com/products/interior-unscented-dehumidifiers-500ml-pack-of-10",
+      "notes": "Sold unscented or in lavender, vanilla, ocean and lemon scents, and the cheapest is the price shown for each retailer."
+    },
+    "harbour-housewares-hanging-12-pack": {
+      "type": "disposable",
+      "packSize": 12,
+      "absorbsMl": null,
+      "tankLitres": null,
+      "crystalsG": 230,
+      "lasts": null,
+      "refillable": null,
+      "roomSize": {
+        "maxM2": null,
+        "bedrooms": null
+      },
+      "source": "https://www.rinkit.com/products/hanging-wardrobe-dehumidifiers-230g-unscented-pack-of-12"
     },
     "black-decker-bxeh60008gb": {
       "type": "compressor",

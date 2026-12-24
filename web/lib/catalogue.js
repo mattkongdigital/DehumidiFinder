@@ -35,6 +35,12 @@ export function useCasesOf(model) {
   return Object.keys(USE_CASE_HUBS).filter((slug) => USE_CASE_RULES[slug](s));
 }
 
+// Disposable dehumidifiers (moisture traps) are a different kind of product:
+// no motor, a few pounds, and no litres a day. They have their own hub, and
+// stay out of lists that compare machines.
+export const isDisposable = (m) => m.specs?.type === 'disposable';
+export const electricModels = () => getModels().filter((m) => !isDisposable(m));
+
 export function typeOf(model) {
   const t = model.specs?.type;
   return t && TYPE_HUBS[t] ? t : null;

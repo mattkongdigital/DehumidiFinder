@@ -1,9 +1,9 @@
 ---
 title: Which type of dehumidifier do I need?
 description: Compressor, desiccant or mini. The short answer depends on how warm the room is, and the rest of this guide explains why.
-updated: 2026-12-10
+updated: 2026-12-24
 order: 1
-hubs: [compressor, desiccant, mini, mould-and-condensation, caravan-boat]
+hubs: [compressor, desiccant, mini, disposable, mould-and-condensation, caravan-boat]
 table: types
 ---
 
@@ -12,6 +12,7 @@ table: types
 - **A heated home, kept at 15°C or more:** a [compressor dehumidifier](/dehumidifiers/compressor/). It takes out the most water for the electricity it uses.
 - **A cold space, such as a garage, an unheated bedroom, a conservatory in winter, a caravan or a boat:** a [desiccant dehumidifier](/dehumidifiers/desiccant/). It keeps working when the air is cold, where a compressor slows right down.
 - **A wardrobe, cupboard or other small closed space:** a [mini dehumidifier](/dehumidifiers/mini/). It takes out far less water, so it suits a small space, not a damp room.
+- **A small closed space with no socket:** a [disposable dehumidifier](/dehumidifiers/disposable/), a tub of crystals that soaks up water with no electricity.
 
 Most UK homes are heated through the damp season, so for most people the answer is a compressor model. The exceptions are rooms you don't heat.
 
@@ -32,6 +33,12 @@ Because it doesn't rely on a cold coil, it keeps taking water out of cold air, d
 ## Mini dehumidifiers
 
 Mini dehumidifiers are small electric units that use a Peltier plate to make a cold surface, without a compressor. They are quiet and cheap to run, but they take out well under a litre a day, a fraction of a full-size model. Use one in a wardrobe or a cupboard, not to tackle condensation in a room.
+
+## Disposable dehumidifiers
+
+Disposable dehumidifiers, also sold as moisture traps, hold crystals of a salt, usually calcium chloride, that draw water out of the air and turn it into a liquid in the tub. Some you throw away when they are full, others take a refill. They cost a few pounds and need no socket, so they suit a wardrobe, a cupboard, or a caravan laid up for the winter.
+
+They work slowly. A tab that absorbs a litre can take up to three months to do it, where an electric dehumidifier can take out several litres in a day. For a damp room or drying washing, choose an electric one. Keep them upright, and out of reach of children and pets.
 
 ## What we list, by type
 

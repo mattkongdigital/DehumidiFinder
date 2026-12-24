@@ -46,11 +46,23 @@ export function missingFeatureList(specs) {
   return Object.keys(FEATURE_NAMES).filter((k) => f[k] === false).map((k) => FEATURE_NAMES[k]);
 }
 
+// A disposable dehumidifier (a moisture trap) has its own figures.
+export const isTrap = (specs) => specs?.type === 'disposable';
+const volume = (ml) => (ml >= 1000 ? `${num(ml / 1000)} L` : `${num(ml)} ml`);
+
 // One line for a list row: type, capacity, tank, noise and the main features.
 export function specSummary(specs) {
   const parts = [];
   const t = typeName(specs);
   if (t) parts.push(t);
+  if (isTrap(specs)) {
+    if (specs.packSize > 1) parts.push(`pack of ${specs.packSize}`);
+    if (specs.absorbsMl != null) parts.push(`absorbs up to ${volume(specs.absorbsMl)}${specs.packSize > 1 ? ' each' : ''}`);
+    else if (specs.tankLitres != null) parts.push(`holds ${volume(specs.tankLitres * 1000)}${specs.packSize > 1 ? ' each' : ''}`);
+    if (specs.lasts) parts.push(`lasts up to ${specs.lasts}`);
+    if (specs.refillable != null) parts.push(specs.refillable ? 'takes refills' : 'single use');
+    return parts.join(' · ');
+  }
   const l = maxLitres(specs);
   if (l != null) parts.push(`${num(l)} L/day`);
   if (specs?.tankLitres != null) parts.push(`${num(specs.tankLitres)} L tank`);
@@ -67,6 +79,19 @@ export function specRows(specs) {
   const room = [];
   if (s.roomSize?.maxM2 != null) room.push(`up to ${num(s.roomSize.maxM2)} m²`);
   if (s.roomSize?.bedrooms != null) room.push(`up to ${s.roomSize.bedrooms} bedrooms`);
+  if (isTrap(s)) {
+    return [
+      ['Type', typeName(s)],
+      ['Power', 'None needed'],
+      ['Pack size', s.packSize != null ? String(s.packSize) : null],
+      ['Absorbs', s.absorbsMl != null ? `up to ${volume(s.absorbsMl)}${s.packSize > 1 ? ' each' : ''}` : null],
+      ['Holds', s.tankLitres != null ? `${volume(s.tankLitres * 1000)}${s.packSize > 1 ? ' each' : ''}` : null],
+      ['Crystals or tab', s.crystalsG != null ? `${num(s.crystalsG)} g${s.packSize > 1 ? ' each' : ''}` : null],
+      ['Lasts', s.lasts ? `up to ${s.lasts}` : null],
+      ['Refills', s.refillable == null ? null : s.refillable ? 'Takes refills' : 'Single use'],
+      ['Room size', room.length ? room.join(', ') : null],
+    ];
+  }
   const feats = featureList(s);
   return [
     ['Type', typeName(s)],

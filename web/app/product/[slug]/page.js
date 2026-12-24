@@ -4,7 +4,7 @@ import { getModels, getModel, getUpdatedAt, gbp, SITE_URL } from '../../../lib/d
 import { hubsOf, primaryHub, alternativesTo, getBrand } from '../../../lib/catalogue';
 import { HUBS_PATH, CALCULATOR_PATH, DRYING_COST_PATH, AMAZON_RETAILER, showAmazon, goPath, goData, GO_REL, productPath } from '../../../lib/urls';
 import { UNIT_RATE, AMAZON_TAG } from '../../../lib/config';
-import { specRows, specSummary, featureList, maxLitres, typeName, hasSpecs, plural, longDate, dayDate, penceAnHour, money, available, stockNote } from '../../../lib/format';
+import { specRows, specSummary, isTrap, featureList, maxLitres, typeName, hasSpecs, plural, longDate, dayDate, penceAnHour, money, available, stockNote } from '../../../lib/format';
 import { PriceChart } from '../../../components/price-chart';
 import { Breadcrumbs } from '../../../components/breadcrumbs';
 import { ProductImage } from '../../../components/product-image';
@@ -39,6 +39,14 @@ const listOf = (xs) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(',
 function productDescription(m) {
   const s = m.specs || {};
   const type = typeName(s);
+  if (isTrap(s)) {
+    const traits = [];
+    if (s.absorbsMl != null) traits.push(`absorbs up to ${figure(s.absorbsMl)} ml of water${s.packSize > 1 ? ' each' : ''}`);
+    if (s.lasts) traits.push(`lasts up to ${s.lasts}`);
+    if (s.refillable != null) traits.push(s.refillable ? 'takes refills' : 'is single use');
+    const pack = s.packSize > 1 ? `, sold in a pack of ${s.packSize}` : '';
+    return `The ${m.display} is a disposable dehumidifier that needs no electricity${pack}.${traits.length ? ` It ${listOf(traits)}.` : ''}`;
+  }
   const litres = maxLitres(s);
   let text = `The ${m.display} is a ${type ? `${type.toLowerCase()} ` : ''}dehumidifier`;
   if (litres != null) text += `, rated at up to ${figure(litres)} litres a day`;
@@ -99,13 +107,14 @@ function productSchema(m) {
 // of the notes ("From Meaco’s ABC instruction manual …").
 function sourceLabel(m) {
   const src = m.specs?.source || '';
+  if (isTrap(m.specs) && !/\.pdf$/i.test(src)) return `${m.brand}’s own product page`;
   const lead = (m.specs?.notes || '').split('. ')[0];
   return /manual|instructions/i.test(`${src} ${lead}`) ? `${m.brand}’s own manual` : `${m.brand}’s own spec sheet`;
 }
 
 // Sources are linked only when they are UK sites: a .uk address, or a UK
 // business on another domain. Anything else is named without a link.
-const UK_HOSTS = ['ecoair.org', 'ebac.com', 'farnell.com', 'anglianpumping.com', 'media.diy.com'];
+const UK_HOSTS = ['ecoair.org', 'ebac.com', 'farnell.com', 'anglianpumping.com', 'media.diy.com', 'diy.com', 'rinkit.com', 'minky.com'];
 
 function ukSite(href) {
   try {
@@ -120,6 +129,7 @@ function ukSite(href) {
 const FIELD_NAMES = {
   type: 'type', litresPerDay: 'litres a day', tankLitres: 'tank', noiseDb: 'noise', powerWatts: 'power',
   weightKg: 'weight', 'roomSize.maxM2': 'room size', 'roomSize.bedrooms': 'room size',
+  packSize: 'pack size', absorbsMl: 'water absorbed', crystalsG: 'weight of crystals', lasts: 'how long it lasts', refillable: 'refills',
   laundryMode: 'features', humidistat: 'features', continuousDrain: 'features', wifi: 'features', airPurifier: 'features',
 };
 
