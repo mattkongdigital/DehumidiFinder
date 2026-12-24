@@ -139,9 +139,11 @@ const rankOffers = (a, b) =>
 // other offers for the same model, goes to review instead of the page. No
 // domestic dehumidifier we list sells for under £30 (the cheapest was £64.96
 // when this was written).
+// Disposable moisture traps do sell for a few pounds, so their floor is £1.
 const PRICE_FLOOR = 30;
-function implausiblePrice(o, all) {
-  if (o.price < PRICE_FLOOR) return `price £${o.price} is under £${PRICE_FLOOR}`;
+const DISPOSABLE_FLOOR = 1;
+function implausiblePrice(o, all, floor) {
+  if (o.price < floor) return `price £${o.price} is under £${floor}`;
   const others = all.filter((x) => x !== o).map((x) => x.price).sort((a, b) => a - b);
   if (others.length < 3) return null;
   const median = others[Math.floor(others.length / 2)];
@@ -219,7 +221,8 @@ async function run() {
 
   // Drop prices that can't be right, before choosing one offer per shop.
   for (const [slug, mo] of matched) {
-    const bad = mo.map((o) => [o, implausiblePrice(o, mo)]).filter(([, why]) => why);
+    const floor = specs[slug]?.type === 'disposable' ? DISPOSABLE_FLOOR : PRICE_FLOOR;
+    const bad = mo.map((o) => [o, implausiblePrice(o, mo, floor)]).filter(([, why]) => why);
     for (const [o, why] of bad) {
       review.push({
         retailer: o.retailer, title: o.title, vendor: o.vendor, barcode: o.barcode,

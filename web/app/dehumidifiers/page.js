@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getModels } from '../../lib/data';
-import { getHubs, byPrice, leanModel } from '../../lib/catalogue';
+import { getHubs, byPrice, leanModel, electricModels } from '../../lib/catalogue';
 import { HUB_COPY } from '../../lib/hub-copy';
 import { HUBS_PATH } from '../../lib/urls';
 import { CollectionSchema } from '../../components/collection-schema';
@@ -17,9 +17,12 @@ export const metadata = {
 // The parent of every hub: the hubs that are published, then every model.
 // Exported as a not-found page while the catalogue is empty.
 export default function AllDehumidifiers() {
-  const models = [...getModels()].sort(byPrice);
-  if (!models.length) notFound();
+  if (!getModels().length) notFound();
+  // Disposable moisture traps cost a few pounds and would fill the top of a
+  // cheapest-first list of machines, so they keep to their own hub.
+  const models = electricModels().sort(byPrice);
   const hubs = getHubs();
+  const disposable = hubs.find((h) => h.slug === 'disposable');
   const useCases = hubs.filter((h) => h.kind === 'use-case');
   const types = hubs.filter((h) => h.kind === 'type' || h.kind === 'feature');
   const sizes = hubs.filter((h) => h.kind === 'size');
@@ -66,7 +69,12 @@ export default function AllDehumidifiers() {
       )}
 
       <section className="wrap section">
-        <h2>Every model</h2>
+        <h2>{disposable ? 'Every electric model' : 'Every model'}</h2>
+        {disposable && (
+          <p className="muted" style={{ marginBottom: 'var(--space-4)' }}>
+            Moisture traps that need no electricity have their own list: <Link href={disposable.path}>disposable dehumidifiers</Link>.
+          </p>
+        )}
         <ModelBrowser models={models.map(leanModel)} noun={['dehumidifier', 'dehumidifiers']} />
       </section>
     </>

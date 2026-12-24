@@ -76,7 +76,7 @@ export function SizeFinder({ models, hubs }) {
   const matches = results.filter((x) => x.r === 'yes').map((x) => x.m).sort(rec ? order(rec) : undefined);
   const unknown = results.filter((x) => x.r === 'unknown').length;
   const shown = all ? matches : matches.slice(0, SHOW);
-  const hub = rec && hubs[rec.kind === 'mini' ? 'mini' : rec.type];
+  const hub = rec && (rec.kind === 'mini' ? hubs.mini || hubs.disposable : hubs[rec.type]);
   // The size hubs the recommended range falls in, where they're published.
   const sizeHubs = rec?.kind === 'room' ? sizeHubsFor(rec.range).map((k) => hubs[k]).filter(Boolean) : [];
   const extra = rec?.kind === 'room' && [
@@ -149,8 +149,8 @@ export function SizeFinder({ models, hubs }) {
         {rec?.kind === 'mini' && (
           <>
             <p className="eyebrow">You need</p>
-            <p className="calc-big"><strong>A mini dehumidifier</strong></p>
-            <p>A wardrobe or cupboard is too small for a full dehumidifier. A mini model, usually a rechargeable desiccant pack or a small electric unit, keeps the air dry enough to stop clothes and shoes going musty.</p>
+            <p className="calc-big"><strong>A mini or disposable dehumidifier</strong></p>
+            <p>A wardrobe or cupboard is too small for a full dehumidifier. A mini model, usually a rechargeable desiccant pack or a small electric unit, keeps the air dry enough to stop clothes and shoes going musty. A disposable moisture trap does the same with no electricity, until its crystals are used up.</p>
           </>
         )}
 

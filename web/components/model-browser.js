@@ -252,7 +252,7 @@ export function ModelBrowser({ models, noun, hideType = false, hideQuiet = false
           <label className="sort">
             <span className="visually-hidden">Sort</span>
             <select value={s.sort} onChange={(e) => set({ sort: e.target.value })}>
-              {Object.entries(SORTS).map(([k, label]) => <option key={k} value={k}>{label}</option>)}
+              {Object.entries(SORTS).filter(([k]) => k === 'price' || k === s.sort || models.some((m) => (k === 'litres' ? maxLitres(m.specs) : m.specs?.noiseDb) != null)).map(([k, label]) => <option key={k} value={k}>{label}</option>)}
             </select>
           </label>
         </div>

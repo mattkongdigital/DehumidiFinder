@@ -12,6 +12,8 @@ export const TYPE_HUBS = {
   compressor: { label: 'Compressor dehumidifiers', short: 'Compressor' },
   desiccant: { label: 'Desiccant dehumidifiers', short: 'Desiccant' },
   mini: { label: 'Mini dehumidifiers', short: 'Mini' },
+  // Moisture traps: crystals in a tub or tray, with no electricity.
+  disposable: { label: 'Disposable dehumidifiers', short: 'Disposable' },
   'whole-house': { label: 'Whole-house dehumidifiers', short: 'Whole-house' },
 };
 

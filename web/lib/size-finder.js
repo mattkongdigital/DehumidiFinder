@@ -93,7 +93,7 @@ export function fits(model, rec) {
   const s = model.specs;
   if (rec.kind === 'mini') {
     if (!s?.type) return 'unknown';
-    return s.type === 'mini' ? 'yes' : 'no';
+    return s.type === 'mini' || s.type === 'disposable' ? 'yes' : 'no';
   }
   if (!s?.type) return 'unknown';
   if (s.type !== rec.type) return 'no';

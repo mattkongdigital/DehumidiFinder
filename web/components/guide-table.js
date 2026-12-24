@@ -17,7 +17,8 @@ const range = (xs, unit) => {
 
 function TypesTable() {
   const models = getModels().filter((m) => m.specs?.type);
-  const rows = Object.keys(TYPE_HUBS)
+  // The table compares machines, so disposable moisture traps are left out.
+  const rows = Object.keys(TYPE_HUBS).filter((t) => t !== 'disposable')
     .map((t) => ({ t, list: models.filter((m) => m.specs.type === t) }))
     .filter((r) => r.list.length);
   if (!rows.length) return null;

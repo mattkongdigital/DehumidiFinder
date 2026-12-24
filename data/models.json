@@ -12,6 +12,202 @@
     ]
   },
   {
+    "slug": "unibond-aero-360",
+    "brand": "UniBond",
+    "model": "Aero 360 Moisture Absorber",
+    "eans": [
+      "5010383320072"
+    ],
+    "codes": [],
+    "title": {
+      "needs": [
+        "aero 360"
+      ],
+      "not": [
+        "compact",
+        "refill x4",
+        "refill x2",
+        "refill pack",
+        "refills pack",
+        "4 pack",
+        "2 pack",
+        "pack of 2",
+        "pack of 3",
+        "pack of 4",
+        "absorber neutral refill",
+        "absorber lavender refill",
+        "absorber refill",
+        "refills",
+        "2x450g",
+        "2 x 450g",
+        "4x450g",
+        "4 x 450g"
+      ]
+    }
+  },
+  {
+    "slug": "unibond-aero-360-compact",
+    "brand": "UniBond",
+    "model": "Aero 360 Compact",
+    "eans": [
+      "5010383320805"
+    ],
+    "codes": [],
+    "title": {
+      "needs": [
+        "compact"
+      ],
+      "not": [
+        "refill x4",
+        "refill x2",
+        "refill pack",
+        "refills pack",
+        "4 pack",
+        "2 pack",
+        "pack of 2",
+        "pack of 3",
+        "pack of 4",
+        "absorber neutral refill",
+        "absorber lavender refill",
+        "absorber refill",
+        "refills",
+        "2x450g",
+        "2 x 450g",
+        "4x450g",
+        "4 x 450g"
+      ]
+    }
+  },
+  {
+    "slug": "minky-damp-guard-4-refills",
+    "brand": "Minky",
+    "model": "Damp Guard with 4 refills",
+    "eans": [
+      "5010353320491"
+    ],
+    "codes": [],
+    "title": {
+      "needs": [
+        "damp guard",
+        "damp guards"
+      ],
+      "not": [
+        "damp guard refill",
+        "damp guard refills",
+        "refill 2 x 200g",
+        "1 x 200g"
+      ]
+    }
+  },
+  {
+    "slug": "kilrock-damp-clear-moisture-trap",
+    "brand": "Kilrock",
+    "model": "Damp Clear Moisture Trap",
+    "eans": [
+      "5014353093171"
+    ],
+    "codes": [],
+    "title": {
+      "needs": [
+        "damp clear",
+        "dampclear",
+        "dampcleartrap"
+      ],
+      "not": [
+        "trap refill",
+        "trap refills",
+        "clear refill",
+        "clear refills",
+        "dampclear refill",
+        "dampclear refills"
+      ]
+    }
+  },
+  {
+    "slug": "blyss-curve-moisture-trap",
+    "brand": "Blyss",
+    "model": "Curve Moisture Trap",
+    "eans": [
+      "3663602564959"
+    ],
+    "codes": [],
+    "title": {
+      "needs": [
+        "curve"
+      ],
+      "not": [
+        "refill",
+        "refills"
+      ]
+    }
+  },
+  {
+    "slug": "151-interior-dehumidifier-3-pack",
+    "brand": "151",
+    "model": "Interior Dehumidifier 3 pack",
+    "eans": [
+      "5053249234939"
+    ],
+    "codes": [],
+    "title": {
+      "needs": [
+        "151"
+      ],
+      "not": [
+        "pack of 6",
+        "pack of 9",
+        "pack of 12",
+        "2 x",
+        "4 x"
+      ]
+    }
+  },
+  {
+    "slug": "harbour-housewares-500ml-10-pack",
+    "brand": "Harbour Housewares",
+    "model": "500ml Interior Dehumidifiers 10 pack",
+    "eans": [
+      "5056703617651",
+      "5056703617668",
+      "5056703617675",
+      "5056703617682",
+      "5056703617699"
+    ],
+    "codes": [],
+    "title": {
+      "needs": [
+        "10x",
+        "10 x",
+        "pack of 10",
+        "10 pack",
+        "10pk"
+      ],
+      "not": [
+        "hanging"
+      ]
+    }
+  },
+  {
+    "slug": "harbour-housewares-hanging-12-pack",
+    "brand": "Harbour Housewares",
+    "model": "Hanging Wardrobe Dehumidifiers 12 pack",
+    "eans": [
+      "5056703635167"
+    ],
+    "codes": [],
+    "title": {
+      "needs": [
+        "hanging"
+      ],
+      "not": [
+        "pack of 24",
+        "24x",
+        "pack of 6",
+        "6x"
+      ]
+    }
+  },
+  {
     "slug": "black-decker-bxeh60008gb",
     "brand": "Black+Decker",
     "model": "BXEH60008GB 30L",
