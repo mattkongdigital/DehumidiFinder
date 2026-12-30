@@ -677,7 +677,7 @@ URLs follow the site taxonomy. Paths are built in `web/lib/urls.js` only.
 | All dehumidifiers | `/dehumidifiers/` | Problem and type tiles, then every model. CollectionPage schema, as the hubs |
 | Type hub | `/dehumidifiers/{type}/`: `compressor`, `desiccant`, `mini`, `disposable` (December 2026, see "Disposable" under Specs), `whole-house` | Filterable model list (cheapest in stock first), buying advice and links to its guides; FAQs later. CollectionPage schema with the meta description as its `description`, its `url` and `inLanguage: en-GB` (every hub, type, use case or size) |
 | Use-case hub | `/dehumidifiers/{use-case}/`: launch with `drying-clothes`, `mould-and-condensation`, `bedroom`, `caravan-boat`, plus `commercial` (December 2026) | As a type hub |
-| Size hub | `/dehumidifiers/{size}/`: `under-10l`, `10l`, `12l`, `15l-to-18l`, `20l`, `25l-plus` | As a type hub, with the other sizes as chips and a link to the size finder. A model sits in the band its highest published litres a day falls in (`SIZE_HUBS` in `web/lib/urls.js`, `sizeOf()` in `lib/catalogue.js`); minis sit in none. Bands chosen December 2026 from the taxonomy's Under 10L, 10 to 12L, 20L, 25L+ plus a 15 to 18 L band for the Ebac range. Every size link, breadcrumb and chip reads "10 L dehumidifiers" (`short`), never a bare "10 L", for the anchor text |
+| Size hub | `/dehumidifiers/{size}/`: `under-10l`, `10l`, `12l`, `15l-to-18l`, `20l`, `25l-plus` | As a type hub, with the other sizes as chips and a link to the size finder, and longer advice below the list from `content/sizes/` (who it suits, real output, running cost, which size either side). A model sits in the band its highest published litres a day falls in (`SIZE_HUBS` in `web/lib/urls.js`, `sizeOf()` in `lib/catalogue.js`); minis sit in none. Bands chosen December 2026 from the taxonomy's Under 10L, 10 to 12L, 20L, 25L+ plus a 15 to 18 L band for the Ebac range. Every size link, breadcrumb and chip reads "10 L dehumidifiers" (`short`), never a bare "10 L", for the anchor text |
 | Feature hub | `/dehumidifiers/smart/` | As a type hub: models with a Wi-Fi app (`features.wifi` true; `FEATURE_HUBS` in `web/lib/urls.js`, `featuresOf()` in `lib/catalogue.js`). Listed with the types under "type and feature" in the menus, footer and home page; never a product's primary hub while it has a type (December 2026) |
 | Feature or price landing | `/dehumidifiers/quiet/`, `/dehumidifiers/under-100/` | Later, only with proven search demand |
 | Product | `/product/{brand}-{model}/` (e.g. `/product/ecoair-dd1-classic-mk6/`) | Price table across shops (cheapest in-stock offer first), running cost an hour, specs block (led by a Brand row linking to the brand hub once it is published), price history chart, Product schema, breadcrumbs |
@@ -865,6 +865,13 @@ Files in `web/`:
 - `content/guides/*.md`: the guides. Each `##` heading gets an id and a line in
   the page's folded "In this guide" list (with three or more). `components/guide-table.js` draws their
   data tables (on phones squeezed to the screen's width, not scrolled sideways); `components/legal.js` is the legal pages' shell.
+- `content/sizes/*.md`: the longer advice under each size hub's list, one file
+  per hub slug, with no front matter (December 2026). Rendered by
+  `sizeAdvice()` in `lib/guides.js` with the guides' placeholders and link
+  rule; `{{table}}` places `components/size-table.js`, the median power,
+  hourly cost, noise, tank and weight by type, with the sizes either side.
+  Keep each page's questions its own (no text repeated across sizes), and its
+  room advice in step with `SIZE_TABLE`.
 - `public/brand/`: the Route A logo files (see its README).
 
 ## Guides

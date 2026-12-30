@@ -1,13 +1,14 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getHubs, getHub, leanModel } from '../../../lib/catalogue';
-import { guidesForHub } from '../../../lib/guides';
+import { guidesForHub, sizeAdvice } from '../../../lib/guides';
 import { HUB_COPY } from '../../../lib/hub-copy';
 import { HUBS_PATH, SIZE_FINDER_PATH, DRYING_COST_PATH } from '../../../lib/urls';
 import { plural } from '../../../lib/format';
 import { CollectionSchema } from '../../../components/collection-schema';
 import { Breadcrumbs } from '../../../components/breadcrumbs';
 import { ModelBrowser } from '../../../components/model-browser';
+import { SizeTable } from '../../../components/size-table';
 import { staticParams } from '../../../lib/static-params';
 
 export const dynamicParams = false;
@@ -42,6 +43,7 @@ export default function HubPage({ params }) {
   const isSize = h.kind === 'size';
   const others = getHubs().filter((x) => x.slug !== h.slug && (x.kind === 'size') === isSize);
   const guides = guidesForHub(h.slug);
+  const advice = isSize ? sizeAdvice(h.slug) : null;
 
   return (
     <>
@@ -75,6 +77,14 @@ export default function HubPage({ params }) {
           hideLitres={isSize}
         />
       </section>
+
+      {advice && (
+        <section className="wrap section guide">
+          <div className="prose" dangerouslySetInnerHTML={{ __html: advice.before }} />
+          <SizeTable hub={h} />
+          <div className="prose" dangerouslySetInnerHTML={{ __html: advice.after }} />
+        </section>
+      )}
 
       {copy.tips.length > 0 && (
         <section className="band" style={{ marginTop: 'var(--space-12)' }}>
