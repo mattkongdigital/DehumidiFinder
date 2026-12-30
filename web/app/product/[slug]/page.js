@@ -1,3 +1,4 @@
+import { Fragment } from 'react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getModels, getModel, getUpdatedAt, gbp, SITE_URL } from '../../../lib/data';
@@ -166,6 +167,23 @@ function SpecSource({ m }) {
   return <>From {link(s.source, sourceLabel(m))}. Where the maker doesn’t say, we leave it blank.</>;
 }
 
+// A spec table value, linked to the hub it puts the model in once that hub is
+// published: the type, and the extraction figure that sets the size band (the
+// highest rating). The tank is left plain: the size hubs go by litres a day.
+function SpecValue({ m, label, value, hubs }) {
+  if (value == null) return '—';
+  const hub = (kind) => hubs.find((h) => h.kind === kind);
+  if (label === 'Type' && hub('type')) return <Link href={hub('type').path}>{value}</Link>;
+  if (label === 'Extraction' && hub('size')) {
+    const lines = value.split('\n');
+    const top = lines.findIndex((l) => parseFloat(l) === Number(figure(maxLitres(m.specs))));
+    return lines.map((l, i) => (
+      <Fragment key={i}>{i > 0 && '\n'}{i === top ? <Link href={hub('size').path}>{l}</Link> : l}</Fragment>
+    ));
+  }
+  return value;
+}
+
 export default function ProductPage({ params }) {
   const m = getModel(params.slug);
   if (!m) notFound();
@@ -278,7 +296,7 @@ export default function ProductPage({ params }) {
               {specRows(m.specs).map(([label, value]) => (
                 <tr key={label}>
                   <th scope="row">{label}</th>
-                  <td style={{ whiteSpace: 'pre-line' }}>{value ?? '—'}</td>
+                  <td style={{ whiteSpace: 'pre-line' }}><SpecValue m={m} label={label} value={value} hubs={hubs} /></td>
                 </tr>
               ))}
             </tbody>
