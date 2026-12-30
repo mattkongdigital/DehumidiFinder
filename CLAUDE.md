@@ -678,9 +678,10 @@ URLs follow the site taxonomy. Paths are built in `web/lib/urls.js` only.
 | Type hub | `/dehumidifiers/{type}/`: `compressor`, `desiccant`, `mini`, `disposable` (December 2026, see "Disposable" under Specs), `whole-house` | Filterable model list (cheapest in stock first), buying advice and links to its guides; FAQs later. CollectionPage schema with the meta description as its `description`, its `url` and `inLanguage: en-GB` (every hub, type, use case or size) |
 | Use-case hub | `/dehumidifiers/{use-case}/`: launch with `drying-clothes`, `mould-and-condensation`, `bedroom`, `caravan-boat`, plus `commercial` (December 2026) | As a type hub |
 | Size hub | `/dehumidifiers/{size}/`: `under-10l`, `10l`, `12l`, `15l-to-18l`, `20l`, `25l-plus` | As a type hub, with the other sizes as chips and a link to the size finder, and longer advice below the list from `content/sizes/` (who it suits, real output, running cost, which size either side). A model sits in the band its highest published litres a day falls in (`SIZE_HUBS` in `web/lib/urls.js`, `sizeOf()` in `lib/catalogue.js`); minis sit in none. Bands chosen December 2026 from the taxonomy's Under 10L, 10 to 12L, 20L, 25L+ plus a 15 to 18 L band for the Ebac range. Every size link, breadcrumb and chip reads "10 L dehumidifiers" (`short`), never a bare "10 L", for the anchor text |
+| Water tank hub | `/dehumidifiers/{tank}/`: `under-2l-tank`, `2l-tank`, `3l-to-4l-tank`, `5l-plus-tank` | As a type hub, by the litres the tank holds (`TANK_HUBS` in `web/lib/urls.js`, `tankOf()` in `lib/catalogue.js`; `2l-tank` is 2 to 2.9 L, `3l-to-4l-tank` 3 to 4.9 L), never by litres a day. Disposables sit in none. Linked from the Water tank spec, each other and `/dehumidifiers/`, but not the menus, footer or home page, where they would read as the size hubs (December 2026, at the owner's request) |
 | Feature hub | `/dehumidifiers/smart/` | As a type hub: models with a Wi-Fi app (`features.wifi` true; `FEATURE_HUBS` in `web/lib/urls.js`, `featuresOf()` in `lib/catalogue.js`). Listed with the types under "type and feature" in the menus, footer and home page; never a product's primary hub while it has a type (December 2026) |
 | Feature or price landing | `/dehumidifiers/quiet/`, `/dehumidifiers/under-100/` | Later, only with proven search demand |
-| Product | `/product/{brand}-{model}/` (e.g. `/product/ecoair-dd1-classic-mk6/`) | Price table across shops (cheapest in-stock offer first), running cost an hour, specs block (led by a Brand row linking to the brand hub once it is published; the type links to its type hub and the highest extraction figure to its size hub, but never the tank, as size hubs go by litres a day), price history chart, Product schema, breadcrumbs |
+| Product | `/product/{brand}-{model}/` (e.g. `/product/ecoair-dd1-classic-mk6/`) | Price table across shops (cheapest in-stock offer first), running cost an hour, specs block (led by a Brand row linking to the brand hub once it is published; the type links to its type hub and the highest extraction figure to its size hub and the water tank to its tank hub), price history chart, Product schema, breadcrumbs |
 | Brands | `/brands/` | Brands with a hub, the smaller ones named. CollectionPage schema, as the hubs |
 | Brand hub | `/brands/{brand}/` | That maker's models; only once the brand has 3 or more. CollectionPage schema (about the Brand) with the meta description as its `description`, like the hubs |
 | Comparison | `/compare/{a}-vs-{b}/` | Later; slugs in alphabetical order |
@@ -847,9 +848,9 @@ Files in `web/`:
   `guidePath`, `goPath`), hub lists and `MIN_HUB_PRODUCTS`.
 - `lib/catalogue.js`: everything derived from the models: use cases
   (`USE_CASE_RULES`), published hubs, brands, retailers, primary hub and
-  similar models. Hubs have a `kind`: `use-case`, `type`, `size` or `feature`,
+  similar models. Hubs have a `kind`: `use-case`, `type`, `size`, `feature` or `tank`,
   listed in that order, so a product's primary hub (its breadcrumb) is a use
-  case, then its type, then its size, then a feature.
+  case, then its type, then its size, then a feature, then its tank.
 - `lib/hub-copy.js`: each hub's tagline, intro, rule and buying tips.
 - `lib/format.js`: `gbp()`, `maxLitres()`, spec lines, spec table rows,
   running cost, plurals and dates. Reads no data, so client code may use it.

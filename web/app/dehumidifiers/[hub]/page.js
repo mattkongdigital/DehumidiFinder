@@ -13,7 +13,7 @@ import { staticParams } from '../../../lib/static-params';
 
 export const dynamicParams = false;
 
-const EYEBROW = { 'use-case': 'By problem', type: 'By type', size: 'By size', feature: 'By feature' };
+const EYEBROW = { 'use-case': 'By problem', type: 'By type', size: 'By size', feature: 'By feature', tank: 'By water tank size' };
 
 export function generateStaticParams() {
   return staticParams(getHubs().map((h) => ({ hub: h.slug })), 'hub');
@@ -38,10 +38,11 @@ export default function HubPage({ params }) {
   const h = getHub(params.hub);
   if (!h) notFound();
   const copy = HUB_COPY[h.slug];
-  // Sibling chips: the other sizes on a size hub; the problems and types
-  // elsewhere, so a hub never lists every hub on the site.
+  // Sibling chips: the other sizes on a size hub, the other tanks on a tank
+  // hub; the problems and types elsewhere, so a hub never lists every hub.
+  const banded = (k) => (k === 'size' || k === 'tank' ? k : null);
   const isSize = h.kind === 'size';
-  const others = getHubs().filter((x) => x.slug !== h.slug && (x.kind === 'size') === isSize);
+  const others = getHubs().filter((x) => x.slug !== h.slug && banded(x.kind) === banded(h.kind));
   const guides = guidesForHub(h.slug);
   const advice = isSize ? sizeAdvice(h.slug) : null;
 
@@ -61,7 +62,7 @@ export default function HubPage({ params }) {
           )}
           {others.length > 0 && (
             <nav className="chips" aria-label="Other lists">
-              <span className="muted">{isSize ? 'Other sizes:' : 'Also see:'}</span>
+              <span className="muted">{isSize ? 'Other sizes:' : h.kind === 'tank' ? 'Other tank sizes:' : 'Also see:'}</span>
               {others.map((o) => <Link key={o.slug} href={o.path} className="chip">{o.short}</Link>)}
             </nav>
           )}

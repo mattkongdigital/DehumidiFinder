@@ -3,7 +3,7 @@
 // models are listed in. Pages read the catalogue through here and data.js only.
 
 import { getModels, getShopLink } from './data';
-import { TYPE_HUBS, USE_CASE_HUBS, SIZE_HUBS, FEATURE_HUBS, MIN_HUB_PRODUCTS, hubPath, productPath, brandPath, sizeHubOf } from './urls';
+import { TYPE_HUBS, USE_CASE_HUBS, SIZE_HUBS, FEATURE_HUBS, TANK_HUBS, MIN_HUB_PRODUCTS, hubPath, productPath, brandPath, sizeHubOf, tankHubOf } from './urls';
 import { maxLitres } from './format';
 
 export { maxLitres };
@@ -65,6 +65,12 @@ export function sizeOf(model) {
   return sizeHubOf(maxLitres(s));
 }
 
+// The tank hub a model's water tank puts it in. A disposable's tankLitres is
+// what its tub holds, not a tank to empty, so it sits in none.
+export function tankOf(model) {
+  return isDisposable(model) ? null : tankHubOf(model.specs?.tankLitres);
+}
+
 // Models with an in-stock price first, cheapest first; then the rest by name.
 export function byPrice(a, b) {
   if (a.best && b.best) return a.best.price - b.best.price || a.display.localeCompare(b.display);
@@ -79,18 +85,20 @@ function hubModels(slug) {
   if (USE_CASE_HUBS[slug]) return models.filter((m) => useCasesOf(m).includes(slug));
   if (SIZE_HUBS[slug]) return models.filter((m) => sizeOf(m) === slug);
   if (FEATURE_HUBS[slug]) return models.filter((m) => featuresOf(m).includes(slug));
+  if (TANK_HUBS[slug]) return models.filter((m) => tankOf(m) === slug);
   return [];
 }
 
 // A hub is published only with MIN_HUB_PRODUCTS models or more, so there is
 // never a thin or empty page. Use cases are listed first, then types, then
-// sizes, smallest first, then features.
+// sizes, smallest first, then features, then water tanks, smallest first.
 export function getHubs() {
   const all = [
     ...Object.entries(USE_CASE_HUBS).map(([slug, h]) => ({ slug, kind: 'use-case', ...h })),
     ...Object.entries(TYPE_HUBS).map(([slug, h]) => ({ slug, kind: 'type', ...h })),
     ...Object.entries(SIZE_HUBS).map(([slug, h]) => ({ slug, kind: 'size', ...h })),
     ...Object.entries(FEATURE_HUBS).map(([slug, h]) => ({ slug, kind: 'feature', ...h })),
+    ...Object.entries(TANK_HUBS).map(([slug, h]) => ({ slug, kind: 'tank', ...h })),
   ];
   return all
     .map((h) => ({ ...h, path: hubPath(h.slug), models: hubModels(h.slug).sort(byPrice) }))
@@ -102,15 +110,15 @@ export function getHub(slug) {
 }
 
 // The hubs a model appears in, use cases first, then its type, then its size,
-// then its features.
+// then its features, then its water tank.
 export function hubsOf(model) {
-  const mine = new Set([...useCasesOf(model), typeOf(model), sizeOf(model), ...featuresOf(model)].filter(Boolean));
+  const mine = new Set([...useCasesOf(model), typeOf(model), sizeOf(model), ...featuresOf(model), tankOf(model)].filter(Boolean));
   return getHubs().filter((h) => mine.has(h.slug));
 }
 
 // Breadcrumbs go Home › Dehumidifiers › primary hub › product. The primary hub
 // is the model's first published use case, else its type hub, else its size
-// hub, else a feature hub, else none.
+// hub, else a feature hub, else a tank hub, else none.
 export function primaryHub(model) {
   return hubsOf(model)[0] || null;
 }

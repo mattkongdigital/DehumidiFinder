@@ -51,10 +51,27 @@ export const SIZE_HUBS = {
 
 // The size hub a headline capacity falls in, or null.
 export function sizeHubOf(litres) {
-  if (litres == null || !(litres > 0)) return null;
-  const hit = Object.entries(SIZE_HUBS).find(([, b]) => litres >= b.min && (b.max == null || litres < b.max));
-  return hit ? hit[0] : null;
+  return bandOf(SIZE_HUBS, litres);
 }
+
+// Water tank hubs: /dehumidifiers/{n}l-tank/, by the litres the tank holds,
+// with `min` inclusive and `max` exclusive as above. Apart from the size hubs,
+// which go by litres a day. Disposables have no tank and sit in none.
+export const TANK_HUBS = {
+  'under-2l-tank': { label: 'Dehumidifiers with a tank under 2 litres', short: 'Under 2 L tank dehumidifiers', min: 0, max: 2 },
+  '2l-tank': { label: 'Dehumidifiers with a 2 litre tank', short: '2 L tank dehumidifiers', min: 2, max: 3 },
+  '3l-to-4l-tank': { label: 'Dehumidifiers with a 3 to 4 litre tank', short: '3 to 4 L tank dehumidifiers', min: 3, max: 5 },
+  '5l-plus-tank': { label: 'Dehumidifiers with a 5 litre or larger tank', short: '5 L and over tank dehumidifiers', min: 5, max: null },
+};
+
+const bandOf = (bands, litres) => {
+  if (litres == null || !(litres > 0)) return null;
+  const hit = Object.entries(bands).find(([, b]) => litres >= b.min && (b.max == null || litres < b.max));
+  return hit ? hit[0] : null;
+};
+
+// The tank hub a tank's litres fall in, or null.
+export const tankHubOf = (litres) => bandOf(TANK_HUBS, litres);
 
 // The size hubs that overlap a range of litres a day ([min, max], max null
 // for "or more"), for the size finder's links.

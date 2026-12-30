@@ -168,12 +168,13 @@ function SpecSource({ m }) {
 }
 
 // A spec table value, linked to the hub it puts the model in once that hub is
-// published: the type, and the extraction figure that sets the size band (the
-// highest rating). The tank is left plain: the size hubs go by litres a day.
+// published: the type, the extraction figure that sets the size band (the
+// highest rating), and the water tank, which has its own bands.
 function SpecValue({ m, label, value, hubs }) {
   if (value == null) return '—';
   const hub = (kind) => hubs.find((h) => h.kind === kind);
   if (label === 'Type' && hub('type')) return <Link href={hub('type').path}>{value}</Link>;
+  if (label === 'Water tank' && hub('tank')) return <Link href={hub('tank').path}>{value}</Link>;
   if (label === 'Extraction' && hub('size')) {
     const lines = value.split('\n');
     const top = lines.findIndex((l) => parseFloat(l) === Number(figure(maxLitres(m.specs))));
