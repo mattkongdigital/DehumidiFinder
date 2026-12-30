@@ -193,4 +193,50 @@ export const HUB_COPY = {
       'In a very damp space, a continuous drain hose saves emptying the tank several times a day.',
     ],
   },
+
+  // Water tank hubs: what the tank holds, not litres a day.
+  'under-2l-tank': {
+    tagline: 'Small, light models you empty often',
+    intro:
+      'A tank under 2 litres keeps a dehumidifier small and light, and a full one is easy to carry to the sink. You will empty it more often than a bigger tank.',
+    rule: 'Every model here has a water tank that holds less than 2 litres, by its published specs.',
+    tips: [
+      'In a damp room a small tank can fill in a few hours, and the dehumidifier stops until you empty it.',
+      'If you can’t empty it every day, look for a continuous drain, so the water runs out through a hose.',
+      'Tank size isn’t drying power. Compare the litres a day as well.',
+    ],
+  },
+  '2l-tank': {
+    tagline: 'The most common tank, for everyday use',
+    intro:
+      'A tank of around 2 litres is the most common size on home dehumidifiers. It is light enough to carry with one hand when it’s full.',
+    rule: 'Every model here has a water tank that holds from 2 litres to just under 3, by its published specs.',
+    tips: [
+      'Expect to empty it once a day or more in a damp room, or when you’re drying washing.',
+      'If you want to leave it running while you’re out all day, a continuous drain or a bigger tank helps.',
+      'Check where the tank comes out. One at the front is easier to reach if the dehumidifier sits against a wall.',
+    ],
+  },
+  '3l-to-4l-tank': {
+    tagline: 'Fewer trips to the sink',
+    intro:
+      'A 3 to 4 litre tank means fewer trips to the sink than a 2 litre one, without the weight of the biggest tanks. It suits a dehumidifier that runs most of the day.',
+    rule: 'Every model here has a water tank that holds from 3 litres to just under 5, by its published specs.',
+    tips: [
+      'A full tank weighs 3 to 5 kg, so check that it has a handle.',
+      'Match the tank to the litres a day. A powerful model still fills this size within a day in a very damp room.',
+      'A continuous drain saves emptying it at all, if there’s a sink or drain nearby.',
+    ],
+  },
+  '5l-plus-tank': {
+    tagline: 'For big models and long runs between emptying',
+    intro:
+      'A tank of 5 litres or more goes longest between emptying. Most are on large dehumidifiers for big or very damp homes, cellars and garages.',
+    rule: 'Every model here has a water tank that holds 5 litres or more, by its published specs.',
+    tips: [
+      'A full tank weighs 5 kg or more. Check for a handle, and think about how far away the sink is.',
+      'These are mostly heavy, high-capacity models, so check the weight and look for wheels.',
+      'In a cellar or garage, a continuous drain saves carrying the water at all.',
+    ],
+  },
 };

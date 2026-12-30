@@ -10,7 +10,7 @@ import { ModelBrowser } from '../../components/model-browser';
 
 export const metadata = {
   title: 'All dehumidifiers',
-  description: 'Every dehumidifier we compare, by problem, by type, by size, by feature and by price at UK retailers.',
+  description: 'Every dehumidifier we compare, by problem, by type, by size, by water tank, by feature and by price at UK retailers.',
   alternates: { canonical: HUBS_PATH },
 };
 
@@ -26,6 +26,7 @@ export default function AllDehumidifiers() {
   const useCases = hubs.filter((h) => h.kind === 'use-case');
   const types = hubs.filter((h) => h.kind === 'type' || h.kind === 'feature');
   const sizes = hubs.filter((h) => h.kind === 'size');
+  const tanks = hubs.filter((h) => h.kind === 'tank');
 
   const tiles = (list) => (
     <div className="tiles">
@@ -65,6 +66,12 @@ export default function AllDehumidifiers() {
         <section className="wrap section">
           <h2>By size</h2>
           {tiles(sizes)}
+        </section>
+      )}
+      {tanks.length > 0 && (
+        <section className="wrap section">
+          <h2>By water tank size</h2>
+          {tiles(tanks)}
         </section>
       )}
 
