@@ -10,7 +10,7 @@
 // internal page that isn't published becomes plain text, so a guide can name
 // a hub before it has enough models without ever linking to a 404.
 
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import matter from 'gray-matter';
 import { marked } from 'marked';
@@ -24,6 +24,7 @@ import {
 } from './urls';
 
 const DIR = join(process.cwd(), 'content', 'guides');
+const SIZES_DIR = join(process.cwd(), 'content', 'sizes');
 
 let cache = null;
 function readAll() {
@@ -61,6 +62,14 @@ export function getGuide(slug) {
 
 export function guidesForHub(hubSlug) {
   return getGuides().filter((g) => g.hubs.includes(hubSlug));
+}
+
+// The longer advice under a size hub's list, from content/sizes/{hub}.md:
+// plain Markdown with the guides' placeholders, rendered the same way (so a
+// link to an unpublished page becomes text). Null for a hub without a file.
+export function sizeAdvice(hubSlug) {
+  const file = join(SIZES_DIR, `${hubSlug}.md`);
+  return existsSync(file) ? renderGuide({ body: readFileSync(file, 'utf8') }) : null;
 }
 
 // Every page the export publishes, apart from /go/ and the placeholders.

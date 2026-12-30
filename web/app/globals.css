@@ -642,6 +642,8 @@ button.btn { font-family:var(--sans); cursor:pointer; }
 .guide-table td { white-space:nowrap; }
 .guide-table th[scope="col"] { color:var(--ink-muted); font-weight:600; font-size:14px; background:var(--surface-alt); }
 .guide-table figcaption { margin-top:var(--space-2); }
+.size-compare th[scope="col"] { width:auto; }
+@media (min-width:641px) { .size-compare th:first-child { width:36%; } }
 .guide h2 { scroll-margin-top:var(--space-4); }
 .guide-table .cell-sub, .guide-table .phone-only { display:none; }
 @media (min-width:641px) { .guide-table th.num { white-space:nowrap; } }
