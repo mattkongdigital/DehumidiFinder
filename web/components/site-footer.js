@@ -40,8 +40,8 @@ export function SiteFooter() {
           </nav>
         )}
         {sizes.length > 0 && (
-          <nav className="foot-col" aria-label="By size">
-            <strong>By size</strong>
+          <nav className="foot-col" aria-label="By litres removed a day">
+            <strong>By litres removed a day</strong>
             {sizes.map((h) => <Link key={h.slug} href={h.path}>{h.short}</Link>)}
           </nav>
         )}

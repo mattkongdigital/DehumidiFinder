@@ -57,11 +57,11 @@ export function SizeTable({ hub }) {
       <table className="specs">
         <thead>
           <tr>
-            <th scope="col">Size and type</th>
+            <th scope="col">Litres a day and type</th>
             <th scope="col" className="num">Power</th>
             <th scope="col" className="num">An hour</th>
             <th scope="col" className="num">Noise</th>
-            <th scope="col" className="num col-models">Tank</th>
+            <th scope="col" className="num col-models">Tank holds</th>
             <th scope="col" className="num col-models">Weight</th>
           </tr>
         </thead>

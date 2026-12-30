@@ -103,10 +103,10 @@ export default function About() {
             <strong>Specs in one format.</strong> Extraction rate with its test conditions, tank size, noise, power, weight, room size and features such as laundry mode, a humidistat or continuous drainage.
           </li>
           <li>
-            <strong>Shortlists by problem, type and size.</strong>{' '}
+            <strong>Shortlists by problem, type and litres removed a day.</strong>{' '}
             {live
-              ? <>Start from <Link href={HUBS_PATH}>drying washing, mould, a bedroom or a caravan</Link>, or from the type or size you need, and filter from there.</>
-              : <>Start from drying washing, mould, a bedroom or a caravan, or from the type or size you need, and filter from there.</>}
+              ? <>Start from <Link href={HUBS_PATH}>drying washing, mould, a bedroom or a caravan</Link>, or from the type or litres a day you need, and filter from there.</>
+              : <>Start from drying washing, mould, a bedroom or a caravan, or from the type or litres a day you need, and filter from there.</>}
           </li>
           <li>
             <strong>Free tools.</strong>{' '}

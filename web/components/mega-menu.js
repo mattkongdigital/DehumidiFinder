@@ -43,7 +43,7 @@ function SizeGroup({ hubs }) {
   if (!hubs.length) return null;
   return (
     <div className="mega-group">
-      <p className="eyebrow">Shop by size</p>
+      <p className="eyebrow">Shop by litres a day</p>
       <ul className="mega-brands mega-sizes">
         {hubs.map((h) => (
           <li key={h.slug}>
@@ -307,7 +307,7 @@ export function MobileMenuSections() {
             {hubList('Shop by type and feature', types)}
             {sizes.length > 0 && (
               <>
-                <p className="eyebrow">Shop by size</p>
+                <p className="eyebrow">Shop by litres a day</p>
                 <ul className="drawer-list drawer-list-2">
                   {sizes.map((h) => (
                     <li key={h.slug}>

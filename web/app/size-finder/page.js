@@ -36,7 +36,7 @@ export default function SizeFinderPage() {
           <p className="eyebrow">Tools</p>
           <h1>What size dehumidifier do I need?</h1>
           <p className="lead">
-            A dehumidifier’s size is how many litres of water it can take out of the air in a day. Tell us about the space and how damp it is, and we’ll suggest a size and the models that fit it.
+            A dehumidifier’s size is how many litres of water it can take out of the air in a day, not how much its tank holds. Tell us about the space and how damp it is, and we’ll suggest a size and the models that fit it.
           </p>
         </div>
       </section>
@@ -47,7 +47,7 @@ export default function SizeFinderPage() {
 
       {sizes.length > 0 && (
         <section className="wrap section">
-          <h2>Or browse by size</h2>
+          <h2>Or browse by litres removed a day</h2>
           <div className="tiles">
             {sizes.map((h) => (
               <Link key={h.slug} href={h.path} className="tile">

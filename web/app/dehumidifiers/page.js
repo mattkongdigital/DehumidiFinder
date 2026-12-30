@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getModels } from '../../lib/data';
 import { getHubs, byPrice, leanModel, electricModels } from '../../lib/catalogue';
-import { HUB_COPY } from '../../lib/hub-copy';
+import { HUB_COPY, SIZE_MEANS } from '../../lib/hub-copy';
 import { HUBS_PATH } from '../../lib/urls';
 import { CollectionSchema } from '../../components/collection-schema';
 import { Breadcrumbs } from '../../components/breadcrumbs';
@@ -10,7 +10,7 @@ import { ModelBrowser } from '../../components/model-browser';
 
 export const metadata = {
   title: 'All dehumidifiers',
-  description: 'Every dehumidifier we compare, by problem, by type, by size, by feature and by price at UK retailers.',
+  description: 'Every dehumidifier we compare, by problem, by type, by litres removed a day, by feature and by price at UK retailers.',
   alternates: { canonical: HUBS_PATH },
 };
 
@@ -45,7 +45,7 @@ export default function AllDehumidifiers() {
         <div className="wrap band-inner">
           <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'Dehumidifiers' }]} />
           <h1>All dehumidifiers</h1>
-          <p className="lead">Start with the problem you need to fix, the type you want or the size you need. Every list shows prices from UK retailers side by side.</p>
+          <p className="lead">Start with the problem you need to fix, the type you want or the litres a day you need. Every list shows prices from UK retailers side by side.</p>
         </div>
       </section>
 
@@ -63,7 +63,8 @@ export default function AllDehumidifiers() {
       )}
       {sizes.length > 0 && (
         <section className="wrap section">
-          <h2>By size</h2>
+          <h2>By litres removed a day</h2>
+          <p className="muted size-means">{SIZE_MEANS}</p>
           {tiles(sizes)}
         </section>
       )}

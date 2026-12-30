@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { getModels, SITE_URL } from '../lib/data';
 import { getHubs, getPublishedBrands, byPrice, electricModels } from '../lib/catalogue';
-import { HUB_COPY } from '../lib/hub-copy';
+import { HUB_COPY, SIZE_MEANS } from '../lib/hub-copy';
 import { HUBS_PATH, SIZE_FINDER_PATH } from '../lib/urls';
 import { plural } from '../lib/format';
 import { ModelRow } from '../components/model-row';
@@ -116,7 +116,8 @@ export default function Home() {
 
       {sizes.length > 0 && (
         <section className="wrap section">
-          <h2>Or shop dehumidifiers by size</h2>
+          <h2>Or shop dehumidifiers by litres removed a day</h2>
+          <p className="muted size-means">{SIZE_MEANS}</p>
           {tiles(sizes)}
         </section>
       )}

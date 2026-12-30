@@ -93,7 +93,7 @@ export default function GuidePage({ params }) {
         <section className="wrap section">
           <h2>Compare prices</h2>
           <div className="chips" style={{ marginTop: 0 }}>
-            {hubs.map((h) => <Link key={h.slug} href={h.path} className="chip">{h.label}</Link>)}
+            {hubs.map((h) => <Link key={h.slug} href={h.path} className="chip">{h.kind === 'size' ? h.short : h.label}</Link>)}
           </div>
         </section>
       )}

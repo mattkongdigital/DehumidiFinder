@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getHubs, getHub, leanModel } from '../../../lib/catalogue';
 import { guidesForHub, sizeAdvice } from '../../../lib/guides';
-import { HUB_COPY } from '../../../lib/hub-copy';
+import { HUB_COPY, SIZE_MEANS } from '../../../lib/hub-copy';
 import { HUBS_PATH, SIZE_FINDER_PATH, DRYING_COST_PATH } from '../../../lib/urls';
 import { plural } from '../../../lib/format';
 import { CollectionSchema } from '../../../components/collection-schema';
@@ -13,7 +13,7 @@ import { staticParams } from '../../../lib/static-params';
 
 export const dynamicParams = false;
 
-const EYEBROW = { 'use-case': 'By problem', type: 'By type', size: 'By size', feature: 'By feature' };
+const EYEBROW = { 'use-case': 'By problem', type: 'By type', size: 'By litres removed a day', feature: 'By feature' };
 
 export function generateStaticParams() {
   return staticParams(getHubs().map((h) => ({ hub: h.slug })), 'hub');
@@ -54,6 +54,7 @@ export default function HubPage({ params }) {
           <p className="eyebrow">{EYEBROW[h.kind]}</p>
           <h1>{h.label}</h1>
           <p className="lead">{copy.intro} {copy.rule}</p>
+          {isSize && <p className="size-means">{SIZE_MEANS}</p>}
           {h.slug === 'drying-clothes' && (
             <p className="hub-tool">
               Cheaper than a tumble dryer? <Link href={DRYING_COST_PATH}>Compare the cost of drying a load</Link>

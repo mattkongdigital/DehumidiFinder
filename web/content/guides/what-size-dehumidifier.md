@@ -1,7 +1,7 @@
 ---
 title: What size dehumidifier do I need?
 description: What 10, 12 and 20 litres a day really mean, how to read the test conditions behind them, and a rule of thumb for your home.
-updated: 2026-12-08
+updated: 2026-12-30
 order: 2
 hubs: [mould-and-condensation, drying-clothes, compressor, desiccant, under-10l, 10l, 12l, 15l-to-18l, 20l, 25l-plus]
 ---
@@ -20,7 +20,7 @@ To get a figure for your own room or home, and the models that fit it, try our [
 
 ## What litres a day means
 
-The size of a dehumidifier is the most water it can take out of the air in 24 hours, in litres, at the test conditions its maker chose. It is a measure of capacity, not of what it will do in your home every day. In a home with normal humidity, a dehumidifier takes out much less, and once the room reaches the humidity you set, a model with a humidistat switches off until it rises again.
+The size of a dehumidifier is the most water it can take out of the air in 24 hours, in litres, at the test conditions its maker chose. It isn't the size of the water tank: a 20 litre model often has a tank of 4 to 6 litres, which you empty or drain as it fills. It is a measure of capacity, not of what it will do in your home every day. In a home with normal humidity, a dehumidifier takes out much less, and once the room reaches the humidity you set, a model with a humidistat switches off until it rises again.
 
 ## Check the test conditions
 
@@ -44,7 +44,7 @@ Many makers also give a room size, either in square metres or as a number of bed
 
 A bigger model fills its tank faster. If you will be drying washing or running it in a damp room every day, check the tank size, and whether it has a continuous drain, a hose outlet that lets it empty into a sink or drain so you never empty the tank. Both are in the specs on each product page.
 
-## Browse by size
+## Browse by litres removed a day
 
 Every model we list sits in one size band, by its highest published rating:
 

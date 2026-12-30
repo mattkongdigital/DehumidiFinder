@@ -1,7 +1,7 @@
 ---
 title: How to choose a dehumidifier
 description: How to choose a dehumidifier in six steps, from the type and size that suit your home to the features, noise and running costs worth checking before you buy.
-updated: 2026-12-16
+updated: 2026-12-30
 order: 0
 hubs: [mould-and-condensation, drying-clothes, bedroom, compressor, desiccant]
 ---
@@ -31,7 +31,7 @@ If you heat the room through the damp season, a compressor model is almost alway
 
 ## 2. Choose the size for your space
 
-A dehumidifier's size is the most water it can take out in a day, in litres, at the test conditions its maker chose. As a rule of thumb, for a compressor model in a heated home:
+A dehumidifier's size is the most water it can take out in a day, in litres, at the test conditions its maker chose. It isn't the size of the water tank, which is usually much smaller. As a rule of thumb, for a compressor model in a heated home:
 
 - **A flat or a one or two bedroom home with some condensation:** 10 to 12 litres a day.
 - **A three or four bedroom home, or drying washing most days:** 12 to 20 litres a day.
@@ -39,7 +39,7 @@ A dehumidifier's size is the most water it can take out in a day, in litres, at 
 
 Check the conditions behind the figure before you compare two models. Compressor models are often rated at 30°C and 80% humidity, far warmer and wetter than a UK home in winter, while desiccant models are usually rated at 20°C and 60%. So a desiccant model's smaller figure doesn't mean it takes out less in a cool room.
 
-If you are between two sizes, the larger one is usually the better buy. It reaches the humidity you want sooner, then drops to a quieter fan speed or switches off, where a small model in a big damp home runs flat out all day. Our guide to [what size dehumidifier you need](/guides/what-size-dehumidifier/) covers the ratings in detail, and you can browse by size from [under 10 litres](/dehumidifiers/under-10l/) to [25 litres and over](/dehumidifiers/25l-plus/).
+If you are between two sizes, the larger one is usually the better buy. It reaches the humidity you want sooner, then drops to a quieter fan speed or switches off, where a small model in a big damp home runs flat out all day. Our guide to [what size dehumidifier you need](/guides/what-size-dehumidifier/) covers the ratings in detail, and you can browse by litres removed a day, from [under 10 litres](/dehumidifiers/under-10l/) to [25 litres and over](/dehumidifiers/25l-plus/).
 
 ## 3. Pick the features you will use
 
