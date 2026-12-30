@@ -116,7 +116,7 @@ export default function Home() {
 
       {sizes.length > 0 && (
         <section className="wrap section">
-          <h2>Or shop dehumidifiers by litres removed a day</h2>
+          <h2>Shop by litres removed a day</h2>
           <p className="muted size-means">{SIZE_MEANS}</p>
           {tiles(sizes)}
         </section>
