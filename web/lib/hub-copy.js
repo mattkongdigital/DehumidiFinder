@@ -3,6 +3,10 @@
 // look for. General buying advice only: nothing here claims a figure that the
 // specs don't hold. House style: no em or en dashes in copy.
 
+// What a size means here, said wherever sizes are listed: shoppers otherwise
+// take the litres for the water tank.
+export const SIZE_MEANS = 'Litres a day is how much water a dehumidifier can take out of the air in 24 hours, not how much its tank holds.';
+
 export const HUB_COPY = {
   'drying-clothes': {
     tagline: 'With a laundry mode',
