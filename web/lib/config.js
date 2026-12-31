@@ -41,6 +41,10 @@ export const GAS_RATE = { pence: CAP.gas, from: CAP.from, to: CAP.to };
 // nothing, and Amazon requires the statement only once links carry the tag.
 export const AMAZON_TAG = (process.env.NEXT_PUBLIC_AMAZON_TAG || '').trim();
 
+// eBay Partner Network campaign ID (public: it is in every link). Empty means
+// no eBay links anywhere and no eBay statement.
+export const EBAY_CAMPAIGN = (process.env.NEXT_PUBLIC_EBAY_CAMPAIGN ?? '5339298187').trim();
+
 // The address the privacy, disclosure and terms pages publish for questions
 // and data requests. NEXT_PUBLIC_CONTACT_EMAIL='' shows "contact details
 // coming soon" instead.

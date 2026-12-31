@@ -6,7 +6,7 @@ import {
   SIZE_FINDER_PATH, CALCULATOR_PATH, DRYING_COST_PATH,
 } from '../../lib/urls';
 import { getGuides } from '../../lib/guides';
-import { AMAZON_TAG, SKIMLINKS_ID, CONTACT_EMAIL } from '../../lib/config';
+import { AMAZON_TAG, EBAY_CAMPAIGN, SKIMLINKS_ID, CONTACT_EMAIL } from '../../lib/config';
 import { plural, longDate } from '../../lib/format';
 import { Breadcrumbs } from '../../components/breadcrumbs';
 import { Contact } from '../../components/legal';
@@ -155,6 +155,7 @@ export default function About() {
         <p>
           DehumidiFinder is free to use and isn’t owned by, or affiliated with, any retailer or manufacturer. To pay for the site, some links to retailers may become affiliate links: if you follow one and buy something, the retailer may pay us a small commission, at no extra cost to you.
           {AMAZON_TAG ? ' As an Amazon Associate we earn from qualifying purchases.' : ''}
+          {EBAY_CAMPAIGN ? ' As an eBay Partner Network affiliate, we earn from qualifying purchases.' : ''}
           {sovrn ? ' Links to the stores whose prices come through Sovrn are Sovrn affiliate links.' : ''}
           {sovrnLinked.length > 0 ? ` Our links to ${sovrnLinked.join(' and ')} are Sovrn affiliate links${sovrn ? ' too' : ''}.` : ''}
           {SKIMLINKS_ID ? ' We also use Skimlinks, which can turn a link to a retailer into an affiliate link where that retailer works with it.' : ''}

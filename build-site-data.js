@@ -264,6 +264,8 @@ async function run() {
       eans: m.eans || [],
       asin: m.asin || null,
       amazon: m.amazon !== false,
+      // false for no eBay row, or the words to search eBay for.
+      ebay: m.ebay ?? null,
       image: ranked.find((o) => o.image)?.image || null,
       specs: specs[m.slug] || null,
       offers: ranked,

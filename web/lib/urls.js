@@ -96,7 +96,7 @@ export const shopGoPath = (retailerSlug) => `/go/${retailerSlug}/`;
 
 // Data attributes for a /go/ link, read by components/click-tracking.js for
 // the GA4 affiliate_click event. `placement` names where the link sits
-// (offers, buy-bar, amazon); an offer adds its shop, price, stock and network.
+// (offers, buy-bar, amazon, ebay); an offer adds its shop, price, stock and network.
 export const goData = (placement, o) => ({
   'data-go-placement': placement,
   ...(o && {
@@ -121,4 +121,38 @@ export function amazonUrl(model, tag) {
   return model.asin
     ? `https://www.amazon.co.uk/dp/${model.asin}?${q}`
     : `https://www.amazon.co.uk/s?k=${encodeURIComponent(model.display)}&${q}`;
+}
+
+// eBay: always a search, never one listing, since listings end when they
+// sell. The search is for new, Buy It Now items in the UK, and carries eBay
+// Partner Network's tracking parameters (mkrid is eBay UK's rotation ID;
+// customid, the model's slug, shows in EPN's reports). No eBay prices are
+// shown. In models.json, "ebay": false drops a model's eBay row, and "ebay":
+// "some words" replaces the words searched for.
+export const EBAY_RETAILER = 'ebay';
+const EBAY_DEHUMIDIFIERS = '79621'; // eBay UK's Dehumidifiers category
+export function showEbay(model, campaign) {
+  return Boolean(campaign) && model.ebay !== false;
+}
+export function ebayUrl(model, campaign) {
+  // Household units are searched within the category, which keeps out filters
+  // and spares. Sellers file moisture traps and site units elsewhere.
+  const anywhere = model.specs?.type === 'disposable' || model.specs?.commercial === true;
+  // eBay wants every word in the title, and sellers write Meaco or MeacoDry;
+  // (a,b) is its "either word".
+  const words = model.ebay || model.display.replace(/^Meaco MeacoDry /, '(Meaco,MeacoDry) ').replace(/^DLUX DLUX-/, 'DLUX-').replace(/\+/g, ' ');
+  const q = new URLSearchParams({
+    _nkw: words,
+    ...(!anywhere && { _sacat: EBAY_DEHUMIDIFIERS }),
+    LH_BIN: '1',
+    LH_ItemCondition: '1000',
+    LH_PrefLoc: '1',
+    mkevt: '1',
+    mkcid: '1',
+    mkrid: '710-53481-19255-0',
+    campid: campaign,
+    toolid: '10001',
+    customid: model.slug,
+  });
+  return `https://www.ebay.co.uk/sch/i.html?${q}`;
 }

@@ -3,8 +3,8 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getModels, getModel, getUpdatedAt, gbp, SITE_URL } from '../../../lib/data';
 import { hubsOf, primaryHub, alternativesTo, getBrand } from '../../../lib/catalogue';
-import { HUBS_PATH, CALCULATOR_PATH, DRYING_COST_PATH, AMAZON_RETAILER, showAmazon, goPath, goData, GO_REL, productPath } from '../../../lib/urls';
-import { UNIT_RATE, AMAZON_TAG } from '../../../lib/config';
+import { HUBS_PATH, CALCULATOR_PATH, DRYING_COST_PATH, AMAZON_RETAILER, showAmazon, EBAY_RETAILER, showEbay, goPath, goData, GO_REL, productPath } from '../../../lib/urls';
+import { UNIT_RATE, AMAZON_TAG, EBAY_CAMPAIGN } from '../../../lib/config';
 import { specRows, specSummary, isTrap, featureList, maxLitres, typeName, hasSpecs, plural, longDate, dayDate, penceAnHour, money, available, stockNote } from '../../../lib/format';
 import { PriceChart } from '../../../components/price-chart';
 import { Breadcrumbs } from '../../../components/breadcrumbs';
@@ -264,6 +264,17 @@ export default function ProductPage({ params }) {
                 </a>
               </div>
             )}
+            {showEbay(m, EBAY_CAMPAIGN) && (
+              <div className="offer offer-ebay">
+                <div className="offer-shop">
+                  <strong>eBay</strong>
+                  <span className="offer-note">Search eBay for this model, new items only</span>
+                </div>
+                <a className="btn btn-ghost" href={goPath(EBAY_RETAILER, m.slug)} rel={GO_REL} {...goData('ebay', { retailer: 'eBay' })}>
+                  Search eBay
+                </a>
+              </div>
+            )}
           </div>
           <p className="caption" style={{ marginTop: 'var(--space-2)' }}>
             {unconfirmed
@@ -271,6 +282,7 @@ export default function ProductPage({ params }) {
               : 'Prices are from each retailer’s own site. The cheapest in-stock price is listed first. '}
             Retailers can change prices at any time, so check the final price before you buy.
             {showAmazon(m, AMAZON_TAG) && ' We don’t show Amazon’s price, because we can’t keep it up to date. As an Amazon Associate we earn from qualifying purchases.'}
+            {showEbay(m, EBAY_CAMPAIGN) && ' eBay’s sellers set their own prices, so we don’t show them. As an eBay Partner Network affiliate, we earn from qualifying purchases.'}
           </p>
           {watts != null && (
             <p className="running">
