@@ -53,6 +53,11 @@ const BRAND_ALIASES = {
   'draper': 'draper',
   'faithfull': 'faithfull', 'faithfull powerplus': 'faithfull', 'faithfull power plus': 'faithfull',
   'broughton': 'broughton',
+  'trotec': 'trotec',
+  'master': 'master',
+  'dri eaz': 'dri-eaz', 'drieaz': 'dri-eaz',
+  'heylo': 'heylo',
+  'xpower': 'xpower',
   // SmartAir and Drew&Cole are both High Street TV's brands; B&Q lists the
   // SmartAir Dry Zone as a Drew&Cole.
   'smartair': 'smartair', 'smart air': 'smartair', 'drew cole': 'smartair',

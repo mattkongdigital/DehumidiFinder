@@ -4101,6 +4101,470 @@
       },
       "source": "https://aircareappliances.co.uk/cdn/shop/files/Mighty_Dry_MD70_Spec_Sheet_September_2022.pdf",
       "notes": "From Broughton’s MD70 spec sheet (September 2022, hosted by Aircare). It has a condensate pump fitted, so it can run without emptying. The sheet gives no tank size, power, noise or weight."
+    },
+    "trotec-ttk-165-eco": {
+      "type": "compressor",
+      "commercial": true,
+      "litresPerDay": [
+        {
+          "value": 50,
+          "tempC": null,
+          "rhPercent": null
+        }
+      ],
+      "tankLitres": 5,
+      "noiseDb": null,
+      "powerWatts": 820,
+      "roomSize": {
+        "maxM2": 90,
+        "bedrooms": null
+      },
+      "weightKg": null,
+      "features": {
+        "laundryMode": null,
+        "humidistat": null,
+        "continuousDrain": true,
+        "wifi": null,
+        "airPurifier": null
+      },
+      "source": null,
+      "notes": "No test conditions for its 50 litres a day. Type from its R290 refrigerant.",
+      "retailerSource": {
+        "retailer": "Aircare Appliances",
+        "url": "https://aircareappliances.co.uk/products/trotec-240-volt-50-litre-capacity-dehumidifier-c-w-tank-ttk165eco",
+        "fields": [
+          "type",
+          "litresPerDay",
+          "tankLitres",
+          "powerWatts",
+          "roomSize.maxM2",
+          "continuousDrain"
+        ]
+      }
+    },
+    "master-dh732": {
+      "type": "compressor",
+      "commercial": true,
+      "litresPerDay": [
+        {
+          "value": 30,
+          "tempC": 30,
+          "rhPercent": 80
+        },
+        {
+          "value": 10.8,
+          "tempC": 20,
+          "rhPercent": 60
+        }
+      ],
+      "tankLitres": 6.5,
+      "noiseDb": 42,
+      "powerWatts": 680,
+      "roomSize": {
+        "maxM2": null,
+        "bedrooms": null
+      },
+      "weightKg": 19.5,
+      "features": {
+        "laundryMode": null,
+        "humidistat": true,
+        "continuousDrain": true,
+        "wifi": null,
+        "airPurifier": null
+      },
+      "source": null,
+      "notes": "Works from 5 to 32°C.",
+      "retailerSource": {
+        "retailer": "Aircare Appliances",
+        "url": "https://aircareappliances.co.uk/products/master-dh732p-30ltr-240volt-professional-dehumidifier",
+        "fields": [
+          "type",
+          "litresPerDay",
+          "tankLitres",
+          "noiseDb",
+          "powerWatts",
+          "weightKg",
+          "humidistat",
+          "continuousDrain"
+        ]
+      }
+    },
+    "master-dh752": {
+      "type": "compressor",
+      "commercial": true,
+      "litresPerDay": [
+        {
+          "value": 47.2,
+          "tempC": 30,
+          "rhPercent": 80
+        },
+        {
+          "value": 20.3,
+          "tempC": 20,
+          "rhPercent": 60
+        }
+      ],
+      "tankLitres": 5.7,
+      "noiseDb": 52,
+      "powerWatts": 900,
+      "roomSize": {
+        "maxM2": null,
+        "bedrooms": null
+      },
+      "weightKg": 30,
+      "features": {
+        "laundryMode": null,
+        "humidistat": true,
+        "continuousDrain": true,
+        "wifi": null,
+        "airPurifier": null
+      },
+      "source": null,
+      "notes": "A pump is an optional extra. Hot gas defrost. Type from its R290 refrigerant.",
+      "retailerSource": {
+        "retailer": "Aircare Appliances",
+        "url": "https://aircareappliances.co.uk/products/master-240-volt-45-6-litre-dehumidifier-dh752",
+        "fields": [
+          "type",
+          "litresPerDay",
+          "tankLitres",
+          "noiseDb",
+          "powerWatts",
+          "weightKg",
+          "humidistat",
+          "continuousDrain"
+        ]
+      }
+    },
+    "ebac-bd70": {
+      "type": "compressor",
+      "commercial": true,
+      "litresPerDay": [
+        {
+          "value": 12,
+          "tempC": null,
+          "rhPercent": null
+        }
+      ],
+      "tankLitres": null,
+      "noiseDb": 50,
+      "powerWatts": 500,
+      "roomSize": {
+        "maxM2": null,
+        "bedrooms": null
+      },
+      "weightKg": 25,
+      "features": {
+        "laundryMode": null,
+        "humidistat": true,
+        "continuousDrain": true,
+        "wifi": false,
+        "airPurifier": null
+      },
+      "source": null,
+      "notes": "From Ebac Industrial Products. Drains by gravity, with no tank. Type from its hot gas defrost. A 110 V version is sold too.",
+      "retailerSource": {
+        "retailer": "Aircare Appliances",
+        "url": "https://aircareappliances.co.uk/products/eipl-bd70-12-litre-single-dual-voltage-commercial-dehumidifier",
+        "fields": [
+          "type",
+          "litresPerDay",
+          "noiseDb",
+          "powerWatts",
+          "weightKg",
+          "humidistat",
+          "continuousDrain",
+          "wifi"
+        ]
+      }
+    },
+    "ebac-bd150": {
+      "type": null,
+      "commercial": true,
+      "litresPerDay": [
+        {
+          "value": 30,
+          "tempC": null,
+          "rhPercent": null
+        }
+      ],
+      "tankLitres": null,
+      "noiseDb": null,
+      "powerWatts": 1500,
+      "roomSize": {
+        "maxM2": null,
+        "bedrooms": null
+      },
+      "weightKg": null,
+      "features": {
+        "laundryMode": null,
+        "humidistat": true,
+        "continuousDrain": true,
+        "wifi": false,
+        "airPurifier": null
+      },
+      "source": null,
+      "notes": "From Ebac Industrial Products. Drains by gravity, with no tank. Aircare’s listing gives noise as “69” with no unit and weight as 80 g, so both are left blank. A 110 V version is sold too.",
+      "retailerSource": {
+        "retailer": "Aircare Appliances",
+        "url": "https://aircareappliances.co.uk/products/eipl-bd150-30-litre-single-dual-voltage-commercial-dehumidifier",
+        "fields": [
+          "litresPerDay",
+          "powerWatts",
+          "humidistat",
+          "continuousDrain",
+          "wifi"
+        ]
+      }
+    },
+    "dri-eaz-bd1000": {
+      "type": null,
+      "commercial": true,
+      "litresPerDay": [
+        {
+          "value": 48,
+          "tempC": null,
+          "rhPercent": null
+        }
+      ],
+      "tankLitres": null,
+      "noiseDb": null,
+      "powerWatts": 759,
+      "roomSize": {
+        "maxM2": null,
+        "bedrooms": null
+      },
+      "weightKg": 39,
+      "features": {
+        "laundryMode": null,
+        "humidistat": true,
+        "continuousDrain": true,
+        "wifi": false,
+        "airPurifier": null
+      },
+      "source": null,
+      "notes": "A building dryer that pumps out through a 12.2 m hose. Works from 1 to 38°C. Aircare’s dual voltage listing was read with this one. It runs on 230 V or 110 V.",
+      "retailerSource": {
+        "retailer": "Aircare Appliances",
+        "url": "https://aircareappliances.co.uk/products/dri-eaz-bd1000-building-dryer-dehumidifier-230v-48-litres",
+        "fields": [
+          "litresPerDay",
+          "powerWatts",
+          "weightKg",
+          "humidistat",
+          "continuousDrain",
+          "wifi"
+        ]
+      }
+    },
+    "dri-eaz-drizair-1200": {
+      "type": "compressor",
+      "commercial": true,
+      "litresPerDay": [
+        {
+          "value": 55,
+          "tempC": 32.2,
+          "rhPercent": 90
+        },
+        {
+          "value": 28,
+          "tempC": 26.7,
+          "rhPercent": 60
+        }
+      ],
+      "tankLitres": null,
+      "noiseDb": 55,
+      "powerWatts": 740,
+      "roomSize": {
+        "maxM2": null,
+        "bedrooms": null
+      },
+      "weightKg": 36,
+      "features": {
+        "laundryMode": null,
+        "humidistat": null,
+        "continuousDrain": true,
+        "wifi": null,
+        "airPurifier": null
+      },
+      "source": null,
+      "notes": "Pumps out through a 12.2 m hose, with no tank. Works from 1 to 38°C. It runs on 230 V or 110 V.",
+      "retailerSource": {
+        "retailer": "Aircare Appliances",
+        "url": "https://aircareappliances.co.uk/products/dri-eaz-drizair-1200-industrial-dehumidifier-55l-day-high-performance-drying-110v-230v",
+        "fields": [
+          "type",
+          "litresPerDay",
+          "noiseDb",
+          "powerWatts",
+          "weightKg",
+          "continuousDrain"
+        ]
+      }
+    },
+    "brolin-br55c": {
+      "type": "compressor",
+      "commercial": true,
+      "litresPerDay": [
+        {
+          "value": 55,
+          "tempC": null,
+          "rhPercent": null
+        }
+      ],
+      "tankLitres": null,
+      "noiseDb": null,
+      "powerWatts": null,
+      "roomSize": {
+        "maxM2": null,
+        "bedrooms": null
+      },
+      "weightKg": null,
+      "features": {
+        "laundryMode": null,
+        "humidistat": true,
+        "continuousDrain": true,
+        "wifi": null,
+        "airPurifier": null
+      },
+      "source": null,
+      "notes": "No test conditions for its 55 litres a day. Pumps out through a 4.5 m hose, with no tank.",
+      "retailerSource": {
+        "retailer": "Aircare Appliances",
+        "url": "https://aircareappliances.co.uk/products/brolin-br55c-55l-heavy-duty-industrial-dehumidifier",
+        "fields": [
+          "type",
+          "litresPerDay",
+          "humidistat",
+          "continuousDrain"
+        ]
+      }
+    },
+    "brolin-br85c": {
+      "type": null,
+      "commercial": true,
+      "litresPerDay": [
+        {
+          "value": 85,
+          "tempC": null,
+          "rhPercent": null
+        }
+      ],
+      "tankLitres": null,
+      "noiseDb": null,
+      "powerWatts": 1370,
+      "roomSize": {
+        "maxM2": null,
+        "bedrooms": null
+      },
+      "weightKg": 45,
+      "features": {
+        "laundryMode": false,
+        "humidistat": true,
+        "continuousDrain": true,
+        "wifi": false,
+        "airPurifier": null
+      },
+      "source": null,
+      "notes": "No test conditions for its 85 litres a day. Pumps out through a 4.5 m hose, with no tank.",
+      "retailerSource": {
+        "retailer": "Aircare Appliances",
+        "url": "https://aircareappliances.co.uk/products/brolin-br85c-85l-heavy-duty-industrial-dehumidifier",
+        "fields": [
+          "litresPerDay",
+          "powerWatts",
+          "weightKg",
+          "laundryMode",
+          "humidistat",
+          "continuousDrain",
+          "wifi"
+        ]
+      }
+    },
+    "heylo-kt45": {
+      "type": null,
+      "commercial": true,
+      "litresPerDay": [
+        {
+          "value": 45,
+          "tempC": null,
+          "rhPercent": null
+        }
+      ],
+      "tankLitres": null,
+      "noiseDb": 60,
+      "powerWatts": 900,
+      "roomSize": {
+        "maxM2": 110,
+        "bedrooms": null
+      },
+      "weightKg": 47,
+      "features": {
+        "laundryMode": false,
+        "humidistat": true,
+        "continuousDrain": true,
+        "wifi": null,
+        "airPurifier": null
+      },
+      "source": null,
+      "notes": "A construction dryer with a built-in condensate pump and a socket for a remote humidistat. Works from 5 to 38°C.",
+      "retailerSource": {
+        "retailer": "Aircare Appliances",
+        "url": "https://aircareappliances.co.uk/products/heylo-kt45-construction-dryer",
+        "fields": [
+          "litresPerDay",
+          "noiseDb",
+          "powerWatts",
+          "weightKg",
+          "roomSize.maxM2",
+          "laundryMode",
+          "humidistat",
+          "continuousDrain"
+        ]
+      }
+    },
+    "xpower-xd-85lh": {
+      "type": "compressor",
+      "commercial": true,
+      "litresPerDay": [
+        {
+          "value": 63,
+          "tempC": null,
+          "rhPercent": null
+        }
+      ],
+      "tankLitres": null,
+      "noiseDb": 70,
+      "powerWatts": 1000,
+      "roomSize": {
+        "maxM2": null,
+        "bedrooms": null
+      },
+      "weightKg": 35.6,
+      "features": {
+        "laundryMode": false,
+        "humidistat": true,
+        "continuousDrain": true,
+        "wifi": false,
+        "airPurifier": null
+      },
+      "source": null,
+      "notes": "An LGR (low grain refrigerant) unit. Aircare’s title says 70 litres a day but its spec list says 63, so 63 is used. Works from 1 to 32°C. It has a built-in condensate pump.",
+      "retailerSource": {
+        "retailer": "Aircare Appliances",
+        "url": "https://aircareappliances.co.uk/products/xpower-xd-85lh-70l-lgr-commercial-dehumidifier-with-automatic-purge-pump-ideal-for-damage-restoration",
+        "fields": [
+          "type",
+          "litresPerDay",
+          "noiseDb",
+          "powerWatts",
+          "weightKg",
+          "laundryMode",
+          "humidistat",
+          "continuousDrain",
+          "wifi"
+        ]
+      }
     }
   }
 }
