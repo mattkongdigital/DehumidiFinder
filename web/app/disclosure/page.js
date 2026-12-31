@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { AMAZON_TAG, SKIMLINKS_ID } from '../../lib/config';
+import { AMAZON_TAG, EBAY_CAMPAIGN, SKIMLINKS_ID } from '../../lib/config';
 import { DISCLOSURE_PATH, STORES_PATH } from '../../lib/urls';
 import { getModels } from '../../lib/data';
 import { usesSovrn, usesAwin, sovrnLinkedShops } from '../../lib/catalogue';
@@ -18,14 +18,14 @@ export default function Disclosure() {
   const sovrn = usesSovrn();
   const awin = usesAwin();
   const sovrnLinked = sovrnLinkedShops();
-  const payers = [AMAZON_TAG && 'Amazon', (sovrn || sovrnLinked.length > 0) && 'the stores we link to through Sovrn', awin && 'the stores we link to through Awin'].filter(Boolean);
+  const payers = [AMAZON_TAG && 'Amazon', EBAY_CAMPAIGN && 'eBay', (sovrn || sovrnLinked.length > 0) && 'the stores we link to through Sovrn', awin && 'the stores we link to through Awin'].filter(Boolean);
   return (
     <LegalPage
       description={metadata.description}
       path={DISCLOSURE_PATH}
       title="How we make money"
       lead="DehumidiFinder is free to use. Some links to retailers may earn us a commission. Here’s how that works, and what it never changes."
-      updated="2026-12-18"
+      updated="2026-12-31"
     >
       <h2>Affiliate links</h2>
       <p>
@@ -54,6 +54,11 @@ export default function Disclosure() {
       {AMAZON_TAG ? (
         <p>
           <strong>As an Amazon Associate we earn from qualifying purchases.</strong> Our links to Amazon are affiliate links. We don’t show Amazon’s prices, because we can’t keep them up to date.
+        </p>
+      ) : null}
+      {EBAY_CAMPAIGN ? (
+        <p>
+          <strong>As an eBay Partner Network affiliate, we earn from qualifying purchases.</strong> Our links to eBay are affiliate links. They open an eBay search for the model, and we don’t show eBay’s prices, because each seller sets their own.
         </p>
       ) : null}
       <p>

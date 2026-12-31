@@ -4,7 +4,7 @@ import { getModels } from '../lib/data';
 import { getHubs } from '../lib/catalogue';
 import { STORES_PATH, CALCULATOR_PATH, SIZE_FINDER_PATH, DRYING_COST_PATH, PRIVACY_PATH, DISCLOSURE_PATH, TERMS_PATH, ABOUT_PATH } from '../lib/urls';
 import { getGuides } from '../lib/guides';
-import { AMAZON_TAG } from '../lib/config';
+import { AMAZON_TAG, EBAY_CAMPAIGN } from '../lib/config';
 
 // Columns list only pages that exist: published hubs, the tools, guides, then
 // About. The About page and the legal pages always exist (the cookie banner
@@ -72,6 +72,7 @@ export function SiteFooter() {
       <p className="foot-legal">
         © {year} DehumidiFinder. An independent UK dehumidifier price comparison, not affiliated with any retailer or manufacturer.
         {AMAZON_TAG ? ' As an Amazon Associate we earn from qualifying purchases.' : ''}
+        {EBAY_CAMPAIGN ? ' As an eBay Partner Network affiliate, we earn from qualifying purchases.' : ''}
       </p>
     </footer>
   );

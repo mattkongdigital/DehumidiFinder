@@ -76,6 +76,7 @@ Environment variables the pipeline reads:
 | `NEXT_PUBLIC_GA_ID` | Overrides `GA_ID` in `web/lib/config.js` at build time |
 | `NEXT_PUBLIC_SITE_URL` | Overrides the canonical origin (default `https://dehumidifinder.co.uk`) |
 | `NEXT_PUBLIC_AMAZON_TAG` | Overrides `AMAZON_TAG` in `web/lib/config.js` (the Associates tracking ID; empty means no Amazon links). The workflow fills it from the repository variable `AMAZON_TAG` |
+| `NEXT_PUBLIC_EBAY_CAMPAIGN` | Overrides `EBAY_CAMPAIGN` in `web/lib/config.js` (the eBay Partner Network campaign ID, `5339298187`; empty turns the eBay links off) |
 | `NEXT_PUBLIC_SKIMLINKS_ID` | Overrides `SKIMLINKS_ID` in `web/lib/config.js` (the Skimlinks publisher ID, `314529X1803335`; its tag sits at the end of every page's `<body>` as `type="text/plain"`, so it never runs until the visitor accepts the cookie banner, which covers analytics and Skimlinks together; empty turns it off) |
 | `NEXT_PUBLIC_CONTACT_EMAIL` | Overrides `CONTACT_EMAIL` in `web/lib/config.js` (the address the legal pages publish; empty turns it off) |
 | `AWIN_PUBLISHER_ID` | The owner's Awin publisher ID. Set, every source with `awin: { mid }` in `sources.config.js` (Pro Breeze, merchant 19716) links through an Awin deep link to the same product page (`src/affiliate.js`); unset, its links go straight to the shop and earn nothing (or through Sovrn for a source with `sovrn: true`, which none has). The workflow reads the repository variable of that name. Set it only once that programme has approved the site. Once any offer links through Awin, `/privacy/` and `/disclosure/` describe it on their own (`usesAwin()` in `lib/catalogue.js`); move their `updated` dates to that day |
@@ -753,7 +754,7 @@ Rules carried over from Filmproof:
   sends a GA4 `affiliate_click` event when a `/go/` link is clicked, from the
   page the link sits on: the `/go/` page forwards before gtag.js loads, so a
   page view there misses most clicks. Parameters: `retailer`, `retailer_slug`,
-  `model`, `placement` (`offers`, `buy-bar`, `amazon`), `price`, `currency`,
+  `model`, `placement` (`offers`, `buy-bar`, `amazon`, `ebay`), `price`, `currency`,
   `stock` (`confirmed`, `unconfirmed`, `out`), `network` (`sovrn` or
   `direct`) and `page_type`, read from the link's `data-go-*` attributes
   (`goData()` in `lib/urls.js`). A new `/go/` link should spread `goData()`
@@ -789,6 +790,18 @@ Rules carried over from Filmproof:
   agreement asks for). With no tag, none of this renders: an untagged link
   earns nothing. When the tag goes in, move the `updated` date on the
   privacy and disclosure pages to that day.
+- **eBay links** (`EBAY_CAMPAIGN`, December 2026): each product page's price
+  table ends with an eBay row, "Search eBay", through `/go/ebay/{slug}/` to an
+  eBay UK search for the model: new, Buy It Now, UK items, in the
+  Dehumidifiers category (except disposables and commercial units).
+  `ebayUrl()` in `lib/urls.js` adds eBay Partner Network's tracking
+  parameters, with the slug as `customid`. A search, never one listing,
+  because listings end; no eBay prices are shown. EPN's Smart Links script
+  (`epn-smart-tools.js`) is left out on purpose: it only adds the same
+  tracking to eBay links in the browser, and would need the cookie banner. In
+  `models.json`, `"ebay": false` drops a model's row and `"ebay": "words"`
+  replaces the words searched for. The statement shows by the table, in the
+  footer, and on `/about/` and `/disclosure/`; `/privacy/` describes it.
 - **Contact** (`CONTACT_EMAIL`): the legal pages' address,
   hello@dehumidifinder.co.uk. Set to empty, the pages say contact details are
   coming soon. The privacy and terms pages also name who runs the site and
@@ -859,7 +872,7 @@ Files in `web/`:
 - `lib/size-finder.js`: the size finder's rule of thumb (`SIZE_TABLE`, litres a day at 30°C/80% by space and damp level, matching the "What size" guide; change both together), the desiccant factor and `fits()`. Pure, like `lib/format.js`.
 - `lib/drying-costs.js`: the clothes drying calculator's assumptions (moisture by spin speed, tumble dryer kWh a litre of water, heat to evaporate a litre, heating efficiencies) and `dryingCosts()`. Pure, like `lib/format.js`.
 - `lib/config.js`: `GTM_ID`, `GA_ID`, `ANALYTICS_ON`, `PRICE_CAPS`, `UNIT_RATE`, `GAS_RATE`,
-  `AMAZON_TAG`, `CONTACT_EMAIL`, `OPERATOR`.
+  `AMAZON_TAG`, `EBAY_CAMPAIGN`, `CONTACT_EMAIL`, `OPERATOR`.
 - `lib/guides.js`: reads `content/guides/`, renders a guide, and
   `publishedPaths()`, the one list of published routes (the sitemap uses it).
 - `content/guides/*.md`: the guides. Each `##` heading gets an id and a line in

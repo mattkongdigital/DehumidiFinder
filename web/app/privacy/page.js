@@ -1,4 +1,4 @@
-import { ANALYTICS_ON, AMAZON_TAG, SKIMLINKS_ID, OPERATOR } from '../../lib/config';
+import { ANALYTICS_ON, AMAZON_TAG, EBAY_CAMPAIGN, SKIMLINKS_ID, OPERATOR } from '../../lib/config';
 import { PRIVACY_PATH, DISCLOSURE_PATH } from '../../lib/urls';
 import { LegalPage, Contact } from '../../components/legal';
 import { usesSovrn, usesAwin, sovrnLinkedShops } from '../../lib/catalogue';
@@ -19,7 +19,7 @@ export default function Privacy() {
       path={PRIVACY_PATH}
       title="Privacy and cookies"
       lead="We collect as little as we can. There are no accounts or forms, and we set no cookies unless you agree to them."
-      updated="2026-12-18"
+      updated="2026-12-31"
     >
       <h2>Who we are</h2>
       <p>
@@ -94,6 +94,12 @@ export default function Privacy() {
         <p>
           We are a participant in the Amazon Associates programme. When you follow one of our links to Amazon, third parties, including Amazon, may place and read cookies on your browser, or use web beacons or similar technologies, to collect information such as your IP address and the pages you visit, so that a purchase can be credited to us. This happens on Amazon’s site, under{' '}
           <a href="https://www.amazon.co.uk/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ" rel="noopener" target="_blank">Amazon’s privacy notice</a>. Amazon tells us which products were bought through our links, but never who bought them.
+        </p>
+      )}
+      {EBAY_CAMPAIGN && (
+        <p>
+          We are a member of the eBay Partner Network, eBay’s affiliate programme. Our links to eBay carry an ID that tells eBay you came from us and which model you were looking at. When you follow one, eBay receives your IP address and may set cookies on its own site, so that a purchase can be credited to us, under{' '}
+          <a href="https://www.ebay.co.uk/help/policies/member-behaviour-policies/user-privacy-notice-privacy-policy?id=4260" rel="noopener" target="_blank">eBay’s privacy notice</a>. We load nothing from eBay on our own pages. eBay tells us which links earned a commission, but never who bought anything.
         </p>
       )}
 
